@@ -1,0 +1,352 @@
+{
+  "categorias": {
+    "todas": [
+      "Todas",
+      "Todas"
+    ],
+    "ecce": [
+      "Santísimo Ecce-Homo",
+      "Santísimo Ecce-Homo"
+    ],
+    "clemencia": [
+      "Nuestra Señora de la Clemencia",
+      "Nosa Señora da Clemencia"
+    ],
+    "cortejo": [
+      "Cortejo",
+      "Cortexo"
+    ],
+    "capilla": [
+      "Capilla",
+      "Capela"
+    ]
+  },
+  "autor_principal": "María Simón",
+  "fotos": [
+    {
+      "archivo": "ecce-homo-puerta-carlos-v.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Santísimo Ecce-Homo · Puerta de Carlos V",
+        "Santísimo Ecce-Homo · Porta de Carlos V"
+      ],
+      "alt": [
+        "El Santísimo Ecce-Homo en su paso ante la Puerta de Carlos V, de noche, entre penitentes de capirote rojo",
+        "O Santísimo Ecce-Homo no seu paso ante a Porta de Carlos V, de noite, entre penitentes de capirote vermello"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "clemencia-puerta-carlos-v.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Nuestra Señora de la Clemencia · Puerta de Carlos V",
+        "Nosa Señora da Clemencia · Porta de Carlos V"
+      ],
+      "alt": [
+        "Nuestra Señora de la Clemencia con San Juan y la Magdalena, entre velas, ante la Puerta de Carlos V",
+        "Nosa Señora da Clemencia con San Xoán e a Madanela, entre velas, ante a Porta de Carlos V"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "hachones-calle.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Hachones ante la Puerta de Carlos V",
+        "Fachóns ante a Porta de Carlos V"
+      ],
+      "alt": [
+        "Hileras de penitentes con hachones rojos encendidos, con la Puerta de Carlos V al fondo",
+        "Ringleiras de penitentes con fachóns vermellos acesos, coa Porta de Carlos V ao fondo"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-rostro.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Rostro del Santísimo Ecce-Homo",
+        "Rostro do Santísimo Ecce-Homo"
+      ],
+      "alt": [
+        "Rostro del Santísimo Ecce-Homo con potencias doradas, apoyado en la columna",
+        "Rostro do Santísimo Ecce-Homo con potencias douradas, apoiado na columna"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "clemencia-luna.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Paso de Nuestra Señora de la Clemencia",
+        "Paso de Nosa Señora da Clemencia"
+      ],
+      "alt": [
+        "Paso de Nuestra Señora de la Clemencia con San Juan y la Magdalena entre velas, con la luna en el cielo",
+        "Paso de Nosa Señora da Clemencia con San Xoán e a Madanela entre velas, coa lúa no ceo"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "hachones-arco.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Penitentes con hachones",
+        "Penitentes con fachóns"
+      ],
+      "alt": [
+        "Pasillo de penitentes con hachones encendidos hacia la Puerta de Carlos V",
+        "Corredor de penitentes con fachóns acesos cara á Porta de Carlos V"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-columna.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Santísimo Ecce-Homo junto a la columna",
+        "Santísimo Ecce-Homo xunto á columna"
+      ],
+      "alt": [
+        "El Santísimo Ecce-Homo junto a la columna, entre candelabros y rosas rojas, ante un muro de piedra",
+        "O Santísimo Ecce-Homo xunto á columna, entre candelabros e rosas vermellas, ante un muro de pedra"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "capirotes-escudo.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Penitentes con el escudo de la Cofradía",
+        "Penitentes co escudo da Confraría"
+      ],
+      "alt": [
+        "Penitentes con antifaz de terciopelo y el escudo de la Cofradía bordado, en blanco y negro",
+        "Penitentes con antifaz de veludo e o escudo da Confraría bordado, en branco e negro"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "clemencia-paso.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Paso de Nuestra Señora de la Clemencia",
+        "Paso de Nosa Señora da Clemencia"
+      ],
+      "alt": [
+        "Nuestra Señora de la Clemencia, San Juan y la Magdalena en su paso iluminado por velas",
+        "Nosa Señora da Clemencia, San Xoán e a Madanela no seu paso iluminado por velas"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "cruz-de-guia.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Cruz de Guía",
+        "Cruz de Guía"
+      ],
+      "alt": [
+        "Cruz de Guía escoltada por faroles y penitentes de capirote rojo, abriendo la procesión",
+        "Cruz de Guía escoltada por farois e penitentes de capirote vermello, abrindo a procesión"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-noche.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Paso del Santísimo Ecce-Homo",
+        "Paso do Santísimo Ecce-Homo"
+      ],
+      "alt": [
+        "Paso del Santísimo Ecce-Homo portado por penitentes de rojo y negro junto a un edificio histórico",
+        "Paso do Santísimo Ecce-Homo levado por penitentes de vermello e negro xunto a un edificio histórico"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "magdalena.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Santa María Magdalena",
+        "Santa María Madanela"
+      ],
+      "alt": [
+        "Santa María Magdalena entre los cirios del paso de la Clemencia",
+        "Santa María Madanela entre os cirios do paso da Clemencia"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "hachones-puerta.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Hachones ante la Puerta de Carlos V",
+        "Fachóns ante a Porta de Carlos V"
+      ],
+      "alt": [
+        "Hachones rojos encendidos ante la Puerta de Carlos V",
+        "Fachóns vermellos acesos ante a Porta de Carlos V"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "crucifijo.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Crucifijo del cortejo",
+        "Crucifixo do cortexo"
+      ],
+      "alt": [
+        "Crucifijo del cortejo, en blanco y negro, con balcones al fondo",
+        "Crucifixo do cortexo, en branco e negro, con balcóns ao fondo"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-frente.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Paso del Santísimo Ecce-Homo",
+        "Paso do Santísimo Ecce-Homo"
+      ],
+      "alt": [
+        "Paso del Santísimo Ecce-Homo de frente, con los portadores bajo la canastilla dorada",
+        "Paso do Santísimo Ecce-Homo de fronte, cos portadores baixo a canastra dourada"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "clemencia-vertical.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Nuestra Señora de la Clemencia",
+        "Nosa Señora da Clemencia"
+      ],
+      "alt": [
+        "Nuestra Señora de la Clemencia con corona, entre San Juan y la Magdalena, ante la muralla",
+        "Nosa Señora da Clemencia con coroa, entre San Xoán e a Madanela, ante a muralla"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "hachon.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Hachón",
+        "Fachón"
+      ],
+      "alt": [
+        "Detalle de un hachón rojo encendido junto a un capirote",
+        "Detalle dun fachón vermello aceso xunto a un capirote"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "rosario.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Cirio y rosario",
+        "Cirio e rosario"
+      ],
+      "alt": [
+        "Mano con guante de encaje que sostiene un cirio y un rosario, en blanco y negro",
+        "Man con luva de encaixe que suxeita un cirio e un rosario, en branco e negro"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-balcones.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Paso del Santísimo Ecce-Homo",
+        "Paso do Santísimo Ecce-Homo"
+      ],
+      "alt": [
+        "Paso del Santísimo Ecce-Homo en una calle con balcones engalanados",
+        "Paso do Santísimo Ecce-Homo nunha rúa con balcóns engalanados"
+      ],
+      "autor": null
+    },
+    {
+      "archivo": "clemencia-rostro.jpg",
+      "cat": "clemencia",
+      "titulo": [
+        "Dolorosa",
+        "Dolorosa"
+      ],
+      "alt": [
+        "Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas",
+        "Rostro dunha Dolorosa coa coroa de espiñas nas mans e halo de estrelas"
+      ],
+      "autor": null
+    },
+    {
+      "archivo": "nazarenos-cirios.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Penitentes con hachones",
+        "Penitentes con fachóns"
+      ],
+      "alt": [
+        "Penitentes de capirote rojo con los hachones encendidos",
+        "Penitentes de capirote vermello cos fachóns acesos"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "incensario.jpg",
+      "cat": "cortejo",
+      "titulo": [
+        "Incensario",
+        "Incensario"
+      ],
+      "alt": [
+        "Acólito con incensario en movimiento, en blanco y negro",
+        "Acólito con incensario en movemento, en branco e negro"
+      ],
+      "autor": "María Simón"
+    },
+    {
+      "archivo": "ecce-homo-paso.jpg",
+      "cat": "ecce",
+      "titulo": [
+        "Paso del Santísimo Ecce-Homo",
+        "Paso do Santísimo Ecce-Homo"
+      ],
+      "alt": [
+        "Paso del Santísimo Ecce-Homo entre el público, de noche",
+        "Paso do Santísimo Ecce-Homo entre o público, de noite"
+      ],
+      "autor": null
+    },
+    {
+      "archivo": "capilla-velas.jpg",
+      "cat": "capilla",
+      "titulo": [
+        "Velas de los devotos en la Capilla",
+        "Velas dos devotos na Capela"
+      ],
+      "alt": [
+        "Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo",
+        "Sala de velas vermellas dos devotos ante unha imaxe do Santísimo Ecce-Homo"
+      ],
+      "autor": null
+    },
+    {
+      "archivo": "velas.jpg",
+      "cat": "capilla",
+      "titulo": [
+        "Velas de los devotos",
+        "Velas dos devotos"
+      ],
+      "alt": [
+        "Cientos de velas rojas encendidas por los devotos",
+        "Centos de velas vermellas acesas polos devotos"
+      ],
+      "autor": null
+    }
+  ]
+}

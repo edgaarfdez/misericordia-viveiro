@@ -9,6 +9,7 @@
 // Si se añaden o cambian fotos, antes:   python3 scripts/imagenes.py
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 // Dirección pública de la web. Si la Cofradía estrena dominio propio, basta con cambiarla aquí y volver a generar.
@@ -17,7 +18,23 @@ const SITIO = "https://edgaarfdez.github.io/misericordia-viveiro/";
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
-const NOTICIAS = new Function("return " + plantilla.match(/const NOTICIAS = (\[[\s\S]*?\n\]);/)[1])();
+const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
+const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json");
+const esc0 = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa }))
+  if (!/^https:\/\/[^\s"<>]+$/.test(v)) throw new Error(`datos/sitio.json: el enlace «${k}» debe empezar por https:// (${v})`);
+if (!/^\d{9,15}$/.test(SITIO_D.contacto.whatsapp)) throw new Error("datos/sitio.json: whatsapp debe ser solo cifras, con prefijo de país (p. ej. 34600000000)");
+const misa = SITIO_D.semanal[0] || { hora: "", dias: ["", ""] };
+// Marcas {{…}} de plantilla.html: cada dato se escribe una sola vez, en datos/sitio.json
+const MARCAS = {
+  whatsapp: SITIO_D.contacto.whatsapp, telefono: SITIO_D.contacto.telefono,
+  instagram: SITIO_D.redes.instagram, facebook: SITIO_D.redes.facebook, x: SITIO_D.redes.x,
+  mapa: SITIO_D.sede.mapa, direccion: SITIO_D.sede.direccion, localidad: SITIO_D.sede.localidad, cuota: SITIO_D.cuota,
+  proc_anio: SITIO_D.procesion.inicio.slice(0, 4),
+  proc_hora: new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date(SITIO_D.procesion.inicio)),
+  misa_hora: misa.hora, misa_dias_es: misa.dias[0], misa_dias_gl: misa.dias[1], Misa_dias_es: capital(misa.dias[0]), Misa_dias_gl: capital(misa.dias[1])
+};
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const fechaLarga = s => { const [y, m, d] = s.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -28,13 +45,13 @@ const ORGANIZACION = {
   "@type": "Organization", "@id": SITIO + "#cofradia",
   name: "Cofradía de la Misericordia", alternateName: ["Confraría da Misericordia", "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia"],
   url: SITIO, logo: SITIO + "img/logo.png",
-  sameAs: ["https://www.instagram.com/cofradiamisericordiaviveiro/", "https://www.facebook.com/coframisericordia", "https://x.com/eccehomoviveiro"],
-  location: { "@type": "Place", name: "Capilla de la Misericordia", address: { "@type": "PostalAddress", streetAddress: "Rúa Misericordia, s/n", addressLocality: "Viveiro", addressRegion: "Lugo", addressCountry: "ES" } }
+  sameAs: Object.values(SITIO_D.redes),
+  location: { "@type": "Place", name: SITIO_D.sede.nombre[0], address: { "@type": "PostalAddress", streetAddress: SITIO_D.sede.direccion, addressLocality: "Viveiro", addressRegion: "Lugo", addressCountry: "ES" } }
 };
 
 const PAGINAS = [
   { ruta: "", vista: "inicio", titulo: NOMBRE, og: "inicio",
-    desc: "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia. Semana Santa de Viveiro: Procesión de la Misericordia, Evangelio del día y Eucaristía todos los sábados a las 19:00." },
+    desc: `Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia. Semana Santa de Viveiro: Procesión de la Misericordia, Evangelio del día y Eucaristía todos los ${misa.dias[0]} a las ${misa.hora}.` },
   { ruta: "la-cofradia/", vista: "la-cofradia", titulo: "La Cofradía", og: "la-cofradia",
     desc: "Historia, Sagrados Titulares (Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia) y sede de la Cofradía en la Capilla de la Misericordia de Viveiro." },
   { ruta: "procesion/", vista: "procesion", titulo: "Procesión de la Misericordia", og: "procesion",
@@ -99,6 +116,28 @@ function cabeza(p, url) {
   return m.filter(Boolean).join("\n");
 }
 
+// Contenido que se ve aunque JavaScript no funcione (luego el script lo vuelve a pintar en el idioma elegido)
+const fotoN = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? `<img src="img/${esc(n.img)}" alt="" loading="lazy" data-fallo="quitar">` : ""}</div>`;
+const tarjetaN = (n, clase = "tarjeta") => `<a class="${clase}" href="noticias/${esc(n.id)}/">${fotoN(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${fechaLarga(n.fecha)}</time><h3>${esc(n.es.t)}</h3><p>${esc(n.es.r)}</p><span class="leer">Leer más ›</span></div></a>`;
+function estaticos() {
+  const [d, ...resto] = NOTICIAS;
+  const portada = (d ? tarjetaN(d, "destacada") : "") + `<div class="grid">${resto.slice(0, 4).map(n => tarjetaN(n)).join("")}</div>`;
+  const anios = [...new Set(NOTICIAS.map(n => n.fecha.slice(0, 4)))].sort().reverse();
+  const todas = NOTICIAS.length ? anios.map(a => `<h2 class="anio">${a}</h2><div class="grid">${NOTICIAS.filter(n => n.fecha.startsWith(a)).map(n => tarjetaN(n)).join("")}</div>`).join("") : `<p class="vacio">Todavía no hay noticias publicadas.</p>`;
+  const galeria = `<div class="galeria">${GALERIA.fotos.map(f => `<figure><a href="img/galeria/${esc(f.archivo)}"><img src="img/galeria/${esc(f.archivo)}" alt="${esc(f.alt[0])}" loading="lazy"></a><figcaption aria-hidden="true">${esc(f.titulo[0])}</figcaption></figure>`).join("")}</div>`;
+  const ini = new Date(SITIO_D.procesion.inicio);
+  const dia = new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" }).format(ini);
+  const diaGL = (() => { const [dd, , mm, , yy] = new Intl.DateTimeFormat("es", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).map(x => x.value); return `${dd} de ${["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"][mm - 1]} de ${yy}`; })();
+  const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
+  return {
+    portadaNoticias: portada, todasNoticias: todas, galeriaGrid: galeria,
+    fechaCorta: `Jueves Santo, ${dia} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}`,
+    calles: SITIO_D.calles.map(c => `<li>${esc(c)}</li>`).join(""), horaTxt: hora + " h",
+    diaES: `Jueves Santo, ${dia}`, diaGL: `Xoves Santo, ${diaGL}`
+  };
+}
+const ESTATICOS = estaticos();
+
 function pagina(p) {
   const prof = p.ruta === "404.html" ? -1 : p.ruta.split("/").filter(Boolean).length;
   const pref = prof === -1 ? new URL(SITIO).pathname : "../".repeat(prof);   // 404.html: GitHub la sirve en cualquier dirección
@@ -107,6 +146,12 @@ function pagina(p) {
   h = h.replace(/<!--cabeza[\s\S]*?<!--\/cabeza-->/, cabeza(p, url));
   if (pref) h = h.replace('<html lang="es" data-lang="es">', `<html lang="es" data-lang="es" data-raiz="${pref}">`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
+  h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA }).replace(/</g, "\\u003c"));
+  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[k]);
+  // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
+  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada };
+  h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
+  h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });
   // Sección visible en esta página
   if (p.vista !== "inicio") {
     h = h.replace('<section class="vista" data-vista="inicio" id="inicio">', '<section class="vista" data-vista="inicio" id="inicio" hidden>');
@@ -116,7 +161,7 @@ function pagina(p) {
     const n = p.noticia;
     h = h.replace('<h1 id="notTit" tabindex="-1"></h1>', `<h1 id="notTit" tabindex="-1">${esc(n.es.t)}</h1>`);
     h = h.replace(/(<div class="etq" id="notFecha"[^>]*>)<\/div>/, `$1Publicada el ${fechaLarga(n.fecha)}${n.origen ? " · " + esc(n.origen[0]) : ""}</div>`);
-    h = h.replace('<article class="articulo" id="notCuerpo"></article>', `<article class="articulo" id="notCuerpo">${n.es.c.map(x => `<p>${esc(x)}</p>`).join("")}</article>`);
+    h = h.replace('<article class="articulo" id="notCuerpo"></article>', `<article class="articulo" id="notCuerpo">${n.img ? fotoN(n) : ""}${n.es.c.map(x => `<p>${esc(x)}</p>`).join("")}</article>`);
   }
   // Fotos: versión WebP del tamaño justo, medidas reales y carga diferida fuera de la sección visible
   const tramos = [...h.matchAll(/<section class="vista" data-vista="([^"]+)"[^>]*>/g)].map(m => ({ i: m.index, v: m[1], oculta: /\shidden>$/.test(m[0]) }));
@@ -132,7 +177,7 @@ function pagina(p) {
     else if (oculta) a = a.replace(/\s(loading|fetchpriority)="[^"]*"/g, "") + ' loading="lazy"';
     else if (!/\sloading=/.test(a) && !/fetchpriority/.test(a) && src !== "logo.png") a += ' loading="lazy"';
     if (!/\sdecoding=/.test(a)) a += ' decoding="async"';
-    const sizes = SIZES[src] || "(max-width: 760px) 100vw, 33vw";
+    const sizes = SIZES[src] || (src.startsWith("galeria/") ? "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px" : "(max-width: 760px) 100vw, 33vw");
     return `<picture><source type="image/webp" ${oculta && pos < finMain ? "data-srcset" : "srcset"}="${srcset(src)}" sizes="${sizes}"><img${a}></picture>`;
   });
   // La foto principal de la portada, cuanto antes
@@ -144,6 +189,17 @@ function pagina(p) {
     h = h.replace(/\s(srcset|data-srcset|imagesrcset)="([^"$]*)"/g, (t, at, v) => ` ${at}="${v.split(", ").map(x => pref + x).join(", ")}"`);
     h = h.replace(/url\((?!["']?(https?:|data:|#))/g, "url(" + pref);
   }
+  // Política de seguridad del contenido (CSP). GitHub Pages no permite cabeceras propias, así que va en una
+  // etiqueta <meta>: solo se ejecutan los scripts de esta página (por su huella sha256) y los de YouTube.
+  const huellas = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${huellas.join(" ")} https://www.youtube.com https://s.ytimg.com`,
+    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https://i.ytimg.com", "font-src 'self'", "connect-src 'self'",
+    "frame-src https://www.youtube-nocookie.com https://www.youtube.com", "media-src 'self'",
+    "object-src 'none'", "base-uri 'self'", "form-action 'none'"
+  ].join("; ");
+  h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`);
   return h;
 }
 

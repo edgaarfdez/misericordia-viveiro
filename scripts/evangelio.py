@@ -103,6 +103,18 @@ def guardar(dias: dict, hoy: date):
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def validar(e: dict) -> dict:
+    """Los datos que llegan de fuera se tratan como entrada no fiable: solo texto, formato y tamaño razonables."""
+    lit, cita, txt = e.get("liturgia", ""), e.get("cita", ""), e.get("texto", [])
+    if not isinstance(lit, str) or len(lit) > 160 or re.search(r"[<>]", lit):
+        raise ValueError(f"liturgia no válida: {lit!r:.80}")
+    if not isinstance(cita, str) or len(cita) > 60 or not re.match(r"^(?:san\s+)?[A-Za-zÁÉÍÓÚáéíóú]+\.?\s+\d+\s*,\s*[\d\s,.;a-d-]+$", cita, re.I):
+        raise ValueError(f"cita no válida: {cita!r:.80}")
+    if not isinstance(txt, list) or not 1 <= len(txt) <= 200 or not all(isinstance(v, str) and 0 < len(v) <= 2000 and "<" not in v for v in txt):
+        raise ValueError("texto del evangelio no válido")
+    return e
+
+
 def cargar() -> dict:
     try:
         return json.loads(SALIDA.read_text(encoding="utf-8")).get("dias", {})
@@ -116,7 +128,7 @@ def main() -> int:
     if len(sys.argv) >= 4 and sys.argv[1] == "--cita":       # entrada manual
         d, cita = sys.argv[2], sys.argv[3]
         lit = sys.argv[4] if len(sys.argv) > 4 else ""
-        dias[d] = {"liturgia": lit, "cita": cita, "texto": texto(cita)}
+        dias[d] = validar({"liturgia": lit, "cita": cita, "texto": texto(cita)})
         guardar(dias, hoy)
         print(f"{d}: {cita}")
         return 0
@@ -126,7 +138,7 @@ def main() -> int:
         dia = hoy + timedelta(days=i)
         try:
             lit, cita = vatican(dia)
-            dias[dia.isoformat()] = {"liturgia": lit, "cita": cita, "texto": texto(cita)}
+            dias[dia.isoformat()] = validar({"liturgia": lit, "cita": cita, "texto": texto(cita)})
             print(f"{dia}: {cita} · {lit}")
         except Exception as e:
             fallos += 1

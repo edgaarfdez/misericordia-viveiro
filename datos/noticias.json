@@ -1,0 +1,52 @@
+[
+  {
+    "id": "nueva-web",
+    "fecha": "2026-12-06",
+    "img": "noticia-web.jpg",
+    "origen": [
+      "Web de la Cofradía",
+      "Web da Confraría"
+    ],
+    "es": {
+      "t": "¡Estrenamos web!",
+      "r": "Dejamos el antiguo blog: toda la información de la Cofradía estará aquí, en castellano y en gallego.",
+      "c": [
+        "La Cofradía de la Misericordia estrena web propia. A partir de hoy, avisos, comunicados, horarios e información para hermanos se publicarán aquí, en castellano y en gallego.",
+        "El día a día de la Cofradía seguirá también en Instagram, Facebook y X."
+      ]
+    },
+    "gl": {
+      "t": "Estreamos web!",
+      "r": "Deixamos o antigo blog: toda a información da Confraría estará aquí, en castelán e en galego.",
+      "c": [
+        "A Confraría da Misericordia estrea web propia. A partir de hoxe, avisos, comunicados, horarios e información para irmáns publicaranse aquí, en castelán e en galego.",
+        "O día a día da Confraría seguirá tamén en Instagram, Facebook e X."
+      ]
+    }
+  },
+  {
+    "id": "procesion-2027",
+    "fecha": "2026-12-06",
+    "img": "noticia-procesion.jpg",
+    "origen": [
+      "Web de la Cofradía",
+      "Web da Confraría"
+    ],
+    "es": {
+      "t": "Procesión de la Misericordia 2027",
+      "r": "Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.",
+      "c": [
+        "La Procesión de la Misericordia saldrá la noche del Jueves Santo, 25 de marzo de 2027, desde la Capilla de la Misericordia.",
+        "La hora prevista es las 23:45, como en 2026. La Cofradía confirmará el horario, el itinerario y las bandas antes de la Semana Santa, y se publicarán aquí."
+      ]
+    },
+    "gl": {
+      "t": "Procesión da Misericordia 2027",
+      "r": "Será a noite do Xoves Santo, 25 de marzo de 2027. Horario pendente de confirmación oficial.",
+      "c": [
+        "A Procesión da Misericordia sairá a noite do Xoves Santo, 25 de marzo de 2027, desde a Capela da Misericordia.",
+        "A hora prevista é ás 23:45, como en 2026. A Confraría confirmará o horario, o itinerario e as bandas antes da Semana Santa, e publicaranse aquí."
+      ]
+    }
+  }
+]

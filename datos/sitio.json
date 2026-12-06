@@ -1,0 +1,103 @@
+{
+  "_ayuda": "Datos de la web. Tras cambiarlos: node scripts/paginas.mjs (y python3 scripts/comprobar.py). Explicación de cada campo en LEEME.md. La procesión se añade sola a la agenda a partir de «procesion».",
+  "contacto": {
+    "whatsapp": "34622259734",
+    "telefono": "+34 622 259 734"
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/cofradiamisericordiaviveiro/",
+    "facebook": "https://www.facebook.com/coframisericordia",
+    "x": "https://x.com/eccehomoviveiro"
+  },
+  "sede": {
+    "nombre": [
+      "Capilla de la Misericordia",
+      "Capela da Misericordia"
+    ],
+    "direccion": "Rúa Misericordia, s/n",
+    "localidad": "27861 Viveiro (Lugo)",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"
+  },
+  "cuota": "20 €",
+  "cuota_confirmada": false,
+  "semanal": [
+    {
+      "dia": 6,
+      "hora": "19:00",
+      "es": "Eucaristía",
+      "gl": "Eucaristía",
+      "lugar": [
+        "Capilla de la Misericordia",
+        "Capela da Misericordia"
+      ],
+      "dias": [
+        "sábados",
+        "sábados"
+      ]
+    }
+  ],
+  "sin_culto": [],
+  "procesion": {
+    "inicio": "2027-03-25T23:45:00+01:00",
+    "fin": "2027-03-26T03:00:00+01:00",
+    "confirmada": false
+  },
+  "calles": [
+    "Puente de la Misericordia",
+    "Travesía da Mariña",
+    "Avenida Cervantes",
+    "Plaza Mayor",
+    "Calle María Sarmiento"
+  ],
+  "agenda": [
+    {
+      "fecha": "2027-03-05",
+      "pendiente": true,
+      "es": "Tres Gracias · Devoción al Santísimo Ecce-Homo",
+      "gl": "Tres Grazas · Devoción ao Santísimo Ecce-Homo",
+      "lugar": [
+        "Capilla de la Misericordia",
+        "Capela da Misericordia"
+      ]
+    }
+  ],
+  "video": {
+    "youtube": "6jA82pseNRE",
+    "clips": [
+      [
+        20,
+        27
+      ],
+      [
+        98,
+        106
+      ],
+      [
+        66,
+        74
+      ],
+      [
+        180,
+        187
+      ],
+      [
+        114,
+        121
+      ],
+      [
+        203,
+        210
+      ],
+      [
+        124,
+        131
+      ],
+      [
+        226,
+        233
+      ]
+    ],
+    "credito": "Vídeo: Xunta de Cofradías de Viveiro",
+    "archivo": ""
+  }
+}
