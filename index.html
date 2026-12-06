@@ -438,23 +438,96 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </style>
 <div class="visor" id="visor" hidden role="dialog" aria-label="Foto"><img id="vimg" alt=""><span id="vcred" class="vcred"></span><button id="vcerrar" aria-label="Cerrar">×</button><button id="vant" aria-label="Anterior">‹</button><button id="vsig" aria-label="Siguiente">›</button></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.4c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.4 1.9 2.4 2.4l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .2 0 .5-.4.7-.6.4-1.5.6-2.7.1a8 8 0 0 1-4-4c-.5-1.2-.3-2.1.1-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M12 2.5v19M6.5 8h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
 <style>
-.pie{background:var(--tunica2);color:#e2d3dc;border-top:3px solid var(--hachon);padding-block:clamp(36px,5vw,56px) 24px;margin-top:0}
-.pie .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-.pie h3{color:#fff;font-size:22px}.pie a{color:#fff;text-decoration:none}.pie a:hover{text-decoration:underline}
-.pie .marca{display:flex;gap:14px;align-items:center}.pie .marca .escudo{width:64px}
-.pie ul{list-style:none;padding:0;margin:0;line-height:2}
-.legal{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:18px;font-size:14px;color:#a8949f;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:820px){.pie .cols{grid-template-columns:1fr}}
+.pie{background:var(--tunica2);color:#d9ccc9;margin-top:0}
+.pie-cab{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6vw,80px) 18px clamp(36px,5vw,60px);border-top:3px solid var(--terciopelo)}
+.pie-cab::before{content:"";position:absolute;inset:0;background:url(img/galeria/hachones-arco.jpg) center 55%/cover;opacity:.32;filter:saturate(1.1)}
+.pie-cab::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0,#0a0808cc 60%,#0a0808 100%)}
+.pie-cab>*{position:relative;z-index:1}
+.pie-cab .escudo{display:block;width:clamp(78px,9vw,104px);aspect-ratio:3/5;margin:0 auto 14px}
+.pie-cab .l1{font:400 clamp(12px,1.5vw,16px)/1 Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--hachon)}
+.pie-cab .l2{font:300 clamp(34px,5vw,58px)/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:.12em 0}
+.pie-cab .l3{font:500 12px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#bfb2ae}
+.pie-cab .orn{margin:22px auto 22px;color:var(--hachon)}
+.redes2{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.redes2 a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid #ffffff33;background:#ffffff0d;backdrop-filter:blur(6px);transition:background .25s,transform .25s,border-color .25s}
+.redes2 a:hover{background:var(--terciopelo);border-color:var(--terciopelo);transform:translateY(-3px)}
+.redes2 svg{width:21px;height:21px}
+.pie-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px;padding-block:clamp(30px,4vw,48px)}
+.tarj{position:relative;background:linear-gradient(160deg,#1c1414,#110c0c);border:1px solid #ffffff12;border-top:2px solid var(--terciopelo);padding:24px 24px 26px;box-shadow:0 14px 30px #0006}
+.tarj h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.tarj h3 svg{width:20px;height:20px;color:var(--hachon)}
+.tarj p{margin:0 0 10px;font-size:16px;color:#d9ccc9}.tarj strong{color:#fff;font-weight:600}
+.misa{display:flex;align-items:center;gap:12px;margin:16px 0 18px;padding:12px 14px;background:#8e1d2226;border:1px solid #8e1d2266}
+.misa svg{width:22px;height:22px;color:var(--hachon);flex:none}.misa b{display:block;color:#fff;font:600 15px Montserrat,sans-serif}.misa span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
+.enl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.enl a{display:flex;align-items:center;gap:10px;min-height:40px;color:#e9dedb;text-decoration:none;font:500 14.5px Montserrat,sans-serif;border-bottom:1px solid #ffffff0f;transition:color .2s,padding .2s}
+.enl a::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--terciopelo);flex:none;transition:background .2s}
+.enl a:hover{color:#fff;padding-left:4px}.enl a:hover::before{background:var(--hachon)}
+.wa2{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;margin-bottom:18px}
+.wa2 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1f8a4c;flex:none;box-shadow:0 6px 18px #1f8a4c55}.wa2 svg{width:26px;height:26px}
+.wa2 b{display:block;font:600 18px Montserrat,sans-serif}.wa2 span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
+.pie .btn{color:#fff}
+.legal{border-top:1px solid #ffffff14;padding-block:18px 22px;font:500 12.5px/1.6 Montserrat,sans-serif;color:#8f817d;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:900px){.pie-cols{grid-template-columns:1fr}.legal{justify-content:center;text-align:center}}
 </style>
-<footer class="pie"><div class="in">
-  <div class="cols">
-    <div class="marca"><span class="escudo"><img src="img/logo.png" alt="Escudo de la Cofradía" onerror="this.outerHTML='<svg><use href=#corona /></svg>'"></span><div><b style="font:700 17px Cinzel,serif;color:#fff"><span class="es">Cofradía de la Misericordia</span><span class="gl">Confraría da Misericordia</span></b><br>Rúa Misericordia, s/n · 27861 Viveiro<br><span class="es">Eucaristía: sábados, 19:00</span><span class="gl">Eucaristía: sábados, 19:00</span></div></div>
-    <div><h3><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h3><ul><li><a href="#historia">Historia</a></li><li><a href="#titulares">Titulares</a></li><li><a href="#procesion"><span class="es">Procesión</span><span class="gl">Procesión</span></a></li><li><a href="#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li></ul></div>
-    <div><h3><span class="es">Síguenos</span><span class="gl">Síguenos</span></h3><ul><li><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram</a></li><li><a href="https://www.facebook.com/coframisericordia">Facebook</a></li><li><a href="https://x.com/eccehomoviveiro">X</a></li><li><a href="https://wa.me/34622259734">WhatsApp</a></li></ul></div>
+<footer class="pie" id="pie">
+  <div class="pie-cab">
+    <a class="escudo" href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px #000)"></a>
+    <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
+    <div class="l2">Misericordia</div>
+    <div class="l3">Viveiro · Semana Santa</div>
+    <svg class="orn"><use href="#orn"/></svg>
+    <div class="redes2">
+      <a href="https://www.instagram.com/cofradiamisericordiaviveiro/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.facebook.com/coframisericordia" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="https://x.com/eccehomoviveiro" aria-label="X"><svg><use href="#i-x"/></svg></a>
+      <a href="https://wa.me/34622259734" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
   </div>
-  <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón</span><span class="gl">Fotografías: María Simón</span> · <span class="es">Esta web no usa cookies.</span><span class="gl">Esta web non usa cookies.</span></span></div>
-</div></footer>
+  <div class="in">
+    <div class="pie-cols">
+      <section class="tarj">
+        <h3><svg><use href="#i-pin"/></svg>Sede</h3>
+        <p><strong><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></strong></p>
+        <p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
+        <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span><span class="gl">Todos os sábados · 19:00</span></div></div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Misericordia+Viveiro"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
+      </section>
+      <nav class="tarj" aria-label="Mapa de la web">
+        <h3><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h3>
+        <ul class="enl">
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#titulares">Sagrados Titulares</a></li>
+          <li><a href="#sede">Sede</a></li>
+          <li><a href="#procesion"><span class="es">Procesión</span><span class="gl">Procesión</span></a></li>
+          <li><a href="#itinerario">Itinerario</a></li>
+          <li><a href="#noticias"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
+          <li><a href="#galeria"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
+          <li><a href="#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li>
+          <li><a href="#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li>
+          <li><a href="#contacto"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <section class="tarj">
+        <h3><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h3>
+        <a class="wa2" href="https://wa.me/34622259734"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>+34 622 259 734</b><span class="es">Escríbenos por WhatsApp</span><span class="gl">Escríbenos por WhatsApp</span></span></a>
+        <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span><span class="gl">Inscricións, Grupo mozo ou calquera consulta sobre a Confraría.</span></p>
+        <a class="btn lleno" href="#hazte-hermano" style="margin-top:8px"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
+      </section>
+    </div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><span class="es">Esta web no usa cookies</span><span class="gl">Esta web non usa cookies</span></div>
+  </div>
+</footer>
 
 <script>
 {
