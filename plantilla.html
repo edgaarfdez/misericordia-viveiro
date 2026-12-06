@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--cabeza: lo genera scripts/paginas.mjs para cada página (título, descripción, dirección canónica, redes sociales y datos estructurados)-->
+<title>Plantilla · Cofradía de la Misericordia · Viveiro</title>
+<meta name="robots" content="noindex">
+<!--/cabeza-->
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fuentes/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Tipos de letra alojados en la propia web (licencia SIL OFL, ver fuentes/LICENCIAS.txt): no se conecta con Google */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/cinzel-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/cinzel-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fuentes/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300 600;font-display:swap;src:url(fuentes/montserrat-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fuentes/source-serif-4-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE: solemne y de hermandad, como el portal de una Cofradía grande (ref.: Esperanza de Triana).
+   IDEA: la web es la casa de hermandad: escudo y nombre en la fachada, menú de dependencias, tablón de noticias y agenda de cultos.
+   PICTURE: las fotos nocturnas de la procesión a todo el ancho: terciopelo rojo, túnica negra y la luz de los hachones.
+   LAYOUT de cabecera: como la de la Macarena, escudo + nombre en dos líneas de letra fina y foto en blanco y negro fundida a la derecha.
+   COLOUR+TYPE: solo los colores del penitente: negro de túnica (#141010) y rojo terciopelo del capirote y los hachones (#8e1d22, luz #e0504a), medidos en las fotos. Cinzel en el nombre, Montserrat en menú y etiquetas, Cormorant en títulos, Source Serif para leer.
+   LAYOUT: cabecera-banner, menú fijo, carrusel, franja de cuenta atrás, noticias + barra lateral; páginas interiores por secciones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f1,#0c0909);--ink:light-dark(#21110f,#efe6dc);--soft:light-dark(#6b5651,#b9aaa6);--tunica:#141010;--tunica2:#0a0808;--terciopelo:#8e1d22;--hachon:#e0504a;--hachon2:light-dark(#8e1d22,#e0605a);--linea:light-dark(#e2d8d5,#2e2322);--card:light-dark(#fff,#171111);--acento:light-dark(#8e1d22,#e0605a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:25px}p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.sub{color:var(--soft)}
+.etq{font:600 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--hachon2)}
+picture{display:contents}html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.vista[hidden]{display:none}
+:focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
+.saltar{position:fixed;left:12px;top:-60px;z-index:200;padding:12px 18px;background:#fff;color:#000;font:600 15px Montserrat,sans-serif;text-decoration:none;border-radius:4px;transition:top .2s}.saltar:focus{top:12px}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="corona" viewBox="-60 -60 120 120"><g id="espinas" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></g></symbol>
+  <symbol id="halo" viewBox="-60 -60 120 120"><g id="estrellas" fill="currentColor"></g></symbol>
+  <symbol id="orn" viewBox="0 0 120 14"><path d="M0 7h46M74 7h46" stroke="currentColor"/><path d="M60 1l6 6-6 6-6-6z" fill="currentColor"/><circle cx="50" cy="7" r="1.6" fill="currentColor"/><circle cx="70" cy="7" r="1.6" fill="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.banner{position:relative;overflow:hidden;background:var(--tunica);color:#f6ede2;border-bottom:1px solid #ffffff14}
+.banner .foto{position:absolute;top:0;right:0;bottom:0;width:min(64%,980px);background:url(img/cabecera-banner.jpg) 60% 32%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.92}
+.banner .in{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);min-height:clamp(150px,17vw,210px);padding-block:clamp(14px,2vw,22px)}
+.escudo{width:clamp(62px,8vw,100px);aspect-ratio:3/5;flex:none;color:var(--hachon);display:grid;place-items:center}
+.escudo img,.escudo svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 8px #000a)}
+.nombre{text-decoration:none;display:block}
+.nombre .l1{font:400 clamp(13px,1.7vw,21px)/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--hachon)}
+.nombre .l2{font:300 clamp(34px,6vw,74px)/.95 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:.08em 0 .14em;text-shadow:0 2px 18px #000c}
+.nombre .l3{font:500 clamp(11px,1.2vw,14px)/1.2 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#bfb2ae}
+@media(max-width:600px){.banner .in{min-height:0;padding-block:10px}.escudo{width:46px}.nombre .l2{font-size:clamp(26px,8.4vw,34px)}.nombre .l1{font-size:11px}.nombre .l3{font-size:10px}}
+@media(max-width:700px){.banner .foto{width:100%;opacity:.4;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}}
+.menu{position:sticky;top:0;z-index:30;background:var(--tunica2);color:#f3e9de;border-top:1px solid #ffffff14;box-shadow:0 2px 10px #0004}
+.menu .in{display:flex;align-items:center;gap:6px;min-height:54px}
+.menu ul{list-style:none;margin:0;padding:0}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;flex:1}
+.nav>li{position:relative}
+.nav a{display:flex;align-items:center;gap:6px;min-height:54px;padding:0 14px;text-decoration:none;font:500 15px/1.2 Montserrat,sans-serif}
+.nav>li>a:hover,.nav>li:focus-within>a{background:#ffffff12}.nav a.activo{background:var(--terciopelo)}
+.nav .flecha{font-size:10px;opacity:.8}
+.nav ul{position:absolute;left:0;top:100%;min-width:220px;background:var(--tunica2);border-top:3px solid var(--hachon);box-shadow:0 10px 24px #0006;display:none}
+.nav li:hover>ul,.nav li:focus-within>ul{display:block}.nav li.cerrado>ul{display:none!important}
+.nav ul a{min-height:46px;font-size:14.5px;border-bottom:1px solid #ffffff10}.nav ul a:hover{background:var(--terciopelo)}
+.idioma{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden;flex:none}
+.idioma button{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
+.idioma button[aria-checked=true]{background:var(--terciopelo);color:#fff}
+.burger{all:unset;display:none;cursor:pointer;min-height:44px;padding:0 6px;align-items:center;gap:10px;font:600 15px Montserrat,sans-serif}
+.burger i{font-style:normal;font-size:22px}
+.cajon{display:contents}.cajon-cab,.cajon-pie,.sub-btn{display:none}
+.burger i{display:inline-grid;gap:4px;width:22px}.burger i b{display:block;height:2px;background:currentColor;border-radius:2px}.burger i b:nth-child(2){width:70%}
+@media(max-width:1020px){
+  .burger{display:flex;margin-right:auto}
+  html.menu-abierto{overflow:hidden}
+  .cajon{display:flex;flex-direction:column;position:fixed;inset:0;z-index:80;background:#0b0808;color:#efe6dc;visibility:hidden;opacity:0;transform:translateX(6%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+  .cajon::before{content:"";position:absolute;inset:0;background:url(img/galeria/hachones-calle.jpg) center/cover;opacity:.22;filter:blur(2px) saturate(1.2)}
+  .cajon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0808f2 0,#0b0808b0 45%,#0b0808f5 100%)}
+  .cajon>*{position:relative;z-index:1}
+  .cajon.abierto{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .cajon-cab{display:flex;align-items:center;gap:14px;padding:16px max(5vw,18px);border-bottom:1px solid #ffffff14}
+  .cajon-cab img{width:40px;height:auto;filter:drop-shadow(0 3px 8px #000)}
+  .cajon-cab .t1{font:400 11px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--hachon)}
+  .cajon-cab .t2{font:300 24px/1.05 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .cerrar{all:unset;margin-left:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff30;cursor:pointer;font-size:22px;line-height:1;transition:background .2s}.cerrar:hover{background:var(--terciopelo)}
+  .menu .nav{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;flex:1;overflow:auto;padding:10px max(6vw,22px) 18px;counter-reset:m}
+  .nav>li{border-bottom:1px solid #ffffff12;opacity:0;transform:translateY(10px)}
+  .cajon.abierto .nav>li{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i,0)*45ms + 120ms)}
+  .nav>li>a{min-height:62px;padding:0 54px 0 0;font:400 17px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3ebe8;background:none!important;counter-increment:m}
+  .nav>li>a::before{content:counter(m,decimal-leading-zero);font:500 11px Montserrat,sans-serif;letter-spacing:.1em;color:#8f817d;width:30px;flex:none}
+  .nav>li>a.activo{color:#fff}.nav>li>a.activo::before{content:"";width:9px;height:9px;margin:0 21px 0 0;rotate:45deg;background:var(--hachon);box-shadow:0 0 12px var(--hachon)}
+  .nav .flecha{display:none}
+  .sub-btn{display:grid;place-items:center;position:absolute;right:0;top:9px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff26;background:none;color:#fff;cursor:pointer;transition:transform .3s,background .2s}
+  .sub-btn svg{width:14px;height:14px}
+  li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);border-color:var(--terciopelo)}
+  .menu .nav ul{position:static;display:block;max-height:0;overflow:hidden;visibility:hidden;border:0;box-shadow:none;background:none;min-width:0;transition:max-height .4s ease}
+  .menu .nav li.desplegado>ul{max-height:420px;visibility:visible}
+  .nav ul a{min-height:46px;padding:0 0 0 30px;font:500 15px Montserrat,sans-serif;letter-spacing:.02em;text-transform:none;color:#d8cbc8;border:0}
+  .nav ul a::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--terciopelo);margin-right:12px;flex:none}
+  .nav ul a:hover{background:none;color:#fff}
+  .nav ul>li:last-child a{margin-bottom:10px}
+  .cajon-pie{display:block;padding:16px max(5vw,18px) calc(18px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14;background:#0b0808cc}
+  .cajon-pie .misa{margin:0 0 14px}
+  .cajon-pie .redes2{justify-content:flex-start}
+}
+</style>
+<a class="saltar" href="#contenido" id="saltar"><span class="es">Saltar al contenido</span><span class="gl">Saltar ao contido</span></a>
+<header class="banner">
+  <div class="foto" aria-hidden="true"></div>
+  <div class="in">
+    <a class="escudo" href="./" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" onerror="this.outerHTML='<svg><use href=#corona /></svg>'"></a>
+    <a class="nombre" href="./">
+      <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
+      <div class="l2">Misericordia</div>
+      <div class="l3"><span class="es">Viveiro · Semana Santa</span><span class="gl">Viveiro · Semana Santa</span></div>
+    </a>
+  </div>
+</header>
+<nav class="menu" aria-label="Menú principal" data-es-label="Menú principal" data-gl-label="Menú principal">
+  <div class="in">
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
+    <div class="cajon" id="cajon" aria-label="Menú" data-es-label="Menú" data-gl-label="Menú">
+    <div class="cajon-cab"><img src="img/logo.png" alt=""><div><div class="t1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
+    <ul class="nav" id="nav">
+      <li><a href="./"><span class="es">Inicio</span><span class="gl">Inicio</span></a></li>
+      <li><a href="la-cofradia/"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a></li><li><a href="la-cofradia/#titulares">Titulares</a></li><li><a href="la-cofradia/#sede">Sede</a></li></ul></li>
+      <li><a href="procesion/"><span class="es">Procesión</span><span class="gl">Procesión</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="procesion/#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a></li><li><a href="procesion/#itinerario">Itinerario</a></li><li><a href="procesion/#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a></li><li><a href="procesion/#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></li></ul></li>
+      <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
+      <li><a href="galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
+      <li><a href="hermandad/"><span class="es">Hermandad</span><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li><li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
+      <li><a href="contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
+    </ul>
+    <div class="cajon-pie">
+      <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Sábados · 19:00 · Capilla de la Misericordia</span><span class="gl">Sábados · 19:00 · Capela da Misericordia</span></div></div>
+      <div class="redes2">
+        <a href="https://www.instagram.com/cofradiamisericordiaviveiro/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.facebook.com/coframisericordia" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://x.com/eccehomoviveiro" aria-label="X"><svg><use href="#i-x"/></svg></a>
+        <a href="https://wa.me/34622259734" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+      </div>
+    </div>
+    </div>
+    <div class="idioma" role="radiogroup" aria-label="Idioma · Lingua"><button type="button" role="radio" data-set="es" aria-checked="true" aria-label="Castellano" lang="es">ES</button><button type="button" role="radio" data-set="gl" aria-checked="false" aria-label="Galego" lang="gl">GL</button></div>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+<!-- ===================== PORTADA ===================== -->
+<style>
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 14px/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--hachon);color:inherit;background:none;cursor:pointer}
+.btn.lleno{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}.btn{border-color:var(--terciopelo)}.banner .btn,.slide .btn,.promo .btn,.pie .btn{border-color:#e0504a}.btn:hover{filter:brightness(1.08)}
+.franja{background:var(--terciopelo);color:#fff}
+.franja .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-block:20px}
+.franja .que b{display:block;font:600 clamp(22px,2.6vw,28px)/1.1 "Cormorant Garamond",serif}
+.franja .que span{font-size:15px;color:#f0d9de}
+.reloj{display:flex;gap:clamp(14px,3vw,34px)}
+.reloj .n{font:600 clamp(34px,4.4vw,48px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.reloj .t{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f1cfcb;margin-top:4px}
+</style>
+<section class="vista" data-vista="inicio" id="inicio">
+<style>
+.cine{--cine-h:min(82vh,56.25vw);position:relative;background:#000;color:#fff;overflow:hidden;width:100%;height:var(--cine-h);min-height:340px}
+.cine .medio,.cine .medio>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cine video{object-fit:cover}
+.cine .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:opacity .8s ease}.cine .poster.fuera{opacity:0}
+.cine .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}.cine .yt.ve{opacity:1}
+.cine .yt iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;transform:translate(-50%,-50%) scale(var(--esc,1))}
+.cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a 0,transparent 26%,transparent 70%,#000b)}
+.cine .rotulo{position:absolute;left:clamp(14px,3vw,40px);top:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:12px;z-index:2;text-shadow:0 1px 8px #000}
+.cine .rotulo .sello{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px #0008}
+.cine .rotulo .sello img{width:34px;height:auto}
+.cine .rotulo b{display:block;font:700 clamp(18px,2.2vw,28px)/1.1 Montserrat,sans-serif}
+.cine .h1cine{margin:0;font:inherit;line-height:1.2}.cine .rotulo h1>span{display:block;font:500 clamp(12px,1.2vw,15px)/1.3 Montserrat,sans-serif;color:#e9dedb}
+.cine{cursor:pointer}.cine .pausa{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
+.cine .pausa:focus-visible{width:auto;height:44px;margin:0;clip:auto;overflow:visible;left:50%;bottom:20px;translate:-50% 0;z-index:3;padding:0 18px;border-radius:999px;background:#000b;color:#fff;border:1px solid #fff9;font:600 14px Montserrat,sans-serif}
+.aviso-video{position:absolute;left:12px;bottom:12px;max-width:min(420px,calc(100% - 24px));display:grid;gap:4px;padding:10px 12px;background:#000c;font:500 12.5px/1.45 Montserrat,sans-serif;color:#efe6e3;z-index:2}.aviso-video a{color:#fff;font-weight:600}
+.cine .cred{position:absolute;right:14px;bottom:10px;z-index:2;font:500 11px Montserrat,sans-serif;color:#d8cfcc}
+@media(max-width:600px){.cine{--cine-h:min(46vh,78vw);min-height:220px}.cine .rotulo .sello{width:42px;height:42px}.cine .rotulo .sello img{width:28px}}
+@media(orientation:landscape) and (max-height:500px){.cine{--cine-h:min(62vh,56.25vw);min-height:180px}.banner .in{min-height:0;padding-block:6px}.escudo{width:34px}.nombre .l2{font-size:26px}.nombre .l1{font-size:10px}.nombre .l3{display:none}.menu .in{min-height:44px}.nav a{min-height:44px}}
+</style>
+<section class="cine" id="cine" aria-label="Vídeo de la procesión" data-es-label="Vídeo de la procesión" data-gl-label="Vídeo da procesión">
+  <img class="poster" id="cinePoster" src="img/portada.jpg" alt="" fetchpriority="high" decoding="async">
+  <div class="medio" id="cineMedio"></div>
+  <div class="rotulo"><span class="sello"><img src="img/logo.png" alt=""></span><h1 class="h1cine" tabindex="-1"><b><span class="es">Misericordia · Jueves Santo</span><span class="gl">Misericordia · Xoves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></h1></div>
+  <button class="pausa" id="cinePausa" aria-label="Pausar">❚❚</button>
+  <span class="cred" id="cineCred"></span>
+</section>
+  <div class="franja"><div class="in">
+    <div class="que"><b><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></b><span id="fechaCorta" role="status"></span></div>
+    <div class="reloj" id="reloj" aria-hidden="true">
+      <div><div class="n" id="cd-d">–</div><div class="t">días</div></div><div><div class="n" id="cd-h">–</div><div class="t">horas</div></div>
+      <div><div class="n" id="cd-m">–</div><div class="t">min</div></div><div><div class="n" id="cd-s">–</div><div class="t">seg</div></div>
+    </div>
+  </div></div>
+
+<style>
+.evg{background:radial-gradient(ellipse at 20% 50%,#3d1012 0,var(--tunica) 60%);color:#efe6dc;border-bottom:3px solid var(--terciopelo)}
+.evg .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,60px)}
+.evg figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.evg figure img{display:block;max-width:100%;width:auto;height:auto;max-height:min(68vh,620px);object-fit:contain;box-shadow:0 20px 50px #000a}.evg figure img.vert{height:min(68vh,620px)}.evg figure img.hor{width:100%}
+.evg figcaption{font:500 12px Montserrat,sans-serif;color:#a99c98;margin-top:8px;letter-spacing:.04em}
+.evg .lbl{font:600 12.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hachon)}
+.evg .evaviso{margin:8px 0 0;font:500 13px Montserrat,sans-serif;color:#f1b3ad}
+.evg .lit{font:italic 500 21px/1.3 "Cormorant Garamond",serif;color:#cdbfba;margin:6px 0 2px}
+.evg h2{font-size:clamp(32px,4.4vw,50px);color:#fff;margin:.1em 0 .45em}
+.evg .evtexto{display:flow-root;font-size:18px;line-height:1.75;max-width:64ch;position:relative}
+.evg .evtexto p{margin:0 0 .8em;max-width:none}
+.evg .evtexto.lect p:first-child::first-letter{float:left;font:600 4.1em/.8 "Cormorant Garamond",serif;color:var(--hachon);padding:.06em .1em 0 0}
+.evg .evtexto.corto{max-height:13.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.evg .acc{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+.evg .fuente{font:500 13px Montserrat,sans-serif;color:#a99c98;margin:14px 0 0}.evg .fuente a{color:#e6d9d5}
+@media(max-width:760px){.evg .btn{padding:0 16px;font-size:13px}.evg .in{grid-template-columns:1fr}.evg figure img{max-height:52vh}.evg figure img.vert{height:52vh}}
+</style>
+<section class="evg" id="evangelio" aria-labelledby="evCita">
+  <div class="in">
+    <figure><picture><source type="image/webp" id="evSrc" sizes="(max-width: 700px) 80vw, 340px"><img id="evFoto" alt="" loading="lazy" decoding="async"></picture><figcaption id="evCred"></figcaption></figure>
+    <div>
+      <div class="lbl"><span id="evLbl">Evangelio del día</span> · <span id="evFecha"></span></div>
+      <p class="evaviso" id="evAviso" hidden></p>
+      <div class="lit" id="evLit" lang="es"></div>
+      <h2 id="evCita"><span class="es">Evangelio del día</span><span class="gl">Evanxeo do día</span></h2>
+      <div class="evtexto" id="evCuerpo" lang="es"></div>
+      <p class="fuente" id="evFuente"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.accesos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.acceso{position:relative;display:grid;place-items:center;text-align:center;min-height:clamp(150px,16vw,210px);padding:24px;text-decoration:none;color:#fff;overflow:hidden;background:var(--tunica)}
+.acceso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;transition:opacity .4s,transform .6s}
+.acceso:hover img{opacity:.55;transform:scale(1.04)}
+.acceso div{position:relative}
+.acceso b{display:block;font:600 clamp(20px,2vw,26px)/1.2 Montserrat,sans-serif}
+.acceso span{display:block;margin-top:6px;font:400 14px Montserrat,sans-serif;letter-spacing:.12em;color:#f0a39c}
+@media(max-width:760px){.accesos{grid-template-columns:1fr}.acceso{min-height:120px}}
+</style>
+<nav class="accesos" aria-label="Accesos" data-es-label="Accesos" data-gl-label="Accesos">
+  <a class="acceso" href="procesion/"><img src="img/galeria/hachones-calle.jpg" alt="" loading="lazy"><div><b><span class="es" style="all:unset">Procesión</span><span class="gl" style="all:unset">Procesión</span></b><span><span class="es" style="all:unset">Horario, itinerario y cortejo</span><span class="gl" style="all:unset">Horario, itinerario e cortexo</span></span></div></a>
+  <a class="acceso" href="la-cofradia/#titulares"><img src="img/galeria/ecce-homo-rostro.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div><b>Sagrados Titulares</b><span>Santísimo Ecce-Homo<br>Nuestra Señora de la Clemencia</span></div></a>
+  <a class="acceso" href="hermandad/#hazte-hermano"><img src="img/galeria/capirotes-escudo.jpg" alt="" loading="lazy"><div><b><span class="es" style="all:unset">Hazte hermano</span><span class="gl" style="all:unset">Faite irmán</span></b><span><span class="es" style="all:unset">Únete a la Cofradía</span><span class="gl" style="all:unset">Únete á Confraría</span></span></div></a>
+</nav>
+<style>
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3.4vw,44px);padding-block:clamp(36px,5vw,64px)}
+.titsec{display:flex;align-items:center;gap:14px;margin-bottom:22px}.titsec h2{margin:0;font-size:clamp(28px,3vw,36px)}.titsec::after{content:"";flex:1;height:1px;background:var(--linea)}
+.destacada{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--linea);margin-bottom:24px;text-decoration:none}
+.destacada .txt{padding:26px 28px}.destacada h3{font-size:clamp(26px,2.6vw,32px);color:var(--acento)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tarjeta{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linea);text-decoration:none;transition:translate .2s}
+.tarjeta:hover,.destacada:hover{translate:0 -2px}
+.ft{aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,#3d1012,var(--tunica2) 80%);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--hachon)}
+.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ft svg{width:34%;aspect-ratio:1}
+.destacada .ft{aspect-ratio:auto;min-height:240px}
+.tarjeta .txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tarjeta h3{font-size:23px;margin:.35em 0 .4em}
+.tarjeta p,.destacada p{font-size:15.5px;color:var(--soft);margin-bottom:12px}
+.leer{margin-top:auto;font:600 13px Montserrat,sans-serif;color:var(--acento)}
+.vermas{margin-top:24px}
+@media(max-width:960px){.cuerpo{grid-template-columns:1fr}}
+@media(max-width:640px){.destacada,.grid{grid-template-columns:1fr}.destacada .ft{min-height:200px}}
+.lat{display:grid;gap:22px;align-content:start}
+.caja{background:var(--card);border:1px solid var(--linea)}
+.caja>h2{margin:0;padding:14px 18px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--tunica);color:#f3e9de;border-bottom:3px solid var(--hachon)}
+.caja .pad{padding:16px 18px}
+.redes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.redes a{display:grid;place-items:center;min-height:44px;background:var(--tunica);color:#fff;text-decoration:none;font:600 13px Montserrat,sans-serif}
+.cal .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .cab b{font:600 22px "Cormorant Garamond",serif;text-transform:capitalize}
+.cal .cab button{width:40px;height:40px;border:1px solid var(--linea);background:none;color:inherit;cursor:pointer;font-size:18px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:500 13px/1 Montserrat,sans-serif}
+.dias span{padding:9px 0;position:relative}.dias .ds{color:var(--soft);font-weight:600}
+.dias .hoy{outline:1px solid var(--hachon);outline-offset:-3px}
+.dias .ev{background:var(--terciopelo);color:#fff}.dias .ev::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--hachon);translate:-50% 0}
+.dias .sem{color:var(--acento);font-weight:600}.dias .sem::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--terciopelo);translate:-50% 0}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font:500 12px Montserrat,sans-serif;color:var(--soft)}.leyenda i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:var(--terciopelo)}.leyenda i.o{border-radius:50%;width:6px;height:6px;vertical-align:1px}
+.culto{background:var(--terciopelo);color:#fff;padding:20px 22px;text-align:center}.culto .etq{color:#f1cfcb}.culto .h{font:600 46px/1 "Cormorant Garamond",serif;margin:6px 0 2px}.culto p{margin:0 auto;font-size:15.5px;color:#f6e3e0}
+.prox{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--linea);font-size:15px}
+.prox li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:8px 0;align-items:start;border-bottom:1px solid var(--linea)}.prox strong{display:block;font-weight:600}.prox small{display:block;font:500 12.5px/1.45 Montserrat,sans-serif;color:var(--soft)}.prox .pend.sem{color:var(--soft)}
+.proxh{margin:14px 0 4px;font:600 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}.icsb{margin-top:14px;font-size:12px;min-height:44px;width:100%;justify-content:center;text-align:center;line-height:1.3;padding:8px 12px}
+.prox .f{text-align:center;background:var(--tunica);color:#fff;padding:5px 0;font:600 10.5px/1.2 Montserrat,sans-serif;text-transform:uppercase}.prox .f b{display:block;font:600 22px/1 "Cormorant Garamond",serif}
+.promo{background:var(--tunica);color:#f3e9de;padding:24px 22px;text-align:center;border:1px solid var(--hachon)}
+.promo .n{font:600 56px/1 "Cormorant Garamond",serif;color:var(--hachon)}
+.promo h3,.promo .promoh{color:#fff;margin:.3em 0;font-size:25px}.promo p{font-size:15px;color:#dccbd5;margin:0 auto 16px}
+.wa{display:flex;gap:14px;align-items:center;text-decoration:none}.wa .ic{flex:none;width:48px;height:48px;border-radius:50%;background:#1f8a4c;color:#fff;display:grid;place-items:center}
+.wa b{display:block;font-size:16px}.wa span{font-size:14px;color:var(--soft)}
+</style>
+  <div class="in cuerpo">
+    <div>
+      <div class="titsec"><h2><span class="es">Últimas noticias</span><span class="gl">Últimas novas</span></h2></div>
+      <div id="portadaNoticias"></div>
+      <a class="btn vermas" href="noticias/"><span class="es">Todas las noticias</span><span class="gl">Todas as novas</span></a>
+    </div>
+    <aside class="lat">
+      <div class="culto"><div class="etq"><span class="es">Todos los sábados</span><span class="gl">Todos os sábados</span></div><div class="h">19:00</div><p><strong><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></strong><br><span class="es">en la Capilla de la Misericordia</span><span class="gl">na Capela da Misericordia</span></p></div>
+      <div class="caja"><h2 class="cajah"><span class="es">Síguenos</span><span class="gl">Síguenos</span></h2><div class="pad redes">
+        <a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram</a><a href="https://www.facebook.com/coframisericordia">Facebook</a><a href="https://x.com/eccehomoviveiro">X</a></div></div>
+      <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h2><div class="pad">
+        <div class="cab"><button type="button" id="mesAnt" aria-label="Mes anterior" data-es-label="Mes anterior" data-gl-label="Mes anterior">‹</button><b id="mesTit"></b><button type="button" id="mesSig" aria-label="Mes siguiente" data-es-label="Mes siguiente" data-gl-label="Mes seguinte">›</button></div>
+        <div class="dias" id="dias"></div>
+        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00 (punto)</span><span class="gl">Eucaristía, sábados 19:00 (punto)</span></span></div>
+        <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
+        <button type="button" class="btn icsb" id="ics" hidden><span class="es">Añadir la Eucaristía de los sábados al calendario</span><span class="gl">Engadir a Eucaristía dos sábados ao calendario</span></button></div></div>
+      <div class="promo"><div class="etq" style="color:var(--hachon)"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
+        <h2 class="promoh"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2><p><span class="es">Acompaña cada Jueves Santo al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia.</span><span class="gl">Acompaña cada Xoves Santo ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia.</span></p>
+        <a class="btn lleno" href="hermandad/#hazte-hermano"><span class="es">Inscribirme</span><span class="gl">Inscribirme</span></a></div>
+      <div class="caja"><div class="pad"><a class="wa" href="https://wa.me/34622259734"><span class="ic">✆</span><span><b>WhatsApp</b><span>+34 622 259 734 · <span class="es">información e inscripciones</span><span class="gl">información e inscricións</span></span></span></a></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== PÁGINAS INTERIORES ===================== -->
+<style>
+.cabpag{background:linear-gradient(90deg,#141010f2 35%,#141010b8),url(img/cabecera.jpg) center 40%/cover var(--tunica);color:#f3e9de;padding:clamp(30px,5vw,56px) 0 clamp(26px,4vw,44px);border-bottom:3px solid var(--hachon)}
+.cabpag h1{font-size:clamp(36px,5vw,58px);margin:6px 0 0;color:#fff}.cabpag .miga{font:500 13px Montserrat,sans-serif;color:#cdb9c6}.cabpag .miga a{text-decoration:none}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.subnav a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #ffffff33;text-decoration:none;font:500 14px Montserrat,sans-serif}
+.bloque{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--linea)}.bloque:last-child{border:0}
+.orn{display:block;width:110px;height:14px;color:var(--hachon);margin-bottom:16px}
+.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,64px);align-items:start}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+.linea{list-style:none;margin:0;padding:0;border-left:1px solid var(--hachon);margin-left:8px}
+.linea li{position:relative;padding:0 0 24px 28px}.linea li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;rotate:45deg;background:var(--hachon)}
+.linea .a{font:600 30px/1 "Cormorant Garamond",serif;color:var(--acento);display:block;margin-bottom:4px}
+.tits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
+.tit figure{margin:0 0 18px;aspect-ratio:4/5;background:radial-gradient(circle at 50% 38%,#3d1012,var(--tunica2) 75%);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--hachon);border:1px solid #e0504a55}
+.tit figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tit figure svg{width:56%;aspect-ratio:1}
+@media(max-width:700px){.tits{grid-template-columns:1fr}}
+.dato{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--hachon);padding:24px 26px}
+.dato .g{font:600 clamp(30px,4vw,44px)/1.05 "Cormorant Garamond",serif}.dato .h{font:700 26px/1.2 Cinzel,serif;color:var(--acento);margin:6px 0 12px}
+.calles{list-style:none;padding:0;margin:8px 0}
+.asistir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.asistir li{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:18px 20px}.asistir b{display:block;margin-bottom:6px;font:600 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.calles li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linea)}
+.calles li::before{content:"";width:7px;height:7px;rotate:45deg;background:var(--terciopelo);flex:none;translate:0 -2px}
+.nota{font-size:14.5px;color:var(--soft)}
+.canales{margin:0}.canales dt{display:flex;align-items:center;gap:10px;margin-top:18px;font:600 16px Montserrat,sans-serif}.canales dt svg{width:20px;height:20px;color:var(--acento)}.canales dd{margin:6px 0 0 30px;color:var(--soft)}
+h2.h3{font-size:25px}
+.pendiente{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 12px;font:500 13px/1.4 Montserrat,sans-serif;color:var(--acento);border:1px dashed currentColor;border-radius:2px}
+.prox .pend{display:inline-block;margin-left:6px;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--acento);border:1px solid currentColor;padding:1px 5px}
+.cortejo{list-style:none;margin:0;padding:0;position:relative}.cortejo::before{content:"";position:absolute;left:23px;top:14px;bottom:14px;border-left:2px dotted var(--hachon)}
+.cortejo li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:22px}
+.cortejo .m{width:48px;height:48px;border-radius:50%;background:var(--tunica);color:var(--hachon);display:grid;place-items:center;border:1px solid var(--hachon);z-index:1}.cortejo .m svg{width:28px;height:28px}
+.cortejo b{font:600 23px/1.2 "Cormorant Garamond",serif;display:block}.cortejo span.bd{font-size:15.5px;color:var(--soft)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.galeria a{aspect-ratio:1;display:block;overflow:hidden;background:var(--tunica2)}.galeria img{width:100%;height:100%;object-fit:cover;transition:scale .3s}.galeria a:hover img{scale:1.04}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips button{min-height:44px;padding:0 18px;border:1px solid var(--linea);background:var(--card);color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}
+.textolegal{max-width:820px}.textolegal h2{font-size:28px;margin-top:34px}.servicios{padding-left:20px}.servicios li{margin-bottom:10px}
+.anio{font-size:30px;margin:8px 0 18px;padding-bottom:6px;border-bottom:1px solid var(--linea)}.anio:not(:first-child){margin-top:40px}
+.vacio{background:var(--card);border:1px dashed var(--linea);padding:30px;text-align:center}
+.pasos{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px}
+.pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.pasos .k{width:36px;height:36px;margin:2px;border:1px solid var(--hachon);color:var(--hachon2);display:grid;place-items:center;rotate:45deg;font:600 19px "Cormorant Garamond",serif}.pasos .k span{rotate:-45deg}
+.articulo{max-width:760px;padding-block:clamp(30px,5vw,56px)}.articulo .ft{aspect-ratio:16/8;margin-bottom:24px}
+</style>
+
+<section class="vista" data-vista="la-cofradia" id="la-cofradia" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">La Cofradía</span><span class="gl">A Confraría</span></div>
+    <h1><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h1>
+    <div class="subnav"><a href="la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a><a href="la-cofradia/#titulares">Titulares</a><a href="la-cofradia/#sede">Sede</a></div></div></div>
+  <div class="in">
+    <div class="bloque dos" id="historia">
+      <div>
+        <svg class="orn"><use href="#orn"/></svg>
+        <h2><span class="es">Una hermandad joven para una devoción antigua</span><span class="gl">Unha irmandade nova para unha devoción antiga</span></h2>
+        <p class="es">La Cofradía de la Misericordia nace para vivir y transmitir la Misericordia acompañando a sus Sagrados Titulares. Es una tradición de fe, servicio y compromiso que no se limita a la Semana Santa: se mantiene viva durante todo el año.</p>
+        <p class="gl">A Confraría da Misericordia nace para vivir e transmitir a Misericordia acompañando aos seus Sagrados Titulares. É unha tradición de fe, servizo e compromiso que non se limita á Semana Santa: mantense viva durante todo o ano.</p>
+        <p class="es">La fundó en 2006 un grupo de jóvenes de Viveiro que estudiaban en Santiago de Compostela. Querían dar mayor protagonismo devocional al Santísimo Ecce-Homo de la Misericordia, una talla anónima del siglo XVII ya venerada en su capilla, sacándolo en procesión por las calles de la ciudad. Hoy la Cofradía supera los 600 hermanos.</p>
+        <p class="gl">Fundouna en 2006 un grupo de mozos de Viveiro que estudaban en Santiago de Compostela. Querían darlle maior protagonismo devocional ao Santísimo Ecce-Homo da Misericordia, unha talla anónima do século XVII xa venerada na súa capela, sacándoo en procesión polas rúas da cidade. Hoxe a Confraría supera os 600 irmáns.</p>
+      </div>
+      <ol class="linea">
+        <li><span class="a">2006</span><span class="es">Fundación de la Cofradía por estudiantes vivarienses en Santiago.</span><span class="gl">Fundación da Confraría por estudantes viveirenses en Santiago.</span></li>
+        <li><span class="a">2007</span><span class="es">Primera Procesión de la Misericordia, desde entonces parte de la Semana Santa de Viveiro.</span><span class="gl">Primeira Procesión da Misericordia, desde entón parte da Semana Santa de Viveiro.</span></li>
+        <li><span class="a">2008</span><span class="es">Nace la Banda Nuestra Señora de la Misericordia, vinculada a la Cofradía.</span><span class="gl">Nace a Banda Nosa Señora da Misericordia, vinculada á Confraría.</span></li>
+        <li><span class="a">2010</span><span class="es">Se incorpora Nuestra Señora de la Clemencia, que completa los Sagrados Titulares.</span><span class="gl">Incorpórase Nosa Señora da Clemencia, que completa os Sagrados Titulares.</span></li>
+        <li><span class="a"><span class="es">Hoy</span><span class="gl">Hoxe</span></span><span class="es">Más de 600 hermanos y un grupo joven que mira al futuro.</span><span class="gl">Máis de 600 irmáns e un grupo mozo que mira ao futuro.</span></li>
+      </ol>
+    </div>
+    <div class="bloque" id="titulares">
+      <svg class="orn"><use href="#orn"/></svg>
+      <h2><span class="es">Sagrados Titulares</span><span class="gl">Sagrados Titulares</span></h2>
+      <div class="tits">
+        <article class="tit"><figure><svg aria-hidden="true"><use href="#corona"/></svg><img src="img/ecce-homo.jpg" alt="Santísimo Ecce-Homo de la Misericordia" style="object-position:50% 12%" onerror="this.remove()"></figure>
+          <div class="etq"><span class="es">Siglo XVII · autor anónimo</span><span class="gl">Século XVII · autor anónimo</span></div>
+          <h3><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></h3>
+          <p class="es">Se venera en la Capilla de la Misericordia y despierta una gran devoción en toda la comarca, sobre todo el primer viernes de marzo, el día de las «Tres Gracias». Marineros de Viveiro y del puerto de Celeiro le encomiendan su protección antes de salir a faenar.</p>
+          <p class="gl">Venérase na Capela da Misericordia e esperta unha grande devoción en toda a comarca, sobre todo o primeiro venres de marzo, o día das «Tres Grazas». Mariñeiros de Viveiro e do porto de Celeiro encoméndanlle a súa protección antes de saír ao mar.</p></article>
+        <article class="tit"><figure><svg aria-hidden="true"><use href="#halo"/></svg><img src="img/clemencia.jpg" alt="Nuestra Señora de la Clemencia" onerror="this.remove()"></figure>
+          <div class="etq"><span class="es">En la Cofradía desde 2010</span><span class="gl">Na Confraría desde 2010</span></div>
+          <h3><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></h3>
+          <p class="es">Completa los Sagrados Titulares y acompaña al Santísimo Ecce-Homo en la noche del Jueves Santo. Procesiona junto a San Juan y Santa María Magdalena, y su paso bajo la Puerta de Carlos V es uno de los momentos más esperados del recorrido.</p>
+          <p class="gl">Completa os Sagrados Titulares e acompaña ao Santísimo Ecce-Homo na noite do Xoves Santo. Procesiona xunto a San Xoán e Santa María Madanela, e o seu paso baixo a Porta de Carlos V é un dos momentos máis agardados do percorrido.</p></article>
+      </div>
+    </div>
+    <div class="bloque dos" id="sede">
+      <div>
+        <svg class="orn"><use href="#orn"/></svg>
+        <h2><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2>
+        <p class="es">En pleno centro de Viveiro, la capilla es lugar de oración y encuentro de la hermandad. Guarda imágenes y enseres de valor histórico y espiritual, acoge los actos de la Cofradía durante todo el año y, cada Jueves Santo, ve salir la Procesión de la Misericordia.</p>
+        <p class="gl">En pleno centro de Viveiro, a capela é lugar de oración e encontro da irmandade. Garda imaxes e enseres de valor histórico e espiritual, acolle os actos da Confraría durante todo o ano e, cada Xoves Santo, ve saír a Procesión da Misericordia.</p>
+        <p class="es"><strong>Eucaristía todos los sábados a las 19:00</strong> en la capilla.</p>
+        <p class="gl"><strong>Eucaristía todos os sábados ás 19:00</strong> na capela.</p>
+        <p class="es">Durante todo el año, cientos de velas encendidas por los devotos dan testimonio de la devoción al Santísimo Ecce-Homo, que se hace multitud el primer viernes de marzo, día de las «Tres Gracias».</p>
+        <p class="gl">Durante todo o ano, centos de velas acendidas polos devotos dan testemuño da devoción ao Santísimo Ecce-Homo, que se fai multitude o primeiro venres de marzo, día das «Tres Grazas».</p>
+      </div>
+      <div><div class="ft" style="aspect-ratio:4/3;margin-bottom:18px"><svg aria-hidden="true"><use href="#corona"/></svg><img src="img/sede.jpg" alt="Velas de los devotos ante el Santísimo Ecce-Homo en la Capilla de la Misericordia" onerror="this.remove()"></div>
+      <div class="dato"><div class="etq"><span class="es">Dirección</span><span class="gl">Enderezo</span></div><p style="margin:8px 0 18px">Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="vista" data-vista="procesion" id="procesion" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Procesión</span><span class="gl">Procesión</span></div>
+    <h1><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></h1>
+    <div class="subnav"><a href="procesion/#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a><a href="procesion/#itinerario">Itinerario</a><a href="procesion/#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a><a href="procesion/#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></div></div></div>
+  <div class="in">
+    <div class="bloque dos" id="dia-hora">
+      <div class="dato"><div class="etq"><span class="es">Salida</span><span class="gl">Saída</span></div><div class="g"><span class="es" id="diaES"></span><span class="gl" id="diaGL"></span></div><div class="h" id="horaTxt"></div>
+        <p class="es" style="margin:0">Desde la Capilla de la Misericordia.</p><p class="gl" style="margin:0">Desde a Capela da Misericordia.</p>
+        <p class="pendiente" data-provisional><span class="es">Hora prevista (la de 2026), pendiente de confirmación oficial.</span><span class="gl">Hora prevista (a de 2026), pendente de confirmación oficial.</span></p></div>
+      <div><p class="es">La noche del Jueves Santo, la Cofradía acompaña por el casco histórico de Viveiro al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia, junto a cofrades, vecinos y visitantes.</p>
+        <p class="gl">A noite do Xoves Santo, a Confraría acompaña polo casco histórico de Viveiro ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia, xunto a confrades, veciños e visitantes.</p></div>
+    </div>
+    <div class="bloque dos" id="itinerario">
+      <div><svg class="orn"><use href="#orn"/></svg><h2>Itinerario</h2>
+        <p class="pendiente"><span class="es">Recorrido orientativo · pendiente de confirmación oficial</span><span class="gl">Percorrido orientativo · pendente de confirmación oficial</span></p>
+        <p style="margin-top:16px"><strong><span class="es">Salida:</span><span class="gl">Saída:</span></strong> <span class="es">Capilla de la Misericordia (Rúa Misericordia, s/n).</span><span class="gl">Capela da Misericordia (Rúa Misericordia, s/n).</span></p>
+        <p class="sub"><span class="es">Calles conocidas del recorrido (según la información publicada en 2026; el orden y el recorrido completo están por confirmar):</span><span class="gl">Rúas coñecidas do percorrido (segundo a información publicada en 2026; a orde e o percorrido completo están por confirmar):</span></p>
+        <ul class="calles" id="calles"></ul>
+        <p class="nota es">El recorrido completo, con su llegada, se publicará en Noticias cuando la Cofradía lo confirme.</p>
+        <p class="nota gl">O percorrido completo, coa súa chegada, publicarase en Novas cando a Confraría o confirme.</p>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Ver la salida en el mapa</span><span class="gl">Ver a saída no mapa</span></a></p></div>
+      <figure style="margin:0"><div class="ft" style="aspect-ratio:4/5"><svg aria-hidden="true"><use href="#corona"/></svg><img src="img/itinerario.jpg" alt="El Santísimo Ecce-Homo ante la Puerta de Carlos V" onerror="this.remove()"></div><figcaption class="nota" style="margin-top:8px"><span class="es">El Santísimo Ecce-Homo ante la Puerta de Carlos V.</span><span class="gl">O Santísimo Ecce-Homo ante a Porta de Carlos V.</span></figcaption></figure>
+    </div>
+    <div class="bloque" id="asistir">
+      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Para asistir</span><span class="gl">Para asistir</span></h2>
+      <ul class="asistir">
+        <li><b><span class="es">Dónde</span><span class="gl">Onde</span></b><span class="es">La procesión sale de la Capilla de la Misericordia, en la Rúa Misericordia, s/n, y recorre el casco histórico de Viveiro.</span><span class="gl">A procesión sae da Capela da Misericordia, na Rúa Misericordia, s/n, e percorre o casco histórico de Viveiro.</span></li>
+        <li><b><span class="es">Cuándo</span><span class="gl">Cando</span></b><span class="es">Noche del Jueves Santo. Para 2027, hora prevista 23:45, pendiente de confirmación.</span><span class="gl">Noite do Xoves Santo. Para 2027, hora prevista 23:45, pendente de confirmación.</span></li>
+        <li><b><span class="es">Cambios y avisos</span><span class="gl">Cambios e avisos</span></b><span class="es">Ante cualquier cambio (por ejemplo, por lluvia), consulta ese mismo día las redes de la Cofradía o pregunta por WhatsApp.</span><span class="gl">Ante calquera cambio (por exemplo, por choiva), consulta ese mesmo día as redes da Confraría ou pregunta por WhatsApp.</span></li>
+      </ul>
+    </div>
+    <div class="bloque" id="bandas">
+      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Orden del cortejo</span><span class="gl">Orde do cortexo</span></h2>
+      <ol class="cortejo">
+        <li><span class="m"><svg viewBox="0 0 24 24"><path d="M12 2v20M6 8h12" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span><div><b><span class="es">Cruz de Guía</span><span class="gl">Cruz de Guía</span></b><span class="bd">Banda de Gaitas de Ortegal <span class="es">(Cariño) · música tradicional gallega</span><span class="gl">(Cariño) · música tradicional galega</span></span></div></li>
+        <li><span class="m"><svg><use href="#corona"/></svg></span><div><b><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></b><span class="bd"><span class="es">Banda Nuestra Señora de la Misericordia de Viveiro (fundada en 2008)</span><span class="gl">Banda Nosa Señora da Misericordia de Viveiro (fundada en 2008)</span></span></div></li>
+        <li><span class="m"><svg><use href="#halo"/></svg></span><div><b><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></b><span class="bd"><span class="es">Banda de Cornetas y Tambores Naval de Viveiro</span><span class="gl">Banda de Cornetas e Tambores Naval de Viveiro</span></span></div></li>
+      </ol>
+      <p class="pendiente"><span class="es">Bandas que acompañaron la procesión en 2026; pendiente de confirmar para 2027.</span><span class="gl">Bandas que acompañaron a procesión en 2026; pendente de confirmar para 2027.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="vista" data-vista="noticias" id="noticias" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Noticias</span><span class="gl">Novas</span></div>
+    <h1><span class="es">Noticias y comunicados</span><span class="gl">Novas e comunicados</span></h1></div></div>
+  <div class="in bloque"><div id="todasNoticias"></div></div>
+</section>
+
+<section class="vista" data-vista="noticia" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></div><h1 id="notTit" tabindex="-1"></h1><div class="etq" id="notFecha" style="color:var(--hachon);margin-top:10px"></div></div></div>
+  <div class="in"><article class="articulo" id="notCuerpo"></article></div>
+</section>
+
+<section class="vista" data-vista="galeria" id="galeria" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
+  <div class="in bloque"><div id="galeriaGrid"></div><p class="nota" style="margin-top:18px"><span class="es">Fotografías de la procesión: <strong>María Simón</strong>. Todos los derechos reservados.</span><span class="gl">Fotografías da procesión: <strong>María Simón</strong>. Todos os dereitos reservados.</span></p></div>
+</section>
+
+<section class="vista" data-vista="hermandad" id="hermandad" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Hermandad</span><span class="gl">Irmandade</span></div>
+    <h1><span class="es">Hermandad</span><span class="gl">Irmandade</span></h1>
+    <div class="subnav"><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></div></div></div>
+  <div class="in">
+    <div class="bloque dos" id="hazte-hermano">
+      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2>
+        <p class="es">Ser hermano es participar en la vida de la Cofradía: en sus cultos, en sus actos y, cada Jueves Santo, en la Procesión de la Misericordia. Es compartir fe y fraternidad con cientos de cofrades de Viveiro y su comarca.</p>
+        <p class="gl">Ser irmán é participar na vida da Confraría: nos seus cultos, nos seus actos e, cada Xoves Santo, na Procesión da Misericordia. É compartir fe e fraternidade con centos de confrades de Viveiro e a súa comarca.</p>
+        <ol class="pasos">
+          <li><span class="k"><span>1</span></span><span><strong><span class="es">Pide el formulario</span><span class="gl">Pide o formulario</span></strong><br><span class="es">Escríbenos por WhatsApp y te enviaremos la solicitud de inscripción.</span><span class="gl">Escríbenos por WhatsApp e enviarémosche a solicitude de inscrición.</span></span></li>
+          <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
+          <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
+        </ol></div>
+      <div class="promo"><div class="etq" style="color:var(--hachon)"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
+        <p><span class="es">Para el mantenimiento de la capilla, los enseres y las actividades.</span><span class="gl">Para o mantemento da capela, os enseres e as actividades.</span></p>
+        <a class="btn lleno es" href="https://wa.me/34622259734?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/34622259734?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
+        <p class="nota" style="margin:12px auto 0;color:#cdbfba">+34 622 259 734</p></div>
+    </div>
+    <div class="bloque dos" id="grupo-joven">
+      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></h2>
+        <p class="es">La Cofradía nació de un grupo de jóvenes, y los jóvenes siguen siendo su futuro. El grupo joven reúne a los hermanos más jóvenes para preparar la Semana Santa, colaborar en los actos de la hermandad y compartir la fe entre amigos.</p>
+        <p class="gl">A Confraría naceu dun grupo de mozos, e os mozos seguen sendo o seu futuro. O grupo mozo reúne aos irmáns máis novos para preparar a Semana Santa, colaborar nos actos da irmandade e compartir a fe entre amigos.</p></div>
+      <div class="dato"><h3 style="margin-bottom:8px"><span class="es">¿Quieres unirte?</span><span class="gl">Queres unirte?</span></h3><p class="sub"><span class="es">Escríbenos y te contamos cuándo es la próxima reunión.</span><span class="gl">Escríbenos e contámosche cando é a próxima xuntanza.</span></p>
+        <a class="btn lleno" href="https://wa.me/34622259734"><span class="es">Escribir por WhatsApp</span><span class="gl">Escribir por WhatsApp</span></a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="vista" data-vista="legal" id="legal" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></div><h1 tabindex="-1"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></h1></div></div>
+  <div class="in bloque textolegal">
+    <p class="pendiente"><span class="es">Texto provisional: pendiente de validación por la Cofradía y de revisión jurídica.</span><span class="gl">Texto provisional: pendente de validación pola Confraría e de revisión xurídica.</span></p>
+    <h2 id="titular"><span class="es">Titular de la web</span><span class="gl">Titular da web</span></h2>
+    <p class="es">Esta web es de la Cofradía de la Misericordia de Viveiro, con sede en la Capilla de la Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
+    <p class="gl">Esta web é da Confraría da Misericordia de Viveiro, con sede na Capela da Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
+    <h2 id="privacidad"><span class="es">Privacidad</span><span class="gl">Privacidade</span></h2>
+    <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte hermano), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como hermano. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
+    <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
+    <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
+    <p class="es">La web no instala cookies propias. Para funcionar usa estos servicios de terceros:</p>
+    <p class="gl">A web non instala cookies propias. Para funcionar usa estes servizos de terceiros:</p>
+    <ul class="servicios">
+      <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span><span class="gl">— o vídeo da portada cárgase ao abrir Inicio desde youtube-nocookie.com (modo de privacidade mellorada de Google). Aínda así, YouTube recibe o teu enderezo IP e pode gardar datos no teu navegador cando o vídeo se reproduce.</span></li>
+      <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
+      <li><b><span class="es">Preferencia de idioma</span><span class="gl">Preferencia de lingua</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span><span class="gl">— se escolles castelán ou galego, gárdase só no teu navegador (almacenamento local, non é unha cookie) para lembralo a próxima vez.</span></li>
+    </ul>
+    <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
+    <p class="gl">As ligazóns a Instagram, Facebook, X, WhatsApp e Google Maps levan a eses servizos, que teñen as súas propias políticas.</p>
+    <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
+    <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+  </div>
+</section>
+<section class="vista" data-vista="contacto" id="contacto" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › Contacto</div><h1 tabindex="-1">Contacto</h1></div></div>
+  <div class="in bloque dos">
+    <div>
+      <h2><span class="es">¿Por dónde contactar?</span><span class="gl">Por onde contactar?</span></h2>
+      <dl class="canales">
+        <dt><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp · <a href="https://wa.me/34622259734">+34 622 259 734</a></dt>
+        <dd><span class="es">Inscripciones de hermanos, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span><span class="gl">Inscricións de irmáns, Grupo mozo e calquera consulta á Confraría. É a canle de contacto directo.</span></dd>
+        <dt><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="es">Redes sociales</span><span class="gl">Redes sociais</span></dt>
+        <dd><span class="es">Fotos, actualidad y avisos del día a día:</span><span class="gl">Fotos, actualidade e avisos do día a día:</span><br><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram · @cofradiamisericordiaviveiro</a><br><a href="https://www.facebook.com/coframisericordia">Facebook · coframisericordia</a><br><a href="https://x.com/eccehomoviveiro">X · @eccehomoviveiro</a></dd>
+      </dl>
+    </div>
+    <div class="dato"><div class="etq">Sede</div><h2 class="h3" style="margin:8px 0"><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2><p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p><p><strong><span class="es">Eucaristía: sábados, 19:00</span><span class="gl">Eucaristía: sábados, 19:00</span></strong></p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar (Google Maps)</span><span class="gl">Como chegar (Google Maps)</span></a></div>
+  </div>
+</section>
+
+<section class="vista" data-vista="error" id="no-encontrada" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a></div><h1 tabindex="-1"><span class="es">Página no encontrada</span><span class="gl">Páxina non atopada</span></h1></div></div>
+  <div class="in bloque">
+    <p><span class="es">La dirección que buscas no existe o ha cambiado. Puedes volver al inicio o ir a cualquiera de las secciones del menú.</span><span class="gl">O enderezo que buscas non existe ou cambiou. Podes volver ao inicio ou ir a calquera das seccións do menú.</span></p>
+    <p><a class="btn lleno" href="./"><span class="es">Ir al inicio</span><span class="gl">Ir ao inicio</span></a> <a class="btn" href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a> <a class="btn" href="contacto/">Contacto</a></p>
+  </div>
+</section>
+</main>
+<style>
+.visor{position:fixed;inset:0;z-index:50;background:#070203f2;display:grid;place-items:center;padding:56px 12px}
+.visor[hidden]{display:none}.visor .vpie{position:absolute;left:0;right:0;bottom:0;padding:10px 70px 14px;text-align:center;background:linear-gradient(transparent,#000c)}.visor .vpie p{margin:0 auto;max-width:70ch;font:500 13.5px/1.45 Montserrat,sans-serif;color:#f1e9e6}.visor #vtit{font-weight:600;color:#fff}.visor img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
+.visor button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0008;color:#fff;font-size:24px;cursor:pointer}
+#vcerrar{top:10px;right:10px}.vcred{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#d8cfcc;font:500 13px Montserrat,sans-serif;letter-spacing:.04em}#vant{left:10px;top:50%;translate:0 -50%}#vsig{right:10px;top:50%;translate:0 -50%}
+</style>
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="vtit" aria-describedby="vdesc"><picture><source type="image/webp" id="vsrc" sizes="100vw"><img id="vimg" alt=""></picture><div class="vpie"><p id="vtit"></p><p id="vdesc"></p></div><button type="button" id="vcerrar" data-es-label="Cerrar" data-gl-label="Pechar" aria-label="Cerrar">×</button><button type="button" id="vant" data-es-label="Foto anterior" data-gl-label="Foto anterior" aria-label="Foto anterior">‹</button><button type="button" id="vsig" data-es-label="Foto siguiente" data-gl-label="Foto seguinte" aria-label="Foto siguiente">›</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.4c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.4 1.9 2.4 2.4l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .2 0 .5-.4.7-.6.4-1.5.6-2.7.1a8 8 0 0 1-4-4c-.5-1.2-.3-2.1.1-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M12 2.5v19M6.5 8h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+<style>
+.pie{background:var(--tunica2);color:#d9ccc9;margin-top:0}
+.pie-cab{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6vw,80px) 18px clamp(36px,5vw,60px);border-top:3px solid var(--terciopelo)}
+.pie-cab::before{content:"";position:absolute;inset:0;background:url(img/galeria/hachones-arco.jpg) center 55%/cover;opacity:.32;filter:saturate(1.1)}
+.pie-cab::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0,#0a0808cc 60%,#0a0808 100%)}
+.pie-cab>*{position:relative;z-index:1}
+.pie-cab .escudo{display:block;width:clamp(78px,9vw,104px);aspect-ratio:3/5;margin:0 auto 14px}
+.pie-cab .l1{font:400 clamp(12px,1.5vw,16px)/1 Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--hachon)}
+.pie-cab .l2{font:300 clamp(34px,5vw,58px)/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:.12em 0}
+.pie-cab .l3{font:500 12px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#bfb2ae}
+.pie-cab .orn{margin:22px auto 22px;color:var(--hachon)}
+.redes2{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.redes2 a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid #ffffff33;background:#ffffff0d;backdrop-filter:blur(6px);transition:background .25s,transform .25s,border-color .25s}
+.redes2 a:hover{background:var(--terciopelo);border-color:var(--terciopelo);transform:translateY(-3px)}
+.redes2 svg{width:21px;height:21px}
+.pie-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px;padding-block:clamp(30px,4vw,48px)}
+.tarj{position:relative;background:linear-gradient(160deg,#1c1414,#110c0c);border:1px solid #ffffff12;border-top:2px solid var(--terciopelo);padding:24px 24px 26px;box-shadow:0 14px 30px #0006}
+.tarj h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.tarj h2 svg{width:20px;height:20px;color:var(--hachon)}
+.tarj p{margin:0 0 10px;font-size:16px;color:#d9ccc9}.tarj strong{color:#fff;font-weight:600}
+.misa{display:flex;align-items:center;gap:12px;margin:16px 0 18px;padding:12px 14px;background:#8e1d2226;border:1px solid #8e1d2266}
+.misa svg{width:22px;height:22px;color:var(--hachon);flex:none}.misa b{display:block;color:#fff;font:600 15px Montserrat,sans-serif}.misa span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
+.enl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.enl a{display:flex;align-items:center;gap:10px;min-height:40px;color:#e9dedb;text-decoration:none;font:500 14.5px Montserrat,sans-serif;border-bottom:1px solid #ffffff0f;transition:color .2s,padding .2s}
+.enl a::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--terciopelo);flex:none;transition:background .2s}
+.enl a:hover{color:#fff;padding-left:4px}.enl a:hover::before{background:var(--hachon)}
+.wa2{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;margin-bottom:18px}
+.wa2 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1f8a4c;flex:none;box-shadow:0 6px 18px #1f8a4c55}.wa2 svg{width:26px;height:26px}
+.wa2 b{display:block;font:600 18px Montserrat,sans-serif}.wa2 span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
+.pie .btn{color:#fff}
+.legal a{color:#d9ccc9}.legal{border-top:1px solid #ffffff14;padding-block:18px 22px;font:500 12.5px/1.6 Montserrat,sans-serif;color:#8f817d;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:900px){.pie-cols{grid-template-columns:1fr}.legal{justify-content:center;text-align:center}}
+
+/* Fondos en WebP (los navegadores antiguos usan la regla anterior, en JPG) */
+.banner .foto{background-image:image-set(url(img/v/cabecera-banner-1600.webp) type("image/webp"),url(img/cabecera-banner.jpg) type("image/jpeg"))}@media (max-width:700px){.banner .foto{background-image:image-set(url(img/v/cabecera-banner-1080.webp) type("image/webp"),url(img/cabecera-banner.jpg) type("image/jpeg"))}}.cajon::before{background-image:image-set(url(img/v/galeria/hachones-calle-400.webp) type("image/webp"),url(img/galeria/hachones-calle.jpg) type("image/jpeg"))}.cabpag{background-image:linear-gradient(90deg,#141010f2 35%,#141010b8),image-set(url(img/v/cabecera-1080.webp) type("image/webp"),url(img/cabecera.jpg) type("image/jpeg"))}.pie-cab::before{background-image:image-set(url(img/v/galeria/hachones-arco-720.webp) type("image/webp"),url(img/galeria/hachones-arco.jpg) type("image/jpeg"))}
+</style>
+<footer class="pie" id="pie">
+  <div class="pie-cab">
+    <a class="escudo" href="./" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px #000)"></a>
+    <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
+    <div class="l2">Misericordia</div>
+    <div class="l3">Viveiro · Semana Santa</div>
+    <svg class="orn"><use href="#orn"/></svg>
+    <div class="redes2">
+      <a href="https://www.instagram.com/cofradiamisericordiaviveiro/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.facebook.com/coframisericordia" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="https://x.com/eccehomoviveiro" aria-label="X"><svg><use href="#i-x"/></svg></a>
+      <a href="https://wa.me/34622259734" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
+  </div>
+  <div class="in">
+    <div class="pie-cols">
+      <section class="tarj">
+        <h2><svg><use href="#i-pin"/></svg>Sede</h2>
+        <p><strong><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></strong></p>
+        <p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
+        <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span><span class="gl">Todos os sábados · 19:00</span></div></div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
+      </section>
+      <nav class="tarj" aria-label="Mapa de la web" data-es-label="Mapa de la web" data-gl-label="Mapa da web">
+        <h2><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h2>
+        <ul class="enl">
+          <li><a href="la-cofradia/#historia">Historia</a></li>
+          <li><a href="la-cofradia/#titulares">Sagrados Titulares</a></li>
+          <li><a href="la-cofradia/#sede">Sede</a></li>
+          <li><a href="procesion/"><span class="es">Procesión</span><span class="gl">Procesión</span></a></li>
+          <li><a href="procesion/#itinerario">Itinerario</a></li>
+          <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
+          <li><a href="galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
+          <li><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li>
+          <li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li>
+          <li><a href="contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
+          <li><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></li>
+        </ul>
+      </nav>
+      <section class="tarj">
+        <h2><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h2>
+        <a class="wa2" href="https://wa.me/34622259734"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>+34 622 259 734</b><span class="es">Escríbenos por WhatsApp</span><span class="gl">Escríbenos por WhatsApp</span></span></a>
+        <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span><span class="gl">Inscricións, Grupo mozo ou calquera consulta sobre a Confraría.</span></p>
+        <a class="btn lleno" href="hermandad/#hazte-hermano" style="margin-top:8px"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
+      </section>
+    </div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ================= DATOS EDITABLES ================= */
+// Procesión (hora de Viveiro). 2027: Jueves Santo 25 de marzo, horario de invierno (+01:00).
+const PROCESION = { inicio: "2027-03-25T23:45:00+01:00", fin: "2027-03-26T03:00:00+01:00",
+  confirmada: false };   // false = hora prevista (la de 2026), pendiente de confirmación oficial. Pon true cuando la Cofradía la confirme.
+const CALLES = ["Puente de la Misericordia", "Travesía da Mariña", "Avenida Cervantes", "Plaza Mayor", "Calle María Sarmiento"];
+// Agenda de cultos y actos (AAAA-MM-DD).
+const AGENDA = [
+  // pendiente: true añade «por confirmar» hasta que la Cofradía lo confirme
+  { fecha: "2027-03-05", pendiente: true, es: "Tres Gracias · Devoción al Santísimo Ecce-Homo", gl: "Tres Grazas · Devoción ao Santísimo Ecce-Homo", lugar: ["Capilla de la Misericordia", "Capela da Misericordia"] },
+  { fecha: "2027-03-25", hora: "23:45", pendiente: true, es: "Procesión de la Misericordia", gl: "Procesión da Misericordia", lugar: ["Salida desde la Capilla de la Misericordia", "Saída desde a Capela da Misericordia"] }
+];
+// Cultos semanales (dia: 0 domingo … 6 sábado).
+const SEMANAL = [
+  { dia: 6, hora: "19:00", es: "Eucaristía", gl: "Eucaristía", lugar: ["Capilla de la Misericordia", "Capela da Misericordia"] }
+];
+// Sábados SIN Eucaristía (excepciones), formato AAAA-MM-DD
+const SIN_CULTO = [];
+// Noticias: la más reciente primero. img es opcional (ruta dentro de img/).
+// Campos opcionales: actualizado: "AAAA-MM-DD", origen: ["texto ES", "texto GL"] (p. ej. "Comunicado de la Junta de Gobierno").
+// La información permanente (cuota, horarios fijos…) va en su sección, no aquí.
+const NOTICIAS = [
+  { id: "nueva-web", fecha: "2026-12-06", img: "noticia-web.jpg", origen: ["Web de la Cofradía", "Web da Confraría"],
+    es: { t: "¡Estrenamos web!", r: "Dejamos el antiguo blog: toda la información de la Cofradía estará aquí, en castellano y en gallego.",
+          c: ["La Cofradía de la Misericordia estrena web propia. A partir de hoy, avisos, comunicados, horarios e información para hermanos se publicarán aquí, en castellano y en gallego.", "El día a día de la Cofradía seguirá también en Instagram, Facebook y X."] },
+    gl: { t: "Estreamos web!", r: "Deixamos o antigo blog: toda a información da Confraría estará aquí, en castelán e en galego.",
+          c: ["A Confraría da Misericordia estrea web propia. A partir de hoxe, avisos, comunicados, horarios e información para irmáns publicaranse aquí, en castelán e en galego.", "O día a día da Confraría seguirá tamén en Instagram, Facebook e X."] } },
+  { id: "procesion-2027", fecha: "2026-12-06", img: "noticia-procesion.jpg", origen: ["Web de la Cofradía", "Web da Confraría"],
+    es: { t: "Procesión de la Misericordia 2027", r: "Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.",
+          c: ["La Procesión de la Misericordia saldrá la noche del Jueves Santo, 25 de marzo de 2027, desde la Capilla de la Misericordia.", "La hora prevista es las 23:45, como en 2026. La Cofradía confirmará el horario, el itinerario y las bandas antes de la Semana Santa, y se publicarán aquí."] },
+    gl: { t: "Procesión da Misericordia 2027", r: "Será a noite do Xoves Santo, 25 de marzo de 2027. Horario pendente de confirmación oficial.",
+          c: ["A Procesión da Misericordia sairá a noite do Xoves Santo, 25 de marzo de 2027, desde a Capela da Misericordia.", "A hora prevista é ás 23:45, como en 2026. A Confraría confirmará o horario, o itinerario e as bandas antes da Semana Santa, e publicaranse aquí."] } },
+];
+// Galería: nombres de archivo dentro de img/galeria/ (p. ej. "2026-01.jpg").
+const GALERIA = [
+  ["ecce-homo-puerta-carlos-v.jpg","ecce"],["clemencia-puerta-carlos-v.jpg","clemencia"],["hachones-calle.jpg","cortejo"],["ecce-homo-rostro.jpg","ecce"],
+  ["clemencia-luna.jpg","clemencia"],["hachones-arco.jpg","cortejo"],["ecce-homo-columna.jpg","ecce"],["capirotes-escudo.jpg","cortejo"],
+  ["clemencia-paso.jpg","clemencia"],["cruz-de-guia.jpg","cortejo"],["ecce-homo-noche.jpg","ecce"],["magdalena.jpg","clemencia"],
+  ["hachones-puerta.jpg","cortejo"],["crucifijo.jpg","cortejo"],["ecce-homo-frente.jpg","ecce"],["clemencia-vertical.jpg","clemencia"],
+  ["hachon.jpg","cortejo"],["rosario.jpg","cortejo"],["ecce-homo-balcones.jpg","ecce"],["clemencia-rostro.jpg","clemencia"],
+  ["nazarenos-cirios.jpg","cortejo"],["incensario.jpg","cortejo"],["ecce-homo-paso.jpg","ecce"],["capilla-velas.jpg","capilla"],["velas.jpg","capilla"]
+];
+const ALT_GAL = {"ecce-homo-puerta-carlos-v.jpg": ["El Santísimo Ecce-Homo en su paso ante la Puerta de Carlos V, de noche, entre penitentes de capirote rojo", "O Santísimo Ecce-Homo no seu paso ante a Porta de Carlos V, de noite, entre penitentes de capirote vermello"], "clemencia-puerta-carlos-v.jpg": ["Nuestra Señora de la Clemencia con San Juan y la Magdalena, entre velas, ante la Puerta de Carlos V", "Nosa Señora da Clemencia con San Xoán e a Madanela, entre velas, ante a Porta de Carlos V"], "hachones-calle.jpg": ["Hileras de penitentes con hachones rojos encendidos, con la Puerta de Carlos V al fondo", "Ringleiras de penitentes con fachóns vermellos acesos, coa Porta de Carlos V ao fondo"], "ecce-homo-rostro.jpg": ["Rostro del Santísimo Ecce-Homo con potencias doradas, apoyado en la columna", "Rostro do Santísimo Ecce-Homo con potencias douradas, apoiado na columna"], "clemencia-luna.jpg": ["Paso de Nuestra Señora de la Clemencia con San Juan y la Magdalena entre velas, con la luna en el cielo", "Paso de Nosa Señora da Clemencia con San Xoán e a Madanela entre velas, coa lúa no ceo"], "hachones-arco.jpg": ["Pasillo de penitentes con hachones encendidos hacia la Puerta de Carlos V", "Corredor de penitentes con fachóns acesos cara á Porta de Carlos V"], "ecce-homo-columna.jpg": ["El Santísimo Ecce-Homo junto a la columna, entre candelabros y rosas rojas, ante un muro de piedra", "O Santísimo Ecce-Homo xunto á columna, entre candelabros e rosas vermellas, ante un muro de pedra"], "capirotes-escudo.jpg": ["Penitentes con antifaz de terciopelo y el escudo de la Cofradía bordado, en blanco y negro", "Penitentes con antifaz de veludo e o escudo da Confraría bordado, en branco e negro"], "clemencia-paso.jpg": ["Nuestra Señora de la Clemencia, San Juan y la Magdalena en su paso iluminado por velas", "Nosa Señora da Clemencia, San Xoán e a Madanela no seu paso iluminado por velas"], "cruz-de-guia.jpg": ["Cruz de Guía escoltada por faroles y penitentes de capirote rojo, abriendo la procesión", "Cruz de Guía escoltada por farois e penitentes de capirote vermello, abrindo a procesión"], "ecce-homo-noche.jpg": ["Paso del Santísimo Ecce-Homo portado por penitentes de rojo y negro junto a un edificio histórico", "Paso do Santísimo Ecce-Homo levado por penitentes de vermello e negro xunto a un edificio histórico"], "magdalena.jpg": ["Santa María Magdalena entre los cirios del paso de la Clemencia", "Santa María Madanela entre os cirios do paso da Clemencia"], "hachones-puerta.jpg": ["Hachones rojos encendidos ante la Puerta de Carlos V", "Fachóns vermellos acesos ante a Porta de Carlos V"], "crucifijo.jpg": ["Crucifijo del cortejo, en blanco y negro, con balcones al fondo", "Crucifixo do cortexo, en branco e negro, con balcóns ao fondo"], "ecce-homo-frente.jpg": ["Paso del Santísimo Ecce-Homo de frente, con los portadores bajo la canastilla dorada", "Paso do Santísimo Ecce-Homo de fronte, cos portadores baixo a canastra dourada"], "clemencia-vertical.jpg": ["Nuestra Señora de la Clemencia con corona, entre San Juan y la Magdalena, ante la muralla", "Nosa Señora da Clemencia con coroa, entre San Xoán e a Madanela, ante a muralla"], "hachon.jpg": ["Detalle de un hachón rojo encendido junto a un capirote", "Detalle dun fachón vermello aceso xunto a un capirote"], "rosario.jpg": ["Mano con guante de encaje que sostiene un cirio y un rosario, en blanco y negro", "Man con luva de encaixe que suxeita un cirio e un rosario, en branco e negro"], "ecce-homo-balcones.jpg": ["Paso del Santísimo Ecce-Homo en una calle con balcones engalanados", "Paso do Santísimo Ecce-Homo nunha rúa con balcóns engalanados"], "clemencia-rostro.jpg": ["Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas", "Rostro dunha Dolorosa coa coroa de espiñas nas mans e halo de estrelas"], "nazarenos-cirios.jpg": ["Penitentes de capirote rojo con los hachones encendidos", "Penitentes de capirote vermello cos fachóns acesos"], "incensario.jpg": ["Acólito con incensario en movimiento, en blanco y negro", "Acólito con incensario en movemento, en branco e negro"], "ecce-homo-paso.jpg": ["Paso del Santísimo Ecce-Homo entre el público, de noche", "Paso do Santísimo Ecce-Homo entre o público, de noite"], "capilla-velas.jpg": ["Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo", "Sala de velas vermellas dos devotos ante unha imaxe do Santísimo Ecce-Homo"], "velas.jpg": ["Cientos de velas rojas encendidas por los devotos", "Centos de velas vermellas acesas polos devotos"]};
+const CATS = { todas: ["Todas", "Todas"], ecce: ["Santísimo Ecce-Homo", "Santísimo Ecce-Homo"], clemencia: ["Nuestra Señora de la Clemencia", "Nosa Señora da Clemencia"], cortejo: ["Cortejo", "Cortexo"], capilla: ["Capilla", "Capela"] };
+let filtro = "todas";
+// Fotos que NO son de María Simón (el resto llevan su crédito en el visor)
+const OTRAS = ["ecce-homo-balcones.jpg", "ecce-homo-paso.jpg", "clemencia-rostro.jpg", "capilla-velas.jpg", "velas.jpg"];
+// Vídeo de la portada (franja bajo el menú). Opciones:
+//   youtube: código del vídeo (lo que va tras "youtu.be/" o "v="). clips: tramos [inicio, fin] en segundos que se encadenan en bucle.
+//   archivo: un vídeo propio dentro de la web, p. ej. "video/jueves-santo.mp4" (si se pone, tiene prioridad).
+// Vídeo actual: «Procesión de la Misericordia 2022», canal de la Xunta de Cofradías de la Semana Santa de Viveiro.
+const VIDEO = {
+  youtube: "6jA82pseNRE",
+  clips: [[20, 27], [98, 106], [66, 74], [180, 187], [114, 121], [203, 210], [124, 131], [226, 233]],
+  credito: "Vídeo: Xunta de Cofradías de Viveiro",
+  archivo: ""
+};
+/* =================================================== */
+
+const $ = id => document.getElementById(id);
+// Raíz de la web respecto a esta página ("" en la portada, "../" en /procesion/, "../../" en /noticias/xxx/)
+const RAIZ = new URL(document.documentElement.dataset.raiz || "./", location.href);
+const R = RAIZ.pathname;   // ruta absoluta de la raíz (p. ej. "/misericordia-viveiro/")
+// Las direcciones relativas del HTML se fijan al cargar: así siguen siendo válidas al cambiar de sección sin recargar
+document.querySelectorAll("a[href], img[src], img[data-src], source[srcset], source[data-srcset], link[rel=icon], link[rel=apple-touch-icon]").forEach(el => {
+  const fija = v => /^(https?:|mailto:|tel:|data:|blob:|#|\/)/.test(v) ? v : new URL(v, location.href).pathname + new URL(v, location.href).search + new URL(v, location.href).hash;
+  for (const at of ["href", "src", "data-src"]) { const v = el.getAttribute(at); if (v != null && !(at === "href" && v.startsWith("#"))) el.setAttribute(at, fija(v)); }
+  for (const at of ["srcset", "data-srcset"]) { const v = el.getAttribute(at); if (v) el.setAttribute(at, v.split(/,\s*/).map(x => { const [u, w] = x.trim().split(/\s+/); return fija(u) + (w ? " " + w : ""); }).join(", ")); }
+});
+// Las fotos de las secciones que no se ven no se descargan: llevan data-src y se activan al mostrar la sección
+const activar = () => document.querySelectorAll(".vista:not([hidden]) [data-srcset], .vista:not([hidden]) [data-src]").forEach(el => {
+  if (el.dataset.srcset) { el.srcset = el.dataset.srcset; delete el.dataset.srcset; }
+  if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
+});
+// Medidas y anchos disponibles de cada foto (lo rellena scripts/paginas.mjs a partir de datos/imagenes.json)
+const IMG = /*IMG*/{};
+const srcset = p => { const m = IMG[p]; return m ? m[2].map(w => `${R}img/v/${p.replace(/\.\w+$/, "")}-${w}.webp ${w}w`).join(", ") : ""; };
+const pic = (p, attrs, sizes) => { const m = IMG[p]; return `<picture>${m ? `<source type="image/webp" data-srcset="${srcset(p)}" sizes="${sizes}">` : ""}<img data-src="${R}img/${esc(p)}"${m ? ` width="${m[0]}" height="${m[1]}"` : ""} ${attrs}></picture>`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const root = document.documentElement;
+const lang = () => root.dataset.lang;
+const MESES_GL = ["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"];
+const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaLarga = (y, m, d) => `${d} de ${(lang() === "gl" ? MESES_GL : MESES_ES)[m]} de ${y}`;
+const ymd = s => { const [y, m, d] = s.split("-").map(Number); return { y, m: m - 1, d }; };
+
+// Emblemas
+let esp = '<circle r="38"/><circle r="44"/>';
+for (let i = 0; i < 36; i++) { const a = i * Math.PI / 18, r1 = 36 + (i % 2) * 8, r2 = r1 + 9 + (i % 3) * 2;
+  esp += `<path d="M${(r1 * Math.cos(a)).toFixed(1)} ${(r1 * Math.sin(a)).toFixed(1)} L${(r2 * Math.cos(a + .25)).toFixed(1)} ${(r2 * Math.sin(a + .25)).toFixed(1)}"/>`; }
+$("espinas").innerHTML = esp;
+let est = '<circle r="40" fill="none" stroke="currentColor" stroke-width="1.2"/>';
+for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2, x = 48 * Math.cos(a), y = 48 * Math.sin(a); let p = "";
+  for (let k = 0; k < 10; k++) { const r = k % 2 ? 2.6 : 6.5, b = k * Math.PI / 5 - Math.PI / 2; p += `${(x + r * Math.cos(b)).toFixed(1)},${(y + r * Math.sin(b)).toFixed(1)} `; }
+  est += `<polygon points="${p}"/>`; }
+$("estrellas").innerHTML = est;
+
+// Procesión: fechas
+const ini = new Date(PROCESION.inicio), fin = new Date(PROCESION.fin);
+const pm = new Intl.DateTimeFormat("en", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).reduce((o, p) => (o[p.type] = +p.value, o), {});
+const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
+$("horaTxt").textContent = hora + " h"; if (PROCESION.confirmada) document.querySelectorAll("[data-provisional]").forEach(e => e.hidden = true);
+$("calles").innerHTML = CALLES.map(c => `<li>${esc(c)}</li>`).join("");
+
+// Cuenta atrás
+const pad = n => String(n).padStart(2, "0");
+const tic = () => {
+  const ahora = Date.now(), ms = ini - ahora, gl = lang() === "gl";
+  const dia = (gl ? "Xoves Santo, " : "Jueves Santo, ") + fechaLarga(pm.year, pm.month - 1, pm.day);
+  if (ms <= 0) {
+    // Nunca valores negativos ni salto a otro año: estado editorial durante y después de la procesión
+    $("reloj").hidden = true;
+    $("fechaCorta").textContent = ahora < fin
+      ? (gl ? "A Misericordia xa está na rúa. Procesión en curso." : "La Misericordia ya está en la calle. Procesión en curso.")
+      : (gl ? `A Procesión da Misericordia de ${pm.year} xa concluíu. Grazas a todos os que nos acompañaron.` : `La Procesión de la Misericordia de ${pm.year} ya ha concluido. Gracias a todos los que nos acompañasteis.`);
+    clearInterval(relojT); relojT = null; return;
+  }
+  $("reloj").hidden = false;
+  $("fechaCorta").textContent = dia + " · " + hora + (PROCESION.confirmada ? "" : (gl ? " (hora prevista)" : " (hora prevista)"));
+  const s = Math.floor(ms / 1000);
+  $("cd-d").textContent = Math.floor(s / 86400); $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+  $("cd-m").textContent = pad(Math.floor(s % 3600 / 60)); $("cd-s").textContent = pad(s % 60);
+};
+// Solo se actualiza cada segundo mientras la franja se ve; nada de anuncios continuos al lector de pantalla
+let relojT = null, relojVisible = true;
+const relojOn = () => { const ok = relojVisible && !document.hidden && !$("inicio").hidden && Date.now() < fin; if (ok && !relojT) { tic(); relojT = setInterval(tic, 1000); } if (!ok && relojT) { clearInterval(relojT); relojT = null; } };
+new IntersectionObserver(e => { relojVisible = e[0].isIntersecting; relojOn(); }).observe(document.querySelector(".franja"));
+document.addEventListener("visibilitychange", relojOn); addEventListener("vista", () => setTimeout(relojOn, 30));
+
+// Noticias
+const foto = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? pic(n.img, 'alt="" loading="lazy" decoding="async" onerror="this.remove()"', "(max-width: 760px) 100vw, 640px") : ""}</div>`;
+const fechaN = n => { const f = ymd(n.fecha); return fechaLarga(f.y, f.m, f.d); };
+const tarjeta = n => { const t = n[lang()]; return `<a class="tarjeta" href="${R}noticias/${esc(n.id)}/">${foto(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${esc(fechaN(n))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; };
+const pintarNoticias = () => {
+  const [d, ...resto] = NOTICIAS;
+  let h = "";
+  if (d) { const t = d[lang()]; h += `<a class="destacada" href="${R}noticias/${esc(d.id)}/">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
+  h += `<div class="grid">${resto.slice(0, 4).map(tarjeta).join("")}</div>`;
+  $("portadaNoticias").innerHTML = h;
+  // Archivo por años
+  const porAnio = {}; NOTICIAS.forEach(n => (porAnio[n.fecha.slice(0, 4)] ||= []).push(n));
+  $("todasNoticias").innerHTML = NOTICIAS.length
+    ? Object.keys(porAnio).sort().reverse().map(a => `<h2 class="anio">${esc(a)}</h2><div class="grid">${porAnio[a].map(tarjeta).join("")}</div>`).join("")
+    : `<p class="vacio">${lang() === "gl" ? "Aínda non hai novas publicadas." : "Todavía no hay noticias publicadas."}</p>`;
+};
+const pintarNoticia = id => {
+  const n = NOTICIAS.find(x => x.id === id); if (!n) return false;
+  const t = n[lang()];
+  const gl = lang() === "gl";
+  $("notTit").textContent = t.t;
+  $("notFecha").textContent = (gl ? "Publicada o " : "Publicada el ") + fechaN(n) + (n.actualizado ? (gl ? " · Actualizada o " : " · Actualizada el ") + fechaLarga(...Object.values(ymd(n.actualizado))) : "") + (n.origen ? " · " + n.origen[gl ? 1 : 0] : "");
+  $("notCuerpo").innerHTML = (n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="${R}noticias/">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`;
+};
+
+// Galería
+let vista = GALERIA;
+const pintarGaleria = () => {
+  const i = lang() === "gl" ? 1 : 0;
+  vista = filtro === "todas" ? GALERIA : GALERIA.filter(g => g[1] === filtro);
+  $("galeriaGrid").innerHTML = `<div class="chips">${Object.entries(CATS).map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${k === filtro}">${esc(v[i])}</button>`).join("")}</div>`
+    + `<div class="galeria">${vista.map((g, n) => { const alt = (ALT_GAL[g[0]] || ["", ""])[i]; return `<a href="${R}img/galeria/${esc(g[0])}" data-i="${n}" aria-label="${esc((i ? "Ampliar foto: " : "Ampliar foto: ") + alt)}">${pic("galeria/" + g[0], `alt="${esc(alt)}" loading="lazy" decoding="async"`, "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px")}</a>`; }).join("")}</div>`;
+};
+$("galeriaGrid").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (b) { filtro = b.dataset.cat; pintarGaleria(); activar(); } });
+
+// Visor de fotos (diálogo accesible: foco dentro, Escape, devuelve el foco a la miniatura)
+const caja = $("visor"), vimg = $("vimg"); let vi = 0, origen = null;
+const fondoInerte = si => ["header.banner", "nav.menu", "main", "footer.pie"].forEach(q => { const el = document.querySelector(q); if (el) el.inert = si; });
+const verFoto = i => {
+  vi = (i + vista.length) % vista.length;
+  const f = vista[vi][0], gl = lang() === "gl", alt = (ALT_GAL[f] || ["", ""])[gl ? 1 : 0];
+  $("vsrc").srcset = srcset("galeria/" + f); vimg.src = R + "img/galeria/" + f; vimg.alt = alt;
+  $("vtit").textContent = (gl ? "Foto " : "Foto ") + (vi + 1) + (gl ? " de " : " de ") + vista.length;
+  $("vdesc").textContent = alt + (OTRAS.includes(f) ? "" : " · Foto: María Simón");
+  if (caja.hidden) { caja.hidden = false; fondoInerte(true); $("vcerrar").focus(); }
+};
+const cerrarVisor = () => { if (caja.hidden) return; caja.hidden = true; fondoInerte(false); if (origen && document.contains(origen)) origen.focus(); };
+$("galeriaGrid").addEventListener("click", e => { const a = e.target.closest("a[data-i]"); if (a) { e.preventDefault(); origen = a; verFoto(+a.dataset.i); } });
+$("vcerrar").addEventListener("click", cerrarVisor);
+$("vant").addEventListener("click", () => verFoto(vi - 1)); $("vsig").addEventListener("click", () => verFoto(vi + 1));
+caja.addEventListener("click", e => { if (e.target === caja) cerrarVisor(); });
+addEventListener("keydown", e => {
+  if (caja.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); cerrarVisor(); }
+  else if (e.key === "ArrowRight") verFoto(vi + 1);
+  else if (e.key === "ArrowLeft") verFoto(vi - 1);
+  else if (e.key === "Tab") { const b = [$("vcerrar"), $("vant"), $("vsig")], k = b.indexOf(document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+});
+// Gesto de deslizar en móvil
+{ let x0 = null; caja.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true }); caja.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) verFoto(vi + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true }); }
+
+// Calendario
+const hoy = new Date(); let cy = hoy.getFullYear(), cm = hoy.getMonth();
+const pintarCal = () => {
+  const gl = lang() === "gl";
+  $("mesTit").textContent = (gl ? MESES_GL : MESES_ES)[cm] + " " + cy;
+  const cabe = gl ? ["L","M","M","X","V","S","D"] : ["L","M","X","J","V","S","D"];
+  const primero = (new Date(cy, cm, 1).getDay() + 6) % 7, total = new Date(cy, cm + 1, 0).getDate();
+  const evs = AGENDA.filter(e => { const f = ymd(e.fecha); return f.y === cy && f.m === cm; });
+  let h = cabe.map(c => `<span class="ds">${c}</span>`).join("") + "<span></span>".repeat(primero);
+  for (let d = 1; d <= total; d++) {
+    const ev = evs.filter(e => ymd(e.fecha).d === d), wd = new Date(cy, cm, d).getDay();
+    const iso = `${cy}-${pad(cm + 1)}-${pad(d)}`, sem = SEMANAL.filter(x => x.dia === wd && !SIN_CULTO.includes(iso));
+    const todos = [...ev.map(e => e[lang()] + (e.hora ? " · " + e.hora : "")), ...sem.map(x => x[lang()] + " · " + x.hora)];
+    const esHoy = d === hoy.getDate() && cm === hoy.getMonth() && cy === hoy.getFullYear();
+    h += `<span class="${ev.length ? "ev" : sem.length ? "sem" : ""} ${esHoy ? "hoy" : ""}" ${todos.length ? `title="${esc(todos.join(" · "))}"` : ""}>${d}</span>`;
+  }
+  $("dias").innerHTML = h;
+  const ymdStr = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
+  const hoyStr = ymdStr(hoy);
+  const lista = AGENDA.filter(e => e.fecha >= hoyStr).map(e => ({ ...e }));
+  SEMANAL.forEach(x => {   // próximo culto semanal que no sea una excepción
+    for (let k = 0; k < 21; k++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k); if (d.getDay() === x.dia && !SIN_CULTO.includes(ymdStr(d))) { lista.push({ ...x, fecha: ymdStr(d), semanal: true }); break; } }
+  });
+  const prox = lista.sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 4);
+  const abrev = gl ? MESES_GL : MESES_ES;
+  const DS = gl ? ["domingo","luns","martes","mércores","xoves","venres","sábado"] : ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  $("prox").innerHTML = prox.length ? prox.map(e => {
+    const f = ymd(e.fecha), wd = DS[new Date(f.y, f.m, f.d).getDay()];
+    const est = e.pendiente ? `<em class="pend">${gl ? "Por confirmar" : "Por confirmar"}</em>` : e.semanal ? `<em class="pend sem">${gl ? "Cada sábado" : "Cada sábado"}</em>` : "";
+    const lugar = e.lugar ? `<small>${esc(e.lugar[gl ? 1 : 0])}</small>` : "";
+    return `<li><time class="f" datetime="${esc(e.fecha)}${e.hora ? "T" + esc(e.hora) : ""}"><b>${f.d}</b>${esc(abrev[f.m].slice(0, 3))} ${f.y}</time><span><strong>${esc(e[lang()])}</strong><small>${esc(wd)}, ${f.d} de ${esc(abrev[f.m])} de ${f.y}${e.hora ? " · " + esc(e.hora) + " h" : ""}</small>${lugar}${est}</span></li>`;
+  }).join("")
+    : `<li style="display:block" class="sub">${gl ? "Sen actos próximos." : "Sin actos próximos."}</li>`;
+  const conf = prox.filter(e => !e.pendiente);
+  $("ics").hidden = !conf.length;
+};
+$("ics").addEventListener("click", () => {
+  const x = SEMANAL[0]; const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ((x.dia - hoy.getDay() + 7) % 7));
+  const f = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, [h, m] = x.hora.split(":");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cofradia de la Misericordia Viveiro//ES","BEGIN:VEVENT",
+    `UID:eucaristia-sabados@misericordia-viveiro`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;TZID=Europe/Madrid:${f}T${h}${m}00`, `DURATION:PT1H`, "RRULE:FREQ=WEEKLY;BYDAY=SA",
+    ...SIN_CULTO.map(e => `EXDATE;TZID=Europe/Madrid:${e.replace(/-/g, "")}T${h}${m}00`),
+    "SUMMARY:Eucaristía · Capilla de la Misericordia", "LOCATION:Capilla de la Misericordia\\, Rúa Misericordia s/n\\, 27861 Viveiro", "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "eucaristia-misericordia.ics"; a.click();
+});
+$("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
+$("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++; } pintarCal(); });
+
+
+
+// Foto del día junto al evangelio: cambia cada día recorriendo la galería, siempre entera (sin recortes)
+{
+  const ALT = { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
+  const n = Math.floor((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(2026, 0, 1)) / 86400000);
+  const [f, cat] = GALERIA[((n % GALERIA.length) + GALERIA.length) % GALERIA.length];
+  $("evSrc").dataset.srcset = srcset("galeria/" + f); $("evFoto").dataset.src = R + "img/galeria/" + f; $("evFoto").alt = ALT[cat] || "";
+  if (IMG["galeria/" + f]) { const [w, h] = IMG["galeria/" + f]; $("evFoto").width = w; $("evFoto").height = h; $("evFoto").classList.add(h > w ? "vert" : "hor"); }
+  $("evCred").textContent = OTRAS.includes(f) ? "" : "Foto: María Simón";
+}
+// Evangelio del día: datos/evangelio.json trae hoy y los próximos días (lo prepara cada noche la tarea de GitHub)
+let EV = null;
+const pintarEvangelio = () => {
+  const gl = lang() === "gl", hoyStr = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
+  const dias = (EV && EV.dias) || {};
+  // El de hoy; si no está (la tarea no se ejecutó), el último disponible ANTERIOR a hoy, con su fecha real y un aviso
+  let fecha = dias[hoyStr] ? hoyStr : Object.keys(dias).filter(k => k < hoyStr).sort().pop();
+  const d = fecha ? dias[fecha] : null, texto = d ? (d.texto || []) : [], esHoy = fecha === hoyStr;
+  const f = fecha ? ymd(fecha) : { y: hoy.getFullYear(), m: hoy.getMonth(), d: hoy.getDate() };
+  $("evFecha").textContent = fechaLarga(f.y, f.m, f.d);
+  $("evLbl").textContent = esHoy || !d ? (gl ? "Evanxeo do día" : "Evangelio del día") : (gl ? "Último evanxeo dispoñible" : "Último evangelio disponible");
+  $("evLit").textContent = d ? (d.liturgia || "") : "";
+  $("evCita").textContent = d ? d.cita : (gl ? "A Palabra de hoxe" : "La Palabra de hoy");
+  const cuerpo = $("evCuerpo"); cuerpo.textContent = ""; cuerpo.classList.toggle("lect", texto.length > 0);
+  texto.forEach(t => { const p = document.createElement("p"); p.textContent = t; cuerpo.append(p); });
+  const av = $("evAviso");
+  av.hidden = esHoy || !d;
+  av.textContent = gl ? "O evanxeo de hoxe aínda non está dispoñible; amósase o último publicado." : "El evangelio de hoy todavía no está disponible; se muestra el último publicado.";
+  if (!d) { const p = document.createElement("p"); p.textContent = gl ? "O evanxeo de hoxe non está dispoñible neste momento." : "El evangelio de hoy no está disponible en este momento."; cuerpo.append(p); }
+  $("evFuente").textContent = texto.length ? (gl ? "Texto en castelán · Biblia de Torres Amat (1836)" : "Biblia de Torres Amat (1836)") : "";
+};
+fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
+
+
+// Vídeo de la portada
+{
+  const cine = $("cine"), medio = $("cineMedio"), btn = $("cinePausa");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let parado = false, alternar = () => {};
+  const ponerBoton = () => { const gl = lang() === "gl"; btn.textContent = parado ? (gl ? "▶ Reproducir vídeo" : "▶ Reproducir vídeo") : (gl ? "❚❚ Pausar vídeo" : "❚❚ Pausar vídeo"); btn.removeAttribute("aria-label"); btn.setAttribute("aria-pressed", parado); cine.classList.toggle("parado", parado); };
+  if (VIDEO.archivo) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: VIDEO.archivo, muted: true, loop: true, playsInline: true, autoplay: !quieto, preload: "metadata" });
+    v.poster = R + "img/portada.jpg"; medio.append(v); parado = quieto;
+    alternar = () => { parado ? v.play() : v.pause(); parado = !parado; };
+  } else if (VIDEO.youtube) {
+    const caja = document.createElement("div"); caja.className = "yt"; medio.append(caja);
+    const hueco = document.createElement("div"); caja.append(hueco);
+    const clips = VIDEO.clips && VIDEO.clips.length ? VIDEO.clips : [[0, 1e9]];
+    // El reproductor se crea a 1920×1080 y se escala para cubrir la franja: así YouTube sirve la versión Full HD
+    const escalar = () => caja.style.setProperty("--esc", (Math.max(cine.clientWidth / 1920, cine.clientHeight / 1080) * 1.14).toFixed(4));
+    escalar(); new ResizeObserver(escalar).observe(cine);
+    let n = 0, yt = null, vigila = null;
+    const arrancarYT = () => {
+      yt = window.__cinePlayer = new YT.Player(hueco, {
+        host: "https://www.youtube-nocookie.com", videoId: VIDEO.youtube,
+        width: 1920, height: 1080,
+        playerVars: { autoplay: quieto ? 0 : 1, mute: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1, iv_load_policy: 3, fs: 0, vq: "hd1080", start: clips[0][0] },
+        events: {
+          onReady: e => { e.target.mute(); try { e.target.setPlaybackQuality("hd1080"); } catch (_) {} e.target.seekTo(clips[0][0], true); if (!quieto) e.target.playVideo(); else e.target.pauseVideo(); },
+          onStateChange: e => {
+            if (e.data === 1) { setTimeout(() => { caja.classList.add("ve"); $("cinePoster").classList.add("fuera"); }, 180); $("cineCred").textContent = VIDEO.credito || ""; }
+            if (e.data === 0) { caja.classList.remove("ve"); n = (n + 1) % clips.length; yt.seekTo(clips[n][0], true); yt.playVideo(); }
+          }
+        }
+      });
+      vigila = setInterval(() => {
+        if (!yt || !yt.getCurrentTime || parado) return;
+        const t = yt.getCurrentTime();
+        if (t >= clips[n][1] - 0.5 && caja.classList.contains("ve")) caja.classList.remove("ve");   // fundido a negro entre clips
+        if (t >= clips[n][1] || t < clips[n][0] - 2) { n = (t >= clips[n][1]) ? (n + 1) % clips.length : n; yt.seekTo(clips[n][0], true); setTimeout(() => { if (yt.getPlayerState() === 1) caja.classList.add("ve"); }, 700); }
+      }, 250);
+    };
+    // YouTube solo se carga cuando se muestra Inicio (en el resto de secciones no se descarga nada de YouTube)
+    let cargado = false;
+    const cargarYT = () => {
+    if (cargado || $("inicio").hidden) return; cargado = true;
+    // Si YouTube no llega a cargar (p. ej. en la vista previa de Claude, que lo bloquea), avisar en lugar de dejar la franja en negro
+    setTimeout(() => {
+      if (caja.classList.contains("ve")) return;
+      const av = document.createElement("div"); av.className = "aviso-video";
+      const enPub = /github\.io$/.test(location.hostname);
+      av.innerHTML = enPub ? "" : '<span class="es">Vista previa: el vídeo de YouTube se reproduce en la web publicada</span><span class="gl">Vista previa: o vídeo de YouTube reprodúcese na web publicada</span><a href="https://edgaarfdez.github.io/misericordia-viveiro/">edgaarfdez.github.io/misericordia-viveiro</a>';
+      if (!enPub) medio.append(av);
+    }, 6000);
+    if (window.YT && YT.Player) arrancarYT();
+    else { window.onYouTubeIframeAPIReady = arrancarYT; const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.append(sc); }
+    };
+    addEventListener("vista", cargarYT); cargarYT();
+    parado = quieto;
+    alternar = () => { if (!yt || !yt.pauseVideo) return; parado ? yt.playVideo() : yt.pauseVideo(); parado = !parado; };
+  } else {
+    // Sin vídeo configurado: una sola imagen fija (sin pase de fotos)
+    const im = new Image(); im.alt = ""; im.src = R + "img/portada.jpg"; im.style.cssText = "width:100%;height:100%;object-fit:cover"; medio.append(im);
+    btn.hidden = true; cine.style.cursor = "default";
+  }
+  // Pausar al salir de Inicio o al quedar fuera de pantalla; reanudar al volver (siempre el mismo reproductor)
+  let visible = true;
+  const ajustar = () => {
+    const activo = !$("inicio").hidden && visible && !document.hidden;
+    if (typeof yt !== "undefined") {}
+    if (!pausadoPorUsuario && window.__cinePlayer && window.__cinePlayer.getPlayerState) { activo ? window.__cinePlayer.playVideo() : window.__cinePlayer.pauseVideo(); }
+  };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; ajustar(); }, { threshold: .15 }).observe(cine);
+  addEventListener("vista", () => setTimeout(ajustar, 50));
+  document.addEventListener("visibilitychange", ajustar);
+  window.ponerBotonCine = ponerBoton;
+  ponerBoton();
+  // Se pausa y reanuda haciendo clic en el propio vídeo (el botón queda oculto, solo para teclado y lectores de pantalla)
+  let pausadoPorUsuario = false;
+  const pulsar = () => { alternar(); pausadoPorUsuario = parado; ponerBoton(); };
+  btn.addEventListener("click", e => { e.stopPropagation(); pulsar(); });
+  cine.addEventListener("click", pulsar);
+}
+
+// Navegación entre páginas: cada sección tiene su dirección (/procesion/, /noticias/estrenamos-web/…)
+// y existe como archivo propio, pero dentro de la web se cambia de sección sin recargar.
+const RUTAS = { "inicio": "", "la-cofradia": "la-cofradia/", "procesion": "procesion/", "noticias": "noticias/", "galeria": "galeria/", "hermandad": "hermandad/", "legal": "aviso-legal/", "contacto": "contacto/" };
+const vistaDeRuta = Object.fromEntries(Object.entries(RUTAS).map(([v, r]) => [r.replace("/", ""), v]));
+const vistas = [...document.querySelectorAll(".vista")];
+$("saltar").addEventListener("click", e => { e.preventDefault(); const sec = vistas.find(x => !x.hidden), h = sec && sec.querySelector("h1"); (h || $("contenido")).focus(); });
+const navLinks = [...document.querySelectorAll("#nav > li > a")];
+const rutaRel = () => location.pathname.startsWith(RAIZ.pathname) ? decodeURIComponent(location.pathname.slice(RAIZ.pathname.length)).replace(/index\.html$/, "") : null;
+// Direcciones antiguas con # (…/#procesion, …/#noticia-xxx): se pasan a la nueva sin perder el enlace
+{
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (rutaRel() === "" && h && h !== "contenido") {
+    let nueva = null;
+    if (h.startsWith("noticia-")) nueva = "noticias/" + h.slice(8) + "/";
+    else { const el = document.getElementById(h), s = el && el.closest(".vista"); if (s && s.dataset.vista !== "inicio" && s.dataset.vista in RUTAS) nueva = RUTAS[s.dataset.vista] + (el === s ? "" : "#" + h); }
+    if (nueva) history.replaceState(null, "", RAIZ.pathname + nueva.replace(/#.*/, "") + location.search + (nueva.includes("#") ? nueva.slice(nueva.indexOf("#")) : ""));
+  }
+}
+let vistaActual = null, noticiaActual = null;
+const mostrar = () => {
+  const partes = (rutaRel() ?? "").split("/").filter(Boolean);
+  let v = "error", destino = null;
+  noticiaActual = null;
+  if (partes.length === 0) v = "inicio";
+  else if (partes[0] === "noticias" && partes.length === 2) { if (pintarNoticia(partes[1]) !== false) { v = "noticia"; noticiaActual = partes[1]; } }
+  else if (partes.length === 1 && vistaDeRuta[partes[0]]) v = vistaDeRuta[partes[0]];
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && h !== "contenido") { destino = document.getElementById(h); if (!destino || destino.closest(".vista") !== document.querySelector(`.vista[data-vista="${v}"]`)) destino = null; }
+  vistas.forEach(s => s.hidden = s.dataset.vista !== v);
+  vistaActual = v;
+  const padre = v === "noticia" ? "noticias" : v;
+  navLinks.forEach(a => a.classList.toggle("activo", new URL(a.href).pathname === RAIZ.pathname + (RUTAS[padre] ?? "-")));
+  if (destino) destino.scrollIntoView(); else window.scrollTo(0, 0);
+  // Título del documento según la vista y foco en su encabezado principal (no en la primera carga)
+  const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1");
+  const nombre = lang() === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
+  document.title = v === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
+  activar(); dispatchEvent(new Event("vista"));
+  if (primeraVista) { primeraVista = false; return; }
+  const meta = destino ? (destino.querySelector("h2") || destino) : h1;
+  if (meta) { if (!meta.hasAttribute("tabindex")) meta.setAttribute("tabindex", "-1"); meta.focus({ preventScroll: true }); }
+};
+let primeraVista = true;
+// Enlaces internos: cambian de sección sin recargar (la dirección sigue siendo la real y se puede compartir)
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || !u.pathname.startsWith(RAIZ.pathname) || /\.[a-z0-9]+$/i.test(u.pathname)) return;
+  e.preventDefault();
+  const misma = u.pathname === location.pathname;
+  history[misma && u.hash === location.hash ? "replaceState" : "pushState"](null, "", u.pathname + location.search + u.hash);
+  cerrarVisor(); mostrar();
+});
+addEventListener("popstate", () => { cerrarVisor(); mostrar(); });
+
+// Idioma
+const ponerIdioma = (l, desdeUsuario) => {
+  root.dataset.lang = l; root.lang = l;
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-checked", b.dataset.set === l));
+  document.querySelectorAll("[data-es-label]").forEach(el => el.setAttribute("aria-label", el.dataset[l === "gl" ? "glLabel" : "esLabel"]));
+  try { localStorage.setItem("idioma", l); } catch (e) {}
+  if (desdeUsuario) {   // el idioma queda en la dirección (?lang=gl) para poder compartirla
+    const u = new URL(location.href); if (l === "gl") u.searchParams.set("lang", "gl"); else u.searchParams.delete("lang");
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }
+  const f = ymd(`${pm.year}-${pm.month}-${pm.day}`);
+  $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
+  $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
+  pintarNoticias(); pintarGaleria(); pintarCal(); tic(); if (typeof pintarEvangelio === "function") pintarEvangelio();
+  if (noticiaActual) pintarNoticia(noticiaActual);
+  activar();
+  if (typeof ponerBotonCine === "function") ponerBotonCine();
+  const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1"), nombre = l === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
+  if (sec) document.title = sec.dataset.vista === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
+};
+// Prioridad: idioma de la dirección (?lang=gl|es) > preferencia guardada > idioma del navegador
+const paramLang = new URLSearchParams(location.search).get("lang");
+let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+ponerIdioma(paramLang === "gl" || paramLang === "es" ? paramLang : (guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es")));
+document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set, true)));
+document.querySelector(".idioma").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = lang() === "es" ? "gl" : "es"; ponerIdioma(n, true); document.querySelector(`.idioma [data-set="${n}"]`).focus(); } });
+mostrar(); tic(); relojOn();
+
+// Menú móvil
+const nav = $("nav"), burger = $("burger"), cajon = $("cajon");
+const movil = matchMedia("(max-width: 1020px)");
+const fuera = si => ["header.banner", "main", "footer.pie", ".menu .in > .idioma"].forEach(q => { const el = document.querySelector(q); if (el) el.inert = si; });
+const abrir = si => {
+  if (!movil.matches && si) return;
+  cajon.classList.toggle("abierto", si); document.documentElement.classList.toggle("menu-abierto", si);
+  burger.setAttribute("aria-expanded", si); fuera(si);
+  if (si) { cajon.setAttribute("role", "dialog"); cajon.setAttribute("aria-modal", "true"); $("cerrarMenu").focus(); }
+  else { cajon.removeAttribute("role"); cajon.removeAttribute("aria-modal"); }
+};
+const cerrarYVolver = () => { if (!cajon.classList.contains("abierto")) return; abrir(false); burger.focus(); };
+burger.addEventListener("click", () => abrir(true));
+$("cerrarMenu").addEventListener("click", cerrarYVolver);
+addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (cajon.classList.contains("abierto")) { cerrarYVolver(); return; }
+    const abierto = document.activeElement && document.activeElement.closest(".nav > li");   // escritorio: cerrar desplegable
+    if (abierto && !movil.matches) { const a = abierto.querySelector(":scope > a"); a.focus(); a.blur(); a.focus(); abierto.classList.add("cerrado"); }
+  }
+  if (e.key === "Tab" && cajon.classList.contains("abierto")) {   // foco atrapado dentro del menú abierto
+    const f = [...cajon.querySelectorAll("a, button")].filter(x => x.offsetParent !== null && getComputedStyle(x).visibility !== "hidden");
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
+nav.addEventListener("focusin", e => { const li = e.target.closest(".nav > li"); document.querySelectorAll(".nav > li.cerrado").forEach(x => { if (x !== li) x.classList.remove("cerrado"); }); });
+nav.addEventListener("mouseover", () => document.querySelectorAll(".nav > li.cerrado").forEach(x => x.classList.remove("cerrado")));
+movil.addEventListener("change", () => abrir(false));
+[...nav.children].forEach((li, i) => {
+  li.style.setProperty("--i", i);
+  const sub = li.querySelector("ul");
+  if (!sub) return;
+  sub.id = "sub" + i;
+  const padre = li.querySelector(":scope > a");
+  const b = document.createElement("button"); b.className = "sub-btn"; b.type = "button";
+  b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", sub.id);
+  const tx = c => (padre.querySelector("." + c) || padre).textContent.replace("▼", "").trim();
+  b.dataset.esLabel = "Ver apartados de " + tx("es"); b.dataset.glLabel = "Ver apartados de " + tx("gl");
+  b.setAttribute("aria-label", b.dataset[lang() === "gl" ? "glLabel" : "esLabel"]);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  li.insertBefore(b, sub);
+  b.addEventListener("click", () => { const o = li.classList.toggle("desplegado"); b.setAttribute("aria-expanded", o); });
+});
+cajon.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+
+$("anio").textContent = hoy.getFullYear();
+}
+</script>
+</body>
+</html>
