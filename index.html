@@ -125,7 +125,7 @@ main:focus{outline:none}
       <li><a href="#la-cofradia"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
         <ul><li><a href="#historia"><span class="es">Historia</span><span class="gl">Historia</span></a></li><li><a href="#titulares">Titulares</a></li><li><a href="#sede">Sede</a></li></ul></li>
       <li><a href="#procesion"><span class="es">Procesión</span><span class="gl">Procesión</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></li></ul></li>
+        <ul><li><a href="#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a></li><li><a href="#itinerario">Itinerario</a></li><li><a href="#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a></li><li><a href="#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></li></ul></li>
       <li><a href="#noticias"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
       <li><a href="#galeria"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
       <li><a href="#hermandad"><span class="es">Hermandad</span><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
@@ -188,8 +188,8 @@ main:focus{outline:none}
   <span class="cred" id="cineCred"></span>
 </section>
   <div class="franja"><div class="in">
-    <div class="que"><b><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></b><span id="fechaCorta"></span></div>
-    <div class="reloj" id="reloj" aria-live="off">
+    <div class="que"><b><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></b><span id="fechaCorta" role="status"></span></div>
+    <div class="reloj" id="reloj" aria-hidden="true">
       <div><div class="n" id="cd-d">–</div><div class="t">días</div></div><div><div class="n" id="cd-h">–</div><div class="t">horas</div></div>
       <div><div class="n" id="cd-m">–</div><div class="t">min</div></div><div><div class="n" id="cd-s">–</div><div class="t">seg</div></div>
     </div>
@@ -276,8 +276,9 @@ main:focus{outline:none}
 .leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font:500 12px Montserrat,sans-serif;color:var(--soft)}.leyenda i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:var(--terciopelo)}.leyenda i.o{border-radius:50%;width:6px;height:6px;vertical-align:1px}
 .culto{background:var(--terciopelo);color:#fff;padding:20px 22px;text-align:center}.culto .etq{color:#f1cfcb}.culto .h{font:600 46px/1 "Cormorant Garamond",serif;margin:6px 0 2px}.culto p{margin:0 auto;font-size:15.5px;color:#f6e3e0}
 .prox{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--linea);font-size:15px}
-.prox li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:6px 0;align-items:center}
-.prox .f{text-align:center;background:var(--tunica);color:#fff;padding:5px 0;font:600 11px/1.15 Montserrat,sans-serif;text-transform:uppercase}.prox .f b{display:block;font:600 22px/1 "Cormorant Garamond",serif}
+.prox li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:8px 0;align-items:start;border-bottom:1px solid var(--linea)}.prox strong{display:block;font-weight:600}.prox small{display:block;font:500 12.5px/1.45 Montserrat,sans-serif;color:var(--soft)}.prox .pend.sem{color:var(--soft)}
+.proxh{margin:14px 0 4px;font:600 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}.icsb{margin-top:14px;font-size:12px;min-height:44px;width:100%;justify-content:center;text-align:center;line-height:1.3;padding:8px 12px}
+.prox .f{text-align:center;background:var(--tunica);color:#fff;padding:5px 0;font:600 10.5px/1.2 Montserrat,sans-serif;text-transform:uppercase}.prox .f b{display:block;font:600 22px/1 "Cormorant Garamond",serif}
 .promo{background:var(--tunica);color:#f3e9de;padding:24px 22px;text-align:center;border:1px solid var(--hachon)}
 .promo .n{font:600 56px/1 "Cormorant Garamond",serif;color:var(--hachon)}
 .promo h3,.promo .promoh{color:#fff;margin:.3em 0;font-size:25px}.promo p{font-size:15px;color:#dccbd5;margin:0 auto 16px}
@@ -297,8 +298,9 @@ main:focus{outline:none}
       <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h2><div class="pad">
         <div class="cab"><button type="button" id="mesAnt" aria-label="Mes anterior" data-es-label="Mes anterior" data-gl-label="Mes anterior">‹</button><b id="mesTit"></b><button type="button" id="mesSig" aria-label="Mes siguiente" data-es-label="Mes siguiente" data-gl-label="Mes seguinte">›</button></div>
         <div class="dias" id="dias"></div>
-        <div class="leyenda"><span><i></i><span class="es">Actos</span><span class="gl">Actos</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00</span><span class="gl">Eucaristía, sábados 19:00</span></span></div>
-        <ul class="prox" id="prox"></ul></div></div>
+        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00 (punto)</span><span class="gl">Eucaristía, sábados 19:00 (punto)</span></span></div>
+        <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
+        <button type="button" class="btn icsb" id="ics" hidden><span class="es">Añadir la Eucaristía de los sábados al calendario</span><span class="gl">Engadir a Eucaristía dos sábados ao calendario</span></button></div></div>
       <div class="promo"><div class="etq" style="color:var(--hachon)"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
         <h2 class="promoh"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2><p><span class="es">Acompaña cada Jueves Santo al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia.</span><span class="gl">Acompaña cada Xoves Santo ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia.</span></p>
         <a class="btn lleno" href="#hazte-hermano"><span class="es">Inscribirme</span><span class="gl">Inscribirme</span></a></div>
@@ -325,10 +327,13 @@ main:focus{outline:none}
 @media(max-width:700px){.tits{grid-template-columns:1fr}}
 .dato{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--hachon);padding:24px 26px}
 .dato .g{font:600 clamp(30px,4vw,44px)/1.05 "Cormorant Garamond",serif}.dato .h{font:700 26px/1.2 Cinzel,serif;color:var(--acento);margin:6px 0 12px}
-.calles{list-style:none;padding:0;margin:8px 0;counter-reset:c}
-.calles li{counter-increment:c;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linea)}
-.calles li::before{content:counter(c);font:600 20px/1 "Cormorant Garamond",serif;color:var(--hachon2);width:1.3em;flex:none}
+.calles{list-style:none;padding:0;margin:8px 0}
+.asistir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.asistir li{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:18px 20px}.asistir b{display:block;margin-bottom:6px;font:600 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.calles li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linea)}
+.calles li::before{content:"";width:7px;height:7px;rotate:45deg;background:var(--terciopelo);flex:none;translate:0 -2px}
 .nota{font-size:14.5px;color:var(--soft)}
+.canales{margin:0}.canales dt{display:flex;align-items:center;gap:10px;margin-top:18px;font:600 16px Montserrat,sans-serif}.canales dt svg{width:20px;height:20px;color:var(--acento)}.canales dd{margin:6px 0 0 30px;color:var(--soft)}
+h2.h3{font-size:25px}
 .pendiente{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 12px;font:500 13px/1.4 Montserrat,sans-serif;color:var(--acento);border:1px dashed currentColor;border-radius:2px}
 .prox .pend{display:inline-block;margin-left:6px;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--acento);border:1px solid currentColor;padding:1px 5px}
 .cortejo{list-style:none;margin:0;padding:0;position:relative}.cortejo::before{content:"";position:absolute;left:23px;top:14px;bottom:14px;border-left:2px dotted var(--hachon)}
@@ -338,6 +343,8 @@ main:focus{outline:none}
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .galeria a{aspect-ratio:1;display:block;overflow:hidden;background:var(--tunica2)}.galeria img{width:100%;height:100%;object-fit:cover;transition:scale .3s}.galeria a:hover img{scale:1.04}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips button{min-height:44px;padding:0 18px;border:1px solid var(--linea);background:var(--card);color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}
+.textolegal{max-width:820px}.textolegal h2{font-size:28px;margin-top:34px}.servicios{padding-left:20px}.servicios li{margin-bottom:10px}
+.anio{font-size:30px;margin:8px 0 18px;padding-bottom:6px;border-bottom:1px solid var(--linea)}.anio:not(:first-child){margin-top:40px}
 .vacio{background:var(--card);border:1px dashed var(--linea);padding:30px;text-align:center}
 .pasos{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px}
 .pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
@@ -396,7 +403,7 @@ main:focus{outline:none}
       </div>
       <div><div class="ft" style="aspect-ratio:4/3;margin-bottom:18px"><svg aria-hidden="true"><use href="#corona"/></svg><img src="img/sede.jpg" alt="Velas de los devotos ante el Santísimo Ecce-Homo en la Capilla de la Misericordia" onerror="this.remove()"></div>
       <div class="dato"><div class="etq"><span class="es">Dirección</span><span class="gl">Enderezo</span></div><p style="margin:8px 0 18px">Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Misericordia+Viveiro"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a></div></div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a></div></div>
     </div>
   </div>
 </section>
@@ -404,7 +411,7 @@ main:focus{outline:none}
 <section class="vista" data-vista="procesion" id="procesion" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <span class="es">Procesión</span><span class="gl">Procesión</span></div>
     <h1><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></h1>
-    <div class="subnav"><a href="#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a><a href="#itinerario">Itinerario</a><a href="#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></div></div></div>
+    <div class="subnav"><a href="#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a><a href="#itinerario">Itinerario</a><a href="#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a><a href="#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></div></div></div>
   <div class="in">
     <div class="bloque dos" id="dia-hora">
       <div class="dato"><div class="etq"><span class="es">Salida</span><span class="gl">Saída</span></div><div class="g"><span class="es" id="diaES"></span><span class="gl" id="diaGL"></span></div><div class="h" id="horaTxt"></div>
@@ -415,10 +422,22 @@ main:focus{outline:none}
     </div>
     <div class="bloque dos" id="itinerario">
       <div><svg class="orn"><use href="#orn"/></svg><h2>Itinerario</h2>
-        <ol class="calles" id="calles"></ol>
-        <p class="nota es">…y otras calles del casco histórico. El recorrido detallado se publicará en Noticias antes de la Semana Santa.</p>
-        <p class="nota gl">…e outras rúas do casco histórico. O percorrido detallado publicarase en Novas antes da Semana Santa.</p></div>
+        <p class="pendiente"><span class="es">Recorrido orientativo · pendiente de confirmación oficial</span><span class="gl">Percorrido orientativo · pendente de confirmación oficial</span></p>
+        <p style="margin-top:16px"><strong><span class="es">Salida:</span><span class="gl">Saída:</span></strong> <span class="es">Capilla de la Misericordia (Rúa Misericordia, s/n).</span><span class="gl">Capela da Misericordia (Rúa Misericordia, s/n).</span></p>
+        <p class="sub"><span class="es">Calles conocidas del recorrido (según la información publicada en 2026; el orden y el recorrido completo están por confirmar):</span><span class="gl">Rúas coñecidas do percorrido (segundo a información publicada en 2026; a orde e o percorrido completo están por confirmar):</span></p>
+        <ul class="calles" id="calles"></ul>
+        <p class="nota es">El recorrido completo, con su llegada, se publicará en Noticias cuando la Cofradía lo confirme.</p>
+        <p class="nota gl">O percorrido completo, coa súa chegada, publicarase en Novas cando a Confraría o confirme.</p>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Ver la salida en el mapa</span><span class="gl">Ver a saída no mapa</span></a></p></div>
       <figure style="margin:0"><div class="ft" style="aspect-ratio:4/5"><svg aria-hidden="true"><use href="#corona"/></svg><img src="img/itinerario.jpg" alt="El Santísimo Ecce-Homo ante la Puerta de Carlos V" onerror="this.remove()"></div><figcaption class="nota" style="margin-top:8px"><span class="es">El Santísimo Ecce-Homo ante la Puerta de Carlos V.</span><span class="gl">O Santísimo Ecce-Homo ante a Porta de Carlos V.</span></figcaption></figure>
+    </div>
+    <div class="bloque" id="asistir">
+      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Para asistir</span><span class="gl">Para asistir</span></h2>
+      <ul class="asistir">
+        <li><b><span class="es">Dónde</span><span class="gl">Onde</span></b><span class="es">La procesión sale de la Capilla de la Misericordia, en la Rúa Misericordia, s/n, y recorre el casco histórico de Viveiro.</span><span class="gl">A procesión sae da Capela da Misericordia, na Rúa Misericordia, s/n, e percorre o casco histórico de Viveiro.</span></li>
+        <li><b><span class="es">Cuándo</span><span class="gl">Cando</span></b><span class="es">Noche del Jueves Santo. Para 2027, hora prevista 23:45, pendiente de confirmación.</span><span class="gl">Noite do Xoves Santo. Para 2027, hora prevista 23:45, pendente de confirmación.</span></li>
+        <li><b><span class="es">Cambios y avisos</span><span class="gl">Cambios e avisos</span></b><span class="es">Ante cualquier cambio (por ejemplo, por lluvia), consulta ese mismo día las redes de la Cofradía o pregunta por WhatsApp.</span><span class="gl">Ante calquera cambio (por exemplo, por choiva), consulta ese mesmo día as redes da Confraría ou pregunta por WhatsApp.</span></li>
+      </ul>
     </div>
     <div class="bloque" id="bandas">
       <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Orden del cortejo</span><span class="gl">Orde do cortexo</span></h2>
@@ -435,7 +454,7 @@ main:focus{outline:none}
 <section class="vista" data-vista="noticias" id="noticias" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <span class="es">Noticias</span><span class="gl">Novas</span></div>
     <h1><span class="es">Noticias y comunicados</span><span class="gl">Novas e comunicados</span></h1></div></div>
-  <div class="in bloque"><div class="grid" id="todasNoticias"></div></div>
+  <div class="in bloque"><div id="todasNoticias"></div></div>
 </section>
 
 <section class="vista" data-vista="noticia" hidden>
@@ -477,15 +496,47 @@ main:focus{outline:none}
   </div>
 </section>
 
+
+<section class="vista" data-vista="legal" id="legal" hidden>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></div><h1 tabindex="-1"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></h1></div></div>
+  <div class="in bloque textolegal">
+    <p class="pendiente"><span class="es">Texto provisional: pendiente de validación por la Cofradía y de revisión jurídica.</span><span class="gl">Texto provisional: pendente de validación pola Confraría e de revisión xurídica.</span></p>
+    <h2 id="titular"><span class="es">Titular de la web</span><span class="gl">Titular da web</span></h2>
+    <p class="es">Esta web es de la Cofradía de la Misericordia de Viveiro, con sede en la Capilla de la Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
+    <p class="gl">Esta web é da Confraría da Misericordia de Viveiro, con sede na Capela da Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
+    <h2 id="privacidad"><span class="es">Privacidad</span><span class="gl">Privacidade</span></h2>
+    <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte hermano), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como hermano. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
+    <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
+    <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
+    <p class="es">La web no instala cookies propias. Para funcionar usa estos servicios de terceros:</p>
+    <p class="gl">A web non instala cookies propias. Para funcionar usa estes servizos de terceiros:</p>
+    <ul class="servicios">
+      <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span><span class="gl">— o vídeo da portada cárgase ao abrir Inicio desde youtube-nocookie.com (modo de privacidade mellorada de Google). Aínda así, YouTube recibe o teu enderezo IP e pode gardar datos no teu navegador cando o vídeo se reproduce.</span></li>
+      <li><b>Google Fonts</b> <span class="es">— los tipos de letra se descargan de servidores de Google, que reciben tu dirección IP.</span><span class="gl">— os tipos de letra descárganse de servidores de Google, que reciben o teu enderezo IP.</span></li>
+      <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
+      <li><b><span class="es">Preferencia de idioma</span><span class="gl">Preferencia de lingua</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span><span class="gl">— se escolles castelán ou galego, gárdase só no teu navegador (almacenamento local, non é unha cookie) para lembralo a próxima vez.</span></li>
+    </ul>
+    <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
+    <p class="gl">As ligazóns a Instagram, Facebook, X, WhatsApp e Google Maps levan a eses servizos, que teñen as súas propias políticas.</p>
+    <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
+    <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+  </div>
+</section>
 <section class="vista" data-vista="contacto" id="contacto" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › Contacto</div><h1 tabindex="-1">Contacto</h1></div></div>
   <div class="in bloque dos">
-    <div><h2>WhatsApp</h2><p><a href="https://wa.me/34622259734">+34 622 259 734</a></p>
-      <p class="sub es">Para inscripciones, el grupo joven o cualquier consulta sobre la Cofradía.</p><p class="sub gl">Para inscricións, o grupo mozo ou calquera consulta sobre a Confraría.</p>
-      <h2 style="margin-top:28px"><span class="es">Redes sociales</span><span class="gl">Redes sociais</span></h2>
-      <p><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram · @cofradiamisericordiaviveiro</a><br><a href="https://www.facebook.com/coframisericordia">Facebook · coframisericordia</a><br><a href="https://x.com/eccehomoviveiro">X · @eccehomoviveiro</a></p></div>
-    <div class="dato"><div class="etq">Sede</div><h3 style="margin:8px 0"><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h3><p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p><p><strong><span class="es">Eucaristía: sábados, 19:00</span><span class="gl">Eucaristía: sábados, 19:00</span></strong></p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Misericordia+Viveiro"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a></div>
+    <div>
+      <h2><span class="es">¿Por dónde contactar?</span><span class="gl">Por onde contactar?</span></h2>
+      <dl class="canales">
+        <dt><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp · <a href="https://wa.me/34622259734">+34 622 259 734</a></dt>
+        <dd><span class="es">Inscripciones de hermanos, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span><span class="gl">Inscricións de irmáns, Grupo mozo e calquera consulta á Confraría. É a canle de contacto directo.</span></dd>
+        <dt><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="es">Redes sociales</span><span class="gl">Redes sociais</span></dt>
+        <dd><span class="es">Fotos, actualidad y avisos del día a día:</span><span class="gl">Fotos, actualidade e avisos do día a día:</span><br><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram · @cofradiamisericordiaviveiro</a><br><a href="https://www.facebook.com/coframisericordia">Facebook · coframisericordia</a><br><a href="https://x.com/eccehomoviveiro">X · @eccehomoviveiro</a></dd>
+      </dl>
+    </div>
+    <div class="dato"><div class="etq">Sede</div><h2 class="h3" style="margin:8px 0"><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2><p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p><p><strong><span class="es">Eucaristía: sábados, 19:00</span><span class="gl">Eucaristía: sábados, 19:00</span></strong></p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar (Google Maps)</span><span class="gl">Como chegar (Google Maps)</span></a></div>
   </div>
 </section>
 </main>
@@ -536,7 +587,7 @@ main:focus{outline:none}
 .wa2 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1f8a4c;flex:none;box-shadow:0 6px 18px #1f8a4c55}.wa2 svg{width:26px;height:26px}
 .wa2 b{display:block;font:600 18px Montserrat,sans-serif}.wa2 span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
 .pie .btn{color:#fff}
-.legal{border-top:1px solid #ffffff14;padding-block:18px 22px;font:500 12.5px/1.6 Montserrat,sans-serif;color:#8f817d;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.legal a{color:#d9ccc9}.legal{border-top:1px solid #ffffff14;padding-block:18px 22px;font:500 12.5px/1.6 Montserrat,sans-serif;color:#8f817d;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media(max-width:900px){.pie-cols{grid-template-columns:1fr}.legal{justify-content:center;text-align:center}}
 </style>
 <footer class="pie" id="pie">
@@ -560,7 +611,7 @@ main:focus{outline:none}
         <p><strong><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></strong></p>
         <p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
         <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span><span class="gl">Todos os sábados · 19:00</span></div></div>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Misericordia+Viveiro"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
       </section>
       <nav class="tarj" aria-label="Mapa de la web" data-es-label="Mapa de la web" data-gl-label="Mapa da web">
         <h2><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h2>
@@ -575,6 +626,7 @@ main:focus{outline:none}
           <li><a href="#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li>
           <li><a href="#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li>
           <li><a href="#contacto"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
+          <li><a href="#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></li>
         </ul>
       </nav>
       <section class="tarj">
@@ -584,7 +636,7 @@ main:focus{outline:none}
         <a class="btn lleno" href="#hazte-hermano" style="margin-top:8px"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
       </section>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><span class="es">Esta web no usa cookies</span><span class="gl">Esta web non usa cookies</span></div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
   </div>
 </footer>
 
@@ -598,30 +650,29 @@ const CALLES = ["Puente de la Misericordia", "Travesía da Mariña", "Avenida Ce
 // Agenda de cultos y actos (AAAA-MM-DD).
 const AGENDA = [
   // pendiente: true añade «por confirmar» hasta que la Cofradía lo confirme
-  { fecha: "2027-03-05", pendiente: true, es: "Tres Gracias · Devoción al Santísimo Ecce-Homo", gl: "Tres Grazas · Devoción ao Santísimo Ecce-Homo" },
-  { fecha: "2027-03-25", hora: "23:45", pendiente: true, es: "Procesión de la Misericordia", gl: "Procesión da Misericordia" }
+  { fecha: "2027-03-05", pendiente: true, es: "Tres Gracias · Devoción al Santísimo Ecce-Homo", gl: "Tres Grazas · Devoción ao Santísimo Ecce-Homo", lugar: ["Capilla de la Misericordia", "Capela da Misericordia"] },
+  { fecha: "2027-03-25", hora: "23:45", pendiente: true, es: "Procesión de la Misericordia", gl: "Procesión da Misericordia", lugar: ["Salida desde la Capilla de la Misericordia", "Saída desde a Capela da Misericordia"] }
 ];
 // Cultos semanales (dia: 0 domingo … 6 sábado).
 const SEMANAL = [
-  { dia: 6, hora: "19:00", es: "Eucaristía en la Capilla de la Misericordia", gl: "Eucaristía na Capela da Misericordia" }
+  { dia: 6, hora: "19:00", es: "Eucaristía", gl: "Eucaristía", lugar: ["Capilla de la Misericordia", "Capela da Misericordia"] }
 ];
+// Sábados SIN Eucaristía (excepciones), formato AAAA-MM-DD
+const SIN_CULTO = [];
 // Noticias: la más reciente primero. img es opcional (ruta dentro de img/).
+// Campos opcionales: actualizado: "AAAA-MM-DD", origen: ["texto ES", "texto GL"] (p. ej. "Comunicado de la Junta de Gobierno").
+// La información permanente (cuota, horarios fijos…) va en su sección, no aquí.
 const NOTICIAS = [
-  { id: "nueva-web", fecha: "2026-12-06", img: "noticia-web.jpg",
+  { id: "nueva-web", fecha: "2026-12-06", img: "noticia-web.jpg", origen: ["Web de la Cofradía", "Web da Confraría"],
     es: { t: "¡Estrenamos web!", r: "Dejamos el antiguo blog: toda la información de la Cofradía estará aquí, en castellano y en gallego.",
           c: ["La Cofradía de la Misericordia estrena web propia. A partir de hoy, avisos, comunicados, horarios e información para hermanos se publicarán aquí, en castellano y en gallego.", "El día a día de la Cofradía seguirá también en Instagram, Facebook y X."] },
     gl: { t: "Estreamos web!", r: "Deixamos o antigo blog: toda a información da Confraría estará aquí, en castelán e en galego.",
           c: ["A Confraría da Misericordia estrea web propia. A partir de hoxe, avisos, comunicados, horarios e información para irmáns publicaranse aquí, en castelán e en galego.", "O día a día da Confraría seguirá tamén en Instagram, Facebook e X."] } },
-  { id: "procesion-2027", fecha: "2026-12-06", img: "noticia-procesion.jpg",
+  { id: "procesion-2027", fecha: "2026-12-06", img: "noticia-procesion.jpg", origen: ["Web de la Cofradía", "Web da Confraría"],
     es: { t: "Procesión de la Misericordia 2027", r: "Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.",
           c: ["La Procesión de la Misericordia saldrá la noche del Jueves Santo, 25 de marzo de 2027, desde la Capilla de la Misericordia.", "La hora prevista es las 23:45, como en 2026. La Cofradía confirmará el horario, el itinerario y las bandas antes de la Semana Santa, y se publicarán aquí."] },
     gl: { t: "Procesión da Misericordia 2027", r: "Será a noite do Xoves Santo, 25 de marzo de 2027. Horario pendente de confirmación oficial.",
           c: ["A Procesión da Misericordia sairá a noite do Xoves Santo, 25 de marzo de 2027, desde a Capela da Misericordia.", "A hora prevista é ás 23:45, como en 2026. A Confraría confirmará o horario, o itinerario e as bandas antes da Semana Santa, e publicaranse aquí."] } },
-  { id: "cuota", fecha: "2026-12-06", img: "noticia-cuota.jpg",
-    es: { t: "Cuota de hermano", r: "La cuota anual es de 20 €. Para inscribirte, pide el formulario por WhatsApp.",
-          c: ["La cuota anual de hermano es de 20 € y se destina al mantenimiento de la capilla, los enseres y las actividades de la Cofradía.", "Para inscribirte, pide el formulario de inscripción por WhatsApp al +34 622 259 734. La Cofradía te indicará cómo entregarlo, cómo abonar la cuota y te confirmará el alta."] },
-    gl: { t: "Cota de irmán", r: "A cota anual é de 20 €. Para inscribirte, pide o formulario por WhatsApp.",
-          c: ["A cota anual de irmán é de 20 € e destínase ao mantemento da capela, os enseres e as actividades da Confraría.", "Para inscribirte, pide o formulario de inscrición por WhatsApp ao +34 622 259 734. A Confraría indicarache como entregalo, como aboar a cota e confirmarache a alta."] } }
 ];
 // Galería: nombres de archivo dentro de img/galeria/ (p. ej. "2026-01.jpg").
 const GALERIA = [
@@ -681,13 +732,25 @@ const pad = n => String(n).padStart(2, "0");
 const tic = () => {
   const ahora = Date.now(), ms = ini - ahora, gl = lang() === "gl";
   const dia = (gl ? "Xoves Santo, " : "Jueves Santo, ") + fechaLarga(pm.year, pm.month - 1, pm.day);
-  if (ms <= 0) { $("reloj").style.display = "none";
-    $("fechaCorta").textContent = ahora < fin ? (gl ? "A Misericordia xa está na rúa!" : "¡La Misericordia ya está en la calle!") : dia; return; }
-  $("fechaCorta").textContent = dia + " · " + hora + (PROCESION.confirmada ? "" : " (hora prevista)");
+  if (ms <= 0) {
+    // Nunca valores negativos ni salto a otro año: estado editorial durante y después de la procesión
+    $("reloj").hidden = true;
+    $("fechaCorta").textContent = ahora < fin
+      ? (gl ? "A Misericordia xa está na rúa. Procesión en curso." : "La Misericordia ya está en la calle. Procesión en curso.")
+      : (gl ? `A Procesión da Misericordia de ${pm.year} xa concluíu. Grazas a todos os que nos acompañaron.` : `La Procesión de la Misericordia de ${pm.year} ya ha concluido. Gracias a todos los que nos acompañasteis.`);
+    clearInterval(relojT); relojT = null; return;
+  }
+  $("reloj").hidden = false;
+  $("fechaCorta").textContent = dia + " · " + hora + (PROCESION.confirmada ? "" : (gl ? " (hora prevista)" : " (hora prevista)"));
   const s = Math.floor(ms / 1000);
   $("cd-d").textContent = Math.floor(s / 86400); $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
   $("cd-m").textContent = pad(Math.floor(s % 3600 / 60)); $("cd-s").textContent = pad(s % 60);
 };
+// Solo se actualiza cada segundo mientras la franja se ve; nada de anuncios continuos al lector de pantalla
+let relojT = null, relojVisible = true;
+const relojOn = () => { const ok = relojVisible && !document.hidden && !$("inicio").hidden && Date.now() < fin; if (ok && !relojT) { tic(); relojT = setInterval(tic, 1000); } if (!ok && relojT) { clearInterval(relojT); relojT = null; } };
+new IntersectionObserver(e => { relojVisible = e[0].isIntersecting; relojOn(); }).observe(document.querySelector(".franja"));
+document.addEventListener("visibilitychange", relojOn); addEventListener("hashchange", () => setTimeout(relojOn, 30));
 
 // Noticias
 const foto = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? `<img src="img/${esc(n.img)}" alt="" onerror="this.remove()">` : ""}</div>`;
@@ -699,12 +762,18 @@ const pintarNoticias = () => {
   if (d) { const t = d[lang()]; h += `<a class="destacada" href="#noticia-${esc(d.id)}">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
   h += `<div class="grid">${resto.slice(0, 4).map(tarjeta).join("")}</div>`;
   $("portadaNoticias").innerHTML = h;
-  $("todasNoticias").innerHTML = NOTICIAS.map(tarjeta).join("");
+  // Archivo por años
+  const porAnio = {}; NOTICIAS.forEach(n => (porAnio[n.fecha.slice(0, 4)] ||= []).push(n));
+  $("todasNoticias").innerHTML = NOTICIAS.length
+    ? Object.keys(porAnio).sort().reverse().map(a => `<h2 class="anio">${esc(a)}</h2><div class="grid">${porAnio[a].map(tarjeta).join("")}</div>`).join("")
+    : `<p class="vacio">${lang() === "gl" ? "Aínda non hai novas publicadas." : "Todavía no hay noticias publicadas."}</p>`;
 };
 const pintarNoticia = id => {
   const n = NOTICIAS.find(x => x.id === id); if (!n) { location.hash = "noticias"; return; }
   const t = n[lang()];
-  $("notTit").textContent = t.t; $("notFecha").textContent = fechaN(n);
+  const gl = lang() === "gl";
+  $("notTit").textContent = t.t;
+  $("notFecha").textContent = (gl ? "Publicada o " : "Publicada el ") + fechaN(n) + (n.actualizado ? (gl ? " · Actualizada o " : " · Actualizada el ") + fechaLarga(...Object.values(ymd(n.actualizado))) : "") + (n.origen ? " · " + n.origen[gl ? 1 : 0] : "");
   $("notCuerpo").innerHTML = (n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="#noticias">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`;
 };
 
@@ -755,7 +824,7 @@ const pintarCal = () => {
   let h = cabe.map(c => `<span class="ds">${c}</span>`).join("") + "<span></span>".repeat(primero);
   for (let d = 1; d <= total; d++) {
     const ev = evs.filter(e => ymd(e.fecha).d === d), wd = new Date(cy, cm, d).getDay();
-    const sem = SEMANAL.filter(x => x.dia === wd);
+    const iso = `${cy}-${pad(cm + 1)}-${pad(d)}`, sem = SEMANAL.filter(x => x.dia === wd && !SIN_CULTO.includes(iso));
     const todos = [...ev.map(e => e[lang()] + (e.hora ? " · " + e.hora : "")), ...sem.map(x => x[lang()] + " · " + x.hora)];
     const esHoy = d === hoy.getDate() && cm === hoy.getMonth() && cy === hoy.getFullYear();
     h += `<span class="${ev.length ? "ev" : sem.length ? "sem" : ""} ${esHoy ? "hoy" : ""}" ${todos.length ? `title="${esc(todos.join(" · "))}"` : ""}>${d}</span>`;
@@ -764,12 +833,32 @@ const pintarCal = () => {
   const ymdStr = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
   const hoyStr = ymdStr(hoy);
   const lista = AGENDA.filter(e => e.fecha >= hoyStr).map(e => ({ ...e }));
-  SEMANAL.forEach(x => { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ((x.dia - hoy.getDay() + 7) % 7)); lista.push({ ...x, fecha: ymdStr(d) }); });
+  SEMANAL.forEach(x => {   // próximo culto semanal que no sea una excepción
+    for (let k = 0; k < 21; k++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k); if (d.getDay() === x.dia && !SIN_CULTO.includes(ymdStr(d))) { lista.push({ ...x, fecha: ymdStr(d), semanal: true }); break; } }
+  });
   const prox = lista.sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 4);
   const abrev = gl ? MESES_GL : MESES_ES;
-  $("prox").innerHTML = prox.length ? prox.map(e => { const f = ymd(e.fecha); return `<li><span class="f"><b>${f.d}</b>${esc(abrev[f.m].slice(0, 3))}</span><span>${esc(e[lang()])}${e.hora ? " · " + esc(e.hora) : ""}${e.pendiente ? `<em class="pend">${gl ? "por confirmar" : "por confirmar"}</em>` : ""}</span></li>`; }).join("")
+  const DS = gl ? ["domingo","luns","martes","mércores","xoves","venres","sábado"] : ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  $("prox").innerHTML = prox.length ? prox.map(e => {
+    const f = ymd(e.fecha), wd = DS[new Date(f.y, f.m, f.d).getDay()];
+    const est = e.pendiente ? `<em class="pend">${gl ? "Por confirmar" : "Por confirmar"}</em>` : e.semanal ? `<em class="pend sem">${gl ? "Cada sábado" : "Cada sábado"}</em>` : "";
+    const lugar = e.lugar ? `<small>${esc(e.lugar[gl ? 1 : 0])}</small>` : "";
+    return `<li><time class="f" datetime="${esc(e.fecha)}${e.hora ? "T" + esc(e.hora) : ""}"><b>${f.d}</b>${esc(abrev[f.m].slice(0, 3))} ${f.y}</time><span><strong>${esc(e[lang()])}</strong><small>${esc(wd)}, ${f.d} de ${esc(abrev[f.m])} de ${f.y}${e.hora ? " · " + esc(e.hora) + " h" : ""}</small>${lugar}${est}</span></li>`;
+  }).join("")
     : `<li style="display:block" class="sub">${gl ? "Sen actos próximos." : "Sin actos próximos."}</li>`;
+  const conf = prox.filter(e => !e.pendiente);
+  $("ics").hidden = !conf.length;
 };
+$("ics").addEventListener("click", () => {
+  const x = SEMANAL[0]; const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ((x.dia - hoy.getDay() + 7) % 7));
+  const f = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, [h, m] = x.hora.split(":");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cofradia de la Misericordia Viveiro//ES","BEGIN:VEVENT",
+    `UID:eucaristia-sabados@misericordia-viveiro`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;TZID=Europe/Madrid:${f}T${h}${m}00`, `DURATION:PT1H`, "RRULE:FREQ=WEEKLY;BYDAY=SA",
+    ...SIN_CULTO.map(e => `EXDATE;TZID=Europe/Madrid:${e.replace(/-/g, "")}T${h}${m}00`),
+    "SUMMARY:Eucaristía · Capilla de la Misericordia", "LOCATION:Capilla de la Misericordia\\, Rúa Misericordia s/n\\, 27861 Viveiro", "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "eucaristia-misericordia.ics"; a.click();
+});
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
 $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++; } pintarCal(); });
 
@@ -931,7 +1020,7 @@ let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch (e
 ponerIdioma(paramLang === "gl" || paramLang === "es" ? paramLang : (guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es")));
 document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set, true)));
 document.querySelector(".idioma").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = lang() === "es" ? "gl" : "es"; ponerIdioma(n, true); document.querySelector(`.idioma [data-set="${n}"]`).focus(); } });
-mostrar(); setInterval(tic, 1000);
+mostrar(); tic(); relojOn();
 
 // Menú móvil
 const nav = $("nav"), burger = $("burger"), cajon = $("cajon");

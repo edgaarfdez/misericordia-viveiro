@@ -78,3 +78,11 @@ No hay PDF oficial publicado: el botón pide el formulario por WhatsApp (mensaje
 - Enlace directo en gallego: `https://edgaarfdez.github.io/misericordia-viveiro/?lang=gl` (se puede combinar con una sección, p. ej. `?lang=gl#galeria`). La dirección manda sobre la preferencia guardada.
 - Galería: cada foto tiene descripción en castellano y gallego (`ALT_GAL` en `index.html`). Al añadir fotos, añade también su descripción.
 - Hay enlace «Saltar al contenido», menú y visor de fotos manejables con teclado (Tab, Escape, flechas) y títulos de página por sección.
+
+## Agenda, noticias y avisos
+
+- `SEMANAL`: cultos fijos (ahora, Eucaristía los sábados a las 19:00). `SIN_CULTO`: sábados sin Eucaristía (excepciones), en formato AAAA-MM-DD; se quitan del calendario y del archivo .ics.
+- `AGENDA`: actos con fecha; `pendiente: true` muestra «Por confirmar». Los actos pasados desaparecen solos. El botón .ics solo descarga la Eucaristía semanal (dato confirmado).
+- `NOTICIAS`: comunicados con fecha; campos opcionales `actualizado` y `origen`. Se agrupan por año. La información permanente (cuota, horarios fijos) va en su sección, no como noticia.
+- Cuenta atrás: durante la procesión muestra «Procesión en curso» y al terminar un agradecimiento; nunca salta sola al año siguiente. Para la próxima Semana Santa, cambia `PROCESION`.
+- Aviso legal y privacidad (`#privacidad`): texto provisional pendiente de validar por la Cofradía y de revisión jurídica.
