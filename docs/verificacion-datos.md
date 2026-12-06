@@ -22,6 +22,7 @@ Estados: **Respaldado** (fuente de la Cofradía), **Corregido** (se ajustó el t
 | Clemencia procesiona con San Juan y Santa María Magdalena | Fotografías del paso (María Simón) | Respaldado por imagen |
 | Su paso bajo la Puerta de Carlos V es «uno de los momentos más esperados» | Sin fuente | Retirado |
 | La procesión recorre «el casco histórico» | Blog, /itinerario/ cita Puente de la Misericordia, Travesía da Mariña, Avenida Cervantes, Plaza Mayor y calle María Sarmiento «entre otras» | Corregido: se citan calles de la fuente |
+| Recorrido completo y en orden: Capilla, Puente de la Misericordia, Travesía da Mariña, Avenida Cervantes, Plaza Mayor y calle María Sarmiento, Puerta de Carlos V, Puente y regreso a la Capilla | Trazado marcado por el responsable de la web el 6-12-2026; coincide con el blog (/itinerario/, 2026) y con el programa de la Xunta de Cofradías de 2023 | Respaldado. Plano en /procesion/ (`datos/recorrido.json`) |
 | Hora 23:45 (2026) | Blog, /dia-y-hora/ e /itinerario/ | Respaldado para 2026; 2027 pendiente |
 | Tres Gracias 2027 el 5 de marzo | Deducido: primer viernes de marzo (en 2026 fue el 6 de marzo, blog /avisos/) | Pendiente de confirmación (marcado «por confirmar») |
 | Cuota anual de 20 € | Ni el blog ni la solicitud indican importe; la solicitud dice que las cuotas las fija la Asamblea Xeral | Pendiente: se muestra «Importe pendiente de confirmación oficial» (`cuota_confirmada` en `datos/sitio.json`) |

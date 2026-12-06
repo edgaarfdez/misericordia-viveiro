@@ -19,7 +19,7 @@ const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
-const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json");
+const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
 const esc0 = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa }))
@@ -132,11 +132,46 @@ function estaticos() {
   return {
     portadaNoticias: portada, todasNoticias: todas, galeriaGrid: galeria,
     fechaCorta: `Jueves Santo, ${dia} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}`,
-    calles: SITIO_D.calles.map(c => `<li>${esc(c)}</li>`).join(""), horaTxt: hora + " h",
+    horaTxt: hora + " h",
     diaES: `Jueves Santo, ${dia}`, diaGL: `Xoves Santo, ${diaGL}`
   };
 }
-const ESTATICOS = estaticos();
+// Plano del recorrido (SVG propio, sin mapas de terceros): se ve aunque no haya JavaScript
+function plano() {
+  const T = Object.fromEntries(RECORRIDO.tramos.map(t => [t.id, t]));
+  const d = pts => "M" + pts.map(p => p.join(" ")).join("L");
+  const ruta = ["puente", "marina", "cervantes", "plaza", "puerta"].filter(k => T[k]);
+  const flecha = (x, y, ang) => `<path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(${x} ${y}) rotate(${ang})"/>`;
+  const salida = T.salida.puntos[0], puerta = T.puerta && T.puerta.hito;
+  const txt = (x, y, es, gl, extra = "", cls = "") => `<text x="${x}" y="${y}" ${extra} class="${cls} es">${esc(es)}</text><text x="${x}" y="${y}" ${extra} class="${cls} gl">${esc(gl)}</text>`;
+  return `<svg class="plano-svg" viewBox="120 250 680 1180" role="img" aria-labelledby="planoTit planoDesc" focusable="false">
+<title id="planoTit">Plano del recorrido de la Procesión de la Misericordia</title>
+<desc id="planoDesc">${esc(RECORRIDO.tramos.map(t => t.es).join(", "))}.</desc>
+<rect x="120" y="250" width="680" height="1180" class="pl-tierra"/>
+<path class="pl-agua" d="M120 600C170 560 230 545 262 580C282 610 288 650 290 700L292 1236L200 1256L120 1274Z"/>
+<path class="pl-agua" d="M306 1225L304 900C312 885 322 882 330 880C345 840 360 790 380 750C420 680 470 610 560 530C620 490 700 440 800 410L800 1096C740 1100 700 1110 660 1120L500 1176L344 1230Z"/>
+<path class="pl-arena" d="M330 940C420 880 560 820 700 790L800 762L800 850L700 870C560 900 420 920 320 985Z"/>
+${txt(640, 660, "Ría de Viveiro", "Ría de Viveiro", 'text-anchor="middle"', "pl-rio")}
+<g class="pl-ruta-fondo">${ruta.map(k => `<path d="${d(T[k].puntos)}"/>`).join("")}</g>
+<g class="pl-ruta">${RECORRIDO.tramos.filter(t => t.puntos.length > 1).map(t => `<path data-tramo="${esc(t.id)}" d="${d(t.puntos)}"/>`).join("")}</g>
+${flecha(470, 1249, 0)}${flecha(578, 1305, 90)}${flecha(455, 1361, 186)}${flecha(331, 1300, -100)}${flecha(287, 980, 90)}${flecha(282, 1040, -90).replace('class="pl-flecha"', 'class="pl-flecha pl-vuelta"')}
+<g class="pl-hito" data-tramo="salida"><circle cx="${salida[0]}" cy="${salida[1]}" r="15"/><path d="M${salida[0]} ${salida[1] - 9}v18M${salida[0] - 6} ${salida[1] - 3}h12"/></g>
+${puerta ? `<g class="pl-hito" data-tramo="puerta"><rect x="${puerta[0] - 12}" y="${puerta[1] - 12}" width="24" height="24" rx="3" transform="rotate(45 ${puerta[0]} ${puerta[1]})"/></g>` : ""}
+<g class="pl-texto">
+${txt(366, 288, "Capilla de la Misericordia", "Capela da Misericordia", "", "pl-fuerte")}
+${txt(366, 316, "Salida y llegada", "Saída e chegada")}
+${txt(266, 760, "Puente de la Misericordia", "Ponte da Misericordia", 'transform="rotate(-86 266 760)" text-anchor="middle"')}
+${txt(232, 1008, "ida y vuelta", "ida e volta", 'transform="rotate(-88 232 1008)" text-anchor="middle"', "pl-sec")}
+${txt(460, 1228, "Travesía da Mariña", "Travesía da Mariña", 'text-anchor="middle"')}
+${txt(596, 1306, "Av. Cervantes", "Av. Cervantes")}
+${txt(456, 1402, "Plaza Mayor · c/ María Sarmiento", "Praza Maior · r/ María Sarmiento", 'text-anchor="middle"')}
+${puerta ? txt(304, 1296, "Puerta de", "Porta de", 'text-anchor="end"') + txt(304, 1322, "Carlos V", "Carlos V", 'text-anchor="end"') : ""}
+</g>
+<circle id="recLuz" class="pl-luz" r="11" cx="${salida[0]}" cy="${salida[1]}" visibility="hidden"/>
+</svg>`;
+}
+const pasos = () => RECORRIDO.tramos.map((t, i) => `<li data-tramo="${esc(t.id)}"><button type="button" data-tramo="${esc(t.id)}"><span class="n">${i + 1}</span><span class="t"><span class="es">${esc(t.es)}</span><span class="gl">${esc(t.gl)}</span></span></button></li>`).join("");
+const ESTATICOS = { ...estaticos(), plano: plano(), calles: pasos() };
 
 function pagina(p) {
   const prof = p.ruta === "404.html" ? -1 : p.ruta.split("/").filter(Boolean).length;
@@ -146,8 +181,8 @@ function pagina(p) {
   h = h.replace(/<!--cabeza[\s\S]*?<!--\/cabeza-->/, cabeza(p, url));
   if (pref) h = h.replace('<html lang="es" data-lang="es">', `<html lang="es" data-lang="es" data-raiz="${pref}">`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
-  h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA }).replace(/</g, "\\u003c"));
-  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[k]);
+  h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
+  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[k]);
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
   const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });

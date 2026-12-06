@@ -42,13 +42,6 @@
     "fin": "2027-03-26T03:00:00+01:00",
     "confirmada": false
   },
-  "calles": [
-    "Puente de la Misericordia",
-    "Travesía da Mariña",
-    "Avenida Cervantes",
-    "Plaza Mayor",
-    "Calle María Sarmiento"
-  ],
   "agenda": [
     {
       "fecha": "2027-03-05",

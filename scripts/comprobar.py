@@ -50,7 +50,13 @@ def comprobar_datos():
         if not fecha_ok(e.get("fecha", "")): fallo(f"sitio.json: acto con fecha no válida: {e}")
         if "hora" in e and not hora_ok(e["hora"]): fallo(f"sitio.json: acto con hora no válida: {e}")
         if not (e.get("es") and e.get("gl")): fallo(f"sitio.json: acto sin texto en los dos idiomas: {e}")
-    if not s["calles"]: aviso("sitio.json: no hay calles del recorrido")
+    r = leer("recorrido.json")["tramos"]
+    if not r or r[0]["id"] != "salida": fallo("recorrido.json: el primer tramo debe ser la salida")
+    for t in r:
+        if not (t.get("es") and t.get("gl")) or not t.get("puntos"): fallo(f"recorrido.json: tramo incompleto {t.get('id')}")
+        if t.get("foto") and not (RAIZ / "img" / t["foto"]).exists(): fallo(f"recorrido.json: no existe img/{t['foto']}")
+    for a, b in zip(r[1:], r[2:]):
+        if a["puntos"][-1] != b["puntos"][0]: fallo(f"recorrido.json: los tramos {a['id']} y {b['id']} no se unen")
 
     ns = leer("noticias.json"); ids = set()
     for n in ns:
@@ -202,6 +208,16 @@ def comprobar_navegador():
             debe(pg.evaluate("document.getElementById('vimg').src") != a, "el visor no pasa a la foto siguiente")
             pg.keyboard.press("Escape"); debe(not pg.locator("#visor").is_visible(), "Escape no cierra el visor")
         paso('visor de fotos', f2)
+        # Plano del recorrido
+        def fplano():
+            pg.goto(B + "procesion/", wait_until="networkidle")
+            debe(pg.locator(".plano-svg").is_visible(), "no se ve el plano del recorrido")
+            pg.locator('.tramos button[data-tramo="puerta"]').click()
+            debe(pg.locator("#recFicha").is_visible() and "Carlos V" in pg.locator("#recFicha").inner_text(), "al elegir un tramo no se muestra su ficha")
+            pg.locator("#recPlay").click(); pg.wait_for_timeout(1500)
+            debe(pg.locator("#recLuz").get_attribute("visibility") == "visible", "el botón «Recorrer el itinerario» no arranca")
+            pg.locator("#recPlay").click()
+        paso("plano del recorrido", fplano)
         # Inscripción
         def f3():
             pg.goto(B + "hermandad/", wait_until="networkidle")

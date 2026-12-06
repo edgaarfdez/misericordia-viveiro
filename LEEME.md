@@ -70,7 +70,7 @@ Cada dato se escribe **una sola vez**; al generar, aparece en todos los sitios d
 | Horario de la Eucaristía | `semanal`: `dia` (0 domingo … 6 sábado), `hora`, `dias` (plural en castellano y gallego, p. ej. `["sábados","sábados"]`) |
 | Sábados sin Eucaristía | `sin_culto`: fechas `AAAA-MM-DD` |
 | Procesión del año | `procesion.inicio` y `procesion.fin` (hora de Viveiro, con `+01:00` en invierno o `+02:00` en verano) y `procesion.confirmada`. Se añade sola a la agenda, a la cuenta atrás y a la página de Procesión |
-| Calles del recorrido | `calles`, en orden |
+| Recorrido de la procesión | `datos/recorrido.json`: tramos en orden con su nombre en castellano y gallego y los puntos del plano de /procesion/. Cambiar un nombre es directo; cambiar el trazado exige redibujar los puntos |
 | Otros actos (Tres Gracias, novena…) | `agenda`: `fecha`, `hora` opcional, `es`, `gl`, `lugar` y `pendiente: true` mientras no esté confirmado |
 | Vídeo de portada | `video` (ver «Vídeo de la portada») |
 
@@ -80,7 +80,7 @@ Cada dato se escribe **una sola vez**; al generar, aparece en todos los sitios d
 
 **`datos/evangelio.json`**: lo rellena la tarea automática; no se edita a mano.
 
-Programa de un año nuevo: cambia `procesion` (fecha, hora y `confirmada`), `calles` y `agenda` en `sitio.json`, añade una noticia en `noticias.json` y ejecuta `node scripts/paginas.mjs` y `python3 scripts/comprobar.py`.
+Programa de un año nuevo: cambia `procesion` (fecha, hora y `confirmada`) y `agenda` en `sitio.json`, y `recorrido.json` si cambia el itinerario, añade una noticia en `noticias.json` y ejecuta `node scripts/paginas.mjs` y `python3 scripts/comprobar.py`.
 
 ## Comprobaciones antes de publicar
 
