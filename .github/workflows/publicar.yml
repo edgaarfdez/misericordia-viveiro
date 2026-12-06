@@ -173,14 +173,6 @@ jobs:
       - name: "[Aviso] El vídeo de YouTube funciona con la CSP estricta (red real)"
         continue-on-error: true
         run: python scripts/pruebas_seguridad.py --youtube _site
-      - name: "[Temporal] Misma prueba de YouTube con la versión de producción (CSP anterior), para comparar"
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        run: |
-          git fetch -q --depth=1 origin main
-          git worktree add -q /tmp/prod FETCH_HEAD
-          (cd /tmp/prod && python scripts/empaquetar.py _site >/dev/null)
-          python scripts/pruebas_seguridad.py --youtube /tmp/prod/_site
       - name: "[Solo pull requests] Vatican News responde desde GitHub (aviso, no escribe nada)"
         if: github.event_name == 'pull_request'
         continue-on-error: true
