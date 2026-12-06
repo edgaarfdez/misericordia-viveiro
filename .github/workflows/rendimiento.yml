@@ -52,6 +52,19 @@ jobs:
             args="$args --sitio $nombre=/tmp/v/$nombre/_site"
           done
           echo "SITIOS=$args" >> "$GITHUB_ENV"
+      - name: "[Prototipo, no se publica] Vídeo propio en lugar de YouTube"
+        # Vídeo de prueba de 1080p a 4 Mbit/s (caudal parecido al de YouTube en Full HD), generado a partir de la
+        # foto de portada con movimiento y grano para que pese como un vídeo real. Solo sirve para medir el coste.
+        run: |
+          git worktree add -q /tmp/v/video_propio HEAD
+          cd /tmp/v/video_propio
+          python -c "import json;p='datos/sitio.json';d=json.load(open(p));d['video']['archivo']='img/prueba-video.mp4';json.dump(d,open(p,'w'),ensure_ascii=False,indent=2)"
+          node scripts/paginas.mjs >/dev/null && python scripts/empaquetar.py _site >/dev/null
+          ffmpeg -loglevel error -loop 1 -i img/portada.jpg -t 20 -r 30 \
+            -vf "scale=2400:-2,zoompan=z='1+0.0008*on':d=600:s=1920x1080:fps=30,noise=alls=14:allf=t+u,format=yuv420p" \
+            -c:v libx264 -preset veryfast -b:v 4M -maxrate 4M -bufsize 8M -an -movflags +faststart _site/img/prueba-video.mp4
+          ls -la _site/img/prueba-video.mp4
+          echo "SITIOS=$SITIOS --sitio video_propio=/tmp/v/video_propio/_site" >> "$GITHUB_ENV"
       - name: Medir
         env:
           PASADAS: ${{ inputs.pasadas || '5' }}
@@ -62,6 +75,19 @@ jobs:
             --pasadas "$PASADAS" --salida informe-rendimiento --chrome "$(command -v google-chrome)" \
             --lighthouse scripts/medicion/node_modules/.bin/lighthouse | tee informe-rendimiento/registro.txt
           sed -n '/^| versión/,$p' informe-rendimiento/registro.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Chrome frente a Safari (Chromium y WebKit con Playwright, red real)
+        continue-on-error: true
+        env:
+          PASADAS: ${{ inputs.pasadas || '5' }}
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
+          python -m playwright install --with-deps chromium webkit
+          # shellcheck disable=SC2086
+          python scripts/comparar_motores.py $SITIOS --pasadas "$PASADAS" --salida informe-rendimiento/motores.json | tee informe-rendimiento/motores.txt
+          sed -n '/^| versión \/ motor/,$p' informe-rendimiento/motores.txt >> "$GITHUB_STEP_SUMMARY"
+          # shellcheck disable=SC2086
+          python scripts/comparar_motores.py $SITIOS --consumo 30 | tee informe-rendimiento/consumo.txt
+          sed -n '/^| versión | CPU/,$p' informe-rendimiento/consumo.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar informes
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
