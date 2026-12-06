@@ -29,6 +29,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--url", required=True)
 ap.add_argument("--commit")
 ap.add_argument("--sha256")
+ap.add_argument("--manifiesto", help="huella del paquete publicado: exige que cada página servida sea idéntica a la publicada")
 ap.add_argument("--solo-evangelio", action="store_true")
 ap.add_argument("--espera", type=int, default=600, help="segundos máximos esperando a que la CDN sirva lo nuevo")
 ap.add_argument("--informe")
@@ -80,6 +81,19 @@ def comprobar() -> tuple[list[str], list[str], dict]:
         datos["commit_servido"] = v.get("commit")
         if a.commit and v.get("commit") != a.commit:
             errores.append(f"version.json sirve el commit {str(v.get('commit'))[:7]}, se esperaba {a.commit[:7]}")
+        # 2b. Cada página y archivo de texto servido, idéntico byte a byte al publicado (detecta cambios no autorizados)
+        if a.manifiesto:
+            if v.get("manifiesto_sha256") != a.manifiesto:
+                errores.append(f"version.json sirve el paquete {str(v.get('manifiesto_sha256'))[:12]}, se esperaba {a.manifiesto[:12]}")
+            else:
+                distintos = []
+                for ruta, h in sorted((v.get("textos") or {}).items()):
+                    st, cuerpo, _ = pedir(ruta)
+                    if st != 200 or hashlib.sha256(cuerpo).hexdigest() != h:
+                        distintos.append(f"{ruta} (HTTP {st})")
+                datos["archivos_verificados"] = len(v.get("textos") or {}) - len(distintos)
+                if distintos:
+                    errores.append(f"{len(distintos)} archivo(s) servidos no coinciden con lo publicado: {', '.join(distintos[:5])}")
         # 3. La portada responde y lleva su política de seguridad
         st, cuerpo, _ = pedir("")
         if st != 200 or b"Content-Security-Policy" not in cuerpo or b"evCuerpo" not in cuerpo:

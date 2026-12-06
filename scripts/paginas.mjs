@@ -225,14 +225,22 @@ function pagina(p) {
     h = h.replace(/url\((?!["']?(https?:|data:|#))/g, "url(" + pref);
   }
   // Política de seguridad del contenido (CSP). GitHub Pages no permite cabeceras propias, así que va en una
-  // etiqueta <meta>: solo se ejecutan los scripts de esta página (por su huella sha256) y los de YouTube.
-  const huellas = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
+  // etiqueta <meta> (ahí no funcionan frame-ancestors, report-uri ni sandbox: ver docs/seguridad.md).
+  // Todo prohibido salvo lo que se lista: scripts y estilos solo de esta página (por su huella sha256),
+  // y de YouTube solo el cargador del reproductor y los archivos del propio reproductor.
+  const huella = t => `'sha256-${createHash("sha256").update(t, "utf8").digest("base64")}'`;
+  if (/<(script|style)\s[^>]*>/.test(h.replace(/<script type="application\/ld\+json">/g, ""))) throw new Error("Las etiquetas <script> y <style> deben ir sin atributos (la CSP las autoriza por su huella)");
+  if (/\sstyle="/.test(h.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>/g, ""))) throw new Error("No se permiten atributos style=\"…\" (la CSP no admite estilos en línea): usa una clase");
+  const huellasJS = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => huella(m[1]));
+  const huellasCSS = [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => huella(m[1]));
   const csp = [
-    "default-src 'self'",
-    `script-src 'self' ${huellas.join(" ")} https://www.youtube.com https://s.ytimg.com`,
-    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https://i.ytimg.com", "font-src 'self'", "connect-src 'self'",
-    "frame-src https://www.youtube-nocookie.com https://www.youtube.com", "media-src 'self'",
-    "object-src 'none'", "base-uri 'self'", "form-action 'none'"
+    "default-src 'none'",
+    `script-src ${huellasJS.join(" ")} https://www.youtube.com/iframe_api https://www.youtube.com/s/player/`,
+    `style-src ${huellasCSS.join(" ")}`,
+    "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'",
+    "frame-src https://www.youtube-nocookie.com",
+    "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+    "upgrade-insecure-requests", "require-trusted-types-for 'script'"
   ].join("; ");
   h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`);
   return h;
