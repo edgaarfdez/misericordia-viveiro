@@ -15,7 +15,6 @@ Ponlos con estos nombres exactos; si falta alguno, la web muestra un emblema en 
 | `img/itinerario.jpg` | Plano del recorrido |
 | `img/logo.png` | Escudo de la cofradía (cuadrado, fondo transparente) |
 | `img/galeria/…` | Fotos de la galería; añade sus nombres a `GALERIA` |
-| `docs/solicitud-inscripcion.pdf` | Formulario de inscripción de hermanos |
 
 ## Qué se edita y dónde
 
@@ -46,7 +45,9 @@ La portada muestra cada día el evangelio completo, sin enlaces a otras páginas
 - La **cita** y el **día litúrgico** se toman cada noche de la *Palabra del día* de Vatican News.
 - La tarea `.github/workflows/evangelio.yml` ejecuta `scripts/evangelio.py` poco después de las 00:00 y deja preparados **hoy y los 6 días siguientes** en `datos/evangelio.json`. Si alguna noche falla, la web sigue teniendo el evangelio.
 
-Al subir la web a GitHub: **Settings → Actions → General → Workflow permissions → Read and write permissions**. Para probarlo: **Actions → Evangelio del día → Run workflow**.
+La tarea declara sus propios permisos (`contents: write` solo en el trabajo que guarda el archivo), así que **no hace falta** cambiar «Workflow permissions» en la configuración del repositorio; puede quedarse en «Read repository contents». Para probarla: **Actions → Evangelio del día → Run workflow**.
+
+Si un día falta el evangelio de hoy, la web muestra el último disponible **con su fecha real** y un aviso; nunca lo presenta como «de hoy». El script comprueba que la página de Vatican News corresponde a la fecha pedida antes de guardar nada.
 
 Para poner a mano un día concreto:
 
@@ -61,3 +62,13 @@ Para cambiarlo, edita `VIDEO` en `index.html` (bloque DATOS EDITABLES):
 - `youtube`: el código del vídeo (lo que va tras `youtu.be/`).
 - `clips`: los tramos `[inicio, fin]` en segundos que se encadenan.
 - `archivo`: si algún día tenéis un vídeo propio (MP4 horizontal, menos de 15 MB), ponlo en `video/` y escribe aquí su ruta; tiene prioridad sobre YouTube.
+
+## Datos pendientes de confirmación oficial
+
+- `PROCESION.confirmada`: mientras sea `false`, la web indica «hora prevista (la de 2026), pendiente de confirmación oficial». Cámbialo a `true` cuando la Cofradía confirme la hora.
+- `AGENDA`: los actos con `pendiente: true` muestran «por confirmar».
+- Bandas del cortejo: se indica que son las de 2026, pendientes de confirmar para 2027.
+
+## Hazte hermano
+
+No hay PDF oficial publicado: el botón pide el formulario por WhatsApp (mensaje ya redactado). Cuando la Cofradía facilite el PDF oficial, guárdalo como `docs/solicitud-inscripcion.pdf` y se puede volver a enlazar.

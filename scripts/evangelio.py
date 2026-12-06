@@ -80,6 +80,10 @@ def vatican(dia: date) -> tuple[str, str]:
                                  headers={"User-Agent": "Mozilla/5.0 (web cofradia misericordia viveiro)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         pagina = r.read().decode("utf-8", "replace")
+    # Comprobar que la página corresponde de verdad a ese día (evita guardar una lectura de otra fecha)
+    f = re.search(r'id="dataFilter-text"[^>]*>\s*(\d{2})/(\d{2})/(\d{4})', pagina)
+    if not f or (int(f.group(3)), int(f.group(2)), int(f.group(1))) != (dia.year, dia.month, dia.day):
+        raise ValueError(f"la página no es la del {dia.isoformat()}")
     lit = re.search(r'class="indicazioneLiturgica"[^>]*>(.*?)</div>', pagina, re.S)
     sec = re.search(r"<h2>\s*Evangelio del D(?:í|i|&iacute;)a\s*</h2>(.*?)</section>", pagina, re.S | re.I)
     if not sec:

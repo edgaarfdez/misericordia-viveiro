@@ -2,15 +2,19 @@ name: Evangelio del día
 
 on:
   schedule:
-    # Justo después de medianoche en Viveiro (invierno y verano). Prepara hoy y 6 días más,
-    # así que aunque falle alguna noche, la web sigue teniendo el evangelio del día.
+    # Justo después de medianoche en Viveiro: 22:07 UTC en horario de verano y 23:07 UTC en
+    # horario de invierno (uno de los dos cae siempre pasadas las 00:00 de Madrid), más un
+    # reintento a las 05:37 UTC. Cada ejecución prepara hoy y los 6 días siguientes, así que
+    # aunque falle alguna noche la web sigue teniendo el evangelio del día.
     - cron: "7 22 * * *"
     - cron: "7 23 * * *"
     - cron: "37 5 * * *"
   workflow_dispatch: {}
 
-permissions:
-  contents: write
+# Por defecto, ningún permiso. Solo el trabajo que guarda el archivo recibe permiso de escritura
+# sobre el contenido del repositorio; no hace falta activar "Read and write permissions" en la
+# configuración general del repositorio.
+permissions: {}
 
 concurrency:
   group: evangelio
@@ -19,6 +23,9 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -26,17 +33,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Descargar el evangelio de hoy
+      - name: Descargar citas y preparar el evangelio (hoy y 6 días más)
         run: python3 scripts/evangelio.py
 
-      - name: Guardar en la web
+      - name: Guardar en la web (solo si hay cambios)
         run: |
           if git diff --quiet -- datos/evangelio.json; then
-            echo "Sin cambios"
+            echo "Sin cambios: no se crea ningún commit"
             exit 0
           fi
           git config user.name "evangelio-del-dia"
           git config user.email "actions@users.noreply.github.com"
           git add datos/evangelio.json
-          git commit -m "Evangelio del día $(date -u +%F)"
+          git commit -m "Evangelio del día $(TZ=Europe/Madrid date +%F)"
           git push

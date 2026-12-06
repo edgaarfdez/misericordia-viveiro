@@ -194,6 +194,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .evg figure img{display:block;max-width:100%;width:auto;height:auto;max-height:min(68vh,620px);object-fit:contain;box-shadow:0 20px 50px #000a}
 .evg figcaption{font:500 12px Montserrat,sans-serif;color:#a99c98;margin-top:8px;letter-spacing:.04em}
 .evg .lbl{font:600 12.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hachon)}
+.evg .evaviso{margin:8px 0 0;font:500 13px Montserrat,sans-serif;color:#f1b3ad}
 .evg .lit{font:italic 500 21px/1.3 "Cormorant Garamond",serif;color:#cdbfba;margin:6px 0 2px}
 .evg h2{font-size:clamp(32px,4.4vw,50px);color:#fff;margin:.1em 0 .45em}
 .evg .evtexto{display:flow-root;font-size:18px;line-height:1.75;max-width:64ch;position:relative}
@@ -208,10 +209,11 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
   <div class="in">
     <figure><img id="evFoto" alt=""><figcaption id="evCred"></figcaption></figure>
     <div>
-      <div class="lbl"><span class="es">Evangelio del día</span><span class="gl">Evanxeo do día</span> · <span id="evFecha"></span></div>
+      <div class="lbl"><span id="evLbl">Evangelio del día</span> · <span id="evFecha"></span></div>
+      <p class="evaviso" id="evAviso" hidden></p>
       <div class="lit" id="evLit"></div>
       <h2 id="evCita"><span class="es">Evangelio del día</span><span class="gl">Evanxeo do día</span></h2>
-      <div class="evtexto" id="evCuerpo"></div>
+      <div class="evtexto" id="evCuerpo" lang="es"></div>
       <p class="fuente" id="evFuente"></p>
     </div>
   </div>
@@ -319,6 +321,8 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .calles li{counter-increment:c;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linea)}
 .calles li::before{content:counter(c);font:600 20px/1 "Cormorant Garamond",serif;color:var(--hachon2);width:1.3em;flex:none}
 .nota{font-size:14.5px;color:var(--soft)}
+.pendiente{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 12px;font:500 13px/1.4 Montserrat,sans-serif;color:var(--acento);border:1px dashed currentColor;border-radius:2px}
+.prox .pend{display:inline-block;margin-left:6px;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--acento);border:1px solid currentColor;padding:1px 5px}
 .cortejo{list-style:none;margin:0;padding:0;position:relative}.cortejo::before{content:"";position:absolute;left:23px;top:14px;bottom:14px;border-left:2px dotted var(--hachon)}
 .cortejo li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:22px}
 .cortejo .m{width:48px;height:48px;border-radius:50%;background:var(--tunica);color:var(--hachon);display:grid;place-items:center;border:1px solid var(--hachon);z-index:1}.cortejo .m svg{width:28px;height:28px}
@@ -328,7 +332,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips button{min-height:44px;padding:0 18px;border:1px solid var(--linea);background:var(--card);color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}
 .vacio{background:var(--card);border:1px dashed var(--linea);padding:30px;text-align:center}
 .pasos{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px}
-.pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}
+.pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
 .pasos .k{width:36px;height:36px;margin:2px;border:1px solid var(--hachon);color:var(--hachon2);display:grid;place-items:center;rotate:45deg;font:600 19px "Cormorant Garamond",serif}.pasos .k span{rotate:-45deg}
 .articulo{max-width:760px;padding-block:clamp(30px,5vw,56px)}.articulo .ft{aspect-ratio:16/8;margin-bottom:24px}
 </style>
@@ -396,7 +400,8 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
   <div class="in">
     <div class="bloque dos" id="dia-hora">
       <div class="dato"><div class="etq"><span class="es">Salida</span><span class="gl">Saída</span></div><div class="g"><span class="es" id="diaES"></span><span class="gl" id="diaGL"></span></div><div class="h" id="horaTxt"></div>
-        <p class="es" style="margin:0">Desde la Capilla de la Misericordia.</p><p class="gl" style="margin:0">Desde a Capela da Misericordia.</p></div>
+        <p class="es" style="margin:0">Desde la Capilla de la Misericordia.</p><p class="gl" style="margin:0">Desde a Capela da Misericordia.</p>
+        <p class="pendiente" data-provisional><span class="es">Hora prevista (la de 2026), pendiente de confirmación oficial.</span><span class="gl">Hora prevista (a de 2026), pendente de confirmación oficial.</span></p></div>
       <div><p class="es">La noche del Jueves Santo, la Cofradía acompaña por el casco histórico de Viveiro al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia, junto a cofrades, vecinos y visitantes.</p>
         <p class="gl">A noite do Xoves Santo, a Confraría acompaña polo casco histórico de Viveiro ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia, xunto a confrades, veciños e visitantes.</p></div>
     </div>
@@ -414,6 +419,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
         <li><span class="m"><svg><use href="#corona"/></svg></span><div><b><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></b><span class="bd"><span class="es">Banda Nuestra Señora de la Misericordia de Viveiro (fundada en 2008)</span><span class="gl">Banda Nosa Señora da Misericordia de Viveiro (fundada en 2008)</span></span></div></li>
         <li><span class="m"><svg><use href="#halo"/></svg></span><div><b><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></b><span class="bd"><span class="es">Banda de Cornetas y Tambores Naval de Viveiro</span><span class="gl">Banda de Cornetas e Tambores Naval de Viveiro</span></span></div></li>
       </ol>
+      <p class="pendiente"><span class="es">Bandas que acompañaron la procesión en 2026; pendiente de confirmar para 2027.</span><span class="gl">Bandas que acompañaron a procesión en 2026; pendente de confirmar para 2027.</span></p>
     </div>
   </div>
 </section>
@@ -444,13 +450,14 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
         <p class="es">Ser hermano es participar en la vida de la Cofradía: en sus cultos, en sus actos y, cada Jueves Santo, en la Procesión de la Misericordia. Es compartir fe y fraternidad con cientos de cofrades de Viveiro y su comarca.</p>
         <p class="gl">Ser irmán é participar na vida da Confraría: nos seus cultos, nos seus actos e, cada Xoves Santo, na Procesión da Misericordia. É compartir fe e fraternidade con centos de confrades de Viveiro e a súa comarca.</p>
         <ol class="pasos">
-          <li><span class="k"><span>1</span></span><span><span class="es">Descarga y rellena la solicitud de inscripción.</span><span class="gl">Descarga e enche a solicitude de inscrición.</span></span></li>
-          <li><span class="k"><span>2</span></span><span><span class="es">Entrégala a la Cofradía o envíala por WhatsApp.</span><span class="gl">Entrégaa á Confraría ou envíaa por WhatsApp.</span></span></li>
-          <li><span class="k"><span>3</span></span><span><span class="es">Abona la cuota anual y ya formas parte de la hermandad.</span><span class="gl">Aboa a cota anual e xa formas parte da irmandade.</span></span></li>
+          <li><span class="k"><span>1</span></span><span><strong><span class="es">Pide el formulario</span><span class="gl">Pide o formulario</span></strong><br><span class="es">Escríbenos por WhatsApp y te enviaremos la solicitud de inscripción.</span><span class="gl">Escríbenos por WhatsApp e enviarémosche a solicitude de inscrición.</span></span></li>
+          <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
+          <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
         </ol></div>
       <div class="promo"><div class="etq" style="color:var(--hachon)"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
         <p><span class="es">Para el mantenimiento de la capilla, los enseres y las actividades.</span><span class="gl">Para o mantemento da capela, os enseres e as actividades.</span></p>
-        <a class="btn lleno" href="docs/solicitud-inscripcion.pdf"><span class="es">Solicitud (PDF)</span><span class="gl">Solicitude (PDF)</span></a> <a class="btn" href="https://wa.me/34622259734">WhatsApp</a></div>
+        <a class="btn lleno es" href="https://wa.me/34622259734?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/34622259734?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
+        <p class="nota" style="margin:12px auto 0;color:#cdbfba">+34 622 259 734</p></div>
     </div>
     <div class="bloque dos" id="grupo-joven">
       <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></h2>
@@ -577,12 +584,14 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 {
 /* ================= DATOS EDITABLES ================= */
 // Procesión (hora de Viveiro). 2027: Jueves Santo 25 de marzo, horario de invierno (+01:00).
-const PROCESION = { inicio: "2027-03-25T23:45:00+01:00", fin: "2027-03-26T03:00:00+01:00" };
+const PROCESION = { inicio: "2027-03-25T23:45:00+01:00", fin: "2027-03-26T03:00:00+01:00",
+  confirmada: false };   // false = hora prevista (la de 2026), pendiente de confirmación oficial. Pon true cuando la Cofradía la confirme.
 const CALLES = ["Puente de la Misericordia", "Travesía da Mariña", "Avenida Cervantes", "Plaza Mayor", "Calle María Sarmiento"];
 // Agenda de cultos y actos (AAAA-MM-DD).
 const AGENDA = [
-  { fecha: "2027-03-05", es: "Tres Gracias · Devoción al Santísimo Ecce-Homo", gl: "Tres Grazas · Devoción ao Santísimo Ecce-Homo" },
-  { fecha: "2027-03-25", hora: "23:45", es: "Procesión de la Misericordia", gl: "Procesión da Misericordia" }
+  // pendiente: true añade «por confirmar» hasta que la Cofradía lo confirme
+  { fecha: "2027-03-05", pendiente: true, es: "Tres Gracias · Devoción al Santísimo Ecce-Homo", gl: "Tres Grazas · Devoción ao Santísimo Ecce-Homo" },
+  { fecha: "2027-03-25", hora: "23:45", pendiente: true, es: "Procesión de la Misericordia", gl: "Procesión da Misericordia" }
 ];
 // Cultos semanales (dia: 0 domingo … 6 sábado).
 const SEMANAL = [
@@ -596,15 +605,15 @@ const NOTICIAS = [
     gl: { t: "Estreamos web!", r: "Deixamos o antigo blog: toda a información da Confraría estará aquí, en castelán e en galego.",
           c: ["A Confraría da Misericordia estrea web propia. A partir de hoxe, avisos, comunicados, horarios e información para irmáns publicaranse aquí, en castelán e en galego.", "O día a día da Confraría seguirá tamén en Instagram, Facebook e X."] } },
   { id: "procesion-2027", fecha: "2026-12-06", img: "noticia-procesion.jpg",
-    es: { t: "Procesión de la Misericordia 2027", r: "Saldrá el Jueves Santo 25 de marzo de 2027 a las 23:45 desde la Capilla de la Misericordia.",
-          c: ["La Procesión de la Misericordia saldrá el Jueves Santo 25 de marzo de 2027 a las 23:45 desde la Capilla de la Misericordia.", "Acompañarán al cortejo la Banda de Gaitas de Ortegal, la Banda Nuestra Señora de la Misericordia y la Banda de Cornetas y Tambores Naval de Viveiro."] },
-    gl: { t: "Procesión da Misericordia 2027", r: "Sairá o Xoves Santo 25 de marzo de 2027 ás 23:45 desde a Capela da Misericordia.",
-          c: ["A Procesión da Misericordia sairá o Xoves Santo 25 de marzo de 2027 ás 23:45 desde a Capela da Misericordia.", "Acompañarán o cortexo a Banda de Gaitas de Ortegal, a Banda Nosa Señora da Misericordia e a Banda de Cornetas e Tambores Naval de Viveiro."] } },
+    es: { t: "Procesión de la Misericordia 2027", r: "Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.",
+          c: ["La Procesión de la Misericordia saldrá la noche del Jueves Santo, 25 de marzo de 2027, desde la Capilla de la Misericordia.", "La hora prevista es las 23:45, como en 2026. La Cofradía confirmará el horario, el itinerario y las bandas antes de la Semana Santa, y se publicarán aquí."] },
+    gl: { t: "Procesión da Misericordia 2027", r: "Será a noite do Xoves Santo, 25 de marzo de 2027. Horario pendente de confirmación oficial.",
+          c: ["A Procesión da Misericordia sairá a noite do Xoves Santo, 25 de marzo de 2027, desde a Capela da Misericordia.", "A hora prevista é ás 23:45, como en 2026. A Confraría confirmará o horario, o itinerario e as bandas antes da Semana Santa, e publicaranse aquí."] } },
   { id: "cuota", fecha: "2026-12-06", img: "noticia-cuota.jpg",
-    es: { t: "Cuota de hermano", r: "La cuota anual es de 20 €. Descarga la solicitud o escríbenos por WhatsApp para inscribirte.",
-          c: ["La cuota anual de hermano es de 20 € y se destina al mantenimiento de la capilla, los enseres y las actividades de la Cofradía.", "Para inscribirte, descarga la solicitud desde la sección Hazte hermano o escríbenos por WhatsApp al +34 622 259 734."] },
-    gl: { t: "Cota de irmán", r: "A cota anual é de 20 €. Descarga a solicitude ou escríbenos por WhatsApp para inscribirte.",
-          c: ["A cota anual de irmán é de 20 € e destínase ao mantemento da capela, os enseres e as actividades da Confraría.", "Para inscribirte, descarga a solicitude desde a sección Faite irmán ou escríbenos por WhatsApp ao +34 622 259 734."] } }
+    es: { t: "Cuota de hermano", r: "La cuota anual es de 20 €. Para inscribirte, pide el formulario por WhatsApp.",
+          c: ["La cuota anual de hermano es de 20 € y se destina al mantenimiento de la capilla, los enseres y las actividades de la Cofradía.", "Para inscribirte, pide el formulario de inscripción por WhatsApp al +34 622 259 734. La Cofradía te indicará cómo entregarlo, cómo abonar la cuota y te confirmará el alta."] },
+    gl: { t: "Cota de irmán", r: "A cota anual é de 20 €. Para inscribirte, pide o formulario por WhatsApp.",
+          c: ["A cota anual de irmán é de 20 € e destínase ao mantemento da capela, os enseres e as actividades da Confraría.", "Para inscribirte, pide o formulario de inscrición por WhatsApp ao +34 622 259 734. A Confraría indicarache como entregalo, como aboar a cota e confirmarache a alta."] } }
 ];
 // Galería: nombres de archivo dentro de img/galeria/ (p. ej. "2026-01.jpg").
 const GALERIA = [
@@ -655,7 +664,7 @@ $("estrellas").innerHTML = est;
 const ini = new Date(PROCESION.inicio), fin = new Date(PROCESION.fin);
 const pm = new Intl.DateTimeFormat("en", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).reduce((o, p) => (o[p.type] = +p.value, o), {});
 const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
-$("horaTxt").textContent = hora + " h";
+$("horaTxt").textContent = hora + " h"; if (PROCESION.confirmada) document.querySelectorAll("[data-provisional]").forEach(e => e.hidden = true);
 $("calles").innerHTML = CALLES.map(c => `<li>${esc(c)}</li>`).join("");
 
 // Cuenta atrás
@@ -665,7 +674,7 @@ const tic = () => {
   const dia = (gl ? "Xoves Santo, " : "Jueves Santo, ") + fechaLarga(pm.year, pm.month - 1, pm.day);
   if (ms <= 0) { $("reloj").style.display = "none";
     $("fechaCorta").textContent = ahora < fin ? (gl ? "A Misericordia xa está na rúa!" : "¡La Misericordia ya está en la calle!") : dia; return; }
-  $("fechaCorta").textContent = dia + " · " + hora;
+  $("fechaCorta").textContent = dia + " · " + hora + (PROCESION.confirmada ? "" : " (hora prevista)");
   const s = Math.floor(ms / 1000);
   $("cd-d").textContent = Math.floor(s / 86400); $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
   $("cd-m").textContent = pad(Math.floor(s % 3600 / 60)); $("cd-s").textContent = pad(s % 60);
@@ -732,7 +741,7 @@ const pintarCal = () => {
   SEMANAL.forEach(x => { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ((x.dia - hoy.getDay() + 7) % 7)); lista.push({ ...x, fecha: ymdStr(d) }); });
   const prox = lista.sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 4);
   const abrev = gl ? MESES_GL : MESES_ES;
-  $("prox").innerHTML = prox.length ? prox.map(e => { const f = ymd(e.fecha); return `<li><span class="f"><b>${f.d}</b>${esc(abrev[f.m].slice(0, 3))}</span><span>${esc(e[lang()])}${e.hora ? " · " + esc(e.hora) : ""}</span></li>`; }).join("")
+  $("prox").innerHTML = prox.length ? prox.map(e => { const f = ymd(e.fecha); return `<li><span class="f"><b>${f.d}</b>${esc(abrev[f.m].slice(0, 3))}</span><span>${esc(e[lang()])}${e.hora ? " · " + esc(e.hora) : ""}${e.pendiente ? `<em class="pend">${gl ? "por confirmar" : "por confirmar"}</em>` : ""}</span></li>`; }).join("")
     : `<li style="display:block" class="sub">${gl ? "Sen actos próximos." : "Sin actos próximos."}</li>`;
 };
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
@@ -752,12 +761,21 @@ $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++;
 let EV = null;
 const pintarEvangelio = () => {
   const gl = lang() === "gl", hoyStr = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
-  $("evFecha").textContent = fechaLarga(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-  const d = EV && EV.dias ? EV.dias[hoyStr] : null, texto = d ? (d.texto || []) : [];
+  const dias = (EV && EV.dias) || {};
+  // El de hoy; si no está (la tarea no se ejecutó), el último disponible ANTERIOR a hoy, con su fecha real y un aviso
+  let fecha = dias[hoyStr] ? hoyStr : Object.keys(dias).filter(k => k < hoyStr).sort().pop();
+  const d = fecha ? dias[fecha] : null, texto = d ? (d.texto || []) : [], esHoy = fecha === hoyStr;
+  const f = fecha ? ymd(fecha) : { y: hoy.getFullYear(), m: hoy.getMonth(), d: hoy.getDate() };
+  $("evFecha").textContent = fechaLarga(f.y, f.m, f.d);
+  $("evLbl").textContent = esHoy || !d ? (gl ? "Evanxeo do día" : "Evangelio del día") : (gl ? "Último evanxeo dispoñible" : "Último evangelio disponible");
   $("evLit").textContent = d ? (d.liturgia || "") : "";
   $("evCita").textContent = d ? d.cita : (gl ? "A Palabra de hoxe" : "La Palabra de hoy");
   const cuerpo = $("evCuerpo"); cuerpo.textContent = ""; cuerpo.classList.toggle("lect", texto.length > 0);
   texto.forEach(t => { const p = document.createElement("p"); p.textContent = t; cuerpo.append(p); });
+  const av = $("evAviso");
+  av.hidden = esHoy || !d;
+  av.textContent = gl ? "O evanxeo de hoxe aínda non está dispoñible; amósase o último publicado." : "El evangelio de hoy todavía no está disponible; se muestra el último publicado.";
+  if (!d) { const p = document.createElement("p"); p.textContent = gl ? "O evanxeo de hoxe non está dispoñible neste momento." : "El evangelio de hoy no está disponible en este momento."; cuerpo.append(p); }
   $("evFuente").textContent = texto.length ? (gl ? "Texto en castelán · Biblia de Torres Amat (1836)" : "Biblia de Torres Amat (1836)") : "";
 };
 fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
