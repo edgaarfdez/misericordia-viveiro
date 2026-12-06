@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Prepara en una carpeta (por defecto _site/) exactamente lo que se publica en GitHub Pages.
+
+    python3 scripts/empaquetar.py [_site]
+
+- Solo entra lo público: páginas generadas, 404, sitemap, robots, imágenes, fuentes y datos/evangelio.json.
+- Quedan fuera scripts/, docs/, plantilla.html, LEEME.md, la Biblia en bruto y el resto de datos/.
+- Añade version.json (commit, fecha y huella sha256 del Evangelio) para verificar después la web pública.
+- Falla (código 1) si el paquete no es válido: falta algo esencial, hay enlaces simbólicos o es demasiado grande.
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+DESTINO = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site").resolve()
+CARPETAS = ["img", "fuentes"]
+ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json"]
+EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "node_modules"}
+LIMITE = 900 * 1024 * 1024        # muy por debajo del límite de Pages; avisa de algo anómalo
+
+errores = []
+if DESTINO == RAIZ or RAIZ in DESTINO.parents and DESTINO.name != "_site":
+    sys.exit("destino no permitido")
+if DESTINO.exists():
+    shutil.rmtree(DESTINO)
+DESTINO.mkdir(parents=True)
+
+for a in ARCHIVOS:
+    origen = RAIZ / a
+    if not origen.is_file():
+        errores.append(f"falta {a}")
+        continue
+    (DESTINO / a).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(origen, DESTINO / a)
+for c in CARPETAS:
+    shutil.copytree(RAIZ / c, DESTINO / c, symlinks=True)
+# Cada carpeta de primer nivel con index.html es una página generada (la-cofradia/, procesion/, noticias/…)
+for d in sorted(RAIZ.iterdir()):
+    if d.is_dir() and d.name not in EXCLUIR_RAIZ and not d.name.startswith(".") and (d / "index.html").exists():
+        shutil.copytree(d, DESTINO / d.name, symlinks=True)
+
+ev = (DESTINO / "datos" / "evangelio.json")
+huella = hashlib.sha256(ev.read_bytes()).hexdigest() if ev.exists() else None
+dias = sorted(json.loads(ev.read_text(encoding="utf-8"))["dias"]) if ev.exists() else []
+try:
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.strip() or os.environ.get("GITHUB_SHA", "")
+except Exception:
+    commit = ""
+version = {"commit": commit, "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "evangelio_sha256": huella, "evangelio_desde": dias[0] if dias else None, "evangelio_hasta": dias[-1] if dias else None}
+(DESTINO / "version.json").write_text(json.dumps(version, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+total, enlaces = 0, []
+for p in DESTINO.rglob("*"):
+    if p.is_symlink():
+        enlaces.append(str(p.relative_to(DESTINO)))
+    elif p.is_file():
+        total += p.stat().st_size
+if enlaces:
+    errores.append(f"enlaces simbólicos no permitidos en Pages: {enlaces[:5]}")
+if total > LIMITE:
+    errores.append(f"paquete demasiado grande: {total // 1048576} MB")
+for prohibido in ["scripts", "docs", "plantilla.html", "LEEME.md", "datos/biblia", "datos/sitio.json"]:
+    if (DESTINO / prohibido).exists():
+        errores.append(f"no debe publicarse: {prohibido}")
+paginas = sorted(str(p.relative_to(DESTINO)) for p in DESTINO.rglob("index.html"))
+if len(paginas) < 9:
+    errores.append(f"faltan páginas: solo {len(paginas)}")
+
+print(f"Paquete en {DESTINO}: {len(paginas)} páginas, {total // 1048576} MB, Evangelio {version['evangelio_desde']} → {version['evangelio_hasta']}, commit {commit[:7]}")
+if os.environ.get("GITHUB_OUTPUT"):
+    with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+        f.write(f"evangelio_sha256={huella}\ncommit={commit}\n")
+for e in errores:
+    print(f"ERROR: {e}", file=sys.stderr)
+sys.exit(1 if errores else 0)

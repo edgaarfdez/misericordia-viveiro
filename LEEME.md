@@ -92,9 +92,8 @@ Programa de un año nuevo: cambia `procesion` (fecha, hora y `confirmada`) y `ag
 
 Con `--sin-navegador` hace solo las dos primeras partes, sin instalar nada. Para la parte de navegador: `pip install playwright` y `playwright install chromium`.
 
-En GitHub, la tarea **Comprobaciones** (`.github/workflows/comprobar.yml`) hace lo mismo en cada cambio que se sube y avisa si alguien edita una página generada sin regenerar. **Cómo revisarlo:** pestaña **Actions** del repositorio. Una marca verde junto al último cambio significa que todo está bien; una roja, que hay algo que corregir, y al abrirla aparece la lista de fallos. La publicación en Pages (ejecución «pages build and deployment») se ve en la misma pestaña; si ha terminado en verde, la web está actualizada en uno o dos minutos.
+En GitHub, la tarea **Publicar web** (`.github/workflows/publicar.yml`) ejecuta estas comprobaciones sobre el paquete que se va a publicar y **no publica si fallan**; en los pull requests solo comprueba. **Cómo revisarlo:** pestaña **Actions** del repositorio. Una marca verde junto al último cambio significa que todo está bien; una roja, que hay algo que corregir, y al abrirla aparece la lista de fallos. La publicación en Pages (ejecución «pages build and deployment») se ve en la misma pestaña; si ha terminado en verde, la web está actualizada en uno o dos minutos.
 
-Hoy Pages publica directamente la rama `main`, así que una comprobación en rojo **avisa pero no impide** la publicación. Si se quiere que no se publique nada sin pasar las comprobaciones, hay que cambiar en Settings → Pages la fuente a «GitHub Actions» y añadir un paso de despliegue a esta tarea.
 
 ## Seguridad
 
@@ -111,17 +110,17 @@ Ver `docs/seguridad.md`: revisión del código, política de seguridad del conte
 
 En WordPress.com, deja una última entrada fija con el enlace a la nueva web antes de hacerlo privado. Así no se pierden las visitas que lleguen desde buscadores.
 
-## Evangelio del día (automático)
+## Evangelio del día y publicación
 
 La portada muestra cada día el evangelio completo, sin enlaces a otras páginas:
 
 - El **texto** es el de la **Biblia de Torres Amat** (1836, dominio público), incluida en la web (`datos/biblia/`, tomada del proyecto Euangelia, licencia MIT).
-- La **cita** y el **día litúrgico** se toman cada noche de la *Palabra del día* de Vatican News.
-- La tarea `.github/workflows/evangelio.yml` ejecuta `scripts/evangelio.py` poco después de las 00:00 y deja preparados **hoy y los 6 días siguientes** en `datos/evangelio.json`. Si alguna noche falla, la web sigue teniendo el evangelio.
+- La **cita** y el **día litúrgico** se toman de la *Palabra del día* de Vatican News, con fechas de Europe/Madrid.
+- La tarea `.github/workflows/publicar.yml` lo obtiene cada noche (hoy y 6 días más), genera la web, la comprueba, la publica en GitHub Pages y **verifica la URL pública**. Si algo falla, abre un issue que te llega por correo.
 
-La tarea declara sus propios permisos (`contents: write` solo en el trabajo que guarda el archivo), así que **no hace falta** cambiar «Workflow permissions» en la configuración del repositorio; puede quedarse en «Read repository contents». Para probarla: **Actions → Evangelio del día → Run workflow**.
+Todos los detalles (arquitectura, qué bloquea la publicación y qué es solo un aviso, migración y cómo volver atrás) están en `docs/publicacion.md`.
 
-Si un día falta el evangelio de hoy, la web muestra el último disponible **con su fecha real** y un aviso; nunca lo presenta como «de hoy». El script comprueba que la página de Vatican News corresponde a la fecha pedida antes de guardar nada.
+Si un día falta el evangelio de hoy, la web muestra el último disponible **con su fecha real** y un aviso; nunca lo presenta como «de hoy».
 
 Para poner a mano un día concreto:
 

@@ -18,6 +18,8 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 
 RAIZ = Path(__file__).resolve().parent.parent
+# --sitio DIR: revisa enlaces y navegador sobre la carpeta que se va a publicar (p. ej. _site/ de empaquetar.py)
+SITIO = Path(sys.argv[sys.argv.index("--sitio") + 1]).resolve() if "--sitio" in sys.argv else RAIZ
 PREFIJO = "/misericordia-viveiro/"   # ruta de la web en GitHub Pages (ver SITIO en scripts/paginas.mjs)
 fallos, avisos = [], []
 def fallo(m): fallos.append(m)
@@ -89,7 +91,8 @@ def comprobar_datos():
         if not fecha_ok(d): fallo(f"evangelio.json: fecha no válida {d}")
         try: validar(e)
         except ValueError as x: fallo(f"evangelio.json {d}: {x}")
-    hoy = date.today().isoformat()
+    from evangelio import ahora
+    hoy = ahora().date().isoformat()          # fecha de Madrid, no la del ordenador
     if hoy not in ev: aviso(f"evangelio.json no tiene el día de hoy ({hoy}); la web mostrará el último con su fecha real")
 
 # ---------- 2. Archivos y enlaces ----------
@@ -105,12 +108,12 @@ class Enlaces(HTMLParser):
             if a.get(k): s.urls += [x.strip().split()[0] for x in a[k].split(",") if x.strip()]
 
 def comprobar_enlaces():
-    paginas = {p: p for p in RAIZ.rglob("index.html") if ".git" not in p.parts} | {RAIZ / "404.html": RAIZ / "404.html"}
+    paginas = {p: p for p in SITIO.rglob("index.html") if ".git" not in p.parts and "_site" not in p.relative_to(SITIO).parts} | {SITIO / "404.html": SITIO / "404.html"}
     ids = {}
     datos = {}
     for p in paginas:
         h = p.read_text(encoding="utf-8")
-        if "{{" in h or "<!--si:" in h: fallo(f"{p.relative_to(RAIZ)}: quedan marcas sin sustituir")
+        if "{{" in h or "<!--si:" in h: fallo(f"{p.relative_to(SITIO)}: quedan marcas sin sustituir")
         e = Enlaces(); e.feed(h); ids[p] = e.ids
         css = re.findall(r"url\(([^)\"']+)\)", h)
         datos[p] = e.urls + css
@@ -121,31 +124,38 @@ def comprobar_enlaces():
                 continue
             ruta, _, ancla = u.partition("#")
             ruta = unquote(ruta.split("?")[0])
-            if ruta.startswith(PREFIJO): destino = RAIZ / ruta[len(PREFIJO):]
-            elif ruta.startswith("/"): fallo(f"{p.relative_to(RAIZ)}: ruta absoluta fuera de la web: {u}"); continue
+            if ruta.startswith(PREFIJO): destino = SITIO / ruta[len(PREFIJO):]
+            elif ruta.startswith("/"): fallo(f"{p.relative_to(SITIO)}: ruta absoluta fuera de la web: {u}"); continue
             else: destino = (base / ruta).resolve()
             if destino.is_dir() or ruta.endswith("/") or ruta == "": destino = destino / "index.html"
-            if not destino.exists(): fallo(f"{p.relative_to(RAIZ)}: enlace roto → {u}"); continue
-            if ancla and destino in ids and ancla not in ids[destino]: fallo(f"{p.relative_to(RAIZ)}: el ancla #{ancla} no existe en {destino.relative_to(RAIZ)}")
+            if not destino.exists(): fallo(f"{p.relative_to(SITIO)}: enlace roto → {u}"); continue
+            if ancla and destino in ids and ancla not in ids[destino]: fallo(f"{p.relative_to(SITIO)}: el ancla #{ancla} no existe en {destino.relative_to(SITIO)}")
     imgs = json.loads((RAIZ / "datos/imagenes.json").read_text())
     for foto, (w, h, anchos) in imgs.items():
         for a in anchos:
-            if not (RAIZ / "img/v" / f"{foto.rsplit('.', 1)[0]}-{a}.webp").exists(): fallo(f"falta img/v/{foto.rsplit('.', 1)[0]}-{a}.webp: ejecuta python3 scripts/imagenes.py")
-    for loc in re.findall(r"<loc>([^<]+)</loc>", (RAIZ / "sitemap.xml").read_text()):
+            if not (SITIO / "img/v" / f"{foto.rsplit('.', 1)[0]}-{a}.webp").exists(): fallo(f"falta img/v/{foto.rsplit('.', 1)[0]}-{a}.webp: ejecuta python3 scripts/imagenes.py")
+    for loc in re.findall(r"<loc>([^<]+)</loc>", (SITIO / "sitemap.xml").read_text()):
         r = urlparse(loc).path[len(PREFIJO):]
-        if not (RAIZ / r / "index.html").exists(): fallo(f"sitemap.xml: no existe la página {loc}")
-    herm = (RAIZ / "hermandad/index.html").read_text()
+        if not (SITIO / r / "index.html").exists(): fallo(f"sitemap.xml: no existe la página {loc}")
+    if SITIO != RAIZ:
+        v = json.loads((SITIO / "version.json").read_text()) if (SITIO / "version.json").exists() else {}
+        import hashlib
+        if v.get("evangelio_sha256") != hashlib.sha256((SITIO / "datos/evangelio.json").read_bytes()).hexdigest():
+            fallo("version.json no corresponde al datos/evangelio.json del paquete")
+        if (SITIO / "datos/evangelio.json").read_bytes() != (RAIZ / "datos/evangelio.json").read_bytes():
+            fallo("el Evangelio del paquete no es el del repositorio")
+    herm = (SITIO / "hermandad/index.html").read_text()
     if not re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', herm): fallo("hermandad: falta el enlace de inscripción por WhatsApp")
 
 # ---------- 3. Navegador ----------
 def servidor():
     """Sirve la web bajo /misericordia-viveiro/ y responde 404.html en direcciones inexistentes, como GitHub Pages."""
-    tmp = Path(tempfile.mkdtemp()); (tmp / PREFIJO.strip("/")).symlink_to(RAIZ)
+    tmp = Path(tempfile.mkdtemp()); (tmp / PREFIJO.strip("/")).symlink_to(SITIO)
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
         def send_error(self, code, message=None, explain=None):
             if code != 404: return super().send_error(code, message, explain)
-            b = (RAIZ / "404.html").read_bytes()
+            b = (SITIO / "404.html").read_bytes()
             self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(tmp)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()

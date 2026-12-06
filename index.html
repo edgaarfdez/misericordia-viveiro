@@ -2,7 +2,7 @@
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/bpQ6NqfQptC5H8RWxFxcQxarJjQDKPzEuoFKy2Oj84=' 'sha256-uBnrMyOAfWL0reJxbGcqD0wGVao0U15yvjydd//gfDI=' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/bpQ6NqfQptC5H8RWxFxcQxarJjQDKPzEuoFKy2Oj84=' 'sha256-j6W3A8SqrFwi0Ws48XXBVGh4Y2/OcyEnoyXPUmyHl7g=' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js");addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
@@ -894,6 +894,8 @@ addEventListener("keydown", e => {
 
 // Calendario
 const hoy = new Date(); let cy = hoy.getFullYear(), cm = hoy.getMonth();
+// Fecha de hoy EN VIVEIRO (Europe/Madrid, con horario de verano), aunque quien visita esté en otro huso horario
+const hoyMadrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(hoy);
 const pintarCal = () => {
   const gl = lang() === "gl";
   $("mesTit").textContent = (gl ? MESES_GL : MESES_ES)[cm] + " " + cy;
@@ -910,7 +912,7 @@ const pintarCal = () => {
   }
   $("dias").innerHTML = h;
   const ymdStr = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
-  const hoyStr = ymdStr(hoy);
+  const hoyStr = hoyMadrid;
   const lista = AGENDA.filter(e => e.fecha >= hoyStr).map(e => ({ ...e }));
   SEMANAL.forEach(x => {   // próximo culto semanal que no sea una excepción
     for (let k = 0; k < 21; k++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k); if (d.getDay() === x.dia && !SIN_CULTO.includes(ymdStr(d))) { lista.push({ ...x, fecha: ymdStr(d), semanal: true }); break; } }
@@ -956,12 +958,12 @@ $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++;
 let EV = null;
 $("evMas") && $("evMas").addEventListener("click", () => { const abierto = $("evMas").getAttribute("aria-expanded") !== "true"; $("evMas").setAttribute("aria-expanded", abierto); $("evCuerpo").classList.toggle("corto", !abierto); $("evMas").querySelector(".es").textContent = abierto ? "Recoger" : "Leer el Evangelio completo"; $("evMas").querySelector(".gl").textContent = abierto ? "Recoller" : "Ler o Evanxeo completo"; if (!abierto) $("evangelio").scrollIntoView({ block: "start" }); });
 const pintarEvangelio = () => {
-  const gl = lang() === "gl", hoyStr = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
+  const gl = lang() === "gl", hoyStr = hoyMadrid;
   const dias = (EV && EV.dias) || {};
   // El de hoy; si no está (la tarea no se ejecutó), el último disponible ANTERIOR a hoy, con su fecha real y un aviso
   let fecha = dias[hoyStr] ? hoyStr : Object.keys(dias).filter(k => k < hoyStr).sort().pop();
   const d = fecha ? dias[fecha] : null, texto = d ? (d.texto || []) : [], esHoy = fecha === hoyStr;
-  const f = fecha ? ymd(fecha) : { y: hoy.getFullYear(), m: hoy.getMonth(), d: hoy.getDate() };
+  const f = ymd(fecha || hoyMadrid);
   $("evFecha").textContent = fechaLarga(f.y, f.m, f.d);
   $("evLbl").textContent = esHoy || !d ? (gl ? "Evanxeo do día" : "Evangelio del día") : (gl ? "Último evanxeo dispoñible" : "Último evangelio disponible");
   $("evLit").textContent = d ? (d.liturgia || "") : "";
