@@ -153,7 +153,7 @@ SECRETOS = {
     "credencial asignada": r"(?i)\b(password|passwd|contraseña|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*[\"'][^\"'\s]{8,}[\"']",
     "credencial en URL": r"https?://[^/\s:@\"']+:[^/\s@\"']+@",
 }
-CORREOS_OK = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com|@example\.(com|org)|^git@github\.com)$")
+CORREOS_OK = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com|^noreply@github\.com|@example\.(com|org)|^git@github\.com)$")
 
 
 def git(*a, binario=False):
@@ -220,13 +220,14 @@ def repositorio():
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n != "600000000" and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}): {n[:3]}…")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}): {n[:3]}…")
     autores = set(git("log", "--all", "--format=%ae%n%ce").split())
     for c in autores:
-        if not CORREOS_OK.search(c) and c != "noreply@github.com": aviso(f"autor de commits con correo visible: {c} (activa «Keep my email addresses private» en GitHub)")
+        if not CORREOS_OK.search(c): aviso(f"autor de commits con correo visible: {c} (activa «Keep my email addresses private» en GitHub)")
     print(f"Repositorio: {len(vistos)} objetos del historial y {n_img} imágenes revisados")
 
 
+TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}   # ficticios, usados en las pruebas
 PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
 
 
