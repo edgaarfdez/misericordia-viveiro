@@ -14,7 +14,7 @@ No se ha encontrado ninguna vulnerabilidad explotable. Se han aplicado varias me
 | 4 | Datos editables (`datos/sitio.json`) | Redes y mapa iban directos a `href` | **Refuerzo:** `scripts/paginas.mjs` rechaza enlaces que no sean `https://` y teléfonos que no sean solo cifras |
 | 5 | Manejadores `onerror` escritos en el HTML | 6 en `plantilla.html` | **Cambiado** por `data-fallo` y un único manejador, para poder aplicar una CSP estricta |
 | 6 | Política de seguridad del contenido (CSP) | No había | **Añadida** en `<meta http-equiv>`. Solo se ejecutan los scripts de la propia página, identificados por su huella sha256 calculada al generar, y los de YouTube. Marcos permitidos: solo YouTube. Sin formularios ni plugins |
-| 7 | Permisos de las tareas de GitHub | `.github/workflows/evangelio.yml`: `permissions: {}` global y `contents: write` solo en el trabajo que guarda el evangelio | Correcto |
+| 7 | Permisos de las tareas de GitHub | `.github/workflows/publicar.yml`: `permissions: {}` global; `contents: write` solo en el trabajo del Evangelio, `pages: write` e `id-token: write` solo en el despliegue, `issues: write` solo en el aviso | Correcto |
 | 8 | Acciones de terceros en las tareas | `actions/checkout@v4` y `actions/setup-python@v5`, por etiqueta | **Refuerzo:** `checkout` queda fijada por commit (v4.4.0). `setup-python` se ha quitado porque el script solo usa la biblioteca estándar |
 | 9 | Dependencias | La web no carga ninguna librería. Los scripts de generación usan Node y Python estándar; `imagenes.py` usa Pillow, solo en local | Nada innecesario |
 | 10 | Enlaces externos | Ninguno abre pestaña nueva (`target="_blank"`), así que no hay riesgo de que la página abierta controle la nuestra (*tabnabbing*) | Correcto |

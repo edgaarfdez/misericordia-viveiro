@@ -858,6 +858,8 @@ addEventListener("keydown", e => {
 
 // Calendario
 const hoy = new Date(); let cy = hoy.getFullYear(), cm = hoy.getMonth();
+// Fecha de hoy EN VIVEIRO (Europe/Madrid, con horario de verano), aunque quien visita esté en otro huso horario
+const hoyMadrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(hoy);
 const pintarCal = () => {
   const gl = lang() === "gl";
   $("mesTit").textContent = (gl ? MESES_GL : MESES_ES)[cm] + " " + cy;
@@ -874,7 +876,7 @@ const pintarCal = () => {
   }
   $("dias").innerHTML = h;
   const ymdStr = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
-  const hoyStr = ymdStr(hoy);
+  const hoyStr = hoyMadrid;
   const lista = AGENDA.filter(e => e.fecha >= hoyStr).map(e => ({ ...e }));
   SEMANAL.forEach(x => {   // próximo culto semanal que no sea una excepción
     for (let k = 0; k < 21; k++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k); if (d.getDay() === x.dia && !SIN_CULTO.includes(ymdStr(d))) { lista.push({ ...x, fecha: ymdStr(d), semanal: true }); break; } }
@@ -920,12 +922,12 @@ $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++;
 let EV = null;
 $("evMas") && $("evMas").addEventListener("click", () => { const abierto = $("evMas").getAttribute("aria-expanded") !== "true"; $("evMas").setAttribute("aria-expanded", abierto); $("evCuerpo").classList.toggle("corto", !abierto); $("evMas").querySelector(".es").textContent = abierto ? "Recoger" : "Leer el Evangelio completo"; $("evMas").querySelector(".gl").textContent = abierto ? "Recoller" : "Ler o Evanxeo completo"; if (!abierto) $("evangelio").scrollIntoView({ block: "start" }); });
 const pintarEvangelio = () => {
-  const gl = lang() === "gl", hoyStr = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
+  const gl = lang() === "gl", hoyStr = hoyMadrid;
   const dias = (EV && EV.dias) || {};
   // El de hoy; si no está (la tarea no se ejecutó), el último disponible ANTERIOR a hoy, con su fecha real y un aviso
   let fecha = dias[hoyStr] ? hoyStr : Object.keys(dias).filter(k => k < hoyStr).sort().pop();
   const d = fecha ? dias[fecha] : null, texto = d ? (d.texto || []) : [], esHoy = fecha === hoyStr;
-  const f = fecha ? ymd(fecha) : { y: hoy.getFullYear(), m: hoy.getMonth(), d: hoy.getDate() };
+  const f = ymd(fecha || hoyMadrid);
   $("evFecha").textContent = fechaLarga(f.y, f.m, f.d);
   $("evLbl").textContent = esHoy || !d ? (gl ? "Evanxeo do día" : "Evangelio del día") : (gl ? "Último evanxeo dispoñible" : "Último evangelio disponible");
   $("evLit").textContent = d ? (d.liturgia || "") : "";
