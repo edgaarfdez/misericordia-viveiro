@@ -114,11 +114,11 @@ def main():
             tabla[f"{n}/{m}"]["lcp_elemento"] = statistics.mode([r["lcp_elemento"] for r in rs])
             tabla[f"{n}/{m}"]["ejemplo"] = sorted(rs, key=lambda r: r["rendimiento"])[len(rs) // 2]
     (salida / "resumen.json").write_text(json.dumps(tabla, ensure_ascii=False, indent=1))
-    print("\n| versión / modo | pasadas | rendimiento (mediana, mín–máx) | LCP s | FCP s | TBT ms | CLS | SI s | KiB | KiB de terceros |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
+    print("\n| versión / modo | pasadas | rendimiento (mediana, mín–máx) | LCP s | FCP s | TBT ms | CLS | SI s | KiB | KiB de terceros | accesib. | SEO | buenas pr. |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for k, t in tabla.items():
         f = lambda x, d=1, e=1: f"{t[x]['mediana'] / d:.{e}f}"
-        print(f"| {k} | {t['pasadas']} | {t['rendimiento']['mediana']:.0f} ({t['rendimiento']['min']:.0f}–{t['rendimiento']['max']:.0f}) | {f('LCP', 1000, 2)} (±{t['LCP']['desv'] / 1000:.2f}) | {f('FCP', 1000, 2)} | {f('TBT', 1, 0)} | {f('CLS', 1, 3)} | {f('SI', 1000, 2)} | {f('bytes', 1024, 0)} | {f('terceros_bytes', 1024, 0)} |")
+        print(f"| {k} | {t['pasadas']} | {t['rendimiento']['mediana']:.0f} ({t['rendimiento']['min']:.0f}–{t['rendimiento']['max']:.0f}) | {f('LCP', 1000, 2)} (±{t['LCP']['desv'] / 1000:.2f}) | {f('FCP', 1000, 2)} | {f('TBT', 1, 0)} | {f('CLS', 1, 3)} | {f('SI', 1000, 2)} | {f('bytes', 1024, 0)} | {f('terceros_bytes', 1024, 0)} | {f('accesibilidad', 1, 0)} | {f('seo', 1, 0)} | {f('buenas_practicas', 1, 0)} |")
     for s in servidores: s.shutdown()
 
 

@@ -56,6 +56,7 @@ jobs:
         # Vídeo de prueba de 1080p a 4 Mbit/s (caudal parecido al de YouTube en Full HD), generado a partir de la
         # foto de portada con movimiento y grano para que pese como un vídeo real. Solo sirve para medir el coste.
         run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           git worktree add -q /tmp/v/video_propio HEAD
           cd /tmp/v/video_propio
           python -c "import json;p='datos/sitio.json';d=json.load(open(p));d['video']['archivo']='img/prueba-video.mp4';json.dump(d,open(p,'w'),ensure_ascii=False,indent=2)"
