@@ -99,6 +99,10 @@ En GitHub, la tarea **Publicar web** (`.github/workflows/publicar.yml`) ejecuta 
 
 Ver `docs/seguridad.md`: qué protege la web (CSP estricta, Trusted Types, validación de datos, verificación pública), las pruebas de seguridad (`scripts/pruebas_seguridad.py`, bloqueantes en cada publicación), las reglas al cambiar el código, lo que GitHub Pages no permite y qué hacer ante una modificación no autorizada.
 
+## Rendimiento
+
+Ver `docs/rendimiento.md`: qué hace rápida la primera pantalla, qué tener en cuenta al añadir fotos o contenido a Inicio, cómo medir (Actions → **Medir rendimiento**) y lo que se evaluó y no se aplicó.
+
 ## Publicar gratis en GitHub Pages
 
 1. Crea un repositorio en GitHub (por ejemplo `misericordiaviveiro`) y sube todos estos archivos.

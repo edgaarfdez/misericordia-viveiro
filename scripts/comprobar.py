@@ -154,6 +154,16 @@ def comprobar_enlaces():
             fallo("version.json no corresponde al datos/evangelio.json del paquete")
         if (SITIO / "datos/evangelio.json").read_bytes() != (RAIZ / "datos/evangelio.json").read_bytes():
             fallo("el Evangelio del paquete no es el del repositorio")
+    # Rendimiento (docs/rendimiento.md): que no se pierdan las mejoras de la primera pantalla
+    ini = (SITIO / "index.html").read_text()
+    pre = re.search(r'<link rel="preload" as="image"[^>]*imagesrcset="([^"]+)" imagesizes="([^"]+)"', ini)
+    pos = re.search(r'<source type="image/webp" srcset="([^"]+)" sizes="([^"]+)"><img class="poster"', ini)
+    if not pre or not pos or pre.groups() != pos.groups():
+        fallo("portada: la precarga (imagesrcset/imagesizes) debe coincidir con la foto (srcset/sizes); si no, se descarga dos veces")
+    if not re.search(r'<img id="evFoto" data-foto="[^"]+" src="[^"]+"[^>]* width="\d+" height="\d+"', ini):
+        fallo("portada: la foto del Evangelio debe ir ya en el HTML con sus medidas (evita desplazamientos al arrancar)")
+    if not re.search(r'id="reloj"[^>]*data-inicio="\d{4}-', ini): fallo("portada: la cuenta atrás necesita data-inicio para pintarse antes del arranque")
+    if "fuentes/source-serif" in ini or 'family:"Source Serif' in ini: fallo("se usa la fuente original sin recortar (debe ser Serif Misericordia)")
     herm = (SITIO / "hermandad/index.html").read_text()
     if not re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', herm): fallo("hermandad: falta el enlace de inscripción por WhatsApp")
 
