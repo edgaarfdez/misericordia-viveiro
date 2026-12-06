@@ -119,10 +119,6 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .cine video{object-fit:cover}
 .cine .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}.cine .yt.ve{opacity:1}
 .cine .yt iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;transform:translate(-50%,-50%) scale(var(--esc,1))}
-.cine .pase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
-.cine .pase img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.cine.parado .pase img.on{animation-play-state:paused}
 .cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a 0,transparent 26%,transparent 70%,#000b)}
 .cine .rotulo{position:absolute;left:clamp(14px,3vw,40px);top:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:12px;z-index:2;text-shadow:0 1px 8px #000}
 .cine .rotulo .sello{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px #0008}
@@ -516,7 +512,6 @@ const VIDEO = {
   credito: "Vídeo: Xunta de Cofradías de Viveiro",
   archivo: ""
 };
-const PASE = ["portada.jpg", "slide-ecce-homo.jpg", "galeria/hachones-arco.jpg", "slide-clemencia.jpg", "galeria/capirotes-escudo.jpg", "galeria/clemencia-luna.jpg", "galeria/hachones-calle.jpg", "galeria/ecce-homo-puerta-carlos-v.jpg"];
 /* =================================================== */
 
 const $ = id => document.getElementById(id);
@@ -651,28 +646,18 @@ const pintarEvangelio = () => {
 fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
 
 
-// Vídeo / pase de fotos de la portada
+// Vídeo de la portada
 {
   const cine = $("cine"), medio = $("cineMedio"), btn = $("cinePausa");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let parado = false, alternar = () => {};
-  let tPase = null, imgsPase = [], iPase = 0;
-  const hacerPase = () => {
-    const pase = document.createElement("div"); pase.className = "pase"; medio.append(pase);
-    imgsPase = PASE.map((f, i) => { const im = new Image(); im.alt = ""; im.loading = i ? "lazy" : "eager"; im.src = "img/" + f; pase.append(im); return im; });
-    imgsPase[0].classList.add("on"); $("cineCred").textContent = "Fotos: María Simón";
-    return pase;
-  };
-  const arrancarPase = () => { tPase = setInterval(() => { if (document.hidden) return; imgsPase[iPase].classList.remove("on"); iPase = (iPase + 1) % imgsPase.length; void imgsPase[iPase].offsetWidth; imgsPase[iPase].classList.add("on"); }, 7000); };
   const ponerBoton = () => { btn.textContent = parado ? "▶" : "❚❚"; btn.setAttribute("aria-label", parado ? "Reproducir" : "Pausar"); cine.classList.toggle("parado", parado); };
   if (VIDEO.archivo) {
     const v = document.createElement("video");
     Object.assign(v, { src: VIDEO.archivo, muted: true, loop: true, playsInline: true, autoplay: !quieto, preload: "metadata" });
     v.poster = "img/portada.jpg"; medio.append(v); parado = quieto;
     alternar = () => { parado ? v.play() : v.pause(); parado = !parado; };
-  } else if (VIDEO.youtube && !quieto) {
-    // Pase de fotos debajo mientras carga el vídeo (y si YouTube no se puede cargar)
-    const fondo = hacerPase(); fondo.style.transition = "opacity 1s"; arrancarPase();
+  } else if (VIDEO.youtube) {
     const caja = document.createElement("div"); caja.className = "yt"; medio.append(caja);
     const hueco = document.createElement("div"); caja.append(hueco);
     const clips = VIDEO.clips && VIDEO.clips.length ? VIDEO.clips : [[0, 1e9]];
@@ -684,11 +669,11 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
       yt = new YT.Player(hueco, {
         host: "https://www.youtube-nocookie.com", videoId: VIDEO.youtube,
         width: 1920, height: 1080,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1, iv_load_policy: 3, fs: 0, vq: "hd1080", start: clips[0][0] },
+        playerVars: { autoplay: quieto ? 0 : 1, mute: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1, iv_load_policy: 3, fs: 0, vq: "hd1080", start: clips[0][0] },
         events: {
-          onReady: e => { e.target.mute(); try { e.target.setPlaybackQuality("hd1080"); } catch (_) {} e.target.seekTo(clips[0][0], true); e.target.playVideo(); },
+          onReady: e => { e.target.mute(); try { e.target.setPlaybackQuality("hd1080"); } catch (_) {} e.target.seekTo(clips[0][0], true); if (!quieto) e.target.playVideo(); else e.target.pauseVideo(); },
           onStateChange: e => {
-            if (e.data === 1) { setTimeout(() => caja.classList.add("ve"), 180); clearInterval(tPase); fondo.style.opacity = 0; $("cineCred").textContent = VIDEO.credito || ""; }
+            if (e.data === 1) { setTimeout(() => caja.classList.add("ve"), 180); $("cineCred").textContent = VIDEO.credito || ""; }
             if (e.data === 0) { caja.classList.remove("ve"); n = (n + 1) % clips.length; yt.seekTo(clips[n][0], true); yt.playVideo(); }
           }
         }
@@ -702,11 +687,12 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
     };
     if (window.YT && YT.Player) arrancarYT();
     else { window.onYouTubeIframeAPIReady = arrancarYT; const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.append(sc); }
+    parado = quieto;
     alternar = () => { if (!yt || !yt.pauseVideo) return; parado ? yt.playVideo() : yt.pauseVideo(); parado = !parado; };
   } else {
-    hacerPase();
-    alternar = () => { if (parado) arrancarPase(); else { clearInterval(tPase); tPase = null; } parado = !parado; };
-    parado = quieto; if (!quieto) arrancarPase();
+    // Sin vídeo configurado: una sola imagen fija (sin pase de fotos)
+    const im = new Image(); im.alt = ""; im.src = "img/portada.jpg"; im.style.cssText = "width:100%;height:100%;object-fit:cover"; medio.append(im);
+    btn.hidden = true; cine.style.cursor = "default";
   }
   ponerBoton();
   // Se pausa y reanuda haciendo clic en el propio vídeo (el botón queda oculto, solo para teclado y lectores de pantalla)

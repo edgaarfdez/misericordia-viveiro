@@ -54,7 +54,7 @@ Para poner a mano un día concreto:
 
 ## Vídeo de la portada
 
-Justo debajo del menú, a todo el ancho (como la Congregación de Mena), se reproducen en bucle y sin sonido varios fragmentos del vídeo de YouTube «Procesión de la Misericordia 2022», del canal de la Xunta de Cofradías de la Semana Santa de Viveiro. Mientras carga, o si YouTube no está disponible, se ve un pase de fotos de María Simón.
+Justo debajo del menú, a todo el ancho (como la Congregación de Mena), se reproducen en bucle y sin sonido varios fragmentos del vídeo de YouTube «Procesión de la Misericordia 2022», del canal de la Xunta de Cofradías de la Semana Santa de Viveiro. Solo vídeo: mientras carga, la franja queda en negro con el escudo y el título.
 
 Para cambiarlo, edita `VIDEO` en `index.html` (bloque DATOS EDITABLES):
 
