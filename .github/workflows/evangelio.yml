@@ -1,0 +1,42 @@
+name: Evangelio del día
+
+on:
+  schedule:
+    # Justo después de medianoche en Viveiro (invierno y verano). Prepara hoy y 6 días más,
+    # así que aunque falle alguna noche, la web sigue teniendo el evangelio del día.
+    - cron: "7 22 * * *"
+    - cron: "7 23 * * *"
+    - cron: "37 5 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evangelio
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar el evangelio de hoy
+        run: python3 scripts/evangelio.py
+
+      - name: Guardar en la web
+        run: |
+          if git diff --quiet -- datos/evangelio.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "evangelio-del-dia"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/evangelio.json
+          git commit -m "Evangelio del día $(date -u +%F)"
+          git push
