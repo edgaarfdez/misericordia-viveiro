@@ -169,6 +169,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .cine .rotulo b{display:block;font:700 clamp(18px,2.2vw,28px)/1.1 Montserrat,sans-serif}
 .cine .rotulo div>span{font:500 clamp(12px,1.2vw,15px)/1.3 Montserrat,sans-serif;color:#e9dedb}
 .cine{cursor:pointer}.cine .pausa{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
+.aviso-video{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:20px;font:500 15px/1.5 Montserrat,sans-serif;color:#d8cfcc;z-index:1}.aviso-video a{color:#fff;font-weight:600}
 .cine .cred{position:absolute;right:14px;bottom:10px;z-index:2;font:500 11px Montserrat,sans-serif;color:#d8cfcc}
 @media(max-width:600px){.cine{--cine-h:72vh}.cine .rotulo .sello{width:42px;height:42px}.cine .rotulo .sello img{width:28px}}
 </style>
@@ -801,6 +802,14 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
         if (t >= clips[n][1] || t < clips[n][0] - 2) { n = (t >= clips[n][1]) ? (n + 1) % clips.length : n; yt.seekTo(clips[n][0], true); setTimeout(() => { if (yt.getPlayerState() === 1) caja.classList.add("ve"); }, 700); }
       }, 250);
     };
+    // Si YouTube no llega a cargar (p. ej. en la vista previa de Claude, que lo bloquea), avisar en lugar de dejar la franja en negro
+    setTimeout(() => {
+      if (caja.classList.contains("ve")) return;
+      const av = document.createElement("div"); av.className = "aviso-video";
+      const enPub = /github\.io$/.test(location.hostname);
+      av.innerHTML = enPub ? "" : '<span class="es">Vista previa: el vídeo de YouTube se reproduce en la web publicada</span><span class="gl">Vista previa: o vídeo de YouTube reprodúcese na web publicada</span><a href="https://edgaarfdez.github.io/misericordia-viveiro/">edgaarfdez.github.io/misericordia-viveiro</a>';
+      if (!enPub) medio.append(av);
+    }, 6000);
     if (window.YT && YT.Player) arrancarYT();
     else { window.onYouTubeIframeAPIReady = arrancarYT; const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.append(sc); }
     parado = quieto;
