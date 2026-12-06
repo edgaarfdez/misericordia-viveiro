@@ -72,3 +72,9 @@ Para cambiarlo, edita `VIDEO` en `index.html` (bloque DATOS EDITABLES):
 ## Hazte hermano
 
 No hay PDF oficial publicado: el botón pide el formulario por WhatsApp (mensaje ya redactado). Cuando la Cofradía facilite el PDF oficial, guárdalo como `docs/solicitud-inscripcion.pdf` y se puede volver a enlazar.
+
+## Idiomas y accesibilidad
+
+- Enlace directo en gallego: `https://edgaarfdez.github.io/misericordia-viveiro/?lang=gl` (se puede combinar con una sección, p. ej. `?lang=gl#galeria`). La dirección manda sobre la preferencia guardada.
+- Galería: cada foto tiene descripción en castellano y gallego (`ALT_GAL` en `index.html`). Al añadir fotos, añade también su descripción.
+- Hay enlace «Saltar al contenido», menú y visor de fotos manejables con teclado (Tab, Escape, flechas) y títulos de página por sección.

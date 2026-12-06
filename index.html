@@ -15,9 +15,9 @@
    IDEA: la web es la casa de hermandad: escudo y nombre en la fachada, menú de dependencias, tablón de noticias y agenda de cultos.
    PICTURE: las fotos nocturnas de la procesión a todo el ancho: terciopelo rojo, túnica negra y la luz de los hachones.
    LAYOUT de cabecera: como la de la Macarena, escudo + nombre en dos líneas de letra fina y foto en blanco y negro fundida a la derecha.
-   COLOUR+TYPE: solo los colores del penitente: negro de túnica (#141010) y rojo terciopelo del capirote y los hachones (#8e1d22, luz #d4473f), medidos en las fotos. Cinzel en el nombre, Montserrat en menú y etiquetas, Cormorant en títulos, Source Serif para leer.
+   COLOUR+TYPE: solo los colores del penitente: negro de túnica (#141010) y rojo terciopelo del capirote y los hachones (#8e1d22, luz #e0504a), medidos en las fotos. Cinzel en el nombre, Montserrat en menú y etiquetas, Cormorant en títulos, Source Serif para leer.
    LAYOUT: cabecera-banner, menú fijo, carrusel, franja de cuenta atrás, noticias + barra lateral; páginas interiores por secciones. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f3f1,#0c0909);--ink:light-dark(#21110f,#efe6dc);--soft:light-dark(#6b5651,#b9aaa6);--tunica:#141010;--tunica2:#0a0808;--terciopelo:#8e1d22;--hachon:#d4473f;--hachon2:light-dark(#8e1d22,#e0605a);--linea:light-dark(#e2d8d5,#2e2322);--card:light-dark(#fff,#171111);--acento:light-dark(#8e1d22,#e0605a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f1,#0c0909);--ink:light-dark(#21110f,#efe6dc);--soft:light-dark(#6b5651,#b9aaa6);--tunica:#141010;--tunica2:#0a0808;--terciopelo:#8e1d22;--hachon:#e0504a;--hachon2:light-dark(#8e1d22,#e0605a);--linea:light-dark(#e2d8d5,#2e2322);--card:light-dark(#fff,#171111);--acento:light-dark(#8e1d22,#e0605a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
@@ -26,7 +26,9 @@ h2{font-size:clamp(30px,4vw,44px)}h3{font-size:25px}p{margin:0 0 1em;max-width:6
 .in{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.sub{color:var(--soft)}
 .etq{font:600 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--hachon2)}
 html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.vista[hidden]{display:none}
-:focus-visible{outline:2px solid var(--hachon);outline-offset:3px}
+:focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
+.saltar{position:fixed;left:12px;top:-60px;z-index:200;padding:12px 18px;background:#fff;color:#000;font:600 15px Montserrat,sans-serif;text-decoration:none;border-radius:4px;transition:top .2s}.saltar:focus{top:12px}
+main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,6 +49,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .nombre .l1{font:400 clamp(13px,1.7vw,21px)/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--hachon)}
 .nombre .l2{font:300 clamp(34px,6vw,74px)/.95 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:.08em 0 .14em;text-shadow:0 2px 18px #000c}
 .nombre .l3{font:500 clamp(11px,1.2vw,14px)/1.2 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#bfb2ae}
+@media(max-width:600px){.banner .in{min-height:0;padding-block:10px}.escudo{width:46px}.nombre .l2{font-size:clamp(26px,8.4vw,34px)}.nombre .l1{font-size:11px}.nombre .l3{font-size:10px}}
 @media(max-width:700px){.banner .foto{width:100%;opacity:.4;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}}
 .menu{position:sticky;top:0;z-index:30;background:var(--tunica2);color:#f3e9de;border-top:1px solid #ffffff14;box-shadow:0 2px 10px #0004}
 .menu .in{display:flex;align-items:center;gap:6px;min-height:54px}
@@ -57,11 +60,11 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .nav>li>a:hover,.nav>li:focus-within>a{background:#ffffff12}.nav a.activo{background:var(--terciopelo)}
 .nav .flecha{font-size:10px;opacity:.8}
 .nav ul{position:absolute;left:0;top:100%;min-width:220px;background:var(--tunica2);border-top:3px solid var(--hachon);box-shadow:0 10px 24px #0006;display:none}
-.nav li:hover>ul,.nav li:focus-within>ul{display:block}
+.nav li:hover>ul,.nav li:focus-within>ul{display:block}.nav li.cerrado>ul{display:none!important}
 .nav ul a{min-height:46px;font-size:14.5px;border-bottom:1px solid #ffffff10}.nav ul a:hover{background:var(--terciopelo)}
 .idioma{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden;flex:none}
 .idioma button{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
-.idioma button[aria-pressed=true]{background:var(--terciopelo);color:#fff}
+.idioma button[aria-checked=true]{background:var(--terciopelo);color:#fff}
 .burger{all:unset;display:none;cursor:pointer;min-height:44px;padding:0 6px;align-items:center;gap:10px;font:600 15px Montserrat,sans-serif}
 .burger i{font-style:normal;font-size:22px}
 .cajon{display:contents}.cajon-cab,.cajon-pie,.sub-btn{display:none}
@@ -89,8 +92,8 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
   .sub-btn{display:grid;place-items:center;position:absolute;right:0;top:9px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff26;background:none;color:#fff;cursor:pointer;transition:transform .3s,background .2s}
   .sub-btn svg{width:14px;height:14px}
   li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);border-color:var(--terciopelo)}
-  .menu .nav ul{position:static;display:block;max-height:0;overflow:hidden;border:0;box-shadow:none;background:none;min-width:0;transition:max-height .4s ease}
-  .menu .nav li.desplegado>ul{max-height:420px}
+  .menu .nav ul{position:static;display:block;max-height:0;overflow:hidden;visibility:hidden;border:0;box-shadow:none;background:none;min-width:0;transition:max-height .4s ease}
+  .menu .nav li.desplegado>ul{max-height:420px;visibility:visible}
   .nav ul a{min-height:46px;padding:0 0 0 30px;font:500 15px Montserrat,sans-serif;letter-spacing:.02em;text-transform:none;color:#d8cbc8;border:0}
   .nav ul a::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--terciopelo);margin-right:12px;flex:none}
   .nav ul a:hover{background:none;color:#fff}
@@ -100,10 +103,11 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
   .cajon-pie .redes2{justify-content:flex-start}
 }
 </style>
+<a class="saltar" href="#contenido" id="saltar"><span class="es">Saltar al contenido</span><span class="gl">Saltar ao contido</span></a>
 <header class="banner">
   <div class="foto" aria-hidden="true"></div>
   <div class="in">
-    <a class="escudo" href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" onerror="this.outerHTML='<svg><use href=#corona /></svg>'"></a>
+    <a class="escudo" href="#inicio" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" onerror="this.outerHTML='<svg><use href=#corona /></svg>'"></a>
     <a class="nombre" href="#inicio">
       <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
       <div class="l2">Misericordia</div>
@@ -111,11 +115,11 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
     </a>
   </div>
 </header>
-<nav class="menu" aria-label="Menú principal">
+<nav class="menu" aria-label="Menú principal" data-es-label="Menú principal" data-gl-label="Menú principal">
   <div class="in">
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
-    <div class="cajon" id="cajon" role="dialog" aria-label="Menú">
-    <div class="cajon-cab"><img src="img/logo.png" alt=""><div><div class="t1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button class="cerrar" id="cerrarMenu" aria-label="Cerrar menú">×</button></div>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
+    <div class="cajon" id="cajon" aria-label="Menú" data-es-label="Menú" data-gl-label="Menú">
+    <div class="cajon-cab"><img src="img/logo.png" alt=""><div><div class="t1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
     <ul class="nav" id="nav">
       <li><a href="#inicio"><span class="es">Inicio</span><span class="gl">Inicio</span></a></li>
       <li><a href="#la-cofradia"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
@@ -138,15 +142,15 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
       </div>
     </div>
     </div>
-    <div class="idioma" role="group" aria-label="Idioma / Lingua"><button data-set="es" aria-pressed="true">ES</button><button data-set="gl" aria-pressed="false">GL</button></div>
+    <div class="idioma" role="radiogroup" aria-label="Idioma · Lingua"><button type="button" role="radio" data-set="es" aria-checked="true" aria-label="Castellano" lang="es">ES</button><button type="button" role="radio" data-set="gl" aria-checked="false" aria-label="Galego" lang="gl">GL</button></div>
   </div>
 </nav>
 
-<main>
+<main id="contenido" tabindex="-1">
 <!-- ===================== PORTADA ===================== -->
 <style>
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 14px/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--hachon);color:inherit;background:none;cursor:pointer}
-.btn.lleno{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}.btn{border-color:var(--terciopelo)}.banner .btn,.slide .btn,.promo .btn,.pie .btn{border-color:#d4473f}.btn:hover{filter:brightness(1.08)}
+.btn.lleno{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}.btn{border-color:var(--terciopelo)}.banner .btn,.slide .btn,.promo .btn,.pie .btn{border-color:#e0504a}.btn:hover{filter:brightness(1.08)}
 .franja{background:var(--terciopelo);color:#fff}
 .franja .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-block:20px}
 .franja .que b{display:block;font:600 clamp(22px,2.6vw,28px)/1.1 "Cormorant Garamond",serif}
@@ -160,6 +164,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .cine{--cine-h:min(82vh,56.25vw);position:relative;background:#000;color:#fff;overflow:hidden;width:100%;height:var(--cine-h);min-height:340px}
 .cine .medio,.cine .medio>*{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cine video{object-fit:cover}
+.cine .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:opacity .8s ease}.cine .poster.fuera{opacity:0}
 .cine .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}.cine .yt.ve{opacity:1}
 .cine .yt iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;transform:translate(-50%,-50%) scale(var(--esc,1))}
 .cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a 0,transparent 26%,transparent 70%,#000b)}
@@ -167,15 +172,18 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .cine .rotulo .sello{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px #0008}
 .cine .rotulo .sello img{width:34px;height:auto}
 .cine .rotulo b{display:block;font:700 clamp(18px,2.2vw,28px)/1.1 Montserrat,sans-serif}
-.cine .rotulo div>span{font:500 clamp(12px,1.2vw,15px)/1.3 Montserrat,sans-serif;color:#e9dedb}
+.cine .h1cine{margin:0;font:inherit;line-height:1.2}.cine .rotulo h1>span{display:block;font:500 clamp(12px,1.2vw,15px)/1.3 Montserrat,sans-serif;color:#e9dedb}
 .cine{cursor:pointer}.cine .pausa{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
-.aviso-video{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:20px;font:500 15px/1.5 Montserrat,sans-serif;color:#d8cfcc;z-index:1}.aviso-video a{color:#fff;font-weight:600}
+.cine .pausa:focus-visible{width:auto;height:44px;margin:0;clip:auto;overflow:visible;left:50%;bottom:20px;translate:-50% 0;z-index:3;padding:0 18px;border-radius:999px;background:#000b;color:#fff;border:1px solid #fff9;font:600 14px Montserrat,sans-serif}
+.aviso-video{position:absolute;left:12px;bottom:12px;max-width:min(420px,calc(100% - 24px));display:grid;gap:4px;padding:10px 12px;background:#000c;font:500 12.5px/1.45 Montserrat,sans-serif;color:#efe6e3;z-index:2}.aviso-video a{color:#fff;font-weight:600}
 .cine .cred{position:absolute;right:14px;bottom:10px;z-index:2;font:500 11px Montserrat,sans-serif;color:#d8cfcc}
-@media(max-width:600px){.cine{--cine-h:72vh}.cine .rotulo .sello{width:42px;height:42px}.cine .rotulo .sello img{width:28px}}
+@media(max-width:600px){.cine{--cine-h:min(46vh,78vw);min-height:220px}.cine .rotulo .sello{width:42px;height:42px}.cine .rotulo .sello img{width:28px}}
+@media(orientation:landscape) and (max-height:500px){.cine{--cine-h:min(62vh,56.25vw);min-height:180px}.banner .in{min-height:0;padding-block:6px}.escudo{width:34px}.nombre .l2{font-size:26px}.nombre .l1{font-size:10px}.nombre .l3{display:none}.menu .in{min-height:44px}.nav a{min-height:44px}}
 </style>
-<section class="cine" id="cine" aria-label="Vídeo de la procesión">
+<section class="cine" id="cine" aria-label="Vídeo de la procesión" data-es-label="Vídeo de la procesión" data-gl-label="Vídeo da procesión">
+  <img class="poster" id="cinePoster" src="img/portada.jpg" alt="" fetchpriority="high" decoding="async">
   <div class="medio" id="cineMedio"></div>
-  <div class="rotulo"><span class="sello"><img src="img/logo.png" alt=""></span><div><b><span class="es">Misericordia · Jueves Santo</span><span class="gl">Misericordia · Xoves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></div></div>
+  <div class="rotulo"><span class="sello"><img src="img/logo.png" alt=""></span><h1 class="h1cine" tabindex="-1"><b><span class="es">Misericordia · Jueves Santo</span><span class="gl">Misericordia · Xoves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></h1></div>
   <button class="pausa" id="cinePausa" aria-label="Pausar">❚❚</button>
   <span class="cred" id="cineCred"></span>
 </section>
@@ -211,7 +219,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
     <div>
       <div class="lbl"><span id="evLbl">Evangelio del día</span> · <span id="evFecha"></span></div>
       <p class="evaviso" id="evAviso" hidden></p>
-      <div class="lit" id="evLit"></div>
+      <div class="lit" id="evLit" lang="es"></div>
       <h2 id="evCita"><span class="es">Evangelio del día</span><span class="gl">Evanxeo do día</span></h2>
       <div class="evtexto" id="evCuerpo" lang="es"></div>
       <p class="fuente" id="evFuente"></p>
@@ -229,7 +237,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .acceso span{display:block;margin-top:6px;font:400 14px Montserrat,sans-serif;letter-spacing:.12em;color:#f0a39c}
 @media(max-width:760px){.accesos{grid-template-columns:1fr}.acceso{min-height:120px}}
 </style>
-<nav class="accesos" aria-label="Accesos">
+<nav class="accesos" aria-label="Accesos" data-es-label="Accesos" data-gl-label="Accesos">
   <a class="acceso" href="#procesion"><img src="img/galeria/hachones-calle.jpg" alt="" loading="lazy"><div><b><span class="es" style="all:unset">Procesión</span><span class="gl" style="all:unset">Procesión</span></b><span><span class="es" style="all:unset">Horario, itinerario y cortejo</span><span class="gl" style="all:unset">Horario, itinerario e cortexo</span></span></div></a>
   <a class="acceso" href="#titulares"><img src="img/galeria/ecce-homo-rostro.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div><b>Sagrados Titulares</b><span>Santísimo Ecce-Homo<br>Nuestra Señora de la Clemencia</span></div></a>
   <a class="acceso" href="#hazte-hermano"><img src="img/galeria/capirotes-escudo.jpg" alt="" loading="lazy"><div><b><span class="es" style="all:unset">Hazte hermano</span><span class="gl" style="all:unset">Faite irmán</span></b><span><span class="es" style="all:unset">Únete a la Cofradía</span><span class="gl" style="all:unset">Únete á Confraría</span></span></div></a>
@@ -253,7 +261,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 @media(max-width:640px){.destacada,.grid{grid-template-columns:1fr}.destacada .ft{min-height:200px}}
 .lat{display:grid;gap:22px;align-content:start}
 .caja{background:var(--card);border:1px solid var(--linea)}
-.caja>h3{margin:0;padding:14px 18px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--tunica);color:#f3e9de;border-bottom:3px solid var(--hachon)}
+.caja>h2{margin:0;padding:14px 18px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--tunica);color:#f3e9de;border-bottom:3px solid var(--hachon)}
 .caja .pad{padding:16px 18px}
 .redes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .redes a{display:grid;place-items:center;min-height:44px;background:var(--tunica);color:#fff;text-decoration:none;font:600 13px Montserrat,sans-serif}
@@ -272,7 +280,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .prox .f{text-align:center;background:var(--tunica);color:#fff;padding:5px 0;font:600 11px/1.15 Montserrat,sans-serif;text-transform:uppercase}.prox .f b{display:block;font:600 22px/1 "Cormorant Garamond",serif}
 .promo{background:var(--tunica);color:#f3e9de;padding:24px 22px;text-align:center;border:1px solid var(--hachon)}
 .promo .n{font:600 56px/1 "Cormorant Garamond",serif;color:var(--hachon)}
-.promo h3{color:#fff;margin:.3em 0}.promo p{font-size:15px;color:#dccbd5;margin:0 auto 16px}
+.promo h3,.promo .promoh{color:#fff;margin:.3em 0;font-size:25px}.promo p{font-size:15px;color:#dccbd5;margin:0 auto 16px}
 .wa{display:flex;gap:14px;align-items:center;text-decoration:none}.wa .ic{flex:none;width:48px;height:48px;border-radius:50%;background:#1f8a4c;color:#fff;display:grid;place-items:center}
 .wa b{display:block;font-size:16px}.wa span{font-size:14px;color:var(--soft)}
 </style>
@@ -284,15 +292,15 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
     </div>
     <aside class="lat">
       <div class="culto"><div class="etq"><span class="es">Todos los sábados</span><span class="gl">Todos os sábados</span></div><div class="h">19:00</div><p><strong><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></strong><br><span class="es">en la Capilla de la Misericordia</span><span class="gl">na Capela da Misericordia</span></p></div>
-      <div class="caja"><h3><span class="es">Síguenos</span><span class="gl">Síguenos</span></h3><div class="pad redes">
+      <div class="caja"><h2 class="cajah"><span class="es">Síguenos</span><span class="gl">Síguenos</span></h2><div class="pad redes">
         <a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram</a><a href="https://www.facebook.com/coframisericordia">Facebook</a><a href="https://x.com/eccehomoviveiro">X</a></div></div>
-      <div class="caja cal"><h3><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h3><div class="pad">
-        <div class="cab"><button id="mesAnt" aria-label="Mes anterior">‹</button><b id="mesTit"></b><button id="mesSig" aria-label="Mes siguiente">›</button></div>
+      <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h2><div class="pad">
+        <div class="cab"><button type="button" id="mesAnt" aria-label="Mes anterior" data-es-label="Mes anterior" data-gl-label="Mes anterior">‹</button><b id="mesTit"></b><button type="button" id="mesSig" aria-label="Mes siguiente" data-es-label="Mes siguiente" data-gl-label="Mes seguinte">›</button></div>
         <div class="dias" id="dias"></div>
         <div class="leyenda"><span><i></i><span class="es">Actos</span><span class="gl">Actos</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00</span><span class="gl">Eucaristía, sábados 19:00</span></span></div>
         <ul class="prox" id="prox"></ul></div></div>
       <div class="promo"><div class="etq" style="color:var(--hachon)"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
-        <h3><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h3><p><span class="es">Acompaña cada Jueves Santo al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia.</span><span class="gl">Acompaña cada Xoves Santo ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia.</span></p>
+        <h2 class="promoh"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2><p><span class="es">Acompaña cada Jueves Santo al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia.</span><span class="gl">Acompaña cada Xoves Santo ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia.</span></p>
         <a class="btn lleno" href="#hazte-hermano"><span class="es">Inscribirme</span><span class="gl">Inscribirme</span></a></div>
       <div class="caja"><div class="pad"><a class="wa" href="https://wa.me/34622259734"><span class="ic">✆</span><span><b>WhatsApp</b><span>+34 622 259 734 · <span class="es">información e inscripciones</span><span class="gl">información e inscricións</span></span></span></a></div></div>
     </aside>
@@ -312,7 +320,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .linea li{position:relative;padding:0 0 24px 28px}.linea li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;rotate:45deg;background:var(--hachon)}
 .linea .a{font:600 30px/1 "Cormorant Garamond",serif;color:var(--acento);display:block;margin-bottom:4px}
 .tits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
-.tit figure{margin:0 0 18px;aspect-ratio:4/5;background:radial-gradient(circle at 50% 38%,#3d1012,var(--tunica2) 75%);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--hachon);border:1px solid #d4473f55}
+.tit figure{margin:0 0 18px;aspect-ratio:4/5;background:radial-gradient(circle at 50% 38%,#3d1012,var(--tunica2) 75%);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--hachon);border:1px solid #e0504a55}
 .tit figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tit figure svg{width:56%;aspect-ratio:1}
 @media(max-width:700px){.tits{grid-template-columns:1fr}}
 .dato{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--hachon);padding:24px 26px}
@@ -431,12 +439,12 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </section>
 
 <section class="vista" data-vista="noticia" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <a href="#noticias"><span class="es">Noticias</span><span class="gl">Novas</span></a></div><h1 id="notTit"></h1><div class="etq" id="notFecha" style="color:var(--hachon);margin-top:10px"></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <a href="#noticias"><span class="es">Noticias</span><span class="gl">Novas</span></a></div><h1 id="notTit" tabindex="-1"></h1><div class="etq" id="notFecha" style="color:var(--hachon);margin-top:10px"></div></div></div>
   <div class="in"><article class="articulo" id="notCuerpo"></article></div>
 </section>
 
 <section class="vista" data-vista="galeria" id="galeria" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
   <div class="in bloque"><div id="galeriaGrid"></div><p class="nota" style="margin-top:18px"><span class="es">Fotografías de la procesión: <strong>María Simón</strong>. Todos los derechos reservados.</span><span class="gl">Fotografías da procesión: <strong>María Simón</strong>. Todos os dereitos reservados.</span></p></div>
 </section>
 
@@ -470,7 +478,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </section>
 
 <section class="vista" data-vista="contacto" id="contacto" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › Contacto</div><h1>Contacto</h1></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="#inicio">Inicio</a> › Contacto</div><h1 tabindex="-1">Contacto</h1></div></div>
   <div class="in bloque dos">
     <div><h2>WhatsApp</h2><p><a href="https://wa.me/34622259734">+34 622 259 734</a></p>
       <p class="sub es">Para inscripciones, el grupo joven o cualquier consulta sobre la Cofradía.</p><p class="sub gl">Para inscricións, o grupo mozo ou calquera consulta sobre a Confraría.</p>
@@ -483,11 +491,11 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </main>
 <style>
 .visor{position:fixed;inset:0;z-index:50;background:#070203f2;display:grid;place-items:center;padding:56px 12px}
-.visor[hidden]{display:none}.visor img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
+.visor[hidden]{display:none}.visor .vpie{position:absolute;left:0;right:0;bottom:0;padding:10px 70px 14px;text-align:center;background:linear-gradient(transparent,#000c)}.visor .vpie p{margin:0 auto;max-width:70ch;font:500 13.5px/1.45 Montserrat,sans-serif;color:#f1e9e6}.visor #vtit{font-weight:600;color:#fff}.visor img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
 .visor button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0008;color:#fff;font-size:24px;cursor:pointer}
 #vcerrar{top:10px;right:10px}.vcred{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#d8cfcc;font:500 13px Montserrat,sans-serif;letter-spacing:.04em}#vant{left:10px;top:50%;translate:0 -50%}#vsig{right:10px;top:50%;translate:0 -50%}
 </style>
-<div class="visor" id="visor" hidden role="dialog" aria-label="Foto"><img id="vimg" alt=""><span id="vcred" class="vcred"></span><button id="vcerrar" aria-label="Cerrar">×</button><button id="vant" aria-label="Anterior">‹</button><button id="vsig" aria-label="Siguiente">›</button></div>
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="vtit" aria-describedby="vdesc"><img id="vimg" alt=""><div class="vpie"><p id="vtit"></p><p id="vdesc"></p></div><button type="button" id="vcerrar" data-es-label="Cerrar" data-gl-label="Pechar" aria-label="Cerrar">×</button><button type="button" id="vant" data-es-label="Foto anterior" data-gl-label="Foto anterior" aria-label="Foto anterior">‹</button><button type="button" id="vsig" data-es-label="Foto siguiente" data-gl-label="Foto seguinte" aria-label="Foto siguiente">›</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
@@ -515,8 +523,8 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .redes2 svg{width:21px;height:21px}
 .pie-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px;padding-block:clamp(30px,4vw,48px)}
 .tarj{position:relative;background:linear-gradient(160deg,#1c1414,#110c0c);border:1px solid #ffffff12;border-top:2px solid var(--terciopelo);padding:24px 24px 26px;box-shadow:0 14px 30px #0006}
-.tarj h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.tarj h3 svg{width:20px;height:20px;color:var(--hachon)}
+.tarj h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.tarj h2 svg{width:20px;height:20px;color:var(--hachon)}
 .tarj p{margin:0 0 10px;font-size:16px;color:#d9ccc9}.tarj strong{color:#fff;font-weight:600}
 .misa{display:flex;align-items:center;gap:12px;margin:16px 0 18px;padding:12px 14px;background:#8e1d2226;border:1px solid #8e1d2266}
 .misa svg{width:22px;height:22px;color:var(--hachon);flex:none}.misa b{display:block;color:#fff;font:600 15px Montserrat,sans-serif}.misa span{font:500 13.5px Montserrat,sans-serif;color:#cdbfba}
@@ -533,7 +541,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </style>
 <footer class="pie" id="pie">
   <div class="pie-cab">
-    <a class="escudo" href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px #000)"></a>
+    <a class="escudo" href="#inicio" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><img src="img/logo.png" alt="Escudo de la Cofradía de la Misericordia" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px #000)"></a>
     <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
     <div class="l2">Misericordia</div>
     <div class="l3">Viveiro · Semana Santa</div>
@@ -548,14 +556,14 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
   <div class="in">
     <div class="pie-cols">
       <section class="tarj">
-        <h3><svg><use href="#i-pin"/></svg>Sede</h3>
+        <h2><svg><use href="#i-pin"/></svg>Sede</h2>
         <p><strong><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></strong></p>
         <p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
         <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span><span class="gl">Todos os sábados · 19:00</span></div></div>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Misericordia+Viveiro"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
       </section>
-      <nav class="tarj" aria-label="Mapa de la web">
-        <h3><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h3>
+      <nav class="tarj" aria-label="Mapa de la web" data-es-label="Mapa de la web" data-gl-label="Mapa da web">
+        <h2><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h2>
         <ul class="enl">
           <li><a href="#historia">Historia</a></li>
           <li><a href="#titulares">Sagrados Titulares</a></li>
@@ -570,7 +578,7 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
         </ul>
       </nav>
       <section class="tarj">
-        <h3><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h3>
+        <h2><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h2>
         <a class="wa2" href="https://wa.me/34622259734"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>+34 622 259 734</b><span class="es">Escríbenos por WhatsApp</span><span class="gl">Escríbenos por WhatsApp</span></span></a>
         <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span><span class="gl">Inscricións, Grupo mozo ou calquera consulta sobre a Confraría.</span></p>
         <a class="btn lleno" href="#hazte-hermano" style="margin-top:8px"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
@@ -624,6 +632,7 @@ const GALERIA = [
   ["hachon.jpg","cortejo"],["rosario.jpg","cortejo"],["ecce-homo-balcones.jpg","ecce"],["clemencia-rostro.jpg","clemencia"],
   ["nazarenos-cirios.jpg","cortejo"],["incensario.jpg","cortejo"],["ecce-homo-paso.jpg","ecce"],["capilla-velas.jpg","capilla"],["velas.jpg","capilla"]
 ];
+const ALT_GAL = {"ecce-homo-puerta-carlos-v.jpg": ["El Santísimo Ecce-Homo en su paso ante la Puerta de Carlos V, de noche, entre penitentes de capirote rojo", "O Santísimo Ecce-Homo no seu paso ante a Porta de Carlos V, de noite, entre penitentes de capirote vermello"], "clemencia-puerta-carlos-v.jpg": ["Nuestra Señora de la Clemencia con San Juan y la Magdalena, entre velas, ante la Puerta de Carlos V", "Nosa Señora da Clemencia con San Xoán e a Madanela, entre velas, ante a Porta de Carlos V"], "hachones-calle.jpg": ["Hileras de penitentes con hachones rojos encendidos, con la Puerta de Carlos V al fondo", "Ringleiras de penitentes con fachóns vermellos acesos, coa Porta de Carlos V ao fondo"], "ecce-homo-rostro.jpg": ["Rostro del Santísimo Ecce-Homo con potencias doradas, apoyado en la columna", "Rostro do Santísimo Ecce-Homo con potencias douradas, apoiado na columna"], "clemencia-luna.jpg": ["Paso de Nuestra Señora de la Clemencia con San Juan y la Magdalena entre velas, con la luna en el cielo", "Paso de Nosa Señora da Clemencia con San Xoán e a Madanela entre velas, coa lúa no ceo"], "hachones-arco.jpg": ["Pasillo de penitentes con hachones encendidos hacia la Puerta de Carlos V", "Corredor de penitentes con fachóns acesos cara á Porta de Carlos V"], "ecce-homo-columna.jpg": ["El Santísimo Ecce-Homo junto a la columna, entre candelabros y rosas rojas, ante un muro de piedra", "O Santísimo Ecce-Homo xunto á columna, entre candelabros e rosas vermellas, ante un muro de pedra"], "capirotes-escudo.jpg": ["Penitentes con antifaz de terciopelo y el escudo de la Cofradía bordado, en blanco y negro", "Penitentes con antifaz de veludo e o escudo da Confraría bordado, en branco e negro"], "clemencia-paso.jpg": ["Nuestra Señora de la Clemencia, San Juan y la Magdalena en su paso iluminado por velas", "Nosa Señora da Clemencia, San Xoán e a Madanela no seu paso iluminado por velas"], "cruz-de-guia.jpg": ["Cruz de Guía escoltada por faroles y penitentes de capirote rojo, abriendo la procesión", "Cruz de Guía escoltada por farois e penitentes de capirote vermello, abrindo a procesión"], "ecce-homo-noche.jpg": ["Paso del Santísimo Ecce-Homo portado por penitentes de rojo y negro junto a un edificio histórico", "Paso do Santísimo Ecce-Homo levado por penitentes de vermello e negro xunto a un edificio histórico"], "magdalena.jpg": ["Santa María Magdalena entre los cirios del paso de la Clemencia", "Santa María Madanela entre os cirios do paso da Clemencia"], "hachones-puerta.jpg": ["Hachones rojos encendidos ante la Puerta de Carlos V", "Fachóns vermellos acesos ante a Porta de Carlos V"], "crucifijo.jpg": ["Crucifijo del cortejo, en blanco y negro, con balcones al fondo", "Crucifixo do cortexo, en branco e negro, con balcóns ao fondo"], "ecce-homo-frente.jpg": ["Paso del Santísimo Ecce-Homo de frente, con los portadores bajo la canastilla dorada", "Paso do Santísimo Ecce-Homo de fronte, cos portadores baixo a canastra dourada"], "clemencia-vertical.jpg": ["Nuestra Señora de la Clemencia con corona, entre San Juan y la Magdalena, ante la muralla", "Nosa Señora da Clemencia con coroa, entre San Xoán e a Madanela, ante a muralla"], "hachon.jpg": ["Detalle de un hachón rojo encendido junto a un capirote", "Detalle dun fachón vermello aceso xunto a un capirote"], "rosario.jpg": ["Mano con guante de encaje que sostiene un cirio y un rosario, en blanco y negro", "Man con luva de encaixe que suxeita un cirio e un rosario, en branco e negro"], "ecce-homo-balcones.jpg": ["Paso del Santísimo Ecce-Homo en una calle con balcones engalanados", "Paso do Santísimo Ecce-Homo nunha rúa con balcóns engalanados"], "clemencia-rostro.jpg": ["Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas", "Rostro dunha Dolorosa coa coroa de espiñas nas mans e halo de estrelas"], "nazarenos-cirios.jpg": ["Penitentes de capirote rojo con los hachones encendidos", "Penitentes de capirote vermello cos fachóns acesos"], "incensario.jpg": ["Acólito con incensario en movimiento, en blanco y negro", "Acólito con incensario en movemento, en branco e negro"], "ecce-homo-paso.jpg": ["Paso del Santísimo Ecce-Homo entre el público, de noche", "Paso do Santísimo Ecce-Homo entre o público, de noite"], "capilla-velas.jpg": ["Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo", "Sala de velas vermellas dos devotos ante unha imaxe do Santísimo Ecce-Homo"], "velas.jpg": ["Cientos de velas rojas encendidas por los devotos", "Centos de velas vermellas acesas polos devotos"]};
 const CATS = { todas: ["Todas", "Todas"], ecce: ["Santísimo Ecce-Homo", "Santísimo Ecce-Homo"], clemencia: ["Nuestra Señora de la Clemencia", "Nosa Señora da Clemencia"], cortejo: ["Cortejo", "Cortexo"], capilla: ["Capilla", "Capela"] };
 let filtro = "todas";
 // Fotos que NO son de María Simón (el resto llevan su crédito en el visor)
@@ -704,19 +713,36 @@ let vista = GALERIA;
 const pintarGaleria = () => {
   const i = lang() === "gl" ? 1 : 0;
   vista = filtro === "todas" ? GALERIA : GALERIA.filter(g => g[1] === filtro);
-  $("galeriaGrid").innerHTML = `<div class="chips">${Object.entries(CATS).map(([k, v]) => `<button data-cat="${k}" aria-pressed="${k === filtro}">${esc(v[i])}</button>`).join("")}</div>`
-    + `<div class="galeria">${vista.map((g, n) => `<a href="img/galeria/${esc(g[0])}" data-i="${n}"><img src="img/galeria/${esc(g[0])}" alt="" loading="lazy"></a>`).join("")}</div>`;
+  $("galeriaGrid").innerHTML = `<div class="chips">${Object.entries(CATS).map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${k === filtro}">${esc(v[i])}</button>`).join("")}</div>`
+    + `<div class="galeria">${vista.map((g, n) => { const alt = (ALT_GAL[g[0]] || ["", ""])[i]; return `<a href="img/galeria/${esc(g[0])}" data-i="${n}" aria-label="${esc((i ? "Ampliar foto: " : "Ampliar foto: ") + alt)}"><img src="img/galeria/${esc(g[0])}" alt="${esc(alt)}" loading="lazy" width="600" height="600"></a>`; }).join("")}</div>`;
 };
 $("galeriaGrid").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (b) { filtro = b.dataset.cat; pintarGaleria(); } });
 
-// Visor de fotos
-const caja = $("visor"), vimg = $("vimg"); let vi = 0;
-const verFoto = i => { vi = (i + vista.length) % vista.length; vimg.src = "img/galeria/" + vista[vi][0]; $("vcred").textContent = OTRAS.includes(vista[vi][0]) ? "" : "Foto: María Simón"; caja.hidden = false; $("vcerrar").focus(); };
-$("galeriaGrid").addEventListener("click", e => { const a = e.target.closest("a[data-i]"); if (a) { e.preventDefault(); verFoto(+a.dataset.i); } });
-$("vcerrar").addEventListener("click", () => caja.hidden = true);
+// Visor de fotos (diálogo accesible: foco dentro, Escape, devuelve el foco a la miniatura)
+const caja = $("visor"), vimg = $("vimg"); let vi = 0, origen = null;
+const fondoInerte = si => ["header.banner", "nav.menu", "main", "footer.pie"].forEach(q => { const el = document.querySelector(q); if (el) el.inert = si; });
+const verFoto = i => {
+  vi = (i + vista.length) % vista.length;
+  const f = vista[vi][0], gl = lang() === "gl", alt = (ALT_GAL[f] || ["", ""])[gl ? 1 : 0];
+  vimg.src = "img/galeria/" + f; vimg.alt = alt;
+  $("vtit").textContent = (gl ? "Foto " : "Foto ") + (vi + 1) + (gl ? " de " : " de ") + vista.length;
+  $("vdesc").textContent = alt + (OTRAS.includes(f) ? "" : " · Foto: María Simón");
+  if (caja.hidden) { caja.hidden = false; fondoInerte(true); $("vcerrar").focus(); }
+};
+const cerrarVisor = () => { if (caja.hidden) return; caja.hidden = true; fondoInerte(false); if (origen && document.contains(origen)) origen.focus(); };
+$("galeriaGrid").addEventListener("click", e => { const a = e.target.closest("a[data-i]"); if (a) { e.preventDefault(); origen = a; verFoto(+a.dataset.i); } });
+$("vcerrar").addEventListener("click", cerrarVisor);
 $("vant").addEventListener("click", () => verFoto(vi - 1)); $("vsig").addEventListener("click", () => verFoto(vi + 1));
-caja.addEventListener("click", e => { if (e.target === caja) caja.hidden = true; });
-addEventListener("keydown", e => { if (caja.hidden) return; if (e.key === "Escape") caja.hidden = true; if (e.key === "ArrowRight") verFoto(vi + 1); if (e.key === "ArrowLeft") verFoto(vi - 1); });
+caja.addEventListener("click", e => { if (e.target === caja) cerrarVisor(); });
+addEventListener("keydown", e => {
+  if (caja.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); cerrarVisor(); }
+  else if (e.key === "ArrowRight") verFoto(vi + 1);
+  else if (e.key === "ArrowLeft") verFoto(vi - 1);
+  else if (e.key === "Tab") { const b = [$("vcerrar"), $("vant"), $("vsig")], k = b.indexOf(document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+});
+// Gesto de deslizar en móvil
+{ let x0 = null; caja.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true }); caja.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) verFoto(vi + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true }); }
 
 // Calendario
 const hoy = new Date(); let cy = hoy.getFullYear(), cm = hoy.getMonth();
@@ -786,7 +812,7 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
   const cine = $("cine"), medio = $("cineMedio"), btn = $("cinePausa");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let parado = false, alternar = () => {};
-  const ponerBoton = () => { btn.textContent = parado ? "▶" : "❚❚"; btn.setAttribute("aria-label", parado ? "Reproducir" : "Pausar"); cine.classList.toggle("parado", parado); };
+  const ponerBoton = () => { const gl = lang() === "gl"; btn.textContent = parado ? (gl ? "▶ Reproducir vídeo" : "▶ Reproducir vídeo") : (gl ? "❚❚ Pausar vídeo" : "❚❚ Pausar vídeo"); btn.removeAttribute("aria-label"); btn.setAttribute("aria-pressed", parado); cine.classList.toggle("parado", parado); };
   if (VIDEO.archivo) {
     const v = document.createElement("video");
     Object.assign(v, { src: VIDEO.archivo, muted: true, loop: true, playsInline: true, autoplay: !quieto, preload: "metadata" });
@@ -801,14 +827,14 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
     escalar(); new ResizeObserver(escalar).observe(cine);
     let n = 0, yt = null, vigila = null;
     const arrancarYT = () => {
-      yt = new YT.Player(hueco, {
+      yt = window.__cinePlayer = new YT.Player(hueco, {
         host: "https://www.youtube-nocookie.com", videoId: VIDEO.youtube,
         width: 1920, height: 1080,
         playerVars: { autoplay: quieto ? 0 : 1, mute: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1, iv_load_policy: 3, fs: 0, vq: "hd1080", start: clips[0][0] },
         events: {
           onReady: e => { e.target.mute(); try { e.target.setPlaybackQuality("hd1080"); } catch (_) {} e.target.seekTo(clips[0][0], true); if (!quieto) e.target.playVideo(); else e.target.pauseVideo(); },
           onStateChange: e => {
-            if (e.data === 1) { setTimeout(() => caja.classList.add("ve"), 180); $("cineCred").textContent = VIDEO.credito || ""; }
+            if (e.data === 1) { setTimeout(() => { caja.classList.add("ve"); $("cinePoster").classList.add("fuera"); }, 180); $("cineCred").textContent = VIDEO.credito || ""; }
             if (e.data === 0) { caja.classList.remove("ve"); n = (n + 1) % clips.length; yt.seekTo(clips[n][0], true); yt.playVideo(); }
           }
         }
@@ -837,15 +863,28 @@ fetch("datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
     const im = new Image(); im.alt = ""; im.src = "img/portada.jpg"; im.style.cssText = "width:100%;height:100%;object-fit:cover"; medio.append(im);
     btn.hidden = true; cine.style.cursor = "default";
   }
+  // Pausar al salir de Inicio o al quedar fuera de pantalla; reanudar al volver (siempre el mismo reproductor)
+  let visible = true;
+  const ajustar = () => {
+    const activo = !$("inicio").hidden && visible && !document.hidden;
+    if (typeof yt !== "undefined") {}
+    if (!pausadoPorUsuario && window.__cinePlayer && window.__cinePlayer.getPlayerState) { activo ? window.__cinePlayer.playVideo() : window.__cinePlayer.pauseVideo(); }
+  };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; ajustar(); }, { threshold: .15 }).observe(cine);
+  addEventListener("hashchange", () => setTimeout(ajustar, 50));
+  document.addEventListener("visibilitychange", ajustar);
+  window.ponerBotonCine = ponerBoton;
   ponerBoton();
   // Se pausa y reanuda haciendo clic en el propio vídeo (el botón queda oculto, solo para teclado y lectores de pantalla)
-  const pulsar = () => { alternar(); ponerBoton(); };
+  let pausadoPorUsuario = false;
+  const pulsar = () => { alternar(); pausadoPorUsuario = parado; ponerBoton(); };
   btn.addEventListener("click", e => { e.stopPropagation(); pulsar(); });
   cine.addEventListener("click", pulsar);
 }
 
 // Navegación entre páginas (por #)
 const vistas = [...document.querySelectorAll(".vista")];
+$("saltar").addEventListener("click", e => { e.preventDefault(); const sec = vistas.find(x => !x.hidden), h = sec && sec.querySelector("h1"); (h || $("contenido")).focus(); });
 const navLinks = [...document.querySelectorAll("#nav > li > a")];
 const mostrar = () => {
   const h = decodeURIComponent(location.hash.slice(1)) || "inicio";
@@ -856,39 +895,86 @@ const mostrar = () => {
   const padre = v === "noticia" ? "noticias" : v;
   navLinks.forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + padre));
   if (destino && !destino.classList.contains("vista")) destino.scrollIntoView(); else window.scrollTo(0, 0);
+  // Título del documento según la vista y foco en su encabezado principal (no en la primera carga)
+  const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1");
+  const nombre = lang() === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
+  document.title = v === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
+  if (primeraVista) { primeraVista = false; return; }
+  const meta = destino && !destino.classList.contains("vista") ? (destino.querySelector("h2") || destino) : h1;
+  if (meta) { if (!meta.hasAttribute("tabindex")) meta.setAttribute("tabindex", "-1"); meta.focus({ preventScroll: true }); }
 };
-addEventListener("hashchange", () => { $("visor").hidden = true; mostrar(); });
+let primeraVista = true;
+addEventListener("hashchange", () => { cerrarVisor(); mostrar(); });
 
 // Idioma
-const ponerIdioma = l => {
+const ponerIdioma = (l, desdeUsuario) => {
   root.dataset.lang = l; root.lang = l;
-  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-checked", b.dataset.set === l));
+  document.querySelectorAll("[data-es-label]").forEach(el => el.setAttribute("aria-label", el.dataset[l === "gl" ? "glLabel" : "esLabel"]));
   try { localStorage.setItem("idioma", l); } catch (e) {}
+  if (desdeUsuario) {   // el idioma queda en la dirección (?lang=gl) para poder compartirla
+    const u = new URL(location.href); if (l === "gl") u.searchParams.set("lang", "gl"); else u.searchParams.delete("lang");
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }
   const f = ymd(`${pm.year}-${pm.month}-${pm.day}`);
   $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
   $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
   pintarNoticias(); pintarGaleria(); pintarCal(); tic(); if (typeof pintarEvangelio === "function") pintarEvangelio();
   if (location.hash.startsWith("#noticia-")) pintarNoticia(location.hash.slice(9));
+  if (typeof ponerBotonCine === "function") ponerBotonCine();
+  const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1"), nombre = l === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
+  if (sec) document.title = sec.dataset.vista === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
 };
+// Prioridad: idioma de la dirección (?lang=gl|es) > preferencia guardada > idioma del navegador
+const paramLang = new URLSearchParams(location.search).get("lang");
 let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-ponerIdioma(guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es"));
-document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set)));
+ponerIdioma(paramLang === "gl" || paramLang === "es" ? paramLang : (guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es")));
+document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set, true)));
+document.querySelector(".idioma").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = lang() === "es" ? "gl" : "es"; ponerIdioma(n, true); document.querySelector(`.idioma [data-set="${n}"]`).focus(); } });
 mostrar(); setInterval(tic, 1000);
 
 // Menú móvil
 const nav = $("nav"), burger = $("burger"), cajon = $("cajon");
 const movil = matchMedia("(max-width: 1020px)");
-const abrir = si => { cajon.classList.toggle("abierto", si); document.documentElement.classList.toggle("menu-abierto", si && movil.matches); burger.setAttribute("aria-expanded", si); if (si) $("cerrarMenu").focus(); };
+const fuera = si => ["header.banner", "main", "footer.pie", ".menu .in > .idioma"].forEach(q => { const el = document.querySelector(q); if (el) el.inert = si; });
+const abrir = si => {
+  if (!movil.matches && si) return;
+  cajon.classList.toggle("abierto", si); document.documentElement.classList.toggle("menu-abierto", si);
+  burger.setAttribute("aria-expanded", si); fuera(si);
+  if (si) { cajon.setAttribute("role", "dialog"); cajon.setAttribute("aria-modal", "true"); $("cerrarMenu").focus(); }
+  else { cajon.removeAttribute("role"); cajon.removeAttribute("aria-modal"); }
+};
+const cerrarYVolver = () => { if (!cajon.classList.contains("abierto")) return; abrir(false); burger.focus(); };
 burger.addEventListener("click", () => abrir(true));
-$("cerrarMenu").addEventListener("click", () => abrir(false));
-addEventListener("keydown", e => { if (e.key === "Escape" && cajon.classList.contains("abierto")) { abrir(false); burger.focus(); } });
+$("cerrarMenu").addEventListener("click", cerrarYVolver);
+addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (cajon.classList.contains("abierto")) { cerrarYVolver(); return; }
+    const abierto = document.activeElement && document.activeElement.closest(".nav > li");   // escritorio: cerrar desplegable
+    if (abierto && !movil.matches) { const a = abierto.querySelector(":scope > a"); a.focus(); a.blur(); a.focus(); abierto.classList.add("cerrado"); }
+  }
+  if (e.key === "Tab" && cajon.classList.contains("abierto")) {   // foco atrapado dentro del menú abierto
+    const f = [...cajon.querySelectorAll("a, button")].filter(x => x.offsetParent !== null && getComputedStyle(x).visibility !== "hidden");
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
+nav.addEventListener("focusin", e => { const li = e.target.closest(".nav > li"); document.querySelectorAll(".nav > li.cerrado").forEach(x => { if (x !== li) x.classList.remove("cerrado"); }); });
+nav.addEventListener("mouseover", () => document.querySelectorAll(".nav > li.cerrado").forEach(x => x.classList.remove("cerrado")));
 movil.addEventListener("change", () => abrir(false));
 [...nav.children].forEach((li, i) => {
   li.style.setProperty("--i", i);
   const sub = li.querySelector("ul");
   if (!sub) return;
-  const b = document.createElement("button"); b.className = "sub-btn"; b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Ver apartados");
-  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  sub.id = "sub" + i;
+  const padre = li.querySelector(":scope > a");
+  const b = document.createElement("button"); b.className = "sub-btn"; b.type = "button";
+  b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", sub.id);
+  const tx = c => (padre.querySelector("." + c) || padre).textContent.replace("▼", "").trim();
+  b.dataset.esLabel = "Ver apartados de " + tx("es"); b.dataset.glLabel = "Ver apartados de " + tx("gl");
+  b.setAttribute("aria-label", b.dataset[lang() === "gl" ? "glLabel" : "esLabel"]);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   li.insertBefore(b, sub);
   b.addEventListener("click", () => { const o = li.classList.toggle("desplegado"); b.setAttribute("aria-expanded", o); });
 });
