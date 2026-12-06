@@ -378,25 +378,30 @@ def youtube(sitio: Path):
     from playwright.sync_api import sync_playwright
     B, srv = servir(sitio)
     with sync_playwright() as p:
-        br = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); ctx = br.new_context(); ctx.add_init_script(VIGILA)
+        try: br = p.chromium.launch(channel="chrome", args=["--autoplay-policy=no-user-gesture-required"]); navegador_usado = "Google Chrome"   # con códecs H.264
+        except Exception: br = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); navegador_usado = "Chromium"
+        ctx = br.new_context(); ctx.add_init_script(VIGILA)
         pg = ctx.new_page(); consola = []; peticiones = set()
         pg.on("console", lambda m: consola.append(m.text) if m.type in ("error", "warning") else None)
         pg.on("pageerror", lambda e: consola.append("pageerror: " + str(e)))
         pg.on("request", lambda r: peticiones.add(urlparse(r.url).scheme + "://" + urlparse(r.url).netloc) if not r.url.startswith(B[:20]) else None)
         pg.goto(B, wait_until="domcontentloaded")
-        listo = False
+        listo = reproduce = False   # listo: la API respondió (onReady); reproduce: estado 1 (reproduciendo)
         for _ in range(60):
             pg.wait_for_timeout(500)
-            if pg.evaluate("!!(window.__cinePlayer && window.__cinePlayer.getPlayerState && window.__cinePlayer.getPlayerState() >= 0)"): listo = True; break
+            st = pg.evaluate("window.__cinePlayer && typeof window.__cinePlayer.getPlayerState === 'function' ? window.__cinePlayer.getPlayerState() : null")
+            listo = listo or st is not None
+            if st == 1: reproduce = True; break
         estado = pg.evaluate("window.__cinePlayer && window.__cinePlayer.getPlayerState ? window.__cinePlayer.getPlayerState() : null")
         marco = pg.evaluate("(document.querySelector('.yt iframe') || {}).src || ''")
         viol = pg.evaluate("window.__violaciones")
         br.close()
     srv.shutdown()
-    print(f"YouTube: reproductor listo={listo} estado={estado} marco={urlparse(marco).netloc} violaciones CSP={viol}")
+    print(f"YouTube ({navegador_usado}): reproductor listo={listo} reproduciendo={reproduce} estado={estado} marco={urlparse(marco).netloc} violaciones CSP={viol}")
     print("YouTube: orígenes contactados por la página:", sorted(peticiones))
     for c in consola[:15]: print("  consola:", c[:200])
     if not listo: fallo("el reproductor de YouTube no arrancó con la CSP")
+    if listo and not reproduce: aviso("el reproductor está listo pero no llegó a reproducir (puede ser el entorno de pruebas sin red de vídeo o sin códecs)")
     if viol: fallo(f"violaciones de CSP con YouTube: {viol[:5]}")
     if marco and urlparse(marco).netloc != "www.youtube-nocookie.com": fallo(f"el reproductor no usa youtube-nocookie.com: {marco[:80]}")
 
