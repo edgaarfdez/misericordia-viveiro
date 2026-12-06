@@ -56,6 +56,7 @@ jobs:
         env:
           PASADAS: ${{ inputs.pasadas || '5' }}
         run: |
+          mkdir -p informe-rendimiento
           # shellcheck disable=SC2086
           python scripts/medir_rendimiento.py $SITIOS --url publicada=https://edgaarfdez.github.io/misericordia-viveiro/ \
             --pasadas "$PASADAS" --salida informe-rendimiento --chrome "$(command -v google-chrome)" \

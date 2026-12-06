@@ -207,7 +207,7 @@ def comprobar_navegador():
         # Navegación interna sin recargar y botón Atrás
         def f0():
             pg.goto(B, wait_until="networkidle"); pg.evaluate("window.__sinRecarga = 1")
-            pg.locator('#nav > li > a[href$="/procesion/"]').click()
+            pg.locator('#nav > li > a[href$="procesion/"]').click()
             debe(pg.url.endswith("/procesion/") and pg.evaluate(vista) == "procesion" and pg.evaluate("window.__sinRecarga") == 1, "el menú no lleva a Procesión sin recargar")
             pg.go_back(); debe(pg.evaluate(vista) == "inicio", "el botón Atrás no vuelve a Inicio")
         paso('navegación interna', f0)
@@ -255,10 +255,10 @@ def comprobar_navegador():
             m = br.new_context(viewport={"width": 390, "height": 844}); m.set_default_timeout(6000); m.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
             q = m.new_page(); q.on("pageerror", lambda e: errores.append(str(e)))
             q.goto(B, wait_until="networkidle"); q.locator("#burger").click(); q.wait_for_timeout(300)
-            debe(q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.locator('#nav > li > a[href$="/contacto/"]').is_visible(), "el menú móvil no se abre")
+            debe(q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.locator('#nav > li > a[href$="contacto/"]').is_visible(), "el menú móvil no se abre")
             q.keyboard.press("Escape"); q.wait_for_timeout(200)
             debe(not q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.evaluate("document.activeElement.id") == "burger", "Escape no cierra el menú móvil o no devuelve el foco")
-            q.locator("#burger").click(); q.wait_for_timeout(300); q.locator('#nav > li > a[href$="/hermandad/"]').click(); q.wait_for_timeout(300)
+            q.locator("#burger").click(); q.wait_for_timeout(300); q.locator('#nav > li > a[href$="hermandad/"]').click(); q.wait_for_timeout(300)
             debe(q.url.endswith("/hermandad/") and q.evaluate(vista) == "hermandad", "un enlace del menú móvil no lleva a su sección")
         paso('menú móvil', f5)
         # Sin JavaScript: la información esencial sigue a la vista
