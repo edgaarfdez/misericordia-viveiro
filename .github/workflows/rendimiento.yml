@@ -1,0 +1,70 @@
+# Medición de rendimiento con Lighthouse en condiciones equivalentes (no publica nada, solo lee).
+# Compara versiones de la web servidas igual que GitHub Pages en la misma máquina, alternando pasadas,
+# y mide también la web publicada. YouTube NO se bloquea: su coste real cuenta en la medición.
+# Se lanza a mano (Actions → Medir rendimiento → Run workflow) o al subir a la rama «rendimiento».
+name: Medir rendimiento
+
+on:
+  workflow_dispatch:
+    inputs:
+      pasadas:
+        description: "Pasadas de Lighthouse por versión y modo"
+        default: "5"
+      versiones:
+        description: "Versiones a comparar: nombre=referencia de Git, separadas por espacios"
+        default: "produccion=origin/main actual=HEAD"
+  push:
+    branches: [rendimiento]
+
+permissions: {}
+
+concurrency:
+  group: medir-rendimiento-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  medir:
+    name: Lighthouse (móvil y escritorio)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Instalar Lighthouse (versión y huellas fijadas en package-lock.json)
+        run: cd scripts/medicion && npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generar cada versión
+        env:
+          VERSIONES: ${{ inputs.versiones || 'produccion=origin/main actual=HEAD' }}
+        run: |
+          args=""
+          for v in $VERSIONES; do
+            nombre=${v%%=*}; ref=${v#*=}
+            git worktree add -q "/tmp/v/$nombre" "$ref"
+            (cd "/tmp/v/$nombre" && node scripts/paginas.mjs >/dev/null && python scripts/empaquetar.py _site >/dev/null)
+            echo "$nombre: $(git rev-parse --short "$ref")"
+            args="$args --sitio $nombre=/tmp/v/$nombre/_site"
+          done
+          echo "SITIOS=$args" >> "$GITHUB_ENV"
+      - name: Medir
+        env:
+          PASADAS: ${{ inputs.pasadas || '5' }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/medir_rendimiento.py $SITIOS --url publicada=https://edgaarfdez.github.io/misericordia-viveiro/ \
+            --pasadas "$PASADAS" --salida informe-rendimiento --chrome "$(command -v google-chrome)" \
+            --lighthouse scripts/medicion/node_modules/.bin/lighthouse | tee informe-rendimiento/registro.txt
+          sed -n '/^| versión/,$p' informe-rendimiento/registro.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar informes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: informe-rendimiento
+          path: informe-rendimiento/
+          retention-days: 30
