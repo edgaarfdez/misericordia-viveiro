@@ -64,10 +64,41 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 .idioma button[aria-pressed=true]{background:var(--terciopelo);color:#fff}
 .burger{all:unset;display:none;cursor:pointer;min-height:44px;padding:0 6px;align-items:center;gap:10px;font:600 15px Montserrat,sans-serif}
 .burger i{font-style:normal;font-size:22px}
+.cajon{display:contents}.cajon-cab,.cajon-pie,.sub-btn{display:none}
+.burger i{display:inline-grid;gap:4px;width:22px}.burger i b{display:block;height:2px;background:currentColor;border-radius:2px}.burger i b:nth-child(2){width:70%}
 @media(max-width:1020px){
-  .burger{display:flex;margin-right:auto}.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--tunica2);padding:6px max(4vw,16px) 16px;max-height:calc(100vh - 54px);overflow:auto}
-  .nav.abierto{display:flex}.nav a{min-height:48px;padding:0 4px;border-bottom:1px solid #ffffff14}
-  .nav ul{position:static;display:block;border:0;box-shadow:none;background:none;padding-left:18px}.nav ul a{color:#d9c6d2}.nav .flecha{display:none}}
+  .burger{display:flex;margin-right:auto}
+  html.menu-abierto{overflow:hidden}
+  .cajon{display:flex;flex-direction:column;position:fixed;inset:0;z-index:80;background:#0b0808;color:#efe6dc;visibility:hidden;opacity:0;transform:translateX(6%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+  .cajon::before{content:"";position:absolute;inset:0;background:url(img/galeria/hachones-calle.jpg) center/cover;opacity:.22;filter:blur(2px) saturate(1.2)}
+  .cajon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0808f2 0,#0b0808b0 45%,#0b0808f5 100%)}
+  .cajon>*{position:relative;z-index:1}
+  .cajon.abierto{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .cajon-cab{display:flex;align-items:center;gap:14px;padding:16px max(5vw,18px);border-bottom:1px solid #ffffff14}
+  .cajon-cab img{width:40px;height:auto;filter:drop-shadow(0 3px 8px #000)}
+  .cajon-cab .t1{font:400 11px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--hachon)}
+  .cajon-cab .t2{font:300 24px/1.05 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .cerrar{all:unset;margin-left:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff30;cursor:pointer;font-size:22px;line-height:1;transition:background .2s}.cerrar:hover{background:var(--terciopelo)}
+  .menu .nav{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;flex:1;overflow:auto;padding:10px max(6vw,22px) 18px;counter-reset:m}
+  .nav>li{border-bottom:1px solid #ffffff12;opacity:0;transform:translateY(10px)}
+  .cajon.abierto .nav>li{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i,0)*45ms + 120ms)}
+  .nav>li>a{min-height:62px;padding:0 54px 0 0;font:400 17px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3ebe8;background:none!important;counter-increment:m}
+  .nav>li>a::before{content:counter(m,decimal-leading-zero);font:500 11px Montserrat,sans-serif;letter-spacing:.1em;color:#8f817d;width:30px;flex:none}
+  .nav>li>a.activo{color:#fff}.nav>li>a.activo::before{content:"";width:9px;height:9px;margin:0 21px 0 0;rotate:45deg;background:var(--hachon);box-shadow:0 0 12px var(--hachon)}
+  .nav .flecha{display:none}
+  .sub-btn{display:grid;place-items:center;position:absolute;right:0;top:9px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff26;background:none;color:#fff;cursor:pointer;transition:transform .3s,background .2s}
+  .sub-btn svg{width:14px;height:14px}
+  li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);border-color:var(--terciopelo)}
+  .menu .nav ul{position:static;display:block;max-height:0;overflow:hidden;border:0;box-shadow:none;background:none;min-width:0;transition:max-height .4s ease}
+  .menu .nav li.desplegado>ul{max-height:420px}
+  .nav ul a{min-height:46px;padding:0 0 0 30px;font:500 15px Montserrat,sans-serif;letter-spacing:.02em;text-transform:none;color:#d8cbc8;border:0}
+  .nav ul a::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--terciopelo);margin-right:12px;flex:none}
+  .nav ul a:hover{background:none;color:#fff}
+  .nav ul>li:last-child a{margin-bottom:10px}
+  .cajon-pie{display:block;padding:16px max(5vw,18px) calc(18px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14;background:#0b0808cc}
+  .cajon-pie .misa{margin:0 0 14px}
+  .cajon-pie .redes2{justify-content:flex-start}
+}
 </style>
 <header class="banner">
   <div class="foto" aria-hidden="true"></div>
@@ -82,7 +113,9 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
 </header>
 <nav class="menu" aria-label="Menú principal">
   <div class="in">
-    <button class="burger" id="burger" aria-expanded="false"><i>☰</i>Menú</button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
+    <div class="cajon" id="cajon" role="dialog" aria-label="Menú">
+    <div class="cajon-cab"><img src="img/logo.png" alt=""><div><div class="t1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button class="cerrar" id="cerrarMenu" aria-label="Cerrar menú">×</button></div>
     <ul class="nav" id="nav">
       <li><a href="#inicio"><span class="es">Inicio</span><span class="gl">Inicio</span></a></li>
       <li><a href="#la-cofradia"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
@@ -95,6 +128,16 @@ html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}.v
         <ul><li><a href="#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li><li><a href="#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
       <li><a href="#contacto"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
     </ul>
+    <div class="cajon-pie">
+      <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Sábados · 19:00 · Capilla de la Misericordia</span><span class="gl">Sábados · 19:00 · Capela da Misericordia</span></div></div>
+      <div class="redes2">
+        <a href="https://www.instagram.com/cofradiamisericordiaviveiro/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.facebook.com/coframisericordia" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://x.com/eccehomoviveiro" aria-label="X"><svg><use href="#i-x"/></svg></a>
+        <a href="https://wa.me/34622259734" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+      </div>
+    </div>
+    </div>
     <div class="idioma" role="group" aria-label="Idioma / Lingua"><button data-set="es" aria-pressed="true">ES</button><button data-set="gl" aria-pressed="false">GL</button></div>
   </div>
 </nav>
@@ -806,9 +849,23 @@ document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("cli
 mostrar(); setInterval(tic, 1000);
 
 // Menú móvil
-const nav = $("nav"), burger = $("burger");
-burger.addEventListener("click", () => { const a = nav.classList.toggle("abierto"); burger.setAttribute("aria-expanded", a); });
-nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("abierto"); burger.setAttribute("aria-expanded", false); } });
+const nav = $("nav"), burger = $("burger"), cajon = $("cajon");
+const movil = matchMedia("(max-width: 1020px)");
+const abrir = si => { cajon.classList.toggle("abierto", si); document.documentElement.classList.toggle("menu-abierto", si && movil.matches); burger.setAttribute("aria-expanded", si); if (si) $("cerrarMenu").focus(); };
+burger.addEventListener("click", () => abrir(true));
+$("cerrarMenu").addEventListener("click", () => abrir(false));
+addEventListener("keydown", e => { if (e.key === "Escape" && cajon.classList.contains("abierto")) { abrir(false); burger.focus(); } });
+movil.addEventListener("change", () => abrir(false));
+[...nav.children].forEach((li, i) => {
+  li.style.setProperty("--i", i);
+  const sub = li.querySelector("ul");
+  if (!sub) return;
+  const b = document.createElement("button"); b.className = "sub-btn"; b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Ver apartados");
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  li.insertBefore(b, sub);
+  b.addEventListener("click", () => { const o = li.classList.toggle("desplegado"); b.setAttribute("aria-expanded", o); });
+});
+cajon.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
 
 $("anio").textContent = hoy.getFullYear();
 }
