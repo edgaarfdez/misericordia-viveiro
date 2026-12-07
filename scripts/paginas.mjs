@@ -36,9 +36,15 @@ const MARCAS = {
   misa_hora: misa.hora, misa_dias_es: misa.dias[0], misa_dias_gl: misa.dias[1], Misa_dias_es: capital(misa.dias[0]), Misa_dias_gl: capital(misa.dias[1])
 };
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const fechaLarga = s => { const [y, m, d] = s.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
+const fechaLarga = (s, l = "es") => { const [y, m, d] = s.split("-").map(Number); return `${d} de ${(l === "gl" ? MESES_GL : MESES)[m - 1]} de ${y}`; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOMBRE = "Cofradía de la Misericordia · Viveiro";
+// Dos idiomas con direcciones propias: castellano en la raíz y gallego bajo gl/ (mismas rutas). Cada página lleva
+// solo su idioma, su canonical y hreflang recíprocos (docs/seo.md).
+const IDIOMAS = ["es", "gl"];
+const PRE = { es: "", gl: "gl/" };
+const NOMBRES = { es: NOMBRE, gl: "Confraría da Misericordia · Viveiro" };
+const MESES_GL = ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"];
 
 // Solo datos que ya publica la propia web
 const ORGANIZACION = {
@@ -50,30 +56,31 @@ const ORGANIZACION = {
 };
 
 const PAGINAS = [
-  { ruta: "", vista: "inicio", titulo: NOMBRE, og: "inicio",
+  { ruta: "", vista: "inicio", titulo: NOMBRE, og: "inicio", gl: { titulo: NOMBRES.gl, desc: `Confraría do Santísimo Ecce-Homo da Misericordia e Nosa Señora da Clemencia. Semana Santa de Viveiro: Procesión da Misericordia, Evanxeo do día e Eucaristía todos os ${misa.dias[1]} ás ${misa.hora}.` },
     desc: `Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia. Semana Santa de Viveiro: Procesión de la Misericordia, Evangelio del día y Eucaristía todos los ${misa.dias[0]} a las ${misa.hora}.` },
-  { ruta: "la-cofradia/", vista: "la-cofradia", titulo: "La Cofradía", og: "la-cofradia",
+  { ruta: "la-cofradia/", vista: "la-cofradia", titulo: "La Cofradía", og: "la-cofradia", gl: { titulo: "A Confraría", desc: "Historia, Sagrados Titulares (Santísimo Ecce-Homo da Misericordia e Nosa Señora da Clemencia) e sede da Confraría na Capela da Misericordia de Viveiro." },
     desc: "Historia, Sagrados Titulares (Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia) y sede de la Cofradía en la Capilla de la Misericordia de Viveiro." },
-  { ruta: "procesion/", vista: "procesion", titulo: "Procesión de la Misericordia", og: "procesion",
+  { ruta: "procesion/", vista: "procesion", titulo: "Procesión de la Misericordia", og: "procesion", gl: { titulo: "Procesión da Misericordia", desc: "A Procesión da Misericordia sae a noite do Xoves Santo desde a Capela da Misericordia de Viveiro. Día e hora, percorrido, información para asistir, cortexo e bandas." },
     desc: "La Procesión de la Misericordia sale la noche del Jueves Santo desde la Capilla de la Misericordia de Viveiro. Día y hora, recorrido, información para asistir, cortejo y bandas." },
-  { ruta: "noticias/", vista: "noticias", titulo: "Noticias", og: "noticias",
+  { ruta: "noticias/", vista: "noticias", titulo: "Noticias", og: "noticias", gl: { titulo: "Novas", desc: "Avisos, comunicados e actualidade da Confraría da Misericordia de Viveiro." },
     desc: "Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro." },
-  { ruta: "galeria/", vista: "galeria", titulo: "Galería", og: "galeria",
+  { ruta: "galeria/", vista: "galeria", titulo: "Galería", og: "galeria", gl: { titulo: "Galería", desc: "Fotografías do Santísimo Ecce-Homo, Nosa Señora da Clemencia, o cortexo e a Capela da Misericordia na Semana Santa de Viveiro." },
     desc: "Fotografías del Santísimo Ecce-Homo, Nuestra Señora de la Clemencia, el cortejo y la Capilla de la Misericordia en la Semana Santa de Viveiro." },
-  { ruta: "hermandad/", vista: "hermandad", titulo: "Hermandad", og: "hermandad",
+  { ruta: "hermandad/", vista: "hermandad", titulo: "Hermandad", og: "hermandad", gl: { titulo: "Irmandade", desc: "Como facerse irmán da Confraría da Misericordia de Viveiro e Grupo mozo." },
     desc: "Cómo hacerse hermano de la Cofradía de la Misericordia de Viveiro y Grupo joven." },
-  { ruta: "contacto/", vista: "contacto", titulo: "Contacto", og: "contacto",
+  { ruta: "contacto/", vista: "contacto", titulo: "Contacto", og: "contacto", gl: { titulo: "Contacto", desc: "Como contactar coa Confraría da Misericordia de Viveiro: WhatsApp, redes sociais e sede na Capela da Misericordia." },
     desc: "Cómo contactar con la Cofradía de la Misericordia de Viveiro: WhatsApp, redes sociales y sede en la Capilla de la Misericordia." },
-  { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio",
+  { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio", gl: { titulo: "Aviso legal e privacidade", desc: "Aviso legal, privacidade e servizos externos da web da Confraría da Misericordia de Viveiro." },
     desc: "Aviso legal, privacidad y servicios externos de la web de la Cofradía de la Misericordia de Viveiro." },
   ...NOTICIAS.map(n => ({
-    ruta: `noticias/${n.id}/`, vista: "noticia", noticia: n, titulo: n.es.t, desc: n.es.r,
+    ruta: `noticias/${n.id}/`, vista: "noticia", noticia: n, titulo: n.es.t, desc: n.es.r, gl: { titulo: n.gl.t, desc: n.gl.r },
     og: n.img && existsSync(join(BASE, "img/og", n.img.replace(/\.\w+$/, ".jpg"))) ? n.img.replace(/\.\w+$/, "") : "noticias"
   })),
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
-const MIGAS = { "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad" };
+const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad" },
+  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
 const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
@@ -91,59 +98,74 @@ const SIZES = {
 };
 const srcset = p => IMG[p][2].map(w => `img/v/${p.replace(/\.\w+$/, "")}-${w}.webp ${w}w`).join(", ");
 
-function cabeza(p, url) {
-  const titulo = p.vista === "inicio" ? NOMBRE : `${p.titulo} · ${NOMBRE}`;
+function cabeza(p, url, l) {
+  const t = l === "gl" ? p.gl : p, nombre = NOMBRES[l], base = SITIO + PRE[l];
+  const titulo = p.vista === "inicio" ? nombre : `${t.titulo} · ${nombre}`;
   const imagen = `${SITIO}img/og/${p.og}.jpg`;
-  const pagina = { "@type": p.noticia ? "NewsArticle" : "WebPage", "@id": url + "#pagina", url, name: titulo, description: p.desc, inLanguage: "es", isPartOf: { "@id": SITIO + "#web" }, image: imagen };
-  if (p.noticia) Object.assign(pagina, { headline: p.titulo, datePublished: p.noticia.fecha, dateModified: p.noticia.actualizado || p.noticia.fecha, author: { "@id": SITIO + "#cofradia" }, publisher: { "@id": SITIO + "#cofradia" } });
+  const alt = Object.fromEntries(IDIOMAS.map(x => [x, SITIO + PRE[x] + p.ruta]));
+  const pagina = { "@type": p.noticia ? "NewsArticle" : "WebPage", "@id": url + "#pagina", url, name: titulo, description: t.desc, inLanguage: l, isPartOf: { "@id": SITIO + "#web" }, image: imagen };
+  if (p.noticia) Object.assign(pagina, { headline: t.titulo, datePublished: p.noticia.fecha, dateModified: p.noticia.actualizado || p.noticia.fecha, author: { "@id": SITIO + "#cofradia" }, publisher: { "@id": SITIO + "#cofradia" } });
   if (p.vista !== "inicio" && !p.noindex) {
-    const migas = [{ n: "Inicio", u: SITIO }];
-    if (p.noticia) migas.push({ n: "Noticias", u: SITIO + "noticias/" });
-    migas.push({ n: p.noticia ? p.titulo : MIGAS[p.vista], u: url });
+    const migas = [{ n: MIGAS[l].inicio, u: base }];
+    if (p.noticia) migas.push({ n: MIGAS[l].noticias, u: base + "noticias/" });
+    migas.push({ n: p.noticia ? t.titulo : MIGAS[l][p.vista], u: url });
     pagina.breadcrumb = { "@type": "BreadcrumbList", itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.n, item: m.u })) };
   }
-  const grafo = { "@context": "https://schema.org", "@graph": [ORGANIZACION, { "@type": "WebSite", "@id": SITIO + "#web", url: SITIO, name: NOMBRE, inLanguage: ["es", "gl"], publisher: { "@id": SITIO + "#cofradia" } }, pagina] };
+  const grafo = { "@context": "https://schema.org", "@graph": [ORGANIZACION, { "@type": "WebSite", "@id": SITIO + "#web", url: SITIO, name: NOMBRE, alternateName: NOMBRES.gl, inLanguage: ["es", "gl"], publisher: { "@id": SITIO + "#cofradia" } }, pagina, ...(p.vista === "procesion" && SITIO_D.procesion.confirmada ? [EVENTO(l)] : [])] };
   const m = [
     `<title>${esc(titulo)}</title>`,
-    `<meta name="description" content="${esc(p.desc)}">`,
+    `<meta name="description" content="${esc(t.desc)}">`,
     p.noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url}">`,
+    ...(p.noindex ? [] : [...IDIOMAS.map(x => `<link rel="alternate" hreflang="${x}" href="${alt[x]}">`), `<link rel="alternate" hreflang="x-default" href="${alt.es}">`]),
     `<meta property="og:type" content="${p.noticia ? "article" : "website"}">`,
-    `<meta property="og:site_name" content="${NOMBRE}">`,
-    `<meta property="og:title" content="${esc(p.vista === "inicio" ? NOMBRE : p.titulo)}">`,
-    `<meta property="og:description" content="${esc(p.desc)}">`,
+    `<meta property="og:site_name" content="${nombre}">`,
+    `<meta property="og:title" content="${esc(p.vista === "inicio" ? nombre : t.titulo)}">`,
+    `<meta property="og:description" content="${esc(t.desc)}">`,
     p.noindex ? "" : `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${imagen}">`,
     `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
-    `<meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="gl_ES">`,
+    `<meta property="og:locale" content="${l}_ES"><meta property="og:locale:alternate" content="${l === "es" ? "gl" : "es"}_ES">`,
     p.noticia ? `<meta property="article:published_time" content="${p.noticia.fecha}">` : "",
     `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@eccehomoviveiro">`,
     p.noindex ? "" : `<script type="application/ld+json">${JSON.stringify(grafo).replace(/</g, "\\u003c")}</script>`
   ];
   return m.filter(Boolean).join("\n");
 }
+// La procesión como evento (resultados enriquecidos de eventos). Solo datos que ya publica la web, y solo cuando
+// sitio.json marca la procesión como confirmada: una hora «prevista» no debe salir en Google como dato cierto.
+const EVENTO = l => ({
+  "@type": "Event", "@id": SITIO + "#procesion-" + SITIO_D.procesion.inicio.slice(0, 4),
+  name: l === "gl" ? "Procesión da Misericordia" : "Procesión de la Misericordia",
+  startDate: SITIO_D.procesion.inicio, eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", isAccessibleForFree: true, inLanguage: l,
+  description: l === "gl" ? "Procesión do Xoves Santo da Semana Santa de Viveiro, coas imaxes do Santísimo Ecce-Homo da Misericordia e de Nosa Señora da Clemencia." : "Procesión del Jueves Santo de la Semana Santa de Viveiro, con las imágenes del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia.",
+  image: SITIO + "img/og/procesion.jpg", organizer: { "@id": SITIO + "#cofradia" },
+  location: { "@type": "Place", name: SITIO_D.sede.nombre[l === "gl" ? 1 : 0], address: ORGANIZACION.location.address }
+});
 
 // Contenido que se ve aunque JavaScript no funcione (luego el script lo vuelve a pintar en el idioma elegido)
 const fotoN = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? `<img src="img/${esc(n.img)}" alt="" loading="lazy" data-fallo="quitar">` : ""}</div>`;
-const tarjetaN = (n, clase = "tarjeta") => `<a class="${clase}" href="noticias/${esc(n.id)}/">${fotoN(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${fechaLarga(n.fecha)}</time><h3>${esc(n.es.t)}</h3><p>${esc(n.es.r)}</p><span class="leer">Leer más ›</span></div></a>`;
-function estaticos() {
+const tarjetaN = (n, clase = "tarjeta", l = "es") => `<a class="${clase}" href="noticias/${esc(n.id)}/">${fotoN(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${fechaLarga(n.fecha, l)}</time><h3>${esc(n[l].t)}</h3><p>${esc(n[l].r)}</p><span class="leer">${l === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`;
+function estaticos(l = "es") {
+  const k = l === "gl" ? 1 : 0;
   const [d, ...resto] = NOTICIAS;
-  const portada = (d ? tarjetaN(d, "destacada") : "") + `<div class="grid">${resto.slice(0, 4).map(n => tarjetaN(n)).join("")}</div>`;
+  const portada = (d ? tarjetaN(d, "destacada", l) : "") + `<div class="grid">${resto.slice(0, 4).map(n => tarjetaN(n, "tarjeta", l)).join("")}</div>`;
   const anios = [...new Set(NOTICIAS.map(n => n.fecha.slice(0, 4)))].sort().reverse();
-  const todas = NOTICIAS.length ? anios.map(a => `<h2 class="anio">${a}</h2><div class="grid">${NOTICIAS.filter(n => n.fecha.startsWith(a)).map(n => tarjetaN(n)).join("")}</div>`).join("") : `<p class="vacio">Todavía no hay noticias publicadas.</p>`;
-  const galeria = `<div class="galeria">${GALERIA.fotos.map(f => `<figure><a href="img/galeria/${esc(f.archivo)}"><img src="img/galeria/${esc(f.archivo)}" alt="${esc(f.alt[0])}" loading="lazy"></a><figcaption aria-hidden="true">${esc(f.titulo[0])}</figcaption></figure>`).join("")}</div>`;
+  const todas = NOTICIAS.length ? anios.map(a => `<h2 class="anio">${a}</h2><div class="grid">${NOTICIAS.filter(n => n.fecha.startsWith(a)).map(n => tarjetaN(n, "tarjeta", l)).join("")}</div>`).join("") : `<p class="vacio">${l === "gl" ? "Aínda non hai novas publicadas." : "Todavía no hay noticias publicadas."}</p>`;
+  const galeria = `<div class="galeria">${GALERIA.fotos.map(f => `<figure><a href="img/galeria/${esc(f.archivo)}"><img src="img/galeria/${esc(f.archivo)}" alt="${esc(f.alt[k])}" loading="lazy"></a><figcaption aria-hidden="true">${esc(f.titulo[k])}</figcaption></figure>`).join("")}</div>`;
   const ini = new Date(SITIO_D.procesion.inicio);
   const dia = new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" }).format(ini);
   const diaGL = (() => { const [dd, , mm, , yy] = new Intl.DateTimeFormat("es", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).map(x => x.value); return `${dd} de ${["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"][mm - 1]} de ${yy}`; })();
   const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
   return {
     portadaNoticias: portada, todasNoticias: todas, galeriaGrid: galeria,
-    fechaCorta: `Jueves Santo, ${dia} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}`,
+    fechaCorta: l === "gl" ? `Xoves Santo, ${diaGL} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}` : `Jueves Santo, ${dia} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}`,
     horaTxt: hora + " h",
     diaES: `Jueves Santo, ${dia}`, diaGL: `Xoves Santo, ${diaGL}`
   };
 }
 // Plano del recorrido (SVG propio, sin mapas de terceros): se ve aunque no haya JavaScript
-function plano() {
+function plano(l = "es") {
   const T = Object.fromEntries(RECORRIDO.tramos.map(t => [t.id, t]));
   const d = pts => "M" + pts.map(p => p.join(" ")).join("L");
   const ruta = ["puente", "marina", "cervantes", "plaza", "puerta"].filter(k => T[k]);
@@ -151,8 +173,8 @@ function plano() {
   const salida = T.salida.puntos[0], puerta = T.puerta && T.puerta.hito;
   const txt = (x, y, es, gl, extra = "", cls = "") => `<text x="${x}" y="${y}" ${extra} class="${cls} es">${esc(es)}</text><text x="${x}" y="${y}" ${extra} class="${cls} gl">${esc(gl)}</text>`;
   return `<svg class="plano-svg" viewBox="120 250 680 1180" role="img" aria-labelledby="planoTit planoDesc" focusable="false">
-<title id="planoTit">Plano del recorrido de la Procesión de la Misericordia</title>
-<desc id="planoDesc">${esc(RECORRIDO.tramos.map(t => t.es).join(", "))}.</desc>
+<title id="planoTit">${l === "gl" ? "Plano do percorrido da Procesión da Misericordia" : "Plano del recorrido de la Procesión de la Misericordia"}</title>
+<desc id="planoDesc">${esc(RECORRIDO.tramos.map(t => t[l]).join(", "))}.</desc>
 <rect x="120" y="250" width="680" height="1180" class="pl-tierra"/>
 <path class="pl-agua" d="M120 600C170 560 230 545 262 580C282 610 288 650 290 700L292 1236L200 1256L120 1274Z"/>
 <path class="pl-agua" d="M306 1225L304 900C312 885 322 882 330 880C345 840 360 790 380 750C420 680 470 610 560 530C620 490 700 440 800 410L800 1096C740 1100 700 1110 660 1120L500 1176L344 1230Z"/>
@@ -177,18 +199,44 @@ ${puerta ? txt(304, 1296, "Puerta de", "Porta de", 'text-anchor="end"') + txt(30
 </svg>`;
 }
 const pasos = () => RECORRIDO.tramos.map((t, i) => `<li data-tramo="${esc(t.id)}"><button type="button" data-tramo="${esc(t.id)}"><span class="n">${i + 1}</span><span class="t"><span class="es">${esc(t.es)}</span><span class="gl">${esc(t.gl)}</span></span></button></li>`).join("");
-const ESTATICOS = { ...estaticos(), plano: plano(), calles: pasos() };
+const ESTATICOS = Object.fromEntries(IDIOMAS.map(l => [l, { ...estaticos(l), plano: plano(l), calles: pasos() }]));
 
-function pagina(p) {
-  const prof = p.ruta === "404.html" ? -1 : p.ruta.split("/").filter(Boolean).length;
+// Quita del HTML los elementos del otro idioma (class="es" o class="gl"), sin tocar scripts ni estilos
+const VACIOS = new Set(["img", "source", "br", "hr", "input", "meta", "link", "use", "path", "circle", "rect", "line"]);
+function quitarIdioma(h, otro) {
+  return h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((trozo, i) => {
+    if (i % 2) return trozo;
+    const re = new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*\\sclass="(?:[^"]*\\s)?${otro}(?:\\s[^"]*)?"[^>]*>`, "g");
+    let m;
+    while ((m = re.exec(trozo))) {
+      const tag = m[1], ini = m.index;
+      let fin = ini + m[0].length;
+      if (!VACIOS.has(tag.toLowerCase()) && !m[0].endsWith("/>")) {
+        const t = new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`, "g"); t.lastIndex = fin; let prof = 1, x;
+        while (prof && (x = t.exec(trozo))) { if (x[1]) prof--; else if (!x[2]) prof++; fin = t.lastIndex; }
+        if (prof) throw new Error(`Etiqueta <${tag} class="…${otro}…"> sin cerrar`);
+      }
+      trozo = trozo.slice(0, ini) + trozo.slice(fin); re.lastIndex = ini;
+    }
+    return trozo;
+  }).join("");
+}
+const RUTA_PAGINA = /^(\.\/|(la-cofradia|procesion|noticias|galeria|hermandad|contacto|aviso-legal)\/)/;
+
+function pagina(p, l = "es") {
+  const error = p.ruta === "404.html";
+  const ruta = error ? "404.html" : PRE[l] + p.ruta;
+  const prof = error ? -1 : ruta.split("/").filter(Boolean).length;
   const pref = prof === -1 ? new URL(SITIO).pathname : "../".repeat(prof);   // 404.html: GitHub la sirve en cualquier dirección
-  const url = SITIO + (p.ruta === "404.html" ? "" : p.ruta);
+  const url = SITIO + (error ? "" : ruta);
   let h = plantilla;
-  h = h.replace(/<!--cabeza[\s\S]*?<!--\/cabeza-->/, cabeza(p, url));
-  if (pref) h = h.replace('<html lang="es" data-lang="es">', `<html lang="es" data-lang="es" data-raiz="${pref}">`);
+  h = h.replace(/<!--cabeza[\s\S]*?<!--\/cabeza-->/, cabeza(p, url, l));
+  // Página equivalente en cada idioma, relativa a esta (para redirigir los enlaces antiguos con ?lang=)
+  const alt = error ? "" : IDIOMAS.map(x => ` data-alt-${x}="${(pref + PRE[x] + p.ruta) || "./"}"`).join("");
+  h = h.replace('<html lang="es" data-lang="es">', `<html lang="${l}" data-lang="${l}"${pref ? ` data-raiz="${pref}"` : ""}${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""}${alt}>`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
-  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[k]);
+  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
   const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
@@ -200,9 +248,9 @@ function pagina(p) {
   }
   if (p.noticia) {   // contenido de la noticia ya en el HTML (luego el script lo pinta en el idioma elegido)
     const n = p.noticia;
-    h = h.replace('<h1 id="notTit" tabindex="-1"></h1>', `<h1 id="notTit" tabindex="-1">${esc(n.es.t)}</h1>`);
-    h = h.replace(/(<div class="etq" id="notFecha"[^>]*>)<\/div>/, `$1Publicada el ${fechaLarga(n.fecha)}${n.origen ? " · " + esc(n.origen[0]) : ""}</div>`);
-    h = h.replace('<article class="articulo" id="notCuerpo"></article>', `<article class="articulo" id="notCuerpo">${n.img ? fotoN(n) : ""}${n.es.c.map(x => `<p>${esc(x)}</p>`).join("")}</article>`);
+    h = h.replace('<h1 id="notTit" tabindex="-1"></h1>', `<h1 id="notTit" tabindex="-1">${esc(n[l].t)}</h1>`);
+    h = h.replace(/(<div class="etq" id="notFecha"[^>]*>)<\/div>/, `$1${l === "gl" ? "Publicada o" : "Publicada el"} ${fechaLarga(n.fecha, l)}${n.origen ? " · " + esc(n.origen[l === "gl" ? 1 : 0]) : ""}</div>`);
+    h = h.replace('<article class="articulo" id="notCuerpo"></article>', `<article class="articulo" id="notCuerpo">${n.img ? fotoN(n) : ""}${n[l].c.map(x => `<p>${esc(x)}</p>`).join("")}</article>`);
   }
   // Fotos: versión WebP del tamaño justo, medidas reales y carga diferida fuera de la sección visible
   const tramos = [...h.matchAll(/<section class="vista" data-vista="([^"]+)"[^>]*>/g)].map(m => ({ i: m.index, v: m[1], oculta: /\shidden>$/.test(m[0]) }));
@@ -240,6 +288,13 @@ function pagina(p) {
   }
   // La foto principal de la portada, cuanto antes
   if (p.vista === "inicio") h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="${PORTADA_SIZES}" fetchpriority="high">`);
+  // Solo el idioma de esta página (la 404 sirve para los dos: elige idioma por la dirección)
+  if (!error) h = quitarIdioma(h, l === "es" ? "gl" : "es");
+  // En gallego, los enlaces a páginas apuntan a las páginas en gallego (los de imágenes y datos, no)
+  if (PRE[l]) h = h.replace(/\shref="([^"]*)"/g, (t, v) => RUTA_PAGINA.test(v) ? ` href="${PRE[l]}${v === "./" ? "" : v}"` : t);
+  // Selector de idioma: enlaces de verdad a la página equivalente (funcionan sin JavaScript)
+  const actual = x => !error && x === l ? ' aria-current="page"' : "";
+  h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="Castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${actual("gl")}>GL</a></div>`);
   // Rutas relativas a la raíz de la web
   if (pref) {
     const fuera = /^(https?:|mailto:|tel:|data:|#|\$|\/|javascript:)/;
@@ -270,18 +325,21 @@ function pagina(p) {
 }
 
 let n = 0;
-for (const p of PAGINAS) {
-  const destino = p.ruta === "404.html" ? join(BASE, "404.html") : join(BASE, p.ruta, "index.html");
+for (const p of PAGINAS) for (const l of p.ruta === "404.html" ? ["es"] : IDIOMAS) {
+  const destino = p.ruta === "404.html" ? join(BASE, "404.html") : join(BASE, PRE[l], p.ruta, "index.html");
   mkdirSync(dirname(destino), { recursive: true });
-  writeFileSync(destino, pagina(p)); n++;
+  writeFileSync(destino, pagina(p, l)); n++;
 }
-// Noticias borradas: quitar su carpeta
-for (const d of readdirSync(join(BASE, "noticias"), { withFileTypes: true }))
-  if (d.isDirectory() && !NOTICIAS.some(x => x.id === d.name)) rmSync(join(BASE, "noticias", d.name), { recursive: true });
+// Noticias borradas: quitar su carpeta (en los dos idiomas)
+for (const l of IDIOMAS) {
+  const dir = join(BASE, PRE[l], "noticias");
+  for (const d of readdirSync(dir, { withFileTypes: true }))
+    if (d.isDirectory() && !NOTICIAS.some(x => x.id === d.name)) rmSync(join(dir, d.name), { recursive: true });
+}
 
-// Mapa de la web para buscadores
-const urls = PAGINAS.filter(p => !p.noindex).map(p => `  <url><loc>${SITIO}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}</url>`);
-writeFileSync(join(BASE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+// Mapa de la web para buscadores: cada dirección con sus equivalentes en el otro idioma (hreflang)
+const urls = PAGINAS.filter(p => !p.noindex).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));
+writeFileSync(join(BASE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(BASE, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}sitemap.xml\n`);
 writeFileSync(join(BASE, ".nojekyll"), "");
 console.log(`${n} páginas generadas · sitemap.xml con ${urls.length} direcciones`);

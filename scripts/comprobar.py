@@ -221,13 +221,20 @@ def comprobar_navegador():
             debe(pg.url.endswith("/procesion/") and pg.evaluate(vista) == "procesion" and pg.evaluate("window.__sinRecarga") == 1, "el menú no lleva a Procesión sin recargar")
             pg.go_back(); debe(pg.evaluate(vista) == "inicio", "el botón Atrás no vuelve a Inicio")
         paso('navegación interna', f0)
-        # Idioma
+        # Idioma: direcciones propias (castellano en la raíz, gallego en gl/) y enlaces antiguos con ?lang=
         def f1():
             pg.goto(B + "procesion/", wait_until="networkidle")
-            pg.locator('.idioma [data-set="gl"]').click()
-            debe("lang=gl" in pg.url and pg.evaluate("document.documentElement.lang") == "gl" and "Confraría" in pg.title(), "el cambio a gallego no se aplica")
-            pg.goto(B + "?lang=es", wait_until="networkidle")
-            debe(pg.evaluate("document.documentElement.lang") == "es", "?lang=es no vuelve al castellano")
+            pg.locator('.idioma a[hreflang="gl"]').click(); pg.wait_for_load_state("networkidle")
+            debe(pg.url.endswith("/gl/procesion/") and pg.evaluate("document.documentElement.lang") == "gl" and "Confraría" in pg.title(), "el enlace GL no lleva a la página equivalente en gallego")
+            debe(pg.locator('.idioma a[aria-current="page"]').get_attribute("hreflang") == "gl", "el selector no marca el idioma actual")
+            pg.evaluate("window.__sinRecarga = 1"); pg.locator('#nav > li > a[href$="noticias/"]').click()
+            debe(pg.url.endswith("/gl/noticias/") and pg.evaluate("window.__sinRecarga") == 1 and pg.evaluate("document.documentElement.lang") == "gl", "dentro del gallego, el menú no lleva a Novas sin recargar")
+            pg.locator('.idioma a[hreflang="es"]').click(); pg.wait_for_load_state("networkidle")
+            debe(pg.url.endswith("/misericordia-viveiro/noticias/") and pg.evaluate("document.documentElement.lang") == "es", "el enlace ES no vuelve a la página en castellano")
+            pg.goto(B + "?lang=gl#procesion", wait_until="networkidle")
+            debe(pg.url.endswith("/gl/procesion/") and pg.evaluate("document.documentElement.lang") == "gl", f"el enlace antiguo ?lang=gl#procesion no lleva a gl/procesion/ ({pg.url})")
+            pg.goto(B + "gl/?lang=es", wait_until="networkidle")
+            debe(pg.url.endswith("/misericordia-viveiro/") and pg.evaluate("document.documentElement.lang") == "es", "?lang=es en una página gallega no vuelve al castellano")
         paso('idioma', f1)
         # Visor de fotos
         def f2():

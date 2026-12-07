@@ -19,7 +19,7 @@ La auditoría completa con evidencias, del 6 de diciembre de 2026, está en el i
 python3 scripts/pruebas_seguridad.py --estatico _site    # CSP, URLs, sumideros de XSS, contenido mixto, metadatos de fotos
 python3 scripts/pruebas_seguridad.py --repositorio       # tareas de GitHub, secretos, correos y teléfonos en TODO el historial
 python3 scripts/pruebas_seguridad.py --navegador _site   # XSS con datos y direcciones manipuladas; CSP y Trusted Types activas
-python3 scripts/mutaciones_seguridad.py                  # reintroduce 20 problemas y comprueba que se detectan
+python3 scripts/mutaciones_seguridad.py                  # reintroduce 19 problemas y comprueba que se detectan
 ```
 
 Las tres primeras son **bloqueantes** en cada publicación. Además hay dos pruebas con red que **solo informan**:

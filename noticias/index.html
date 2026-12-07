@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="es" data-lang="es" data-raiz="../">
+<html lang="es" data-lang="es" data-raiz="../" data-alt-es="../noticias/" data-alt-gl="../gl/noticias/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BK6m03z5hAMPlDYvI7eQD7sPel5Beam8/agi1eyUeBA=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-qVXN6iU4VWYQnLByybdFbPOCR2gd8UzhTt+c+2ktSNU=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-yp0C6jjfqNknzQu278Fr9JKDrx7rQLwEitgJ6Vgs3To=' 'sha256-COL0LUWXfaZw0m92Gdzgr2TUA3N3Bk60aBO9DRWstbI=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-Arr+mk7AIb3l1DAaRrOOTN8TxWnrmqFMOdzdimSym/k=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-RE5Q0Vk1Jrsh61i8zjRUvY+Lnoan+aEjSZBarnEkSF4=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-n2vXoaX9uvOzNF8bA2bLiztrun1GgXA7YymP1kxs248='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-8EKXg6f1MUgwSFzgUzVQN2/wP7r2mBEZdVcPZCicxgY=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-yp0C6jjfqNknzQu278Fr9JKDrx7rQLwEitgJ6Vgs3To=' 'sha256-6t59ZHDcoJnlA9lNQlVJkFqYpM3QVthE8N+HAro+zhg=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-Arr+mk7AIb3l1DAaRrOOTN8TxWnrmqFMOdzdimSym/k=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-RE5Q0Vk1Jrsh61i8zjRUvY+Lnoan+aEjSZBarnEkSF4=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-XR/AOc6Xy5YCY5BUGROc6VU+Cp9duTuvHe7sAnvhg60='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang"),g=null;try{g=localStorage.getItem("idioma")}catch(e){}var l=q==="gl"||q==="es"?q:g==="gl"||g==="es"?g:(navigator.language||"").toLowerCase().indexOf("gl")===0?"gl":"es";r.dataset.lang=l;r.lang=l})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
+<script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q!=="es"&&q!=="gl")q=null;if(r.dataset.altEs){if(q&&q!==r.dataset.lang){var s=new URLSearchParams(location.search);s.delete("lang");s=s.toString();location.replace(new URL(r.getAttribute("data-alt-"+q),location.href).pathname+(s?"?"+s:"")+location.hash)}}else{var l=q||(location.pathname.indexOf((r.dataset.raiz||"/")+"gl/")===0?"gl":"es");r.dataset.lang=l;r.lang=l;r.dataset.rutas=l==="gl"?"gl/":""}})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
 <title>Noticias · Cofradía de la Misericordia · Viveiro</title>
 <meta name="description" content="Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro.">
 <link rel="canonical" href="https://edgaarfdez.github.io/misericordia-viveiro/noticias/">
+<link rel="alternate" hreflang="es" href="https://edgaarfdez.github.io/misericordia-viveiro/noticias/">
+<link rel="alternate" hreflang="gl" href="https://edgaarfdez.github.io/misericordia-viveiro/gl/noticias/">
+<link rel="alternate" hreflang="x-default" href="https://edgaarfdez.github.io/misericordia-viveiro/noticias/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cofradía de la Misericordia · Viveiro">
 <meta property="og:title" content="Noticias">
@@ -18,7 +21,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="gl_ES">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@eccehomoviveiro">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://edgaarfdez.github.io/misericordia-viveiro/#cofradia","name":"Cofradía de la Misericordia","alternateName":["Confraría da Misericordia","Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia"],"url":"https://edgaarfdez.github.io/misericordia-viveiro/","logo":"https://edgaarfdez.github.io/misericordia-viveiro/img/logo.png","sameAs":["https://www.instagram.com/cofradiamisericordiaviveiro/","https://www.facebook.com/coframisericordia","https://x.com/eccehomoviveiro"],"location":{"@type":"Place","name":"Capilla de la Misericordia","address":{"@type":"PostalAddress","streetAddress":"Rúa Misericordia, s/n","addressLocality":"Viveiro","addressRegion":"Lugo","addressCountry":"ES"}}},{"@type":"WebSite","@id":"https://edgaarfdez.github.io/misericordia-viveiro/#web","url":"https://edgaarfdez.github.io/misericordia-viveiro/","name":"Cofradía de la Misericordia · Viveiro","inLanguage":["es","gl"],"publisher":{"@id":"https://edgaarfdez.github.io/misericordia-viveiro/#cofradia"}},{"@type":"WebPage","@id":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/#pagina","url":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/","name":"Noticias · Cofradía de la Misericordia · Viveiro","description":"Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro.","inLanguage":"es","isPartOf":{"@id":"https://edgaarfdez.github.io/misericordia-viveiro/#web"},"image":"https://edgaarfdez.github.io/misericordia-viveiro/img/og/noticias.jpg","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://edgaarfdez.github.io/misericordia-viveiro/"},{"@type":"ListItem","position":2,"name":"Noticias","item":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/"}]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://edgaarfdez.github.io/misericordia-viveiro/#cofradia","name":"Cofradía de la Misericordia","alternateName":["Confraría da Misericordia","Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia"],"url":"https://edgaarfdez.github.io/misericordia-viveiro/","logo":"https://edgaarfdez.github.io/misericordia-viveiro/img/logo.png","sameAs":["https://www.instagram.com/cofradiamisericordiaviveiro/","https://www.facebook.com/coframisericordia","https://x.com/eccehomoviveiro"],"location":{"@type":"Place","name":"Capilla de la Misericordia","address":{"@type":"PostalAddress","streetAddress":"Rúa Misericordia, s/n","addressLocality":"Viveiro","addressRegion":"Lugo","addressCountry":"ES"}}},{"@type":"WebSite","@id":"https://edgaarfdez.github.io/misericordia-viveiro/#web","url":"https://edgaarfdez.github.io/misericordia-viveiro/","name":"Cofradía de la Misericordia · Viveiro","alternateName":"Confraría da Misericordia · Viveiro","inLanguage":["es","gl"],"publisher":{"@id":"https://edgaarfdez.github.io/misericordia-viveiro/#cofradia"}},{"@type":"WebPage","@id":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/#pagina","url":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/","name":"Noticias · Cofradía de la Misericordia · Viveiro","description":"Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro.","inLanguage":"es","isPartOf":{"@id":"https://edgaarfdez.github.io/misericordia-viveiro/#web"},"image":"https://edgaarfdez.github.io/misericordia-viveiro/img/og/noticias.jpg","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://edgaarfdez.github.io/misericordia-viveiro/"},{"@type":"ListItem","position":2,"name":"Noticias","item":"https://edgaarfdez.github.io/misericordia-viveiro/noticias/"}]}}]}</script>
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fuentes/serif-misericordia-latin-wght-400-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,8 +90,8 @@ main:focus{outline:none}
 .nav li:hover>ul,.nav li:focus-within>ul{display:block}.nav li.cerrado>ul{display:none!important}
 .nav ul a{min-height:46px;font-size:14.5px;border-bottom:1px solid #ffffff10}.nav ul a:hover{background:var(--terciopelo)}
 .idioma{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden;flex:none}
-.idioma button{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
-.idioma button[aria-checked=true]{background:var(--terciopelo);color:#fff}
+.idioma a{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
+.idioma a[aria-current]{background:var(--terciopelo);color:#fff}
 .burger{all:unset;display:none;cursor:pointer;min-height:44px;padding:0 6px;align-items:center;gap:10px;font:600 15px Montserrat,sans-serif}
 .burger i{font-style:normal;font-size:22px}
 .cajon{display:contents}.cajon-cab,.cajon-pie,.sub-btn{display:none}
@@ -127,15 +130,15 @@ main:focus{outline:none}
   .cajon-pie .redes2{justify-content:flex-start}
 }
 </style>
-<a class="saltar" href="#contenido" id="saltar"><span class="es">Saltar al contenido</span><span class="gl">Saltar ao contido</span></a>
+<a class="saltar" href="#contenido" id="saltar"><span class="es">Saltar al contenido</span></a>
 <header class="banner">
   <div class="foto" aria-hidden="true"></div>
   <div class="in">
     <a class="escudo" href="../" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><picture><source type="image/webp" srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img src="../img/logo.png" alt="Escudo de la Cofradía de la Misericordia" data-fallo="emblema" width="311" height="520" decoding="async"></picture></a>
     <a class="nombre" href="../">
-      <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
+      <div class="l1"><span class="es">Cofradía de la</span></div>
       <div class="l2">Misericordia</div>
-      <div class="l3"><span class="es">Viveiro · Semana Santa</span><span class="gl">Viveiro · Semana Santa</span></div>
+      <div class="l3"><span class="es">Viveiro · Semana Santa</span></div>
     </a>
   </div>
 </header>
@@ -143,21 +146,21 @@ main:focus{outline:none}
   <div class="in">
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
     <div class="cajon" id="cajon" aria-label="Menú" data-es-label="Menú" data-gl-label="Menú">
-    <div class="cajon-cab"><picture><source type="image/webp" srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img src="../img/logo.png" alt="" data-fallo="quitar" width="311" height="520" decoding="async"></picture><div><div class="t1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
+    <div class="cajon-cab"><picture><source type="image/webp" srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img src="../img/logo.png" alt="" data-fallo="quitar" width="311" height="520" decoding="async"></picture><div><div class="t1"><span class="es">Cofradía de la</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
     <ul class="nav" id="nav">
-      <li><a href="../"><span class="es">Inicio</span><span class="gl">Inicio</span></a></li>
-      <li><a href="../la-cofradia/"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="../la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a></li><li><a href="../la-cofradia/#titulares">Titulares</a></li><li><a href="../la-cofradia/#sede">Sede</a></li></ul></li>
-      <li><a href="../procesion/"><span class="es">Procesión</span><span class="gl">Procesión</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="../procesion/#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a></li><li><a href="../procesion/#itinerario">Itinerario</a></li><li><a href="../procesion/#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a></li><li><a href="../procesion/#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></li></ul></li>
-      <li><a href="../noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
-      <li><a href="../galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
-      <li><a href="../hermandad/"><span class="es">Hermandad</span><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li><li><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
-      <li><a href="../contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
+      <li><a href="../"><span class="es">Inicio</span></a></li>
+      <li><a href="../la-cofradia/"><span class="es">La Cofradía</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="../la-cofradia/#historia"><span class="es">Historia</span></a></li><li><a href="../la-cofradia/#titulares">Titulares</a></li><li><a href="../la-cofradia/#sede">Sede</a></li></ul></li>
+      <li><a href="../procesion/"><span class="es">Procesión</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="../procesion/#dia-hora"><span class="es">Día y hora</span></a></li><li><a href="../procesion/#itinerario">Itinerario</a></li><li><a href="../procesion/#asistir"><span class="es">Para asistir</span></a></li><li><a href="../procesion/#bandas"><span class="es">Cortejo y bandas</span></a></li></ul></li>
+      <li><a href="../noticias/"><span class="es">Noticias</span></a></li>
+      <li><a href="../galeria/"><span class="es">Galería</span></a></li>
+      <li><a href="../hermandad/"><span class="es">Hermandad</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span></a></li><li><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span></a></li></ul></li>
+      <li><a href="../contacto/"><span class="es">Contacto</span></a></li>
     </ul>
     <div class="cajon-pie">
-      <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Sábados · 19:00 · Capilla de la Misericordia</span><span class="gl">Sábados · 19:00 · Capela da Misericordia</span></div></div>
+      <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span></b><span class="es">Sábados · 19:00 · Capilla de la Misericordia</span></div></div>
       <div class="redes2">
         <a href="https://www.instagram.com/cofradiamisericordiaviveiro/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a href="https://www.facebook.com/coframisericordia" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
@@ -166,7 +169,7 @@ main:focus{outline:none}
       </div>
     </div>
     </div>
-    <div class="idioma" role="radiogroup" aria-label="Idioma · Lingua"><button type="button" role="radio" data-set="es" aria-checked="true" aria-label="Castellano" lang="es">ES</button><button type="button" role="radio" data-set="gl" aria-checked="false" aria-label="Galego" lang="gl">GL</button></div>
+    <div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="../noticias/" hreflang="es" lang="es" aria-label="Castellano" aria-current="page">ES</a><a href="../gl/noticias/" hreflang="gl" lang="gl" aria-label="Galego">GL</a></div>
   </div>
 </nav>
 
@@ -207,12 +210,12 @@ main:focus{outline:none}
 <section class="cine" id="cine" aria-label="Vídeo de la procesión" data-es-label="Vídeo de la procesión" data-gl-label="Vídeo da procesión">
   <picture><source type="image/webp" data-srcset="../img/v/portada-400.webp 400w, ../img/v/portada-720.webp 720w, ../img/v/portada-860.webp 860w, ../img/v/portada-1080.webp 1080w, ../img/v/portada-1400.webp 1400w, ../img/v/portada-1600.webp 1600w" sizes="(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw"><img class="poster" id="cinePoster" data-src="../img/portada.jpg" alt="" decoding="async" width="2200" height="1467" loading="lazy"></picture>
   <div class="medio" id="cineMedio"></div>
-  <div class="rotulo"><span class="sello"><picture><source type="image/webp" data-srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img data-src="../img/logo.png" alt="" data-fallo="quitar" width="311" height="520" loading="lazy" decoding="async"></picture></span><h1 class="h1cine" tabindex="-1"><b><span class="es">Misericordia · Jueves Santo</span><span class="gl">Misericordia · Xoves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></h1></div>
+  <div class="rotulo"><span class="sello"><picture><source type="image/webp" data-srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img data-src="../img/logo.png" alt="" data-fallo="quitar" width="311" height="520" loading="lazy" decoding="async"></picture></span><h1 class="h1cine" tabindex="-1"><b><span class="es">Misericordia · Jueves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span></h1></div>
   <button class="pausa" id="cinePausa" aria-label="Pausar">❚❚</button>
   <span class="cred" id="cineCred"></span>
 </section>
   <div class="franja"><div class="in">
-    <div class="que"><b><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></b><span id="fechaCorta" role="status">Jueves Santo, 25 de marzo de 2027 · 23:45 (hora prevista)</span></div>
+    <div class="que"><b><span class="es">Procesión de la Misericordia</span></b><span id="fechaCorta" role="status">Jueves Santo, 25 de marzo de 2027 · 23:45 (hora prevista)</span></div>
     <div class="reloj" id="reloj" aria-hidden="true" data-inicio="2027-03-25T23:45:00+01:00">
       <div><div class="n" id="cd-d">–</div><div class="t">días</div></div><div><div class="n" id="cd-h">–</div><div class="t">horas</div></div>
       <div><div class="n" id="cd-m">–</div><div class="t">min</div></div><div><div class="n" id="cd-s">–</div><div class="t">seg</div></div>
@@ -241,14 +244,14 @@ main:focus{outline:none}
 </style>
 <section class="evg" id="evangelio" aria-labelledby="evCita">
   <div class="in">
-    <figure><picture><source type="image/webp" id="evSrc" data-srcset="../img/v/galeria/ecce-homo-frente-400.webp 400w, ../img/v/galeria/ecce-homo-frente-720.webp 720w, ../img/v/galeria/ecce-homo-frente-860.webp 860w, ../img/v/galeria/ecce-homo-frente-1080.webp 1080w, ../img/v/galeria/ecce-homo-frente-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 340px"><img id="evFoto" data-foto="ecce-homo-frente.jpg" data-src="../img/galeria/ecce-homo-frente.jpg" alt="Santísimo Ecce-Homo de la Misericordia" width="1200" height="1800" class="vert" loading="lazy" decoding="async"></picture><figcaption id="evCred">Foto: María Simón</figcaption></figure>
+    <figure><picture><source type="image/webp" id="evSrc" data-srcset="../img/v/galeria/clemencia-vertical-400.webp 400w, ../img/v/galeria/clemencia-vertical-720.webp 720w, ../img/v/galeria/clemencia-vertical-860.webp 860w, ../img/v/galeria/clemencia-vertical-1080.webp 1080w, ../img/v/galeria/clemencia-vertical-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 340px"><img id="evFoto" data-foto="clemencia-vertical.jpg" data-src="../img/galeria/clemencia-vertical.jpg" alt="Nuestra Señora de la Clemencia" width="1200" height="1800" class="vert" loading="lazy" decoding="async"></picture><figcaption id="evCred">Foto: María Simón</figcaption></figure>
     <div>
       <div class="lbl"><span id="evLbl">Evangelio del día</span> · <span id="evFecha"></span></div>
       <p class="evaviso" id="evAviso" hidden></p>
       <div class="lit" id="evLit" lang="es"></div>
-      <h2 id="evCita"><span class="es">Evangelio del día</span><span class="gl">Evanxeo do día</span></h2>
+      <h2 id="evCita"><span class="es">Evangelio del día</span></h2>
       <div class="evtexto" id="evCuerpo" lang="es"><noscript><p>Para leer el Evangelio del día hay que activar JavaScript en el navegador.</p></noscript></div>
-      <button type="button" class="btn evmas" id="evMas" aria-controls="evCuerpo" aria-expanded="false" hidden><span class="es">Leer el Evangelio completo</span><span class="gl">Ler o Evanxeo completo</span></button>
+      <button type="button" class="btn evmas" id="evMas" aria-controls="evCuerpo" aria-expanded="false" hidden><span class="es">Leer el Evangelio completo</span></button>
       <p class="fuente" id="evFuente"></p>
     </div>
   </div>
@@ -266,9 +269,9 @@ main:focus{outline:none}
 @media(max-width:760px){.accesos{grid-template-columns:1fr}.acceso{min-height:120px}}
 </style>
 <nav class="accesos" aria-label="Accesos" data-es-label="Accesos" data-gl-label="Accesos">
-  <a class="acceso" href="../procesion/"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-calle-400.webp 400w, ../img/v/galeria/hachones-calle-720.webp 720w, ../img/v/galeria/hachones-calle-860.webp 860w, ../img/v/galeria/hachones-calle-1080.webp 1080w, ../img/v/galeria/hachones-calle-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/hachones-calle.jpg" alt="" width="1200" height="1800" loading="lazy" decoding="async"></picture><div><b><span class="es">Procesión</span><span class="gl">Procesión</span></b><span><span class="es">Horario, itinerario y cortejo</span><span class="gl">Horario, itinerario e cortexo</span></span></div></a>
+  <a class="acceso" href="../procesion/"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-calle-400.webp 400w, ../img/v/galeria/hachones-calle-720.webp 720w, ../img/v/galeria/hachones-calle-860.webp 860w, ../img/v/galeria/hachones-calle-1080.webp 1080w, ../img/v/galeria/hachones-calle-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/hachones-calle.jpg" alt="" width="1200" height="1800" loading="lazy" decoding="async"></picture><div><b><span class="es">Procesión</span></b><span><span class="es">Horario, itinerario y cortejo</span></span></div></a>
   <a class="acceso" href="../la-cofradia/#titulares"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-rostro-400.webp 400w, ../img/v/galeria/ecce-homo-rostro-720.webp 720w, ../img/v/galeria/ecce-homo-rostro-860.webp 860w, ../img/v/galeria/ecce-homo-rostro-1080.webp 1080w, ../img/v/galeria/ecce-homo-rostro-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img class="u-obj25" data-src="../img/galeria/ecce-homo-rostro.jpg" alt="" width="1200" height="1800" loading="lazy" decoding="async"></picture><div><b>Sagrados Titulares</b><span>Santísimo Ecce-Homo<br>Nuestra Señora de la Clemencia</span></div></a>
-  <a class="acceso" href="../hermandad/#hazte-hermano"><picture><source type="image/webp" data-srcset="../img/v/galeria/capirotes-escudo-400.webp 400w, ../img/v/galeria/capirotes-escudo-720.webp 720w, ../img/v/galeria/capirotes-escudo-860.webp 860w, ../img/v/galeria/capirotes-escudo-1080.webp 1080w, ../img/v/galeria/capirotes-escudo-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/capirotes-escudo.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"></picture><div><b><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></b><span><span class="es">Únete a la Cofradía</span><span class="gl">Únete á Confraría</span></span></div></a>
+  <a class="acceso" href="../hermandad/#hazte-hermano"><picture><source type="image/webp" data-srcset="../img/v/galeria/capirotes-escudo-400.webp 400w, ../img/v/galeria/capirotes-escudo-720.webp 720w, ../img/v/galeria/capirotes-escudo-860.webp 860w, ../img/v/galeria/capirotes-escudo-1080.webp 1080w, ../img/v/galeria/capirotes-escudo-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/capirotes-escudo.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"></picture><div><b><span class="es">Hazte hermano</span></b><span><span class="es">Únete a la Cofradía</span></span></div></a>
 </nav>
 <style>
 .cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3.4vw,44px);padding-block:clamp(36px,5vw,64px)}
@@ -315,18 +318,18 @@ main:focus{outline:none}
 </style>
   <div class="in cuerpo">
     <div>
-      <div class="titsec"><h2><span class="es">Últimas noticias</span><span class="gl">Últimas novas</span></h2></div>
+      <div class="titsec"><h2><span class="es">Últimas noticias</span></h2></div>
       <div id="portadaNoticias"><a class="destacada" href="../noticias/nueva-web/"><div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" data-srcset="../img/v/noticia-web-400.webp 400w, ../img/v/noticia-web-720.webp 720w, ../img/v/noticia-web-860.webp 860w, ../img/v/noticia-web-1080.webp 1080w, ../img/v/noticia-web-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 36px), 640px"><img data-src="../img/noticia-web.jpg" alt="" data-fallo="quitar" width="1400" height="788" loading="lazy" decoding="async"></picture></div><div class="txt"><time class="etq" datetime="2026-12-06">6 de diciembre de 2026</time><h3>¡Estrenamos web!</h3><p>Dejamos el antiguo blog: toda la información de la Cofradía estará aquí, en castellano y en gallego.</p><span class="leer">Leer más ›</span></div></a><div class="grid"><a class="tarjeta" href="../noticias/procesion-2027/"><div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" data-srcset="../img/v/noticia-procesion-400.webp 400w, ../img/v/noticia-procesion-720.webp 720w, ../img/v/noticia-procesion-860.webp 860w, ../img/v/noticia-procesion-1080.webp 1080w, ../img/v/noticia-procesion-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 36px), 640px"><img data-src="../img/noticia-procesion.jpg" alt="" data-fallo="quitar" width="1400" height="934" loading="lazy" decoding="async"></picture></div><div class="txt"><time class="etq" datetime="2026-12-06">6 de diciembre de 2026</time><h3>Procesión de la Misericordia 2027</h3><p>Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.</p><span class="leer">Leer más ›</span></div></a></div></div>
-      <a class="btn vermas" href="../noticias/"><span class="es">Todas las noticias</span><span class="gl">Todas as novas</span></a>
+      <a class="btn vermas" href="../noticias/"><span class="es">Todas las noticias</span></a>
     </div>
     <aside class="lat">
-      <div class="culto"><div class="etq"><span class="es">Todos los sábados</span><span class="gl">Todos os sábados</span></div><div class="h">19:00</div><p><strong><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></strong><br><span class="es">en la Capilla de la Misericordia</span><span class="gl">na Capela da Misericordia</span></p></div>
-      <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h2><div class="pad">
+      <div class="culto"><div class="etq"><span class="es">Todos los sábados</span></div><div class="h">19:00</div><p><strong><span class="es">Eucaristía</span></strong><br><span class="es">en la Capilla de la Misericordia</span></p></div>
+      <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span></h2><div class="pad">
         <div class="cab"><button type="button" id="mesAnt" aria-label="Mes anterior" data-es-label="Mes anterior" data-gl-label="Mes anterior">‹</button><b id="mesTit"></b><button type="button" id="mesSig" aria-label="Mes siguiente" data-es-label="Mes siguiente" data-gl-label="Mes seguinte">›</button></div>
         <div class="dias" id="dias"></div>
-        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00 (punto)</span><span class="gl">Eucaristía, sábados 19:00 (punto)</span></span></div>
-        <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
-        <button type="button" class="btn icsb" id="ics" hidden><span class="es">Añadir la Eucaristía de los sábados al calendario</span><span class="gl">Engadir a Eucaristía dos sábados ao calendario</span></button></div></div>
+        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00 (punto)</span></span></div>
+        <h3 class="proxh"><span class="es">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
+        <button type="button" class="btn icsb" id="ics" hidden><span class="es">Añadir la Eucaristía de los sábados al calendario</span></button></div></div>
     </aside>
   </div>
 </section>
@@ -375,76 +378,76 @@ h2.h3{font-size:25px}
 </style>
 
 <section class="vista" data-vista="la-cofradia" id="la-cofradia" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">La Cofradía</span><span class="gl">A Confraría</span></div>
-    <h1><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h1>
-    <div class="subnav"><a href="../la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a><a href="../la-cofradia/#titulares">Titulares</a><a href="../la-cofradia/#sede">Sede</a></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">La Cofradía</span></div>
+    <h1><span class="es">La Cofradía</span></h1>
+    <div class="subnav"><a href="../la-cofradia/#historia"><span class="es">Historia</span></a><a href="../la-cofradia/#titulares">Titulares</a><a href="../la-cofradia/#sede">Sede</a></div></div></div>
   <div class="in">
     <div class="bloque dos" id="historia">
       <div>
         <svg class="orn"><use href="#orn"/></svg>
-        <h2><span class="es">Una hermandad joven para una devoción antigua</span><span class="gl">Unha irmandade nova para unha devoción antiga</span></h2>
+        <h2><span class="es">Una hermandad joven para una devoción antigua</span></h2>
         <p class="es">La Cofradía de la Misericordia nace para vivir y transmitir la Misericordia acompañando a sus Sagrados Titulares. Es una tradición de fe, servicio y compromiso que no se limita a la Semana Santa: se mantiene viva durante todo el año.</p>
-        <p class="gl">A Confraría da Misericordia nace para vivir e transmitir a Misericordia acompañando aos seus Sagrados Titulares. É unha tradición de fe, servizo e compromiso que non se limita á Semana Santa: mantense viva durante todo o ano.</p>
+        
         <p class="es">La fundó en 2006 un grupo de jóvenes de Viveiro que estudiaban en Santiago de Compostela. Querían dar mayor protagonismo devocional al Santísimo Ecce-Homo de la Misericordia, una talla anónima del siglo XVII ya venerada en su capilla, sacándolo en procesión por las calles de la ciudad. En marzo de 2026 superaba los 600 hermanos.</p>
-        <p class="gl">Fundouna en 2006 un grupo de mozos de Viveiro que estudaban en Santiago de Compostela. Querían darlle maior protagonismo devocional ao Santísimo Ecce-Homo da Misericordia, unha talla anónima do século XVII xa venerada na súa capela, sacándoo en procesión polas rúas da cidade. En marzo de 2026 superaba os 600 irmáns.</p>
+        
       </div>
       <ol class="linea">
-        <li><span class="a">2006</span><span class="es">Fundación de la Cofradía por estudiantes vivarienses en Santiago.</span><span class="gl">Fundación da Confraría por estudantes viveirenses en Santiago.</span></li>
-        <li><span class="a">2007</span><span class="es">Primera Procesión de la Misericordia, desde entonces parte de la Semana Santa de Viveiro.</span><span class="gl">Primeira Procesión da Misericordia, desde entón parte da Semana Santa de Viveiro.</span></li>
-        <li><span class="a">2008</span><span class="es">Nace la Banda Nuestra Señora de la Misericordia, vinculada a la Cofradía.</span><span class="gl">Nace a Banda Nosa Señora da Misericordia, vinculada á Confraría.</span></li>
-        <li><span class="a">2010</span><span class="es">Se incorpora Nuestra Señora de la Clemencia, que completa los Sagrados Titulares.</span><span class="gl">Incorpórase Nosa Señora da Clemencia, que completa os Sagrados Titulares.</span></li>
-        <li><span class="a">2026</span><span class="es">Más de 600 hermanos (dato de marzo de 2026).</span><span class="gl">Máis de 600 irmáns (dato de marzo de 2026).</span></li>
+        <li><span class="a">2006</span><span class="es">Fundación de la Cofradía por estudiantes vivarienses en Santiago.</span></li>
+        <li><span class="a">2007</span><span class="es">Primera Procesión de la Misericordia, desde entonces parte de la Semana Santa de Viveiro.</span></li>
+        <li><span class="a">2008</span><span class="es">Nace la Banda Nuestra Señora de la Misericordia, vinculada a la Cofradía.</span></li>
+        <li><span class="a">2010</span><span class="es">Se incorpora Nuestra Señora de la Clemencia, que completa los Sagrados Titulares.</span></li>
+        <li><span class="a">2026</span><span class="es">Más de 600 hermanos (dato de marzo de 2026).</span></li>
       </ol>
     </div>
     <div class="bloque" id="titulares">
       <svg class="orn"><use href="#orn"/></svg>
-      <h2><span class="es">Sagrados Titulares</span><span class="gl">Sagrados Titulares</span></h2>
+      <h2><span class="es">Sagrados Titulares</span></h2>
       <div class="tits">
         <article class="tit"><figure><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" data-srcset="../img/v/ecce-homo-400.webp 400w, ../img/v/ecce-homo-720.webp 720w, ../img/v/ecce-homo-933.webp 933w" sizes="(max-width: 760px) 92vw, 530px"><img class="u-obj12" data-src="../img/ecce-homo.jpg" alt="Santísimo Ecce-Homo de la Misericordia" data-fallo="quitar" width="933" height="1400" loading="lazy" decoding="async"></picture></figure>
-          <div class="etq"><span class="es">Siglo XVII · autor anónimo</span><span class="gl">Século XVII · autor anónimo</span></div>
-          <h3><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></h3>
+          <div class="etq"><span class="es">Siglo XVII · autor anónimo</span></div>
+          <h3><span class="es">Santísimo Ecce-Homo de la Misericordia</span></h3>
           <p class="es">Se venera en la Capilla de la Misericordia y despierta una gran devoción en toda la comarca, sobre todo el primer viernes de marzo, el día de las «Tres Gracias». Muchos marineros de Viveiro y del cercano puerto de Celeiro le han dirigido sus oraciones.</p>
-          <p class="gl">Venérase na Capela da Misericordia e esperta unha grande devoción en toda a comarca, sobre todo o primeiro venres de marzo, o día das «Tres Grazas». Moitos mariñeiros de Viveiro e do próximo porto de Celeiro dirixíronlle as súas oracións.</p></article>
+          </article>
         <article class="tit"><figure><svg aria-hidden="true"><use href="#halo"/></svg><picture><source type="image/webp" data-srcset="../img/v/clemencia-400.webp 400w, ../img/v/clemencia-720.webp 720w, ../img/v/clemencia-933.webp 933w" sizes="(max-width: 760px) 92vw, 530px"><img data-src="../img/clemencia.jpg" alt="Nuestra Señora de la Clemencia" data-fallo="quitar" width="933" height="1400" loading="lazy" decoding="async"></picture></figure>
-          <div class="etq"><span class="es">En la Cofradía desde 2010</span><span class="gl">Na Confraría desde 2010</span></div>
-          <h3><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></h3>
+          <div class="etq"><span class="es">En la Cofradía desde 2010</span></div>
+          <h3><span class="es">Nuestra Señora de la Clemencia</span></h3>
           <p class="es">Completa los Sagrados Titulares y acompaña al Santísimo Ecce-Homo en la noche del Jueves Santo. Procesiona junto a San Juan y Santa María Magdalena.</p>
-          <p class="gl">Completa os Sagrados Titulares e acompaña ao Santísimo Ecce-Homo na noite do Xoves Santo. Procesiona xunto a San Xoán e Santa María Madanela.</p></article>
+          </article>
       </div>
     </div>
     <div class="bloque dos" id="sede">
       <div>
         <svg class="orn"><use href="#orn"/></svg>
-        <h2><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2>
+        <h2><span class="es">Capilla de la Misericordia</span></h2>
         <p class="es">Situada en el corazón de Viveiro, la capilla es lugar de oración y encuentro de la hermandad. Guarda imágenes y enseres de valor histórico y espiritual, acoge los actos de la Cofradía durante todo el año y, cada Jueves Santo, ve salir la Procesión de la Misericordia.</p>
-        <p class="gl">Situada no corazón de Viveiro, a capela é lugar de oración e encontro da irmandade. Garda imaxes e enseres de valor histórico e espiritual, acolle os actos da Confraría durante todo o ano e, cada Xoves Santo, ve saír a Procesión da Misericordia.</p>
+        
         <p class="es"><strong>Eucaristía todos los sábados a las 19:00</strong> en la capilla.</p>
-        <p class="gl"><strong>Eucaristía todos os sábados ás 19:00</strong> na capela.</p>
+        
         <p class="es">Las velas que encienden los devotos dan testimonio de la devoción al Santísimo Ecce-Homo, especialmente intensa el primer viernes de marzo, día de las «Tres Gracias».</p>
-        <p class="gl">As velas que acenden os devotos dan testemuño da devoción ao Santísimo Ecce-Homo, especialmente intensa o primeiro venres de marzo, día das «Tres Grazas».</p>
+        
       </div>
       <div><div class="ft u-ft43"><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" data-srcset="../img/v/sede-400.webp 400w, ../img/v/sede-720.webp 720w, ../img/v/sede-860.webp 860w, ../img/v/sede-1080.webp 1080w, ../img/v/sede-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 560px"><img data-src="../img/sede.jpg" alt="Velas de los devotos ante el Santísimo Ecce-Homo en la Capilla de la Misericordia" data-fallo="quitar" width="1600" height="1200" loading="lazy" decoding="async"></picture></div>
-      <div class="dato"><div class="etq"><span class="es">Dirección</span><span class="gl">Enderezo</span></div><p class="u-mdir">Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a></div></div>
+      <div class="dato"><div class="etq"><span class="es">Dirección</span></div><p class="u-mdir">Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span></a></div></div>
     </div>
   </div>
 </section>
 
 <section class="vista" data-vista="procesion" id="procesion" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Procesión</span><span class="gl">Procesión</span></div>
-    <h1><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></h1>
-    <div class="subnav"><a href="../procesion/#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a><a href="../procesion/#itinerario">Itinerario</a><a href="../procesion/#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a><a href="../procesion/#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Procesión</span></div>
+    <h1><span class="es">Procesión de la Misericordia</span></h1>
+    <div class="subnav"><a href="../procesion/#dia-hora"><span class="es">Día y hora</span></a><a href="../procesion/#itinerario">Itinerario</a><a href="../procesion/#asistir"><span class="es">Para asistir</span></a><a href="../procesion/#bandas"><span class="es">Cortejo y bandas</span></a></div></div></div>
   <div class="in">
     <div class="bloque dos" id="dia-hora">
-      <div class="dato"><div class="etq"><span class="es">Salida</span><span class="gl">Saída</span></div><div class="g"><span class="es" id="diaES">Jueves Santo, 25 de marzo de 2027</span><span class="gl" id="diaGL">Xoves Santo, 25 de marzo de 2027</span></div><div class="h" id="horaTxt">23:45 h</div>
-        <p class="es u-m0">Desde la Capilla de la Misericordia.</p><p class="gl u-m0">Desde a Capela da Misericordia.</p>
-        <p class="pendiente" data-provisional><span class="es">Hora prevista (la de 2026), pendiente de confirmación oficial.</span><span class="gl">Hora prevista (a de 2026), pendente de confirmación oficial.</span></p></div>
+      <div class="dato"><div class="etq"><span class="es">Salida</span></div><div class="g"><span class="es" id="diaES">Jueves Santo, 25 de marzo de 2027</span></div><div class="h" id="horaTxt">23:45 h</div>
+        <p class="es u-m0">Desde la Capilla de la Misericordia.</p>
+        <p class="pendiente" data-provisional><span class="es">Hora prevista (la de 2026), pendiente de confirmación oficial.</span></p></div>
       <div><p class="es">La noche del Jueves Santo, la Cofradía acompaña por las calles de Viveiro al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia, junto a cofrades, vecinos y visitantes.</p>
-        <p class="gl">A noite do Xoves Santo, a Confraría acompaña polas rúas de Viveiro ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia, xunto a confrades, veciños e visitantes.</p></div>
+        </div>
     </div>
     <div class="bloque" id="itinerario">
       <svg class="orn"><use href="#orn"/></svg><h2>Itinerario</h2>
-      <p class="sub"><span class="es">Sale de la Capilla de la Misericordia, cruza el Puente de la Misericordia, recorre la Travesía da Mariña, la Avenida Cervantes, la Plaza Mayor y la calle María Sarmiento, y vuelve a la Capilla por la Puerta de Carlos V y el mismo puente.</span><span class="gl">Sae da Capela da Misericordia, cruza a Ponte da Misericordia, percorre a Travesía da Mariña, a Avenida Cervantes, a Praza Maior e a rúa María Sarmiento, e volve á Capela pola Porta de Carlos V e a mesma ponte.</span></p>
+      <p class="sub"><span class="es">Sale de la Capilla de la Misericordia, cruza el Puente de la Misericordia, recorre la Travesía da Mariña, la Avenida Cervantes, la Plaza Mayor y la calle María Sarmiento, y vuelve a la Capilla por la Puerta de Carlos V y el mismo puente.</span></p>
       <div class="recorrido">
         <figure class="plano"><svg class="plano-svg" viewBox="120 250 680 1180" role="img" aria-labelledby="planoTit planoDesc" focusable="false">
 <title id="planoTit">Plano del recorrido de la Procesión de la Misericordia</title>
@@ -453,145 +456,145 @@ h2.h3{font-size:25px}
 <path class="pl-agua" d="M120 600C170 560 230 545 262 580C282 610 288 650 290 700L292 1236L200 1256L120 1274Z"/>
 <path class="pl-agua" d="M306 1225L304 900C312 885 322 882 330 880C345 840 360 790 380 750C420 680 470 610 560 530C620 490 700 440 800 410L800 1096C740 1100 700 1110 660 1120L500 1176L344 1230Z"/>
 <path class="pl-arena" d="M330 940C420 880 560 820 700 790L800 762L800 850L700 870C560 900 420 920 320 985Z"/>
-<text x="640" y="660" text-anchor="middle" class="pl-rio es">Ría de Viveiro</text><text x="640" y="660" text-anchor="middle" class="pl-rio gl">Ría de Viveiro</text>
+<text x="640" y="660" text-anchor="middle" class="pl-rio es">Ría de Viveiro</text>
 <g class="pl-ruta-fondo"><path d="M344 292L343 380L340 440L335 500L331 560L326 620L320 665L313 720L306 780L299 840L296 900L295 960L295 1020L298 1060L301 1100L307 1140L311 1190L318 1222"/><path d="M318 1222L345 1238L372 1246L470 1249L574 1253"/><path d="M574 1253L579 1290L578 1325L574 1347"/><path d="M574 1347L460 1360L338 1371"/><path d="M338 1371L336 1330L330 1295L325 1262L318 1222"/></g>
 <g class="pl-ruta"><path data-tramo="puente" d="M344 292L343 380L340 440L335 500L331 560L326 620L320 665L313 720L306 780L299 840L296 900L295 960L295 1020L298 1060L301 1100L307 1140L311 1190L318 1222"/><path data-tramo="marina" d="M318 1222L345 1238L372 1246L470 1249L574 1253"/><path data-tramo="cervantes" d="M574 1253L579 1290L578 1325L574 1347"/><path data-tramo="plaza" d="M574 1347L460 1360L338 1371"/><path data-tramo="puerta" d="M338 1371L336 1330L330 1295L325 1262L318 1222"/><path data-tramo="regreso" d="M318 1222L311 1190L307 1140L301 1100L298 1060L295 1020L295 960L296 900L299 840L306 780L313 720L320 665L326 620L331 560L335 500L340 440L343 380L344 292"/></g>
 <path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(470 1249) rotate(0)"/><path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(578 1305) rotate(90)"/><path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(455 1361) rotate(186)"/><path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(331 1300) rotate(-100)"/><path class="pl-flecha" d="M-9 -7L3 0L-9 7" transform="translate(287 980) rotate(90)"/><path class="pl-flecha pl-vuelta" d="M-9 -7L3 0L-9 7" transform="translate(282 1040) rotate(-90)"/>
 <g class="pl-hito" data-tramo="salida"><circle cx="344" cy="292" r="15"/><path d="M344 283v18M338 289h12"/></g>
 <g class="pl-hito" data-tramo="puerta"><rect x="314" y="1258" width="24" height="24" rx="3" transform="rotate(45 326 1270)"/></g>
 <g class="pl-texto">
-<text x="366" y="288"  class="pl-fuerte es">Capilla de la Misericordia</text><text x="366" y="288"  class="pl-fuerte gl">Capela da Misericordia</text>
-<text x="366" y="316"  class=" es">Salida y llegada</text><text x="366" y="316"  class=" gl">Saída e chegada</text>
-<text x="266" y="760" transform="rotate(-86 266 760)" text-anchor="middle" class=" es">Puente de la Misericordia</text><text x="266" y="760" transform="rotate(-86 266 760)" text-anchor="middle" class=" gl">Ponte da Misericordia</text>
-<text x="232" y="1008" transform="rotate(-88 232 1008)" text-anchor="middle" class="pl-sec es">ida y vuelta</text><text x="232" y="1008" transform="rotate(-88 232 1008)" text-anchor="middle" class="pl-sec gl">ida e volta</text>
-<text x="460" y="1228" text-anchor="middle" class=" es">Travesía da Mariña</text><text x="460" y="1228" text-anchor="middle" class=" gl">Travesía da Mariña</text>
-<text x="596" y="1306"  class=" es">Av. Cervantes</text><text x="596" y="1306"  class=" gl">Av. Cervantes</text>
-<text x="456" y="1402" text-anchor="middle" class=" es">Plaza Mayor · c/ María Sarmiento</text><text x="456" y="1402" text-anchor="middle" class=" gl">Praza Maior · r/ María Sarmiento</text>
-<text x="304" y="1296" text-anchor="end" class=" es">Puerta de</text><text x="304" y="1296" text-anchor="end" class=" gl">Porta de</text><text x="304" y="1322" text-anchor="end" class=" es">Carlos V</text><text x="304" y="1322" text-anchor="end" class=" gl">Carlos V</text>
+<text x="366" y="288"  class="pl-fuerte es">Capilla de la Misericordia</text>
+<text x="366" y="316"  class=" es">Salida y llegada</text>
+<text x="266" y="760" transform="rotate(-86 266 760)" text-anchor="middle" class=" es">Puente de la Misericordia</text>
+<text x="232" y="1008" transform="rotate(-88 232 1008)" text-anchor="middle" class="pl-sec es">ida y vuelta</text>
+<text x="460" y="1228" text-anchor="middle" class=" es">Travesía da Mariña</text>
+<text x="596" y="1306"  class=" es">Av. Cervantes</text>
+<text x="456" y="1402" text-anchor="middle" class=" es">Plaza Mayor · c/ María Sarmiento</text>
+<text x="304" y="1296" text-anchor="end" class=" es">Puerta de</text><text x="304" y="1322" text-anchor="end" class=" es">Carlos V</text>
 </g>
 <circle id="recLuz" class="pl-luz" r="11" cx="344" cy="292" visibility="hidden"/>
-</svg><figcaption class="nota"><span class="es">Plano esquemático, no a escala exacta. Las flechas indican el sentido de la procesión.</span><span class="gl">Plano esquemático, non a escala exacta. As frechas indican o sentido da procesión.</span></figcaption></figure>
+</svg><figcaption class="nota"><span class="es">Plano esquemático, no a escala exacta. Las flechas indican el sentido de la procesión.</span></figcaption></figure>
         <div class="pasos">
-          <button type="button" class="btn lleno" id="recPlay" aria-pressed="false"><span class="es">▶ Recorrer el itinerario</span><span class="gl">▶ Percorrer o itinerario</span></button>
-          <ol class="tramos" id="calles"><li data-tramo="salida"><button type="button" data-tramo="salida"><span class="n">1</span><span class="t"><span class="es">Salida de la Capilla de la Misericordia</span><span class="gl">Saída da Capela da Misericordia</span></span></button></li><li data-tramo="puente"><button type="button" data-tramo="puente"><span class="n">2</span><span class="t"><span class="es">Puente de la Misericordia</span><span class="gl">Ponte da Misericordia</span></span></button></li><li data-tramo="marina"><button type="button" data-tramo="marina"><span class="n">3</span><span class="t"><span class="es">Travesía da Mariña</span><span class="gl">Travesía da Mariña</span></span></button></li><li data-tramo="cervantes"><button type="button" data-tramo="cervantes"><span class="n">4</span><span class="t"><span class="es">Avenida Cervantes</span><span class="gl">Avenida Cervantes</span></span></button></li><li data-tramo="plaza"><button type="button" data-tramo="plaza"><span class="n">5</span><span class="t"><span class="es">Plaza Mayor y calle María Sarmiento</span><span class="gl">Praza Maior e rúa María Sarmiento</span></span></button></li><li data-tramo="puerta"><button type="button" data-tramo="puerta"><span class="n">6</span><span class="t"><span class="es">Puerta de Carlos V</span><span class="gl">Porta de Carlos V</span></span></button></li><li data-tramo="regreso"><button type="button" data-tramo="regreso"><span class="n">7</span><span class="t"><span class="es">Regreso por el Puente hasta la Capilla</span><span class="gl">Volta pola Ponte ata a Capela</span></span></button></li></ol>
+          <button type="button" class="btn lleno" id="recPlay" aria-pressed="false"><span class="es">▶ Recorrer el itinerario</span></button>
+          <ol class="tramos" id="calles"><li data-tramo="salida"><button type="button" data-tramo="salida"><span class="n">1</span><span class="t"><span class="es">Salida de la Capilla de la Misericordia</span></span></button></li><li data-tramo="puente"><button type="button" data-tramo="puente"><span class="n">2</span><span class="t"><span class="es">Puente de la Misericordia</span></span></button></li><li data-tramo="marina"><button type="button" data-tramo="marina"><span class="n">3</span><span class="t"><span class="es">Travesía da Mariña</span></span></button></li><li data-tramo="cervantes"><button type="button" data-tramo="cervantes"><span class="n">4</span><span class="t"><span class="es">Avenida Cervantes</span></span></button></li><li data-tramo="plaza"><button type="button" data-tramo="plaza"><span class="n">5</span><span class="t"><span class="es">Plaza Mayor y calle María Sarmiento</span></span></button></li><li data-tramo="puerta"><button type="button" data-tramo="puerta"><span class="n">6</span><span class="t"><span class="es">Puerta de Carlos V</span></span></button></li><li data-tramo="regreso"><button type="button" data-tramo="regreso"><span class="n">7</span><span class="t"><span class="es">Regreso por el Puente hasta la Capilla</span></span></button></li></ol>
           <div class="paso-ficha" id="recFicha" aria-live="polite" hidden></div>
-          <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Ver la Capilla en Google Maps</span><span class="gl">Ver a Capela en Google Maps</span></a></p>
+          <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Ver la Capilla en Google Maps</span></a></p>
         </div>
       </div>
     </div>
     <div class="bloque" id="asistir">
-      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Para asistir</span><span class="gl">Para asistir</span></h2>
+      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Para asistir</span></h2>
       <ul class="asistir">
-        <li><b><span class="es">Dónde</span><span class="gl">Onde</span></b><span class="es">La procesión sale de la Capilla de la Misericordia, en la Rúa Misericordia, s/n, y vuelve a ella. El recorrido completo está en el plano de arriba.</span><span class="gl">A procesión sae da Capela da Misericordia, na Rúa Misericordia, s/n, e volve a ela. O percorrido completo está no plano de arriba.</span></li>
-        <li><b><span class="es">Cuándo</span><span class="gl">Cando</span></b><span class="es">Noche del Jueves Santo. En 2027, hora prevista 23:45, pendiente de confirmación.</span><span class="gl">Noite do Xoves Santo. En 2027, hora prevista 23:45, pendente de confirmación.</span></li>
-        <li><b><span class="es">Cambios y avisos</span><span class="gl">Cambios e avisos</span></b><span class="es">Ante cualquier cambio (por ejemplo, por lluvia), consulta ese mismo día las redes de la Cofradía o pregunta por WhatsApp.</span><span class="gl">Ante calquera cambio (por exemplo, por choiva), consulta ese mesmo día as redes da Confraría ou pregunta por WhatsApp.</span></li>
+        <li><b><span class="es">Dónde</span></b><span class="es">La procesión sale de la Capilla de la Misericordia, en la Rúa Misericordia, s/n, y vuelve a ella. El recorrido completo está en el plano de arriba.</span></li>
+        <li><b><span class="es">Cuándo</span></b><span class="es">Noche del Jueves Santo. En 2027, hora prevista 23:45, pendiente de confirmación.</span></li>
+        <li><b><span class="es">Cambios y avisos</span></b><span class="es">Ante cualquier cambio (por ejemplo, por lluvia), consulta ese mismo día las redes de la Cofradía o pregunta por WhatsApp.</span></li>
       </ul>
     </div>
     <div class="bloque" id="bandas">
-      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Orden del cortejo</span><span class="gl">Orde do cortexo</span></h2>
+      <svg class="orn"><use href="#orn"/></svg><h2><span class="es">Orden del cortejo</span></h2>
       <ol class="cortejo">
-        <li><span class="m"><svg viewBox="0 0 24 24"><path d="M12 2v20M6 8h12" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span><div><b><span class="es">Cruz de Guía</span><span class="gl">Cruz de Guía</span></b><span class="bd">Banda de Gaitas de Ortegal <span class="es">(Cariño) · música tradicional gallega</span><span class="gl">(Cariño) · música tradicional galega</span></span></div></li>
-        <li><span class="m"><svg><use href="#corona"/></svg></span><div><b><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></b><span class="bd"><span class="es">Banda Nuestra Señora de la Misericordia de Viveiro (fundada en 2008)</span><span class="gl">Banda Nosa Señora da Misericordia de Viveiro (fundada en 2008)</span></span></div></li>
-        <li><span class="m"><svg><use href="#halo"/></svg></span><div><b><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></b><span class="bd"><span class="es">Banda de Cornetas y Tambores Naval de Viveiro</span><span class="gl">Banda de Cornetas e Tambores Naval de Viveiro</span></span></div></li>
+        <li><span class="m"><svg viewBox="0 0 24 24"><path d="M12 2v20M6 8h12" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span><div><b><span class="es">Cruz de Guía</span></b><span class="bd">Banda de Gaitas de Ortegal <span class="es">(Cariño) · música tradicional gallega</span></span></div></li>
+        <li><span class="m"><svg><use href="#corona"/></svg></span><div><b><span class="es">Santísimo Ecce-Homo de la Misericordia</span></b><span class="bd"><span class="es">Banda Nuestra Señora de la Misericordia de Viveiro (fundada en 2008)</span></span></div></li>
+        <li><span class="m"><svg><use href="#halo"/></svg></span><div><b><span class="es">Nuestra Señora de la Clemencia</span></b><span class="bd"><span class="es">Banda de Cornetas y Tambores Naval de Viveiro</span></span></div></li>
       </ol>
-      <p class="pendiente"><span class="es">Bandas que acompañaron la procesión en 2026; pendiente de confirmar para 2027.</span><span class="gl">Bandas que acompañaron a procesión en 2026; pendente de confirmar para 2027.</span></p>
+      <p class="pendiente"><span class="es">Bandas que acompañaron la procesión en 2026; pendiente de confirmar para 2027.</span></p>
     </div>
   </div>
 </section>
 
 <section class="vista" data-vista="noticias" id="noticias">
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Noticias</span><span class="gl">Novas</span></div>
-    <h1><span class="es">Noticias y comunicados</span><span class="gl">Novas e comunicados</span></h1></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Noticias</span></div>
+    <h1><span class="es">Noticias y comunicados</span></h1></div></div>
   <div class="in bloque"><div id="todasNoticias"><h2 class="anio">2026</h2><div class="grid"><a class="tarjeta" href="../noticias/nueva-web/"><div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" srcset="../img/v/noticia-web-400.webp 400w, ../img/v/noticia-web-720.webp 720w, ../img/v/noticia-web-860.webp 860w, ../img/v/noticia-web-1080.webp 1080w, ../img/v/noticia-web-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 36px), 640px"><img src="../img/noticia-web.jpg" alt="" loading="lazy" data-fallo="quitar" width="1400" height="788" decoding="async"></picture></div><div class="txt"><time class="etq" datetime="2026-12-06">6 de diciembre de 2026</time><h3>¡Estrenamos web!</h3><p>Dejamos el antiguo blog: toda la información de la Cofradía estará aquí, en castellano y en gallego.</p><span class="leer">Leer más ›</span></div></a><a class="tarjeta" href="../noticias/procesion-2027/"><div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg><picture><source type="image/webp" srcset="../img/v/noticia-procesion-400.webp 400w, ../img/v/noticia-procesion-720.webp 720w, ../img/v/noticia-procesion-860.webp 860w, ../img/v/noticia-procesion-1080.webp 1080w, ../img/v/noticia-procesion-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 36px), 640px"><img src="../img/noticia-procesion.jpg" alt="" loading="lazy" data-fallo="quitar" width="1400" height="934" decoding="async"></picture></div><div class="txt"><time class="etq" datetime="2026-12-06">6 de diciembre de 2026</time><h3>Procesión de la Misericordia 2027</h3><p>Será la noche del Jueves Santo, 25 de marzo de 2027. Horario pendiente de confirmación oficial.</p><span class="leer">Leer más ›</span></div></a></div></div></div>
 </section>
 
 <section class="vista" data-vista="noticia" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <a href="../noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></div><h1 id="notTit" tabindex="-1"></h1><div class="etq u-notfecha" id="notFecha"></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <a href="../noticias/"><span class="es">Noticias</span></a></div><h1 id="notTit" tabindex="-1"></h1><div class="etq u-notfecha" id="notFecha"></div></div></div>
   <div class="in"><article class="articulo" id="notCuerpo"></article></div>
 </section>
 
 <section class="vista" data-vista="galeria" id="galeria" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
-  <div class="in bloque"><div id="galeriaGrid"><div class="galeria"><figure><a href="../img/galeria/ecce-homo-puerta-carlos-v.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-puerta-carlos-v-400.webp 400w, ../img/v/galeria/ecce-homo-puerta-carlos-v-720.webp 720w, ../img/v/galeria/ecce-homo-puerta-carlos-v-860.webp 860w, ../img/v/galeria/ecce-homo-puerta-carlos-v-1080.webp 1080w, ../img/v/galeria/ecce-homo-puerta-carlos-v-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-puerta-carlos-v.jpg" alt="El Santísimo Ecce-Homo en su paso ante la Puerta de Carlos V, de noche, entre penitentes de capirote rojo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santísimo Ecce-Homo · Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/clemencia-puerta-carlos-v.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-puerta-carlos-v-400.webp 400w, ../img/v/galeria/clemencia-puerta-carlos-v-720.webp 720w, ../img/v/galeria/clemencia-puerta-carlos-v-860.webp 860w, ../img/v/galeria/clemencia-puerta-carlos-v-1080.webp 1080w, ../img/v/galeria/clemencia-puerta-carlos-v-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-puerta-carlos-v.jpg" alt="Nuestra Señora de la Clemencia con San Juan y la Magdalena, entre velas, ante la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Nuestra Señora de la Clemencia · Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/hachones-calle.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-calle-400.webp 400w, ../img/v/galeria/hachones-calle-720.webp 720w, ../img/v/galeria/hachones-calle-860.webp 860w, ../img/v/galeria/hachones-calle-1080.webp 1080w, ../img/v/galeria/hachones-calle-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/hachones-calle.jpg" alt="Hileras de penitentes con hachones rojos encendidos, con la Puerta de Carlos V al fondo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachones ante la Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/ecce-homo-rostro.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-rostro-400.webp 400w, ../img/v/galeria/ecce-homo-rostro-720.webp 720w, ../img/v/galeria/ecce-homo-rostro-860.webp 860w, ../img/v/galeria/ecce-homo-rostro-1080.webp 1080w, ../img/v/galeria/ecce-homo-rostro-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/ecce-homo-rostro.jpg" alt="Rostro del Santísimo Ecce-Homo con potencias doradas, apoyado en la columna" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Rostro del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-luna.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-luna-400.webp 400w, ../img/v/galeria/clemencia-luna-720.webp 720w, ../img/v/galeria/clemencia-luna-860.webp 860w, ../img/v/galeria/clemencia-luna-1080.webp 1080w, ../img/v/galeria/clemencia-luna-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-luna.jpg" alt="Paso de Nuestra Señora de la Clemencia con San Juan y la Magdalena entre velas, con la luna en el cielo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso de Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/hachones-arco.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-arco-400.webp 400w, ../img/v/galeria/hachones-arco-720.webp 720w, ../img/v/galeria/hachones-arco-860.webp 860w, ../img/v/galeria/hachones-arco-1080.webp 1080w, ../img/v/galeria/hachones-arco-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachones-arco.jpg" alt="Pasillo de penitentes con hachones encendidos hacia la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con hachones</figcaption></figure><figure><a href="../img/galeria/ecce-homo-columna.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-columna-400.webp 400w, ../img/v/galeria/ecce-homo-columna-720.webp 720w, ../img/v/galeria/ecce-homo-columna-860.webp 860w, ../img/v/galeria/ecce-homo-columna-1080.webp 1080w, ../img/v/galeria/ecce-homo-columna-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-columna.jpg" alt="El Santísimo Ecce-Homo junto a la columna, entre candelabros y rosas rojas, ante un muro de piedra" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santísimo Ecce-Homo junto a la columna</figcaption></figure><figure><a href="../img/galeria/capirotes-escudo.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/capirotes-escudo-400.webp 400w, ../img/v/galeria/capirotes-escudo-720.webp 720w, ../img/v/galeria/capirotes-escudo-860.webp 860w, ../img/v/galeria/capirotes-escudo-1080.webp 1080w, ../img/v/galeria/capirotes-escudo-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/capirotes-escudo.jpg" alt="Penitentes con antifaz de terciopelo y el escudo de la Cofradía bordado, en blanco y negro" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con el escudo de la Cofradía</figcaption></figure><figure><a href="../img/galeria/clemencia-paso.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-paso-400.webp 400w, ../img/v/galeria/clemencia-paso-720.webp 720w, ../img/v/galeria/clemencia-paso-860.webp 860w, ../img/v/galeria/clemencia-paso-1080.webp 1080w, ../img/v/galeria/clemencia-paso-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-paso.jpg" alt="Nuestra Señora de la Clemencia, San Juan y la Magdalena en su paso iluminado por velas" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso de Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/cruz-de-guia.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/cruz-de-guia-400.webp 400w, ../img/v/galeria/cruz-de-guia-720.webp 720w, ../img/v/galeria/cruz-de-guia-860.webp 860w, ../img/v/galeria/cruz-de-guia-1080.webp 1080w, ../img/v/galeria/cruz-de-guia-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/cruz-de-guia.jpg" alt="Cruz de Guía escoltada por faroles y penitentes de capirote rojo, abriendo la procesión" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Cruz de Guía</figcaption></figure><figure><a href="../img/galeria/ecce-homo-noche.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-noche-400.webp 400w, ../img/v/galeria/ecce-homo-noche-720.webp 720w, ../img/v/galeria/ecce-homo-noche-860.webp 860w, ../img/v/galeria/ecce-homo-noche-1080.webp 1080w, ../img/v/galeria/ecce-homo-noche-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-noche.jpg" alt="Paso del Santísimo Ecce-Homo portado por penitentes de rojo y negro junto a un edificio histórico" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/magdalena.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/magdalena-400.webp 400w, ../img/v/galeria/magdalena-720.webp 720w, ../img/v/galeria/magdalena-860.webp 860w, ../img/v/galeria/magdalena-1080.webp 1080w, ../img/v/galeria/magdalena-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/magdalena.jpg" alt="Santa María Magdalena entre los cirios del paso de la Clemencia" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santa María Magdalena</figcaption></figure><figure><a href="../img/galeria/hachones-puerta.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-puerta-400.webp 400w, ../img/v/galeria/hachones-puerta-720.webp 720w, ../img/v/galeria/hachones-puerta-860.webp 860w, ../img/v/galeria/hachones-puerta-1080.webp 1080w, ../img/v/galeria/hachones-puerta-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachones-puerta.jpg" alt="Hachones rojos encendidos ante la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachones ante la Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/crucifijo.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/crucifijo-400.webp 400w, ../img/v/galeria/crucifijo-720.webp 720w, ../img/v/galeria/crucifijo-860.webp 860w, ../img/v/galeria/crucifijo-1080.webp 1080w, ../img/v/galeria/crucifijo-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/crucifijo.jpg" alt="Crucifijo del cortejo, en blanco y negro, con balcones al fondo" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Crucifijo del cortejo</figcaption></figure><figure><a href="../img/galeria/ecce-homo-frente.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-frente-400.webp 400w, ../img/v/galeria/ecce-homo-frente-720.webp 720w, ../img/v/galeria/ecce-homo-frente-860.webp 860w, ../img/v/galeria/ecce-homo-frente-1080.webp 1080w, ../img/v/galeria/ecce-homo-frente-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-frente.jpg" alt="Paso del Santísimo Ecce-Homo de frente, con los portadores bajo la canastilla dorada" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-vertical.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-vertical-400.webp 400w, ../img/v/galeria/clemencia-vertical-720.webp 720w, ../img/v/galeria/clemencia-vertical-860.webp 860w, ../img/v/galeria/clemencia-vertical-1080.webp 1080w, ../img/v/galeria/clemencia-vertical-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-vertical.jpg" alt="Nuestra Señora de la Clemencia con corona, entre San Juan y la Magdalena, ante la muralla" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/hachon.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachon-400.webp 400w, ../img/v/galeria/hachon-720.webp 720w, ../img/v/galeria/hachon-860.webp 860w, ../img/v/galeria/hachon-1080.webp 1080w, ../img/v/galeria/hachon-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachon.jpg" alt="Detalle de un hachón rojo encendido junto a un capirote" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachón</figcaption></figure><figure><a href="../img/galeria/rosario.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/rosario-400.webp 400w, ../img/v/galeria/rosario-720.webp 720w, ../img/v/galeria/rosario-860.webp 860w, ../img/v/galeria/rosario-1080.webp 1080w, ../img/v/galeria/rosario-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/rosario.jpg" alt="Mano con guante de encaje que sostiene un cirio y un rosario, en blanco y negro" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Cirio y rosario</figcaption></figure><figure><a href="../img/galeria/ecce-homo-balcones.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-balcones-400.webp 400w, ../img/v/galeria/ecce-homo-balcones-720.webp 720w, ../img/v/galeria/ecce-homo-balcones-860.webp 860w, ../img/v/galeria/ecce-homo-balcones-1080.webp 1080w, ../img/v/galeria/ecce-homo-balcones-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-balcones.jpg" alt="Paso del Santísimo Ecce-Homo en una calle con balcones engalanados" width="1600" height="900" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-rostro.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-rostro-400.webp 400w, ../img/v/galeria/clemencia-rostro-720.webp 720w, ../img/v/galeria/clemencia-rostro-860.webp 860w, ../img/v/galeria/clemencia-rostro-1080.webp 1080w, ../img/v/galeria/clemencia-rostro-1350.webp 1350w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-rostro.jpg" alt="Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas" width="1350" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Dolorosa</figcaption></figure><figure><a href="../img/galeria/nazarenos-cirios.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/nazarenos-cirios-400.webp 400w, ../img/v/galeria/nazarenos-cirios-720.webp 720w, ../img/v/galeria/nazarenos-cirios-860.webp 860w, ../img/v/galeria/nazarenos-cirios-1080.webp 1080w, ../img/v/galeria/nazarenos-cirios-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/nazarenos-cirios.jpg" alt="Penitentes de capirote rojo con los hachones encendidos" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con hachones</figcaption></figure><figure><a href="../img/galeria/incensario.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/incensario-400.webp 400w, ../img/v/galeria/incensario-720.webp 720w, ../img/v/galeria/incensario-860.webp 860w, ../img/v/galeria/incensario-1080.webp 1080w, ../img/v/galeria/incensario-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/incensario.jpg" alt="Acólito con incensario en movimiento, en blanco y negro" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Incensario</figcaption></figure><figure><a href="../img/galeria/ecce-homo-paso.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-paso-400.webp 400w, ../img/v/galeria/ecce-homo-paso-720.webp 720w, ../img/v/galeria/ecce-homo-paso-860.webp 860w, ../img/v/galeria/ecce-homo-paso-1080.webp 1080w, ../img/v/galeria/ecce-homo-paso-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-paso.jpg" alt="Paso del Santísimo Ecce-Homo entre el público, de noche" width="1600" height="1204" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/capilla-velas.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/capilla-velas-400.webp 400w, ../img/v/galeria/capilla-velas-720.webp 720w, ../img/v/galeria/capilla-velas-860.webp 860w, ../img/v/galeria/capilla-velas-1080.webp 1080w, ../img/v/galeria/capilla-velas-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/capilla-velas.jpg" alt="Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo" width="1800" height="1350" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Velas de los devotos en la Capilla</figcaption></figure><figure><a href="../img/galeria/velas.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/velas-400.webp 400w, ../img/v/galeria/velas-720.webp 720w, ../img/v/galeria/velas-860.webp 860w, ../img/v/galeria/velas-1080.webp 1080w, ../img/v/galeria/velas-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/velas.jpg" alt="Cientos de velas rojas encendidas por los devotos" width="1800" height="1350" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Velas de los devotos</figcaption></figure></div></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong>, salvo cinco cuyo autor está pendiente de identificar (se indica al ampliarlas). Todos los derechos reservados.</span><span class="gl">Fotografías: <strong>María Simón</strong>, agás cinco cuxo autor está pendente de identificar (indícase ao amplialas). Todos os dereitos reservados.</span></p></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span></h1></div></div>
+  <div class="in bloque"><div id="galeriaGrid"><div class="galeria"><figure><a href="../img/galeria/ecce-homo-puerta-carlos-v.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-puerta-carlos-v-400.webp 400w, ../img/v/galeria/ecce-homo-puerta-carlos-v-720.webp 720w, ../img/v/galeria/ecce-homo-puerta-carlos-v-860.webp 860w, ../img/v/galeria/ecce-homo-puerta-carlos-v-1080.webp 1080w, ../img/v/galeria/ecce-homo-puerta-carlos-v-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-puerta-carlos-v.jpg" alt="El Santísimo Ecce-Homo en su paso ante la Puerta de Carlos V, de noche, entre penitentes de capirote rojo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santísimo Ecce-Homo · Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/clemencia-puerta-carlos-v.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-puerta-carlos-v-400.webp 400w, ../img/v/galeria/clemencia-puerta-carlos-v-720.webp 720w, ../img/v/galeria/clemencia-puerta-carlos-v-860.webp 860w, ../img/v/galeria/clemencia-puerta-carlos-v-1080.webp 1080w, ../img/v/galeria/clemencia-puerta-carlos-v-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-puerta-carlos-v.jpg" alt="Nuestra Señora de la Clemencia con San Juan y la Magdalena, entre velas, ante la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Nuestra Señora de la Clemencia · Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/hachones-calle.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-calle-400.webp 400w, ../img/v/galeria/hachones-calle-720.webp 720w, ../img/v/galeria/hachones-calle-860.webp 860w, ../img/v/galeria/hachones-calle-1080.webp 1080w, ../img/v/galeria/hachones-calle-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/hachones-calle.jpg" alt="Hileras de penitentes con hachones rojos encendidos, con la Puerta de Carlos V al fondo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachones ante la Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/ecce-homo-rostro.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-rostro-400.webp 400w, ../img/v/galeria/ecce-homo-rostro-720.webp 720w, ../img/v/galeria/ecce-homo-rostro-860.webp 860w, ../img/v/galeria/ecce-homo-rostro-1080.webp 1080w, ../img/v/galeria/ecce-homo-rostro-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/ecce-homo-rostro.jpg" alt="Rostro del Santísimo Ecce-Homo con potencias doradas, apoyado en la columna" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Rostro del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-luna.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-luna-400.webp 400w, ../img/v/galeria/clemencia-luna-720.webp 720w, ../img/v/galeria/clemencia-luna-860.webp 860w, ../img/v/galeria/clemencia-luna-1080.webp 1080w, ../img/v/galeria/clemencia-luna-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-luna.jpg" alt="Paso de Nuestra Señora de la Clemencia con San Juan y la Magdalena entre velas, con la luna en el cielo" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso de Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/hachones-arco.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-arco-400.webp 400w, ../img/v/galeria/hachones-arco-720.webp 720w, ../img/v/galeria/hachones-arco-860.webp 860w, ../img/v/galeria/hachones-arco-1080.webp 1080w, ../img/v/galeria/hachones-arco-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachones-arco.jpg" alt="Pasillo de penitentes con hachones encendidos hacia la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con hachones</figcaption></figure><figure><a href="../img/galeria/ecce-homo-columna.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-columna-400.webp 400w, ../img/v/galeria/ecce-homo-columna-720.webp 720w, ../img/v/galeria/ecce-homo-columna-860.webp 860w, ../img/v/galeria/ecce-homo-columna-1080.webp 1080w, ../img/v/galeria/ecce-homo-columna-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-columna.jpg" alt="El Santísimo Ecce-Homo junto a la columna, entre candelabros y rosas rojas, ante un muro de piedra" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santísimo Ecce-Homo junto a la columna</figcaption></figure><figure><a href="../img/galeria/capirotes-escudo.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/capirotes-escudo-400.webp 400w, ../img/v/galeria/capirotes-escudo-720.webp 720w, ../img/v/galeria/capirotes-escudo-860.webp 860w, ../img/v/galeria/capirotes-escudo-1080.webp 1080w, ../img/v/galeria/capirotes-escudo-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 22vw"><img data-src="../img/galeria/capirotes-escudo.jpg" alt="Penitentes con antifaz de terciopelo y el escudo de la Cofradía bordado, en blanco y negro" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con el escudo de la Cofradía</figcaption></figure><figure><a href="../img/galeria/clemencia-paso.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-paso-400.webp 400w, ../img/v/galeria/clemencia-paso-720.webp 720w, ../img/v/galeria/clemencia-paso-860.webp 860w, ../img/v/galeria/clemencia-paso-1080.webp 1080w, ../img/v/galeria/clemencia-paso-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-paso.jpg" alt="Nuestra Señora de la Clemencia, San Juan y la Magdalena en su paso iluminado por velas" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso de Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/cruz-de-guia.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/cruz-de-guia-400.webp 400w, ../img/v/galeria/cruz-de-guia-720.webp 720w, ../img/v/galeria/cruz-de-guia-860.webp 860w, ../img/v/galeria/cruz-de-guia-1080.webp 1080w, ../img/v/galeria/cruz-de-guia-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/cruz-de-guia.jpg" alt="Cruz de Guía escoltada por faroles y penitentes de capirote rojo, abriendo la procesión" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Cruz de Guía</figcaption></figure><figure><a href="../img/galeria/ecce-homo-noche.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-noche-400.webp 400w, ../img/v/galeria/ecce-homo-noche-720.webp 720w, ../img/v/galeria/ecce-homo-noche-860.webp 860w, ../img/v/galeria/ecce-homo-noche-1080.webp 1080w, ../img/v/galeria/ecce-homo-noche-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-noche.jpg" alt="Paso del Santísimo Ecce-Homo portado por penitentes de rojo y negro junto a un edificio histórico" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/magdalena.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/magdalena-400.webp 400w, ../img/v/galeria/magdalena-720.webp 720w, ../img/v/galeria/magdalena-860.webp 860w, ../img/v/galeria/magdalena-1080.webp 1080w, ../img/v/galeria/magdalena-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/magdalena.jpg" alt="Santa María Magdalena entre los cirios del paso de la Clemencia" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Santa María Magdalena</figcaption></figure><figure><a href="../img/galeria/hachones-puerta.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachones-puerta-400.webp 400w, ../img/v/galeria/hachones-puerta-720.webp 720w, ../img/v/galeria/hachones-puerta-860.webp 860w, ../img/v/galeria/hachones-puerta-1080.webp 1080w, ../img/v/galeria/hachones-puerta-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachones-puerta.jpg" alt="Hachones rojos encendidos ante la Puerta de Carlos V" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachones ante la Puerta de Carlos V</figcaption></figure><figure><a href="../img/galeria/crucifijo.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/crucifijo-400.webp 400w, ../img/v/galeria/crucifijo-720.webp 720w, ../img/v/galeria/crucifijo-860.webp 860w, ../img/v/galeria/crucifijo-1080.webp 1080w, ../img/v/galeria/crucifijo-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/crucifijo.jpg" alt="Crucifijo del cortejo, en blanco y negro, con balcones al fondo" width="1800" height="1200" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Crucifijo del cortejo</figcaption></figure><figure><a href="../img/galeria/ecce-homo-frente.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-frente-400.webp 400w, ../img/v/galeria/ecce-homo-frente-720.webp 720w, ../img/v/galeria/ecce-homo-frente-860.webp 860w, ../img/v/galeria/ecce-homo-frente-1080.webp 1080w, ../img/v/galeria/ecce-homo-frente-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-frente.jpg" alt="Paso del Santísimo Ecce-Homo de frente, con los portadores bajo la canastilla dorada" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-vertical.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-vertical-400.webp 400w, ../img/v/galeria/clemencia-vertical-720.webp 720w, ../img/v/galeria/clemencia-vertical-860.webp 860w, ../img/v/galeria/clemencia-vertical-1080.webp 1080w, ../img/v/galeria/clemencia-vertical-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-vertical.jpg" alt="Nuestra Señora de la Clemencia con corona, entre San Juan y la Magdalena, ante la muralla" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Nuestra Señora de la Clemencia</figcaption></figure><figure><a href="../img/galeria/hachon.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/hachon-400.webp 400w, ../img/v/galeria/hachon-720.webp 720w, ../img/v/galeria/hachon-860.webp 860w, ../img/v/galeria/hachon-1080.webp 1080w, ../img/v/galeria/hachon-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/hachon.jpg" alt="Detalle de un hachón rojo encendido junto a un capirote" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Hachón</figcaption></figure><figure><a href="../img/galeria/rosario.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/rosario-400.webp 400w, ../img/v/galeria/rosario-720.webp 720w, ../img/v/galeria/rosario-860.webp 860w, ../img/v/galeria/rosario-1080.webp 1080w, ../img/v/galeria/rosario-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/rosario.jpg" alt="Mano con guante de encaje que sostiene un cirio y un rosario, en blanco y negro" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Cirio y rosario</figcaption></figure><figure><a href="../img/galeria/ecce-homo-balcones.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-balcones-400.webp 400w, ../img/v/galeria/ecce-homo-balcones-720.webp 720w, ../img/v/galeria/ecce-homo-balcones-860.webp 860w, ../img/v/galeria/ecce-homo-balcones-1080.webp 1080w, ../img/v/galeria/ecce-homo-balcones-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-balcones.jpg" alt="Paso del Santísimo Ecce-Homo en una calle con balcones engalanados" width="1600" height="900" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/clemencia-rostro.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/clemencia-rostro-400.webp 400w, ../img/v/galeria/clemencia-rostro-720.webp 720w, ../img/v/galeria/clemencia-rostro-860.webp 860w, ../img/v/galeria/clemencia-rostro-1080.webp 1080w, ../img/v/galeria/clemencia-rostro-1350.webp 1350w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/clemencia-rostro.jpg" alt="Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas" width="1350" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Dolorosa</figcaption></figure><figure><a href="../img/galeria/nazarenos-cirios.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/nazarenos-cirios-400.webp 400w, ../img/v/galeria/nazarenos-cirios-720.webp 720w, ../img/v/galeria/nazarenos-cirios-860.webp 860w, ../img/v/galeria/nazarenos-cirios-1080.webp 1080w, ../img/v/galeria/nazarenos-cirios-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/nazarenos-cirios.jpg" alt="Penitentes de capirote rojo con los hachones encendidos" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Penitentes con hachones</figcaption></figure><figure><a href="../img/galeria/incensario.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/incensario-400.webp 400w, ../img/v/galeria/incensario-720.webp 720w, ../img/v/galeria/incensario-860.webp 860w, ../img/v/galeria/incensario-1080.webp 1080w, ../img/v/galeria/incensario-1200.webp 1200w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/incensario.jpg" alt="Acólito con incensario en movimiento, en blanco y negro" width="1200" height="1800" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Incensario</figcaption></figure><figure><a href="../img/galeria/ecce-homo-paso.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/ecce-homo-paso-400.webp 400w, ../img/v/galeria/ecce-homo-paso-720.webp 720w, ../img/v/galeria/ecce-homo-paso-860.webp 860w, ../img/v/galeria/ecce-homo-paso-1080.webp 1080w, ../img/v/galeria/ecce-homo-paso-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/ecce-homo-paso.jpg" alt="Paso del Santísimo Ecce-Homo entre el público, de noche" width="1600" height="1204" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Paso del Santísimo Ecce-Homo</figcaption></figure><figure><a href="../img/galeria/capilla-velas.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/capilla-velas-400.webp 400w, ../img/v/galeria/capilla-velas-720.webp 720w, ../img/v/galeria/capilla-velas-860.webp 860w, ../img/v/galeria/capilla-velas-1080.webp 1080w, ../img/v/galeria/capilla-velas-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/capilla-velas.jpg" alt="Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo" width="1800" height="1350" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Velas de los devotos en la Capilla</figcaption></figure><figure><a href="../img/galeria/velas.jpg"><picture><source type="image/webp" data-srcset="../img/v/galeria/velas-400.webp 400w, ../img/v/galeria/velas-720.webp 720w, ../img/v/galeria/velas-860.webp 860w, ../img/v/galeria/velas-1080.webp 1080w, ../img/v/galeria/velas-1600.webp 1600w" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px"><img data-src="../img/galeria/velas.jpg" alt="Cientos de velas rojas encendidas por los devotos" width="1800" height="1350" loading="lazy" decoding="async"></picture></a><figcaption aria-hidden="true">Velas de los devotos</figcaption></figure></div></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong>, salvo cinco cuyo autor está pendiente de identificar (se indica al ampliarlas). Todos los derechos reservados.</span></p></div>
 </section>
 
 <section class="vista" data-vista="hermandad" id="hermandad" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Hermandad</span><span class="gl">Irmandade</span></div>
-    <h1><span class="es">Hermandad</span><span class="gl">Irmandade</span></h1>
-    <div class="subnav"><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Hermandad</span></div>
+    <h1><span class="es">Hermandad</span></h1>
+    <div class="subnav"><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span></a><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span></a></div></div></div>
   <div class="in">
     <div class="bloque dos" id="hazte-hermano">
-      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2>
+      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Hazte hermano</span></h2>
         <p class="es">Ser hermano es participar en la vida de la Cofradía: en sus cultos, en sus actos y, cada Jueves Santo, en la Procesión de la Misericordia. Es compartir fe y fraternidad con cientos de hermanos.</p>
-        <p class="gl">Ser irmán é participar na vida da Confraría: nos seus cultos, nos seus actos e, cada Xoves Santo, na Procesión da Misericordia. É compartir fe e fraternidade con centos de irmáns.</p>
+        
         <ol class="pasos">
-          <li><span class="k"><span>1</span></span><span><strong><span class="es">Pide el formulario</span><span class="gl">Pide o formulario</span></strong><br><span class="es">Escríbenos por WhatsApp y te enviaremos la solicitud de inscripción.</span><span class="gl">Escríbenos por WhatsApp e enviarémosche a solicitude de inscrición.</span></span></li>
-          <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
-          <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
+          <li><span class="k"><span>1</span></span><span><strong><span class="es">Pide el formulario</span></strong><br><span class="es">Escríbenos por WhatsApp y te enviaremos la solicitud de inscripción.</span></span></li>
+          <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span></span></li>
+          <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span></span></li>
         </ol></div>
-      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n">20 €</div>
-        <p><span class="es">La fija la Asamblea General de hermanos.</span><span class="gl">Fíxaa a Asemblea Xeral de irmáns.</span><br><span class="es">Importe pendiente de confirmación oficial.</span><span class="gl">Importe pendente de confirmación oficial.</span></p>
-        <a class="btn lleno es" href="https://wa.me/34622259734?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/34622259734?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
+      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span></div><div class="n">20 €</div>
+        <p><span class="es">La fija la Asamblea General de hermanos.</span><br><span class="es">Importe pendiente de confirmación oficial.</span></p>
+        <a class="btn lleno es" href="https://wa.me/34622259734?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
         <p class="nota u-notatel">+34 622 259 734</p></div>
     </div>
     <div class="bloque dos" id="grupo-joven">
-      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></h2>
+      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Grupo joven</span></h2>
         <p class="es">La Cofradía la fundó en 2006 un grupo de jóvenes, y hoy cuenta con su propio grupo joven.</p>
-        <p class="gl">A Confraría fundouna en 2006 un grupo de mozos, e hoxe conta co seu propio grupo mozo.</p></div>
-      <div class="dato"><h3 class="u-mb8"><span class="es">¿Quieres unirte?</span><span class="gl">Queres unirte?</span></h3><p class="sub"><span class="es">Escríbenos y te informamos de cómo participar.</span><span class="gl">Escríbenos e informámoste de como participar.</span></p>
-        <a class="btn lleno" href="https://wa.me/34622259734"><span class="es">Escribir por WhatsApp</span><span class="gl">Escribir por WhatsApp</span></a></div>
+        </div>
+      <div class="dato"><h3 class="u-mb8"><span class="es">¿Quieres unirte?</span></h3><p class="sub"><span class="es">Escríbenos y te informamos de cómo participar.</span></p>
+        <a class="btn lleno" href="https://wa.me/34622259734"><span class="es">Escribir por WhatsApp</span></a></div>
     </div>
   </div>
 </section>
 
 
 <section class="vista" data-vista="legal" id="legal" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></div><h1 tabindex="-1"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></h1></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › <span class="es">Aviso legal y privacidad</span></div><h1 tabindex="-1"><span class="es">Aviso legal y privacidad</span></h1></div></div>
   <div class="in bloque textolegal">
-    <p class="pendiente"><span class="es">Texto provisional: pendiente de validación por la Cofradía y de revisión jurídica.</span><span class="gl">Texto provisional: pendente de validación pola Confraría e de revisión xurídica.</span></p>
-    <h2 id="titular"><span class="es">Titular de la web</span><span class="gl">Titular da web</span></h2>
+    <p class="pendiente"><span class="es">Texto provisional: pendiente de validación por la Cofradía y de revisión jurídica.</span></p>
+    <h2 id="titular"><span class="es">Titular de la web</span></h2>
     <p class="es">Esta web es de la Cofradía de la Misericordia de Viveiro, con sede en la Capilla de la Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
-    <p class="gl">Esta web é da Confraría da Misericordia de Viveiro, con sede na Capela da Misericordia, Rúa Misericordia, s/n, 27861 Viveiro (Lugo). Contacto: WhatsApp <a href="https://wa.me/34622259734">+34 622 259 734</a>.</p>
-    <h2 id="privacidad"><span class="es">Privacidad</span><span class="gl">Privacidade</span></h2>
+    
+    <h2 id="privacidad"><span class="es">Privacidad</span></h2>
     <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte hermano), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como hermano. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
-    <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
-    <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
+    
+    <h2 id="cookies"><span class="es">Cookies y servicios externos</span></h2>
     <p class="es">La web no instala cookies propias. Para funcionar usa estos servicios de terceros:</p>
-    <p class="gl">A web non instala cookies propias. Para funcionar usa estes servizos de terceiros:</p>
+    
     <ul class="servicios">
-      <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span><span class="gl">— o vídeo da portada cárgase ao abrir Inicio desde youtube-nocookie.com (modo de privacidade mellorada de Google). Aínda así, YouTube recibe o teu enderezo IP e pode gardar datos no teu navegador cando o vídeo se reproduce.</span></li>
-      <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
-      <li><b><span class="es">Preferencia de idioma</span><span class="gl">Preferencia de lingua</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span><span class="gl">— se escolles castelán ou galego, gárdase só no teu navegador (almacenamento local, non é unha cookie) para lembralo a próxima vez.</span></li>
+      <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span></li>
+      <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span></li>
+      <li><b><span class="es">Preferencia de idioma</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span></li>
     </ul>
     <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
-    <p class="gl">As ligazóns a Instagram, Facebook, X, WhatsApp e Google Maps levan a eses servizos, que teñen as súas propias políticas.</p>
-    <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
+    
+    <h2 id="creditos"><span class="es">Créditos</span></h2>
     <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
-    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+    
   </div>
 </section>
 <section class="vista" data-vista="contacto" id="contacto" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a> › Contacto</div><h1 tabindex="-1">Contacto</h1></div></div>
   <div class="in bloque dos">
     <div>
-      <h2><span class="es">¿Por dónde contactar?</span><span class="gl">Por onde contactar?</span></h2>
+      <h2><span class="es">¿Por dónde contactar?</span></h2>
       <dl class="canales">
         <dt><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp · <a href="https://wa.me/34622259734">+34 622 259 734</a></dt>
-        <dd><span class="es">Inscripciones de hermanos, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span><span class="gl">Inscricións de irmáns, Grupo mozo e calquera consulta á Confraría. É a canle de contacto directo.</span></dd>
-        <dt><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="es">Redes sociales</span><span class="gl">Redes sociais</span></dt>
-        <dd><span class="es">Fotos, actualidad y avisos del día a día:</span><span class="gl">Fotos, actualidade e avisos do día a día:</span><br><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram · @cofradiamisericordiaviveiro</a><br><a href="https://www.facebook.com/coframisericordia">Facebook · coframisericordia</a><br><a href="https://x.com/eccehomoviveiro">X · @eccehomoviveiro</a></dd>
+        <dd><span class="es">Inscripciones de hermanos, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span></dd>
+        <dt><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="es">Redes sociales</span></dt>
+        <dd><span class="es">Fotos, actualidad y avisos del día a día:</span><br><a href="https://www.instagram.com/cofradiamisericordiaviveiro/">Instagram · @cofradiamisericordiaviveiro</a><br><a href="https://www.facebook.com/coframisericordia">Facebook · coframisericordia</a><br><a href="https://x.com/eccehomoviveiro">X · @eccehomoviveiro</a></dd>
       </dl>
     </div>
-    <div class="dato"><div class="etq">Sede</div><h2 class="h3 u-m8"><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2><p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p><p><strong><span class="es">Eucaristía: sábados, 19:00</span><span class="gl">Eucaristía: sábados, 19:00</span></strong></p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar (Google Maps)</span><span class="gl">Como chegar (Google Maps)</span></a></div>
+    <div class="dato"><div class="etq">Sede</div><h2 class="h3 u-m8"><span class="es">Capilla de la Misericordia</span></h2><p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p><p><strong><span class="es">Eucaristía: sábados, 19:00</span></strong></p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar (Google Maps)</span></a></div>
   </div>
 </section>
 
 <section class="vista" data-vista="error" id="no-encontrada" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a></div><h1 tabindex="-1"><span class="es">Página no encontrada</span><span class="gl">Páxina non atopada</span></h1></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="../">Inicio</a></div><h1 tabindex="-1"><span class="es">Página no encontrada</span></h1></div></div>
   <div class="in bloque">
-    <p><span class="es">La dirección que buscas no existe o ha cambiado. Puedes volver al inicio o ir a cualquiera de las secciones del menú.</span><span class="gl">O enderezo que buscas non existe ou cambiou. Podes volver ao inicio ou ir a calquera das seccións do menú.</span></p>
-    <p><a class="btn lleno" href="../"><span class="es">Ir al inicio</span><span class="gl">Ir ao inicio</span></a> <a class="btn" href="../noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a> <a class="btn" href="../contacto/">Contacto</a></p>
+    <p><span class="es">La dirección que buscas no existe o ha cambiado. Puedes volver al inicio o ir a cualquiera de las secciones del menú.</span></p>
+    <p><a class="btn lleno" href="../"><span class="es">Ir al inicio</span></a> <a class="btn" href="../noticias/"><span class="es">Noticias</span></a> <a class="btn" href="../contacto/">Contacto</a></p>
   </div>
 </section>
 </main>
@@ -661,7 +664,7 @@ h2.h3{font-size:25px}
 @media (max-width:760px){.nombre .l1,.nombre .l3{font-size:12px;letter-spacing:.16em}}
 
 /* Sin JavaScript: menú visible como lista, sin controles que no funcionarían */
-html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .idioma,html:not(.js) .cal,html:not(.js) .reloj,html:not(.js) .pausa{display:none!important}
+html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .cal,html:not(.js) .reloj,html:not(.js) .pausa{display:none!important}
 @media (max-width:1020px){html:not(.js) .cajon{position:static;display:block;visibility:visible;opacity:1;transform:none;background:none;width:100%}
  html:not(.js) .cajon::before,html:not(.js) .cajon::after,html:not(.js) .cajon-cab,html:not(.js) .cajon-pie{display:none}
  html:not(.js) .nav>li{opacity:1;transform:none}html:not(.js) .menu .in{flex-wrap:wrap}
@@ -698,7 +701,7 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
 <footer class="pie" id="pie">
   <div class="pie-cab">
     <a class="escudo" href="../" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><picture><source type="image/webp" srcset="../img/v/logo-96.webp 96w, ../img/v/logo-160.webp 160w, ../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 78px, 104px"><img class="u-escudo" src="../img/logo.png" alt="Escudo de la Cofradía de la Misericordia" data-fallo="emblema" width="311" height="520" loading="lazy" decoding="async"></picture></a>
-    <div class="l1"><span class="es">Cofradía de la</span><span class="gl">Confraría da</span></div>
+    <div class="l1"><span class="es">Cofradía de la</span></div>
     <div class="l2">Misericordia</div>
     <div class="l3">Viveiro · Semana Santa</div>
     <svg class="orn"><use href="#orn"/></svg>
@@ -713,35 +716,35 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
     <div class="pie-cols">
       <section class="tarj">
         <h2><svg><use href="#i-pin"/></svg>Sede</h2>
-        <p><strong><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></strong></p>
+        <p><strong><span class="es">Capilla de la Misericordia</span></strong></p>
         <p>Rúa Misericordia, s/n<br>27861 Viveiro (Lugo)</p>
-        <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span><span class="gl">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span><span class="gl">Todos os sábados · 19:00</span></div></div>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span><span class="gl">Como chegar</span></a>
+        <div class="misa"><svg><use href="#i-cal"/></svg><div><b><span class="es">Eucaristía</span></b><span class="es">Todos los sábados · 19:00</span></div></div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&amp;query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"><span class="es">Cómo llegar</span></a>
       </section>
       <nav class="tarj" aria-label="Mapa de la web" data-es-label="Mapa de la web" data-gl-label="Mapa da web">
-        <h2><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h2>
+        <h2><svg><use href="#i-cruz"/></svg><span class="es">La Cofradía</span></h2>
         <ul class="enl">
           <li><a href="../la-cofradia/#historia">Historia</a></li>
           <li><a href="../la-cofradia/#titulares">Sagrados Titulares</a></li>
           <li><a href="../la-cofradia/#sede">Sede</a></li>
-          <li><a href="../procesion/"><span class="es">Procesión</span><span class="gl">Procesión</span></a></li>
+          <li><a href="../procesion/"><span class="es">Procesión</span></a></li>
           <li><a href="../procesion/#itinerario">Itinerario</a></li>
-          <li><a href="../noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
-          <li><a href="../galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
-          <li><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li>
-          <li><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li>
-          <li><a href="../contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
-          <li><a href="../aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></li>
+          <li><a href="../noticias/"><span class="es">Noticias</span></a></li>
+          <li><a href="../galeria/"><span class="es">Galería</span></a></li>
+          <li><a href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span></a></li>
+          <li><a href="../hermandad/#grupo-joven"><span class="es">Grupo joven</span></a></li>
+          <li><a href="../contacto/"><span class="es">Contacto</span></a></li>
+          <li><a href="../aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span></a></li>
         </ul>
       </nav>
       <section class="tarj">
-        <h2><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h2>
-        <a class="wa2" href="https://wa.me/34622259734"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>+34 622 259 734</b><span class="es">Escríbenos por WhatsApp</span><span class="gl">Escríbenos por WhatsApp</span></span></a>
-        <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span><span class="gl">Inscricións, Grupo mozo ou calquera consulta sobre a Confraría.</span></p>
-        <a class="btn lleno u-mt8" href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
+        <h2><svg><use href="#i-wa"/></svg><span class="es">Contacto</span></h2>
+        <a class="wa2" href="https://wa.me/34622259734"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>+34 622 259 734</b><span class="es">Escríbenos por WhatsApp</span></span></a>
+        <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span></p>
+        <a class="btn lleno u-mt8" href="../hermandad/#hazte-hermano"><span class="es">Hazte hermano</span></a>
       </section>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="../aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="../aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span></a></div>
   </div>
 </footer>
 
@@ -769,7 +772,8 @@ let filtro = "todas";
 const $ = id => document.getElementById(id);
 // Raíz de la web respecto a esta página ("" en la portada, "../" en /procesion/, "../../" en /noticias/xxx/)
 const RAIZ = new URL(document.documentElement.dataset.raiz || "./", location.href);
-const R = RAIZ.pathname;   // ruta absoluta de la raíz (p. ej. "/misericordia-viveiro/")
+const R = RAIZ.pathname;   // ruta absoluta de la raíz (p. ej. "/misericordia-viveiro/"): imágenes, fuentes y datos
+const RR = R + (document.documentElement.dataset.rutas || "");   // raíz de las páginas de este idioma ("…/gl/" en gallego)
 // Las direcciones relativas del HTML se fijan (a rutas absolutas) justo antes del primer cambio de dirección:
 // así siguen siendo válidas al cambiar de sección sin recargar. Hacerlo al cargar retrasaba la foto principal.
 let rutasFijas = false;
@@ -851,11 +855,11 @@ document.addEventListener("visibilitychange", relojOn); addEventListener("vista"
 // Noticias
 const foto = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? pic(n.img, 'alt="" loading="lazy" decoding="async" data-fallo="quitar"', "(max-width: 760px) calc(100vw - 36px), 640px") : ""}</div>`;
 const fechaN = n => { const f = ymd(n.fecha); return fechaLarga(f.y, f.m, f.d); };
-const tarjeta = n => { const t = n[lang()]; return `<a class="tarjeta" href="${R}noticias/${esc(n.id)}/">${foto(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${esc(fechaN(n))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; };
+const tarjeta = n => { const t = n[lang()]; return `<a class="tarjeta" href="${RR}noticias/${esc(n.id)}/">${foto(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${esc(fechaN(n))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; };
 const pintarNoticias = () => {
   const [d, ...resto] = NOTICIAS;
   let h = "";
-  if (d) { const t = d[lang()]; h += `<a class="destacada" href="${R}noticias/${esc(d.id)}/">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
+  if (d) { const t = d[lang()]; h += `<a class="destacada" href="${RR}noticias/${esc(d.id)}/">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
   h += `<div class="grid">${resto.slice(0, 4).map(tarjeta).join("")}</div>`;
   $("portadaNoticias").innerHTML = html(h);
   // Archivo por años
@@ -870,7 +874,7 @@ const pintarNoticia = id => {
   const gl = lang() === "gl";
   $("notTit").textContent = t.t;
   $("notFecha").textContent = (gl ? "Publicada o " : "Publicada el ") + fechaN(n) + (n.actualizado ? (gl ? " · Actualizada o " : " · Actualizada el ") + fechaLarga(...Object.values(ymd(n.actualizado))) : "") + (n.origen ? " · " + n.origen[gl ? 1 : 0] : "");
-  $("notCuerpo").innerHTML = html((n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="${R}noticias/">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`);
+  $("notCuerpo").innerHTML = html((n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="${RR}noticias/">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`);
 };
 
 // Galería
@@ -1127,7 +1131,7 @@ fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json
       for (const x of partes) { if (d <= x.l || x === partes.at(-1)) { const q = x.p.getPointAtLength(Math.min(d, x.l)); luz.setAttribute("cx", q.x); luz.setAttribute("cy", q.y); if (actual !== x.id) marcar(x.id); break; } d -= x.l; }
     };
     const paso = ahora => { hecho += ahora - t0; t0 = ahora; pintar(); if (hecho >= DUR) { parar(); marcar("salida"); return; } anim = requestAnimationFrame(paso); };
-    const botón = on => { play.setAttribute("aria-pressed", on); play.querySelector(".es").textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Recorrer el itinerario"); play.querySelector(".gl").textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Percorrer o itinerario"); };
+    const botón = on => { play.setAttribute("aria-pressed", on); (play.querySelector(".es") || {}).textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Recorrer el itinerario"); (play.querySelector(".gl") || {}).textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Percorrer o itinerario"); };
     let pasoQuieto = null;
     function parar() { if (anim) cancelAnimationFrame(anim); anim = null; clearInterval(pasoQuieto); pasoQuieto = null; botón(false); }
     play.addEventListener("click", () => {
@@ -1150,7 +1154,7 @@ const vistaDeRuta = Object.fromEntries(Object.entries(RUTAS).map(([v, r]) => [r.
 const vistas = [...document.querySelectorAll(".vista")];
 $("saltar").addEventListener("click", e => { e.preventDefault(); const sec = vistas.find(x => !x.hidden), h = sec && sec.querySelector("h1"); (h || $("contenido")).focus(); });
 const navLinks = [...document.querySelectorAll("#nav > li > a")];
-const rutaRel = () => location.pathname.startsWith(RAIZ.pathname) ? decodificar(location.pathname.slice(RAIZ.pathname.length)).replace(/index\.html$/, "") : null;
+const rutaRel = () => location.pathname.startsWith(RR) ? decodificar(location.pathname.slice(RR.length)).replace(/index\.html$/, "") : null;
 // Direcciones antiguas con # (…/#procesion, …/#noticia-xxx): se pasan a la nueva sin perder el enlace
 {
   const h = decodificar(location.hash.slice(1));
@@ -1158,11 +1162,13 @@ const rutaRel = () => location.pathname.startsWith(RAIZ.pathname) ? decodificar(
     let nueva = null;
     if (h.startsWith("noticia-")) nueva = "noticias/" + h.slice(8) + "/";
     else { const el = document.getElementById(h), s = el && el.closest(".vista"); if (s && s.dataset.vista !== "inicio" && s.dataset.vista in RUTAS) nueva = RUTAS[s.dataset.vista] + (el === s ? "" : "#" + h); }
-    if (nueva) fijarRutas(), history.replaceState(null, "", RAIZ.pathname + nueva.replace(/#.*/, "") + location.search + (nueva.includes("#") ? nueva.slice(nueva.indexOf("#")) : ""));
+    if (nueva) fijarRutas(), history.replaceState(null, "", RR + nueva.replace(/#.*/, "") + location.search + (nueva.includes("#") ? nueva.slice(nueva.indexOf("#")) : ""));
   }
 }
 let vistaActual = null, noticiaActual = null;
 const mostrar = () => {
+  // Selector de idioma: siempre a la misma página en el otro idioma (también tras cambiar de sección sin recargar)
+  { const rel = rutaRel() ?? ""; document.querySelectorAll(".idioma a[hreflang]").forEach(a => { a.href = (a.hreflang === "gl" ? R + "gl/" : R) + rel; }); }
   const partes = (rutaRel() ?? "").split("/").filter(Boolean);
   let v = "error", destino = null;
   noticiaActual = null;
@@ -1174,7 +1180,7 @@ const mostrar = () => {
   vistas.forEach(s => s.hidden = s.dataset.vista !== v);
   vistaActual = v;
   const padre = v === "noticia" ? "noticias" : v;
-  navLinks.forEach(a => a.classList.toggle("activo", new URL(a.href).pathname === RAIZ.pathname + (RUTAS[padre] ?? "-")));
+  navLinks.forEach(a => a.classList.toggle("activo", new URL(a.href).pathname === RR + (RUTAS[padre] ?? "-")));
   if (destino) destino.scrollIntoView(); else window.scrollTo(0, 0);
   // Título del documento según la vista y foco en su encabezado principal (no en la primera carga)
   const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1");
@@ -1191,7 +1197,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
   const u = new URL(a.href, location.href);
-  if (u.origin !== location.origin || !u.pathname.startsWith(RAIZ.pathname) || /\.[a-z0-9]+$/i.test(u.pathname)) return;
+  if (u.origin !== location.origin || !u.pathname.startsWith(RR) || (RR === R && u.pathname.startsWith(R + "gl/")) || /\.[a-z0-9]+$/i.test(u.pathname)) return;   // el otro idioma es otra página: navegación normal
   e.preventDefault();
   const misma = u.pathname === location.pathname;
   if (!misma) fijarRutas();
@@ -1201,18 +1207,14 @@ document.addEventListener("click", e => {
 addEventListener("popstate", () => { cerrarVisor(); mostrar(); });
 
 // Idioma
-const ponerIdioma = (l, desdeUsuario) => {
+// El idioma lo decide la dirección (raíz: castellano; gl/: galego). El selector son enlaces a la página equivalente.
+const ponerIdioma = l => {
   root.dataset.lang = l; root.lang = l;
-  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-checked", b.dataset.set === l));
   document.querySelectorAll("[data-es-label]").forEach(el => el.setAttribute("aria-label", el.dataset[l === "gl" ? "glLabel" : "esLabel"]));
   try { localStorage.setItem("idioma", l); } catch (e) {}
-  if (desdeUsuario) {   // el idioma queda en la dirección (?lang=gl) para poder compartirla
-    const u = new URL(location.href); if (l === "gl") u.searchParams.set("lang", "gl"); else u.searchParams.delete("lang");
-    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
-  }
   const f = ymd(`${pm.year}-${pm.month}-${pm.day}`);
-  $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
-  $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
+  if ($("diaES")) $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
+  if ($("diaGL")) $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
   pintarNoticias(); pintarGaleria(); pintarCal(); tic(); if (typeof pintarEvangelio === "function") pintarEvangelio();
   if (noticiaActual) pintarNoticia(noticiaActual);
   activar();
@@ -1221,13 +1223,7 @@ const ponerIdioma = (l, desdeUsuario) => {
   const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1"), nombre = l === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
   if (sec) document.title = sec.dataset.vista === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
 };
-// Prioridad: idioma de la dirección (?lang=gl|es) > preferencia guardada > idioma del navegador
-const paramLang = new URLSearchParams(location.search).get("lang");
-let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-if (guardado !== "es" && guardado !== "gl") guardado = null;   // solo valores conocidos
-ponerIdioma(paramLang === "gl" || paramLang === "es" ? paramLang : (guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es")));
-document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set, true)));
-document.querySelector(".idioma").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = lang() === "es" ? "gl" : "es"; ponerIdioma(n, true); document.querySelector(`.idioma [data-set="${n}"]`).focus(); } });
+ponerIdioma(root.dataset.lang === "gl" ? "gl" : "es");
 mostrar(); tic(); relojOn();
 window.__webLista = true;   // si algo falla antes de esta línea, la web vuelve al modo básico (menú como lista, sin controles)
 

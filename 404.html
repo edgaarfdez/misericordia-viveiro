@@ -2,10 +2,10 @@
 <html lang="es" data-lang="es" data-raiz="/misericordia-viveiro/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BK6m03z5hAMPlDYvI7eQD7sPel5Beam8/agi1eyUeBA=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-qVXN6iU4VWYQnLByybdFbPOCR2gd8UzhTt+c+2ktSNU=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-K94AHqLYnud/Aem2eWdikJbEQKoS0LuFnizQ03053oA=' 'sha256-sKyY+zbIgHKjyFmwu7mAwuemLx+eqdOZVc0xKtLBGjE=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-Arr+mk7AIb3l1DAaRrOOTN8TxWnrmqFMOdzdimSym/k=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-EdLmZNXfAAyfFn36zi6S0zD/b4VjqWWvpWY7nA9Sbvc=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-fXDep1iW77zPurY97d6R2bflgl5Xct6Ynlp4uylZxX0='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-8EKXg6f1MUgwSFzgUzVQN2/wP7r2mBEZdVcPZCicxgY=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-K94AHqLYnud/Aem2eWdikJbEQKoS0LuFnizQ03053oA=' 'sha256-hN+8vpSuEcirW+T/EI7fQFXU9jTSn6ts/IOL4q2+mzc=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-Arr+mk7AIb3l1DAaRrOOTN8TxWnrmqFMOdzdimSym/k=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-EdLmZNXfAAyfFn36zi6S0zD/b4VjqWWvpWY7nA9Sbvc=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-SDAu4HoL4LDANzXkw1ZwMb+dr/Pljwk3bNpGZ0OucH4='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang"),g=null;try{g=localStorage.getItem("idioma")}catch(e){}var l=q==="gl"||q==="es"?q:g==="gl"||g==="es"?g:(navigator.language||"").toLowerCase().indexOf("gl")===0?"gl":"es";r.dataset.lang=l;r.lang=l})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
+<script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q!=="es"&&q!=="gl")q=null;if(r.dataset.altEs){if(q&&q!==r.dataset.lang){var s=new URLSearchParams(location.search);s.delete("lang");s=s.toString();location.replace(new URL(r.getAttribute("data-alt-"+q),location.href).pathname+(s?"?"+s:"")+location.hash)}}else{var l=q||(location.pathname.indexOf((r.dataset.raiz||"/")+"gl/")===0?"gl":"es");r.dataset.lang=l;r.lang=l;r.dataset.rutas=l==="gl"?"gl/":""}})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
 <title>Página no encontrada · Cofradía de la Misericordia · Viveiro</title>
 <meta name="description" content="La dirección que buscas no existe o ha cambiado.">
 <meta name="robots" content="noindex">
@@ -85,8 +85,8 @@ main:focus{outline:none}
 .nav li:hover>ul,.nav li:focus-within>ul{display:block}.nav li.cerrado>ul{display:none!important}
 .nav ul a{min-height:46px;font-size:14.5px;border-bottom:1px solid #ffffff10}.nav ul a:hover{background:var(--terciopelo)}
 .idioma{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden;flex:none}
-.idioma button{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
-.idioma button[aria-checked=true]{background:var(--terciopelo);color:#fff}
+.idioma a{all:unset;cursor:pointer;font:600 13px/1 Montserrat,sans-serif;padding:10px 12px;text-align:center}
+.idioma a[aria-current]{background:var(--terciopelo);color:#fff}
 .burger{all:unset;display:none;cursor:pointer;min-height:44px;padding:0 6px;align-items:center;gap:10px;font:600 15px Montserrat,sans-serif}
 .burger i{font-style:normal;font-size:22px}
 .cajon{display:contents}.cajon-cab,.cajon-pie,.sub-btn{display:none}
@@ -164,7 +164,7 @@ main:focus{outline:none}
       </div>
     </div>
     </div>
-    <div class="idioma" role="radiogroup" aria-label="Idioma · Lingua"><button type="button" role="radio" data-set="es" aria-checked="true" aria-label="Castellano" lang="es">ES</button><button type="button" role="radio" data-set="gl" aria-checked="false" aria-label="Galego" lang="gl">GL</button></div>
+    <div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="/misericordia-viveiro/" hreflang="es" lang="es" aria-label="Castellano">ES</a><a href="/misericordia-viveiro/gl/" hreflang="gl" lang="gl" aria-label="Galego">GL</a></div>
   </div>
 </nav>
 
@@ -239,7 +239,7 @@ main:focus{outline:none}
 </style>
 <section class="evg" id="evangelio" aria-labelledby="evCita">
   <div class="in">
-    <figure><picture><source type="image/webp" id="evSrc" data-srcset="/misericordia-viveiro/img/v/galeria/ecce-homo-frente-400.webp 400w, /misericordia-viveiro/img/v/galeria/ecce-homo-frente-720.webp 720w, /misericordia-viveiro/img/v/galeria/ecce-homo-frente-860.webp 860w, /misericordia-viveiro/img/v/galeria/ecce-homo-frente-1080.webp 1080w, /misericordia-viveiro/img/v/galeria/ecce-homo-frente-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 340px"><img id="evFoto" data-foto="ecce-homo-frente.jpg" data-src="/misericordia-viveiro/img/galeria/ecce-homo-frente.jpg" alt="Santísimo Ecce-Homo de la Misericordia" width="1200" height="1800" class="vert" loading="lazy" decoding="async"></picture><figcaption id="evCred">Foto: María Simón</figcaption></figure>
+    <figure><picture><source type="image/webp" id="evSrc" data-srcset="/misericordia-viveiro/img/v/galeria/clemencia-vertical-400.webp 400w, /misericordia-viveiro/img/v/galeria/clemencia-vertical-720.webp 720w, /misericordia-viveiro/img/v/galeria/clemencia-vertical-860.webp 860w, /misericordia-viveiro/img/v/galeria/clemencia-vertical-1080.webp 1080w, /misericordia-viveiro/img/v/galeria/clemencia-vertical-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 340px"><img id="evFoto" data-foto="clemencia-vertical.jpg" data-src="/misericordia-viveiro/img/galeria/clemencia-vertical.jpg" alt="Nuestra Señora de la Clemencia" width="1200" height="1800" class="vert" loading="lazy" decoding="async"></picture><figcaption id="evCred">Foto: María Simón</figcaption></figure>
     <div>
       <div class="lbl"><span id="evLbl">Evangelio del día</span> · <span id="evFecha"></span></div>
       <p class="evaviso" id="evAviso" hidden></p>
@@ -659,7 +659,7 @@ h2.h3{font-size:25px}
 @media (max-width:760px){.nombre .l1,.nombre .l3{font-size:12px;letter-spacing:.16em}}
 
 /* Sin JavaScript: menú visible como lista, sin controles que no funcionarían */
-html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .idioma,html:not(.js) .cal,html:not(.js) .reloj,html:not(.js) .pausa{display:none!important}
+html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .cal,html:not(.js) .reloj,html:not(.js) .pausa{display:none!important}
 @media (max-width:1020px){html:not(.js) .cajon{position:static;display:block;visibility:visible;opacity:1;transform:none;background:none;width:100%}
  html:not(.js) .cajon::before,html:not(.js) .cajon::after,html:not(.js) .cajon-cab,html:not(.js) .cajon-pie{display:none}
  html:not(.js) .nav>li{opacity:1;transform:none}html:not(.js) .menu .in{flex-wrap:wrap}
@@ -767,7 +767,8 @@ let filtro = "todas";
 const $ = id => document.getElementById(id);
 // Raíz de la web respecto a esta página ("" en la portada, "../" en /procesion/, "../../" en /noticias/xxx/)
 const RAIZ = new URL(document.documentElement.dataset.raiz || "./", location.href);
-const R = RAIZ.pathname;   // ruta absoluta de la raíz (p. ej. "/misericordia-viveiro/")
+const R = RAIZ.pathname;   // ruta absoluta de la raíz (p. ej. "/misericordia-viveiro/"): imágenes, fuentes y datos
+const RR = R + (document.documentElement.dataset.rutas || "");   // raíz de las páginas de este idioma ("…/gl/" en gallego)
 // Las direcciones relativas del HTML se fijan (a rutas absolutas) justo antes del primer cambio de dirección:
 // así siguen siendo válidas al cambiar de sección sin recargar. Hacerlo al cargar retrasaba la foto principal.
 let rutasFijas = false;
@@ -849,11 +850,11 @@ document.addEventListener("visibilitychange", relojOn); addEventListener("vista"
 // Noticias
 const foto = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? pic(n.img, 'alt="" loading="lazy" decoding="async" data-fallo="quitar"', "(max-width: 760px) calc(100vw - 36px), 640px") : ""}</div>`;
 const fechaN = n => { const f = ymd(n.fecha); return fechaLarga(f.y, f.m, f.d); };
-const tarjeta = n => { const t = n[lang()]; return `<a class="tarjeta" href="${R}noticias/${esc(n.id)}/">${foto(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${esc(fechaN(n))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; };
+const tarjeta = n => { const t = n[lang()]; return `<a class="tarjeta" href="${RR}noticias/${esc(n.id)}/">${foto(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${esc(fechaN(n))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; };
 const pintarNoticias = () => {
   const [d, ...resto] = NOTICIAS;
   let h = "";
-  if (d) { const t = d[lang()]; h += `<a class="destacada" href="${R}noticias/${esc(d.id)}/">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
+  if (d) { const t = d[lang()]; h += `<a class="destacada" href="${RR}noticias/${esc(d.id)}/">${foto(d)}<div class="txt"><time class="etq" datetime="${esc(d.fecha)}">${esc(fechaN(d))}</time><h3>${esc(t.t)}</h3><p>${esc(t.r)}</p><span class="leer">${lang() === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`; }
   h += `<div class="grid">${resto.slice(0, 4).map(tarjeta).join("")}</div>`;
   $("portadaNoticias").innerHTML = html(h);
   // Archivo por años
@@ -868,7 +869,7 @@ const pintarNoticia = id => {
   const gl = lang() === "gl";
   $("notTit").textContent = t.t;
   $("notFecha").textContent = (gl ? "Publicada o " : "Publicada el ") + fechaN(n) + (n.actualizado ? (gl ? " · Actualizada o " : " · Actualizada el ") + fechaLarga(...Object.values(ymd(n.actualizado))) : "") + (n.origen ? " · " + n.origen[gl ? 1 : 0] : "");
-  $("notCuerpo").innerHTML = html((n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="${R}noticias/">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`);
+  $("notCuerpo").innerHTML = html((n.img ? foto(n) : "") + t.c.map(p => `<p>${esc(p)}</p>`).join("") + `<a class="btn" href="${RR}noticias/">${lang() === "gl" ? "‹ Todas as novas" : "‹ Todas las noticias"}</a>`);
 };
 
 // Galería
@@ -1125,7 +1126,7 @@ fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json
       for (const x of partes) { if (d <= x.l || x === partes.at(-1)) { const q = x.p.getPointAtLength(Math.min(d, x.l)); luz.setAttribute("cx", q.x); luz.setAttribute("cy", q.y); if (actual !== x.id) marcar(x.id); break; } d -= x.l; }
     };
     const paso = ahora => { hecho += ahora - t0; t0 = ahora; pintar(); if (hecho >= DUR) { parar(); marcar("salida"); return; } anim = requestAnimationFrame(paso); };
-    const botón = on => { play.setAttribute("aria-pressed", on); play.querySelector(".es").textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Recorrer el itinerario"); play.querySelector(".gl").textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Percorrer o itinerario"); };
+    const botón = on => { play.setAttribute("aria-pressed", on); (play.querySelector(".es") || {}).textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Recorrer el itinerario"); (play.querySelector(".gl") || {}).textContent = on ? "❚❚ Pausar" : (hecho ? "▶ Continuar" : "▶ Percorrer o itinerario"); };
     let pasoQuieto = null;
     function parar() { if (anim) cancelAnimationFrame(anim); anim = null; clearInterval(pasoQuieto); pasoQuieto = null; botón(false); }
     play.addEventListener("click", () => {
@@ -1148,7 +1149,7 @@ const vistaDeRuta = Object.fromEntries(Object.entries(RUTAS).map(([v, r]) => [r.
 const vistas = [...document.querySelectorAll(".vista")];
 $("saltar").addEventListener("click", e => { e.preventDefault(); const sec = vistas.find(x => !x.hidden), h = sec && sec.querySelector("h1"); (h || $("contenido")).focus(); });
 const navLinks = [...document.querySelectorAll("#nav > li > a")];
-const rutaRel = () => location.pathname.startsWith(RAIZ.pathname) ? decodificar(location.pathname.slice(RAIZ.pathname.length)).replace(/index\.html$/, "") : null;
+const rutaRel = () => location.pathname.startsWith(RR) ? decodificar(location.pathname.slice(RR.length)).replace(/index\.html$/, "") : null;
 // Direcciones antiguas con # (…/#procesion, …/#noticia-xxx): se pasan a la nueva sin perder el enlace
 {
   const h = decodificar(location.hash.slice(1));
@@ -1156,11 +1157,13 @@ const rutaRel = () => location.pathname.startsWith(RAIZ.pathname) ? decodificar(
     let nueva = null;
     if (h.startsWith("noticia-")) nueva = "noticias/" + h.slice(8) + "/";
     else { const el = document.getElementById(h), s = el && el.closest(".vista"); if (s && s.dataset.vista !== "inicio" && s.dataset.vista in RUTAS) nueva = RUTAS[s.dataset.vista] + (el === s ? "" : "#" + h); }
-    if (nueva) fijarRutas(), history.replaceState(null, "", RAIZ.pathname + nueva.replace(/#.*/, "") + location.search + (nueva.includes("#") ? nueva.slice(nueva.indexOf("#")) : ""));
+    if (nueva) fijarRutas(), history.replaceState(null, "", RR + nueva.replace(/#.*/, "") + location.search + (nueva.includes("#") ? nueva.slice(nueva.indexOf("#")) : ""));
   }
 }
 let vistaActual = null, noticiaActual = null;
 const mostrar = () => {
+  // Selector de idioma: siempre a la misma página en el otro idioma (también tras cambiar de sección sin recargar)
+  { const rel = rutaRel() ?? ""; document.querySelectorAll(".idioma a[hreflang]").forEach(a => { a.href = (a.hreflang === "gl" ? R + "gl/" : R) + rel; }); }
   const partes = (rutaRel() ?? "").split("/").filter(Boolean);
   let v = "error", destino = null;
   noticiaActual = null;
@@ -1172,7 +1175,7 @@ const mostrar = () => {
   vistas.forEach(s => s.hidden = s.dataset.vista !== v);
   vistaActual = v;
   const padre = v === "noticia" ? "noticias" : v;
-  navLinks.forEach(a => a.classList.toggle("activo", new URL(a.href).pathname === RAIZ.pathname + (RUTAS[padre] ?? "-")));
+  navLinks.forEach(a => a.classList.toggle("activo", new URL(a.href).pathname === RR + (RUTAS[padre] ?? "-")));
   if (destino) destino.scrollIntoView(); else window.scrollTo(0, 0);
   // Título del documento según la vista y foco en su encabezado principal (no en la primera carga)
   const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1");
@@ -1189,7 +1192,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
   const u = new URL(a.href, location.href);
-  if (u.origin !== location.origin || !u.pathname.startsWith(RAIZ.pathname) || /\.[a-z0-9]+$/i.test(u.pathname)) return;
+  if (u.origin !== location.origin || !u.pathname.startsWith(RR) || (RR === R && u.pathname.startsWith(R + "gl/")) || /\.[a-z0-9]+$/i.test(u.pathname)) return;   // el otro idioma es otra página: navegación normal
   e.preventDefault();
   const misma = u.pathname === location.pathname;
   if (!misma) fijarRutas();
@@ -1199,18 +1202,14 @@ document.addEventListener("click", e => {
 addEventListener("popstate", () => { cerrarVisor(); mostrar(); });
 
 // Idioma
-const ponerIdioma = (l, desdeUsuario) => {
+// El idioma lo decide la dirección (raíz: castellano; gl/: galego). El selector son enlaces a la página equivalente.
+const ponerIdioma = l => {
   root.dataset.lang = l; root.lang = l;
-  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-checked", b.dataset.set === l));
   document.querySelectorAll("[data-es-label]").forEach(el => el.setAttribute("aria-label", el.dataset[l === "gl" ? "glLabel" : "esLabel"]));
   try { localStorage.setItem("idioma", l); } catch (e) {}
-  if (desdeUsuario) {   // el idioma queda en la dirección (?lang=gl) para poder compartirla
-    const u = new URL(location.href); if (l === "gl") u.searchParams.set("lang", "gl"); else u.searchParams.delete("lang");
-    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
-  }
   const f = ymd(`${pm.year}-${pm.month}-${pm.day}`);
-  $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
-  $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
+  if ($("diaES")) $("diaES").textContent = "Jueves Santo, " + `${f.d} de ${MESES_ES[f.m]} de ${f.y}`;
+  if ($("diaGL")) $("diaGL").textContent = "Xoves Santo, " + `${f.d} de ${MESES_GL[f.m]} de ${f.y}`;
   pintarNoticias(); pintarGaleria(); pintarCal(); tic(); if (typeof pintarEvangelio === "function") pintarEvangelio();
   if (noticiaActual) pintarNoticia(noticiaActual);
   activar();
@@ -1219,13 +1218,7 @@ const ponerIdioma = (l, desdeUsuario) => {
   const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1"), nombre = l === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
   if (sec) document.title = sec.dataset.vista === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
 };
-// Prioridad: idioma de la dirección (?lang=gl|es) > preferencia guardada > idioma del navegador
-const paramLang = new URLSearchParams(location.search).get("lang");
-let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-if (guardado !== "es" && guardado !== "gl") guardado = null;   // solo valores conocidos
-ponerIdioma(paramLang === "gl" || paramLang === "es" ? paramLang : (guardado || ((navigator.language || "").toLowerCase().startsWith("gl") ? "gl" : "es")));
-document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => ponerIdioma(b.dataset.set, true)));
-document.querySelector(".idioma").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = lang() === "es" ? "gl" : "es"; ponerIdioma(n, true); document.querySelector(`.idioma [data-set="${n}"]`).focus(); } });
+ponerIdioma(root.dataset.lang === "gl" ? "gl" : "es");
 mostrar(); tic(); relojOn();
 window.__webLista = true;   // si algo falla antes de esta línea, la web vuelve al modo básico (menú como lista, sin controles)
 
