@@ -528,6 +528,12 @@ def juegos_publicados(c):
         if j.get("publicado") is not True: continue
         for l in ("", "gl/"):
             c.debe(re.search(rf'href="(\.\./)*{l}{re.escape(j["ruta"])}"', pags.get(f"{l}juegos/index.html", ("",))[0]), f"{l}juegos/: no enlaza a {l}{j['ruta']}")
+        if j.get("datos"):
+            dj = SITIO / j["datos"]["destino"]
+            if c.debe(dj.exists(), f"falta {j['datos']['destino']}"):
+                t = dj.read_text(encoding="utf-8")
+                c.debe(not re.search(r"€|\beuros?\b|IBAN|bizum", t, re.I), f"{j['datos']['destino']}: cifras en euros o datos de pago (la economía del juego es ficticia)")
+                c.debe(not re.search(r"<script|javascript:|on\w+=", t, re.I), f"{j['datos']['destino']}: contiene código")
         if not j.get("banco"): continue
         pub = SITIO / j["banco"]["destino"]
         if not c.debe(pub.exists(), f"falta {j['banco']['destino']}"): continue
@@ -548,11 +554,16 @@ def juegos_publicados(c):
                 if not c.debe(r in pags, f"{q['id']}: enlace a una página que no existe ({l}{e})"): continue
                 if ancla: c.debe(ancla in pags[r][1].ids, f"{q['id']}: el ancla #{ancla} no existe en {r}")
     for r, (h, a) in pags.items():
-        if not re.match(r"(gl/)?juegos/[a-z0-9-]+/index\.html$", r): c.debe("MotorPreguntas" not in h, f"{r}: lleva el código de los juegos (solo debe ir en su página)")
+        if not re.match(r"(gl/)?juegos/[a-z0-9-]+/index\.html$", r): c.debe("MotorPreguntas" not in h and "CofradiaManager" not in h, f"{r}: lleva el código de los juegos (solo debe ir en su página)")
+        elif "/trivial/" in "/" + r: c.debe("CofradiaManager" not in h, f"{r}: lleva el código de Cofradía Manager")
+        elif "/cofradia-manager/" in "/" + r: c.debe("MotorPreguntas" not in h, f"{r}: lleva el código del Trivial")
     # Motor y reglas: las pruebas de node (sin navegador)
     out = subprocess.run(["node", str(RAIZ / "scripts/pruebas_juegos.mjs")], capture_output=True, text=True)
     c.debe(out.returncode == 0, "scripts/pruebas_juegos.mjs falla:\n" + "\n".join(x for x in out.stdout.splitlines() if x.startswith(("✘", "    "))))
     c.nota((out.stdout.strip().splitlines() or ["?"])[-1])
+    out = subprocess.run(["node", str(RAIZ / "scripts/pruebas_manager.mjs")], capture_output=True, text=True)
+    c.debe(out.returncode == 0, "scripts/pruebas_manager.mjs falla:\n" + "\n".join(x for x in out.stdout.splitlines() if x.startswith(("✘", "    "))))
+    c.nota("Cofradía Manager: " + (out.stdout.strip().splitlines() or ["?"])[-1])
 
 
 # ---------- 4. Rendimiento ----------
@@ -560,7 +571,8 @@ PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que se
     "html_kb": 210, "html_gz_kb": 56,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas); 195 → 210 (52 → 56 comprimido) el 7-12-2026: escudo y símbolos, admisión, participación en la procesión, secretaría y, solo en /documentacion/, la lista de documentos (pack 16)
     "propia_kb": 235, "propia_gz_kb": 62,    # Documentación, Historia y patrimonio y Galería (con el archivo 2007–2008): su contenido solo va en su página (7-12-2026)
     "error_kb": 240, "error_gz_kb": 60,      # 240 desde el 7-12-2026 (pie nuevo y agenda 2027). 404.html lleva los dos idiomas a la vez (no sabe en cuál llega el visitante); separada el 7-12-2026
-    "juego_kb": 310, "juego_gz_kb": 88,       # cada juego (/juegos/trivial/): la página común + su motor, interfaz y estilos en línea (≈95 KB, 28 KB comprimidos). Solo se descarga al abrir el juego (8-12-2026)
+    "juego_kb": 390, "juego_gz_kb": 110,      # cada juego: la página común + su motor, interfaz y estilos en línea. Trivial ≈298 KB; Cofradía Manager ≈365 KB / 99 KB comprimidos (motor de simulación + interfaz + textos es/gl). Solo se descarga al abrir ese juego (7-12-2026)
+    "datos_juego_gz_kb": 35,                  # datos de un simulador (juegos/cofradia-manager/datos.json): ≈21 KB comprimidos
     "banco_gz_kb": 40,                        # banco de preguntas publicado (juegos/trivial/preguntas.json): 148 preguntas ≈ 28 KB comprimido; cabe hasta ≈200
     "archivo_kb": 265, "archivo_gz_kb": 64,   # 265 desde el 7-12-2026 (pie nuevo, Junta y agenda 2027, comunes a todas las páginas); cada año del archivo histórico (≈45 fichas de texto; sin fotos)
     "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
@@ -594,9 +606,9 @@ def presupuestos(c):
     for bq in (SITIO / "juegos").glob("*/preguntas.json"):
         gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
         c.debe(gzq <= P["banco_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['banco_gz_kb']})")
-    for bq in (SITIO / "juegos").glob("*/preguntas.json"):
+    for bq in (SITIO / "juegos").glob("*/datos.json"):
         gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
-        c.debe(gzq <= P["banco_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['banco_gz_kb']})")
+        c.debe(gzq <= P["datos_juego_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['datos_juego_gz_kb']})")
     bj = SITIO / "noticias/archivo/buscar.json"
     if bj.exists():
         gzb = len(gzip.compress(bj.read_bytes(), 6)) / 1024

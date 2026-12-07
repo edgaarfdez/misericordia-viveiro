@@ -1,0 +1,271 @@
+{
+ "_ayuda": "Calendario de la temporada 2027. Tipos de hito: confirmado (dato oficial de la Cofradía), liturgico (fecha del calendario litúrgico o tradición fija) y juego (fecha propia del simulador, no oficial). «eventos»: acontecimientos fijos de esa semana (ids de eventos.json).",
+ "temporada": {
+  "id": "2027",
+  "titulo": {
+   "es": "Temporada 2027",
+   "gl": "Tempada 2027"
+  },
+  "jueves": "2027-03-25",
+  "salida": "23:45",
+  "duracion_min": 210,
+  "procesion": [
+   {
+    "tipo": "confirmado",
+    "texto": {
+     "es": "Procesión de la Misericordia: Jueves Santo, 25 de marzo de 2027, salida a las 23:45 desde la Capilla.",
+     "gl": "Procesión da Misericordia: Xoves Santo, 25 de marzo de 2027, saída ás 23:45 desde a Capela."
+    }
+   },
+   {
+    "tipo": "juego",
+    "texto": {
+     "es": "Duración aproximada de tres horas y media, según la Cofradía.",
+     "gl": "Duración aproximada de tres horas e media, segundo a Confraría."
+    }
+   }
+  ],
+  "epilogo": [
+   {
+    "tipo": "juego",
+    "texto": {
+     "es": "Del 26 de marzo al 3 de abril: recogida de enseres y desmontaje de los tronos.",
+     "gl": "Do 26 de marzo ao 3 de abril: recollida de enseres e desmontaxe dos tronos."
+    }
+   },
+   {
+    "tipo": "liturgico",
+    "texto": {
+     "es": "Domingo de la Divina Misericordia: 4 de abril de 2027.",
+     "gl": "Domingo da Divina Misericordia: 4 de abril de 2027."
+    }
+   }
+  ],
+  "semanas": [
+   {
+    "n": 1,
+    "inicio": "2027-01-04",
+    "fin": "2027-01-10",
+    "titulo": {
+     "es": "Organización inicial",
+     "gl": "Organización inicial"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Arranca la temporada: reparto de tareas y primeras reuniones.",
+       "gl": "Comeza a tempada: reparto de tarefas e primeiras reunións."
+      }
+     }
+    ],
+    "eventos": [
+     "inicio-temporada"
+    ]
+   },
+   {
+    "n": 2,
+    "inicio": "2027-01-11",
+    "fin": "2027-01-17",
+    "titulo": {
+     "es": "Captación de voluntarios",
+     "gl": "Captación de voluntarios"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Se abren las listas de llevadores, penitentes y mantillas.",
+       "gl": "Ábrense as listas de portadores, penitentes e mantillas."
+      }
+     }
+    ],
+    "eventos": []
+   },
+   {
+    "n": 3,
+    "inicio": "2027-01-18",
+    "fin": "2027-01-24",
+    "titulo": {
+     "es": "Asamblea General",
+     "gl": "Asemblea Xeral"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Asamblea General ordinaria (sábado 23, fecha del juego; la real la convoca la Cofradía).",
+       "gl": "Asemblea Xeral ordinaria (sábado 23, data do xogo; a real convócaa a Confraría)."
+      }
+     }
+    ],
+    "eventos": [
+     "asamblea"
+    ]
+   },
+   {
+    "n": 4,
+    "inicio": "2027-01-25",
+    "fin": "2027-01-31",
+    "titulo": {
+     "es": "Planificación de la Cuaresma",
+     "gl": "Planificación da Coresma"
+    },
+    "hitos": [],
+    "eventos": []
+   },
+   {
+    "n": 5,
+    "inicio": "2027-02-01",
+    "fin": "2027-02-07",
+    "titulo": {
+     "es": "Montaje de la Capilla Procesional",
+     "gl": "Montaxe da Capela Procesional"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Primeras jornadas de montaje de la Capilla Procesional.",
+       "gl": "Primeiras xornadas de montaxe da Capela Procesional."
+      }
+     }
+    ],
+    "eventos": []
+   },
+   {
+    "n": 6,
+    "inicio": "2027-02-08",
+    "fin": "2027-02-14",
+    "titulo": {
+     "es": "Miércoles de Ceniza",
+     "gl": "Mércores de Cinza"
+    },
+    "hitos": [
+     {
+      "tipo": "liturgico",
+      "texto": {
+       "es": "Miércoles de Ceniza (10 de febrero): empieza la Cuaresma y los ensayos de llevadores.",
+       "gl": "Mércores de Cinza (10 de febreiro): comeza a Coresma e os ensaios de portadores."
+      }
+     }
+    ],
+    "eventos": [
+     "ceniza"
+    ]
+   },
+   {
+    "n": 7,
+    "inicio": "2027-02-15",
+    "fin": "2027-02-21",
+    "titulo": {
+     "es": "Preparativos de Cuaresma",
+     "gl": "Preparativos de Coresma"
+    },
+    "hitos": [],
+    "eventos": []
+   },
+   {
+    "n": 8,
+    "inicio": "2027-02-22",
+    "fin": "2027-02-28",
+    "titulo": {
+     "es": "Revisión del patrimonio",
+     "gl": "Revisión do patrimonio"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Último plazo recomendado para revisar el patrimonio y confirmar las bandas.",
+       "gl": "Último prazo recomendado para revisar o patrimonio e confirmar as bandas."
+      }
+     }
+    ],
+    "eventos": []
+   },
+   {
+    "n": 9,
+    "inicio": "2027-03-01",
+    "fin": "2027-03-07",
+    "titulo": {
+     "es": "Tres Gracias",
+     "gl": "Tres Grazas"
+    },
+    "hitos": [
+     {
+      "tipo": "liturgico",
+      "texto": {
+       "es": "Viernes 5 de marzo, primer viernes de marzo: día de las Tres Gracias en la Capilla.",
+       "gl": "Venres 5 de marzo, primeiro venres de marzo: día das Tres Grazas na Capela."
+      }
+     }
+    ],
+    "eventos": [
+     "tres-gracias"
+    ]
+   },
+   {
+    "n": 10,
+    "inicio": "2027-03-08",
+    "fin": "2027-03-14",
+    "titulo": {
+     "es": "Túnicas y enseres",
+     "gl": "Túnicas e enseres"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Reparto de túnicas y preparación de enseres; los tronos se montan desde la semana 9.",
+       "gl": "Reparto de túnicas e preparación de enseres; os tronos móntanse desde a semana 9."
+      }
+     }
+    ],
+    "eventos": []
+   },
+   {
+    "n": 11,
+    "inicio": "2027-03-15",
+    "fin": "2027-03-21",
+    "titulo": {
+     "es": "Coordinación con las bandas",
+     "gl": "Coordinación coas bandas"
+    },
+    "hitos": [
+     {
+      "tipo": "liturgico",
+      "texto": {
+       "es": "Domingo de Ramos (21 de marzo).",
+       "gl": "Domingo de Ramos (21 de marzo)."
+      }
+     }
+    ],
+    "eventos": [
+     "ramos"
+    ]
+   },
+   {
+    "n": 12,
+    "inicio": "2027-03-22",
+    "fin": "2027-03-24",
+    "titulo": {
+     "es": "Semana Santa: montaje final y reunión final",
+     "gl": "Semana Santa: montaxe final e reunión final"
+    },
+    "hitos": [
+     {
+      "tipo": "juego",
+      "texto": {
+       "es": "Lunes, Martes y Miércoles Santo: últimos preparativos y reunión final de organización.",
+       "gl": "Luns, Martes e Mércores Santo: últimos preparativos e reunión final de organización."
+      }
+     }
+    ],
+    "eventos": [
+     "semana-santa"
+    ]
+   }
+  ]
+ }
+}

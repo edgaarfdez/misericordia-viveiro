@@ -12,6 +12,7 @@ Lo **manual** no lo puede comprobar una máquina y tiene su calendario.
 | `python3 scripts/comprobar.py` | lo anterior + todas las pruebas en Chromium (≈ 6 min) | antes de subir cambios de la plantilla |
 | `python3 scripts/pruebas_navegador.py --sitio _site --motor firefox` | pruebas en un navegador concreto | si algo falla solo en un navegador |
 | `node scripts/pruebas_juegos.mjs` (`--banco` para el informe del banco) | motor de preguntas y reglas del Trivial, sin navegador (segundos; también lo lanza JUE-PUB) | al tocar `secciones/juegos/` o `datos/juegos/` |
+| `node scripts/pruebas_manager.mjs` (`--informe` para la tabla de equilibrio) | datos, motor, guardado, Jueves Santo y equilibrio de Cofradía Manager con temporadas simuladas (segundos; también lo lanza JUE-PUB) | al tocar `secciones/juegos/manager-*` o `datos/juegos/manager/` |
 | GitHub Actions, «Publicar web» | todo, en Chromium, Firefox y WebKit a la vez | automático |
 | GitHub Actions, trabajo «Pruebas sobre la web publicada» | las marcadas para la web pública | después de cada publicación |
 | GitHub Actions, «Prueba de las pruebas» | `scripts/mutaciones_pruebas.py` y `scripts/mutaciones_seguridad.py` | el día 3 de cada mes y a mano |
@@ -130,6 +131,9 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | JUE-NAV | Trivial en navegador real: partidas rápida, personalizada, reto y clásica (1 y 2 jugadores) hasta el final, con ratón y con teclado, sin errores | bloqueante | Chromium · Firefox · Webkit |  |
 | JUE-OPC | Trivial: gallego completo, cronómetro (agota, pausa con la pestaña oculta), récords solo si se activan y se borran al desactivarlos, compartir sin datos personales | bloqueante | Chromium · Firefox · Webkit |  |
 | A11Y-05 | axe-core en cada pantalla del Trivial (menú, configuración, pregunta, explicación, tablero y resultados), claro y oscuro, escritorio y móvil | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA |
+| CMG-NAV | Cofradía Manager en navegador real: temporada completa hasta el informe, acontecimientos en diálogo, cortejo, Jueves Santo por fases y foco en cada pantalla, sin errores | bloqueante | Chromium · Firefox · Webkit |  |
+| CMG-OPC | Cofradía Manager: gallego, guardado solo si se pide (continuar y borrar), exportar e importar con validación estricta, movimiento reducido y móvil sin desbordes | bloqueante | Chromium · Firefox · Webkit |  |
+| A11Y-06 | axe-core en cada pantalla de Cofradía Manager (portada, dificultad, pestañas, acontecimiento, Jueves Santo e informe), escritorio y móvil | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA |
 | A11Y-03 | Buenas prácticas de axe (no son WCAG): avisos para revisar | aviso | Chromium | axe best-practice |
 | A11Y-04 | Contraste del texto sobre fotos, degradados y vídeo (lo que axe no puede medir): se mide píxel a píxel el fondo real | bloqueante | Chromium | WCAG 1.4.3 · 1.4.11 |
 | ARC-05 | Buscador del archivo: encuentra por título, persona, año y categoría sin distinguir tildes ni mayúsculas, en castellano y gallego, y lleva a la ficha | bloqueante | Chromium · Firefox · Webkit |  |
@@ -172,4 +176,5 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | MAN-07 | Comprensión y descubribilidad de la pausa del vídeo, también en iPhone | Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda, en un ordenador y en un iPhone (el toque en Safari real no se puede automatizar aquí); anotar si lo consiguen y cuánto tardan. | Tras cambiar el vídeo o su control |
 | MAN-08 | Calendario en aplicaciones reales | Abrir el .ics en Google Calendar, Apple Calendar y Outlook: hora correcta (Madrid), repetición semanal y días sin culto. | Cuando cambie el horario de culto |
 | MAN-09 | Exactitud del contenido | Fechas de la agenda, hora de la procesión y datos de contacto, revisados por la Junta de Gobierno. | Cada vez que cambien |
+| MAN-10 | Cofradía Manager con lector de pantalla y en Safari/Firefox reales | Jugar una temporada corta (principiante) con VoiceOver en iPhone y NVDA + Firefox: que se anuncien las acciones hechas, el motivo de las bloqueadas, cada acontecimiento y cada fase del Jueves Santo; guardar, exportar e importar en Safari. Revisar con la Junta que ningún texto parezca un dato real de la Cofradía. | Antes de publicar el juego y cada vez que cambien sus datos |
 <!-- /inventario -->

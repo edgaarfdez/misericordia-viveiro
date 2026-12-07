@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { datosManager, cargarMotor } from "./juegos_datos.mjs";
 
 // Dirección pública de la web. Si la Cofradía estrena dominio propio, basta con cambiarla aquí y volver a generar.
 const SITIO = "https://edgaarfdez.github.io/misericordia-viveiro/";
@@ -69,9 +70,20 @@ for (const j of JUEGOS) {
     if (v.errores.length || !v.preguntas.length) throw new Error(`${j.banco.origen}: el banco publicado no es válido o está vacío`);
     j.publicado_banco = pub; j.n_preguntas = v.preguntas.length;
   }
+  if (j.datos) {
+    // Datos de un juego de simulación: se reúnen y se validan con su propio motor; cualquier error detiene la generación
+    if (j.datos.generador !== "manager" || j.datos.destino !== `${j.ruta}datos.json`) throw new Error(`datos/juegos/juegos.json: datos no válidos (${j.id})`);
+    const d = datosManager(BASE), err = cargarMotor(BASE).CofradiaManager.validarDatos(d);
+    if (err.length) throw new Error(`datos/juegos/manager:\n  ${err.join("\n  ")}`);
+    // Tamaños de las fotos que usa el juego (para servir las variantes .webp como el resto de la web)
+    const usadas = new Set(JSON.stringify(d).match(/galeria\/[a-z0-9-]+\.jpg/g).concat(["galeria/ecce-homo-frente.jpg", "galeria/clemencia-vertical.jpg"]));
+    d.fotos = Object.fromEntries([...usadas].map(f => { if (!IMG[f]) throw new Error(`Cofradía Manager: falta la foto img/${f}`); return [f, IMG[f]]; }));
+    j.publicado_datos = d;
+  }
 }
 const PORTADA_JUEGOS = readFileSync(join(DIR_JUEGOS, "portada.html"), "utf8").replace(/^<!--[\s\S]*?-->\n/, "");
 const ILUS = { candelabro: `<svg viewBox="-130 -120 260 230" aria-hidden="true" focusable="false"><path class="br" d="M-105 10 Q0 70 105 10 M0 40 V96 M-36 100 H36"/>${[["#d9b45a", -100], ["#c8323a", -60], ["#3f8fbf", -20], ["#9a6cc4", 20], ["#e08a3c", 60], ["#4fa36b", 100]].map(([c, x]) => { const t = (x + 105) / 210, y = (10 * (1 - t) * (1 - t) + 140 * t * (1 - t) + 10 * t * t - 30).toFixed(1); return `<g transform="translate(${x} ${y})"><rect class="ve" x="-7" y="-14" width="14" height="44" rx="2" fill="${c}"/><path class="ll" d="M0 -34 C-7 -24 -7 -18 0 -14 C7 -18 7 -24 0 -34Z"/></g>`; }).join("")}</svg>` };
+ILUS.trono = `<svg viewBox="-130 -120 260 230" aria-hidden="true" focusable="false"><path class="br" d="M-100 60 H100 M-90 60 V96 M90 60 V96 M-80 40 H80 V60 H-80Z M-30 40 V0 H30 V40 M0 -60 V0 M-14 -44 H14"/>${[-70, -45, 45, 70].map(x => `<g transform="translate(${x} 6)"><rect class="ve" x="-5" y="-6" width="10" height="34" rx="2" fill="#d9b45a"/><path class="ll" d="M0 -24 C-6 -16 -6 -11 0 -7 C6 -11 6 -16 0 -24Z"/></g>`).join("")}<g fill="none" stroke="#d9b45a" stroke-width="3"><circle cx="0" cy="-92" r="14"/><path d="M0 -92 V-100 M0 -92 L7 -88"/></g></svg>`;
 const tarjetaJuego = j => `<li class="jg-tarjeta"><div class="jg-ilus">${ILUS[j.ilustracion] || ""}</div><div class="jg-tx"><h2>${bi(esc(j.titulo.es), esc(j.titulo.gl))}</h2><p>${bi(esc(j.descripcion.es), esc(j.descripcion.gl))}</p>`
   + `<ul class="jg-datos">${j.etiquetas.es.map((e, i) => `<li>${bi(esc(e), esc(j.etiquetas.gl[i]))}</li>`).join("")}${j.n_preguntas ? `<li>${bi(`${j.n_preguntas} preguntas`, `${j.n_preguntas} preguntas`)}</li>` : ""}</ul>`
   + `<a class="btn" href="${j.ruta}">${bi("Jugar", "Xogar")}<span class="u-sr"> · ${bi(esc(j.titulo.es), esc(j.titulo.gl))}</span></a></div></li>`;
@@ -137,7 +149,7 @@ const PAGINAS = [
     desc: "Cómo contactar con la Cofradía de la Misericordia de Viveiro: WhatsApp, redes sociales y sede en la Capilla de la Misericordia." },
   { ruta: "juegos/", vista: "juegos", titulo: "Juegos", og: "la-cofradia", gl: { titulo: "Xogos", desc: "Xogos para descubrir xogando a historia, os Titulares, a Capela e a Procesión da Misericordia de Viveiro. Sen rexistro nin publicidade." },
     desc: "Juegos para descubrir jugando la historia, los Titulares, la Capilla y la Procesión de la Misericordia de Viveiro. Sin registro ni publicidad." },
-  ...JUEGOS.map(j => ({ ruta: j.ruta, vista: "juegos", juego: j, titulo: j.titulo.es, desc: j.seo.es, og: "la-cofradia", gl: { titulo: j.titulo.gl, desc: j.seo.gl } })),
+  ...JUEGOS.map(j => ({ ruta: j.ruta, vista: "juegos", juego: j, titulo: (j.titulo_corto || j.titulo).es, desc: j.seo.es, og: "la-cofradia", gl: { titulo: (j.titulo_corto || j.titulo).gl, desc: j.seo.gl } })),
   { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio", gl: { titulo: "Aviso legal e privacidade", desc: "Aviso legal, privacidade e servizos externos da web da Confraría da Misericordia de Viveiro." },
     desc: "Aviso legal, privacidad y servicios externos de la web de la Cofradía de la Misericordia de Viveiro." },
   ...NOTICIAS.map(n => ({
@@ -534,6 +546,7 @@ for (const l of IDIOMAS) {
     if (d.isDirectory() && !ARC.some(A => String(A.anio) === d.name)) rmSync(join(arc, d.name), { recursive: true });
 }
 // Bancos de preguntas publicados (solo las verificadas), junto a la página de su juego
+for (const j of JUEGOS) if (j.publicado_datos) { mkdirSync(dirname(join(BASE, j.datos.destino)), { recursive: true }); writeFileSync(join(BASE, j.datos.destino), JSON.stringify(j.publicado_datos)); }
 for (const j of JUEGOS) if (j.publicado_banco) { mkdirSync(dirname(join(BASE, j.banco.destino)), { recursive: true }); writeFileSync(join(BASE, j.banco.destino), JSON.stringify(j.publicado_banco)); }
 // Juegos retirados del catálogo: quitar su carpeta (en los dos idiomas)
 for (const l of IDIOMAS) { const dir = join(BASE, PRE[l], "juegos"); if (existsSync(dir)) for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory() && !JUEGOS.some(j => j.id === d.name)) rmSync(join(dir, d.name), { recursive: true }); }

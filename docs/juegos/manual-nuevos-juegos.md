@@ -29,7 +29,8 @@ la web abre cada página de juego con una carga normal.
     "ilustracion": "candelabro", "titulo": {"es": "…", "gl": "…"}, "descripcion": {"es": "…", "gl": "…"},
     "seo": {"es": "…", "gl": "…"}, "etiquetas": {"es": ["…"], "gl": ["…"]}}
    ```
-   `banco` es opcional; si el juego usa otro formato de datos que no sea el de preguntas, hay que añadir su
+   `banco` es opcional. Un simulador con datos propios usa en su lugar `"datos": {"generador": "manager", "destino":
+   "juegos/<id>/datos.json"}` (ver Cofradía Manager y `docs/juegos/manual-manager.md`). Si el juego usa otro formato de datos que no sea el de preguntas, hay que añadir su
    validación en `scripts/paginas.mjs` (como la de preguntas) antes de publicarlo.
 2. **HTML** (`secciones/juegos/<id>.html`): copia `trivial.html`. Debe tener la cabecera (`cabpag`) con su `h1`, un
    contenedor con la clase `juegos-propia` (el enrutador la usa para saber que la página es «propia») y una región

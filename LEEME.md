@@ -21,7 +21,7 @@ Orden tras cualquier cambio: `python3 scripts/imagenes.py` (solo si hay fotos nu
 | Galería | `/galeria/` |
 | Historia y patrimonio | `/historia/` (`#cronologia`, `#capilla`, `#patrimonio`). El texto está en `secciones/historia.html` y solo va en esa página |
 | Documentación oficial | `/documentacion/` (`#normas`, `#formularios`, `#programaciones`) |
-| Juegos | `/juegos/` (portada de juegos) y `/juegos/trivial/` (Trivial de la Misericordia). Su código y sus estilos solo van en esas páginas; ver `docs/juegos/` |
+| Juegos | `/juegos/` (portada de juegos), `/juegos/trivial/` (Trivial de la Misericordia) y `/juegos/cofradia-manager/` (simulador de gestión). Su código y sus estilos solo van en esas páginas; ver `docs/juegos/` |
 | Hermandad | `/hermandad/` (`#hazte-hermano`, `#grupo-joven`) |
 | Contacto | `/contacto/` |
 | Aviso legal y privacidad | `/aviso-legal/` (`#privacidad`, `#cookies`, `#creditos`) |
@@ -64,6 +64,7 @@ Ponlos con estos nombres exactos; si falta alguno, la web muestra un emblema en 
 - Catálogo de juegos y nuevos juegos: `datos/juegos/juegos.json` y `docs/juegos/manual-nuevos-juegos.md`.
 - Código: `secciones/juegos/` (motor de preguntas reutilizable, reglas, textos en castellano y gallego, interfaz y estilos). Pruebas: `node scripts/pruebas_juegos.mjs`, JUE-PUB, JUE-NAV, JUE-OPC y A11Y-05.
 - Informe de seguridad, accesibilidad, rendimiento y limitaciones: `docs/juegos/informe.md`.
+- Cofradía Manager: datos en `datos/juegos/manager/` (temporada, equipos, patrimonio, bandas, acciones, acontecimientos, Jueves Santo), código en `secciones/juegos/manager-*.js`. Manual (mantenimiento, temporadas y acontecimientos nuevos, equilibrio): `docs/juegos/manual-manager.md`; informe: `docs/juegos/informe-manager.md`. Pruebas: `node scripts/pruebas_manager.mjs`, CMG-NAV, CMG-OPC y A11Y-06.
 
 ## Qué se edita y dónde
 

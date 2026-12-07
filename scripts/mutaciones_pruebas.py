@@ -111,6 +111,15 @@ MUTACIONES = [
     ("el alias de un jugador se pinta como HTML", en("secciones/juegos/trivial-ui.js", 'h("span", { class: "tv-jn" }, h("b", { text: p.alias })', 'h("span", { class: "tv-jn" }, h("b", { text: p.alias.replace(/<[^>]+>/g, "") })'), None, N, "JUE-NAV"),
     ("el cronómetro sigue con la pestaña oculta", en("secciones/juegos/trivial-ui.js", "if (!document.hidden) restante -=", "restante -="), None, N, "JUE-OPC"),
     ("los récords se guardan sin activar la opción", en("secciones/juegos/trivial-ui.js", "activos() { try { return localStorage.getItem(CLAVE) != null;", "activos() { try { localStorage.setItem(CLAVE, \"{}\"); return true;"), None, N, "JUE-NAV"),
+    # Cofradía Manager
+    ("salir con riesgo grave puede dar una buena temporada", en("secciones/juegos/manager-motor.js", "if (j.imprudente) global = Math.min(global, 45);", ""), None, E, "JUE-PUB"),
+    ("suspender por riesgo alto cuenta como derrota", en("secciones/juegos/manager-motor.js", "if (riesgo >= 0.45) { j.seguridad += 20; j.conservacion += 20; j.responsable = true; r(2); }", "if (riesgo >= 0.45) { j.seguridad -= 20; j.conservacion -= 20; r(0); }"), None, E, "JUE-PUB"),
+    ("la importación admite datos que no son de una partida", en("secciones/juegos/manager-motor.js", 'if (!["juego", "guardada", "partida"].includes(k)) throw', 'if (false) throw'), None, E, "JUE-PUB"),
+    ("cifras en euros en los datos del simulador", None, en("_site/juegos/cofradia-manager/datos.json", '"version":1', '"version":1,"presupuesto":"1.200 €"'), E, "JUE-PUB"),
+    ("la partida se guarda sin pedirlo", en("secciones/juegos/manager-ui.js", "const autoguardar = () => { if (almacen.auto()) almacen.guardar(true); };", "const autoguardar = () => { almacen.guardar(true); };"), None, N, "CMG-NAV"),
+    ("Escape cierra un acontecimiento sin decidir", en("secciones/juegos/manager-ui.js", 'dlg.addEventListener("cancel", e => e.preventDefault());', ""), None, N, "CMG-NAV"),
+    ("una partida manipulada se importa", en("secciones/juegos/manager-motor.js", "validarPartida(d, x.partida);\n", ""), None, N, "CMG-OPC"),
+    ("notas del Manager sin contraste", en("secciones/juegos/manager.css", ".mg-nota{font:500 14.5px/1.5 Montserrat,sans-serif;color:var(--suave)", ".mg-nota{font:500 14.5px/1.5 Montserrat,sans-serif;color:#4a3b38"), None, N, "A11Y-06"),
     ("respuestas del Trivial sin contraste", en("secciones/juegos/trivial.css", ".tv-op{width:100%;display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px 12px;min-height:54px;padding:8px 14px 8px 8px;text-align:left;background:#120e0e;color:var(--claro)", ".tv-op{width:100%;display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px 12px;min-height:54px;padding:8px 14px 8px 8px;text-align:left;background:#120e0e;color:#3a2e2c"), None, N, "A11Y-05"),
     ("cambio de color del terciopelo (aspecto)", en(P, "--terciopelo:#8e1d22", "--terciopelo:#b0303a"), None, N, "VIS-02"),
 ]

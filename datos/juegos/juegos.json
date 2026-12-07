@@ -7,10 +7,21 @@
       "ruta": "juegos/trivial/",
       "html": "trivial.html",
       "css": "trivial.css",
-      "scripts": ["motor-preguntas.js", "trivial-textos.js", "trivial-logica.js", "trivial-ui.js"],
-      "banco": { "origen": "datos/juegos/preguntas.json", "destino": "juegos/trivial/preguntas.json" },
+      "scripts": [
+        "motor-preguntas.js",
+        "trivial-textos.js",
+        "trivial-logica.js",
+        "trivial-ui.js"
+      ],
+      "banco": {
+        "origen": "datos/juegos/preguntas.json",
+        "destino": "juegos/trivial/preguntas.json"
+      },
       "ilustracion": "candelabro",
-      "titulo": { "es": "Trivial de la Misericordia", "gl": "Trivial da Misericordia" },
+      "titulo": {
+        "es": "Trivial de la Misericordia",
+        "gl": "Trivial da Misericordia"
+      },
       "descripcion": {
         "es": "Recorre el camino de las capillas y enciende las seis velas del candelabro respondiendo sobre historia, Titulares, patrimonio, procesiones, cultos y vida cofrade.",
         "gl": "Percorre o camiño das capelas e acende as seis velas do candelabro respondendo sobre historia, Titulares, patrimonio, procesións, cultos e vida cofrade."
@@ -20,8 +31,61 @@
         "gl": "Xogo de preguntas sobre a Confraría da Misericordia de Viveiro: historia, Titulares, Capela, procesión e tradicións. Só ou con ata catro xogadores."
       },
       "etiquetas": {
-        "es": ["De 1 a 4 jugadores", "Clásica, rápida, personalizada y reto del día", "Sin cronómetro o con él"],
-        "gl": ["De 1 a 4 xogadores", "Clásica, rápida, personalizada e reto do día", "Sen cronómetro ou con el"]
+        "es": [
+          "De 1 a 4 jugadores",
+          "Clásica, rápida, personalizada y reto del día",
+          "Sin cronómetro o con él"
+        ],
+        "gl": [
+          "De 1 a 4 xogadores",
+          "Clásica, rápida, personalizada e reto do día",
+          "Sen cronómetro ou con el"
+        ]
+      }
+    },
+    {
+      "id": "cofradia-manager",
+      "publicado": true,
+      "ruta": "juegos/cofradia-manager/",
+      "html": "manager.html",
+      "css": "manager.css",
+      "scripts": [
+        "manager-motor.js",
+        "manager-textos.js",
+        "manager-ui.js"
+      ],
+      "datos": {
+        "generador": "manager",
+        "destino": "juegos/cofradia-manager/datos.json"
+      },
+      "ilustracion": "trono",
+      "titulo": {
+        "es": "Cofradía Manager — Misericordia",
+        "gl": "Cofradía Manager — Misericordia"
+      },
+      "titulo_corto": {
+        "es": "Cofradía Manager",
+        "gl": "Cofradía Manager"
+      },
+      "descripcion": {
+        "es": "Prepara la temporada 2027 semana a semana: equipos de llevadores, patrimonio, bandas, cortejo, recorrido y Grupo Joven, hasta la noche del Jueves Santo. Simulación ficticia: la seguridad siempre manda.",
+        "gl": "Prepara a tempada 2027 semana a semana: equipos de levadores, patrimonio, bandas, cortexo, percorrido e Grupo Xove, ata a noite do Xoves Santo. Simulación ficticia: a seguridade sempre manda."
+      },
+      "seo": {
+        "es": "Simulador de gestión de la Cofradía de la Misericordia de Viveiro: organiza una temporada de Semana Santa hasta el Jueves Santo. Gratis, sin registro ni publicidad.",
+        "gl": "Simulador de xestión da Confraría da Misericordia de Viveiro: organiza unha tempada de Semana Santa ata o Xoves Santo. De balde, sen rexistro nin publicidade."
+      },
+      "etiquetas": {
+        "es": [
+          "Un jugador · 12 semanas + Jueves Santo",
+          "Tres dificultades",
+          "Guardado opcional en tu navegador"
+        ],
+        "gl": [
+          "Un xogador · 12 semanas + Xoves Santo",
+          "Tres dificultades",
+          "Gardado opcional no teu navegador"
+        ]
       }
     }
   ]

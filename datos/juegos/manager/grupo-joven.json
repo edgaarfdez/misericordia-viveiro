@@ -1,0 +1,437 @@
+{
+ "_ayuda": "Propuestas del Grupo Joven (coste en recursos ficticios, semanas de trabajo, efectos al terminar y sinergias: si se combinan dos que tienen sinergia, rinden un 30 % más). tareas: lista de comprobación de la temporada con su semana límite.",
+ "grupo_joven": [
+  {
+   "id": "redes",
+   "nombre": {
+    "es": "Contenido para redes sociales",
+    "gl": "Contido para redes sociais"
+   },
+   "desc": {
+    "es": "Vídeos cortos de los preparativos para las redes de la Cofradía.",
+    "gl": "Vídeos curtos dos preparativos para as redes da Confraría."
+   },
+   "coste": 3,
+   "semanas": 2,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "comunicacion",
+     "v": 8
+    },
+    {
+     "t": "equipo",
+     "id": "colaboradores",
+     "campo": "miembros",
+     "v": 2
+    }
+   ],
+   "sinergia": [
+    "entrevistas",
+    "actividades"
+   ]
+  },
+  {
+   "id": "investigacion",
+   "nombre": {
+    "es": "Investigación histórica",
+    "gl": "Investigación histórica"
+   },
+   "desc": {
+    "es": "Buscar en el archivo y en la prensa antigua datos de las procesiones del Ecce-Homo.",
+    "gl": "Buscar no arquivo e na prensa antiga datos das procesións do Ecce-Homo."
+   },
+   "coste": 4,
+   "semanas": 3,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "memoria",
+     "v": 15
+    }
+   ],
+   "sinergia": [
+    "fotos",
+    "documental"
+   ]
+  },
+  {
+   "id": "entrevistas",
+   "nombre": {
+    "es": "Entrevistas a veteranos",
+    "gl": "Entrevistas a veteranos"
+   },
+   "desc": {
+    "es": "Grabar a los hermanos que vivieron los primeros años de la Cofradía.",
+    "gl": "Gravar os irmáns que viviron os primeiros anos da Confraría."
+   },
+   "coste": 3,
+   "semanas": 2,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "memoria",
+     "v": 10
+    },
+    {
+     "t": "indicador",
+     "id": "comunicacion",
+     "v": 5
+    },
+    {
+     "t": "indicador",
+     "id": "convivencia",
+     "v": 4
+    }
+   ],
+   "sinergia": [
+    "documental",
+    "redes"
+   ]
+  },
+  {
+   "id": "documental",
+   "nombre": {
+    "es": "Documental del 25.º aniversario",
+    "gl": "Documental do 25.º aniversario"
+   },
+   "desc": {
+    "es": "Primeros pasos del documental para 2031: guion, archivo y grabaciones.",
+    "gl": "Primeiros pasos do documental para 2031: guión, arquivo e gravacións."
+   },
+   "coste": 6,
+   "semanas": 3,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "memoria",
+     "v": 18
+    },
+    {
+     "t": "indicador",
+     "id": "comunicacion",
+     "v": 6
+    },
+    {
+     "t": "bandera",
+     "id": "documental-2031"
+    }
+   ],
+   "sinergia": [
+    "entrevistas",
+    "investigacion"
+   ]
+  },
+  {
+   "id": "fotos",
+   "nombre": {
+    "es": "Digitalizar fotografías antiguas",
+    "gl": "Dixitalizar fotografías antigas"
+   },
+   "desc": {
+    "es": "Escanear y ordenar fotos de los primeros años, con su fecha y su autor.",
+    "gl": "Escanear e ordenar fotos dos primeiros anos, coa súa data e o seu autor."
+   },
+   "coste": 3,
+   "semanas": 2,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "memoria",
+     "v": 12
+    },
+    {
+     "t": "bandera",
+     "id": "fotos-digitalizadas"
+    }
+   ],
+   "sinergia": [
+    "investigacion"
+   ]
+  },
+  {
+   "id": "actividades",
+   "nombre": {
+    "es": "Actividad para jóvenes",
+    "gl": "Actividade para mozos"
+   },
+   "desc": {
+    "es": "Una tarde abierta para jóvenes de la parroquia: conocer la Cofradía por dentro.",
+    "gl": "Unha tarde aberta para mozos da parroquia: coñecer a Confraría por dentro."
+   },
+   "coste": 4,
+   "semanas": 2,
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "grupo-joven",
+     "campo": "miembros",
+     "v": 4
+    },
+    {
+     "t": "equipo",
+     "id": "colaboradores",
+     "campo": "miembros",
+     "v": 2
+    },
+    {
+     "t": "indicador",
+     "id": "convivencia",
+     "v": 6
+    }
+   ],
+   "sinergia": [
+    "redes"
+   ]
+  },
+  {
+   "id": "preparativos",
+   "nombre": {
+    "es": "Ayuda en los preparativos",
+    "gl": "Axuda nos preparativos"
+   },
+   "desc": {
+    "es": "El Grupo Joven se suma a montaje y reparto.",
+    "gl": "O Grupo Mozo súmase á montaxe e ao reparto."
+   },
+   "coste": 2,
+   "semanas": 1,
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "montaje",
+     "campo": "carga",
+     "v": -15
+    },
+    {
+     "t": "equipo",
+     "id": "colaboradores",
+     "campo": "carga",
+     "v": -12
+    },
+    {
+     "t": "indicador",
+     "id": "convivencia",
+     "v": 4
+    }
+   ],
+   "sinergia": [],
+   "desde": 6
+  },
+  {
+   "id": "propuestas",
+   "nombre": {
+    "es": "Propuestas de mejora",
+    "gl": "Propostas de mellora"
+   },
+   "desc": {
+    "es": "Ideas del Grupo Joven para la Cofradía: se escuchan en una reunión.",
+    "gl": "Ideas do Grupo Mozo para a Confraría: escóitanse nunha reunión."
+   },
+   "coste": 1,
+   "semanas": 1,
+   "efectos": [
+    {
+     "t": "indicador",
+     "id": "coordinacion",
+     "v": 5
+    },
+    {
+     "t": "indicador",
+     "id": "convivencia",
+     "v": 6
+    }
+   ],
+   "sinergia": []
+  }
+ ],
+ "tareas": [
+  {
+   "id": "bandas",
+   "nombre": {
+    "es": "Confirmar las tres bandas",
+    "gl": "Confirmar as tres bandas"
+   },
+   "limite": 8,
+   "comprueba": {
+    "t": "bandas-confirmadas"
+   }
+  },
+  {
+   "id": "llevadores",
+   "nombre": {
+    "es": "Completar las dos cuadrillas (70 llevadores por trono)",
+    "gl": "Completar as dúas cuadrillas (70 portadores por trono)"
+   },
+   "limite": 9,
+   "comprueba": {
+    "t": "llevadores"
+   }
+  },
+  {
+   "id": "revision",
+   "nombre": {
+    "es": "Revisar todo el patrimonio",
+    "gl": "Revisar todo o patrimonio"
+   },
+   "limite": 8,
+   "comprueba": {
+    "t": "revision"
+   }
+  },
+  {
+   "id": "averias",
+   "nombre": {
+    "es": "Resolver las incidencias del patrimonio",
+    "gl": "Resolver as incidencias do patrimonio"
+   },
+   "limite": 11,
+   "comprueba": {
+    "t": "averias"
+   }
+  },
+  {
+   "id": "material",
+   "nombre": {
+    "es": "Preparar el material de montaje",
+    "gl": "Preparar o material de montaxe"
+   },
+   "limite": 10,
+   "comprueba": {
+    "t": "grupo",
+    "id": "material"
+   }
+  },
+  {
+   "id": "lluvia",
+   "nombre": {
+    "es": "Tener un plan de lluvia",
+    "gl": "Ter un plan de chuvia"
+   },
+   "limite": 11,
+   "comprueba": {
+    "t": "bandera",
+    "id": "plan-lluvia"
+   }
+  },
+  {
+   "id": "ensayos",
+   "nombre": {
+    "es": "Tres ensayos o más de cada cuadrilla",
+    "gl": "Tres ensaios ou máis de cada cuadrilla"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "ensayos",
+    "v": 3
+   }
+  },
+  {
+   "id": "trono-ecce",
+   "nombre": {
+    "es": "Montar el trono del Ecce-Homo",
+    "gl": "Montar o trono do Ecce-Homo"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "trono-ecce"
+   }
+  },
+  {
+   "id": "trono-clemencia",
+   "nombre": {
+    "es": "Montar el trono de la Clemencia",
+    "gl": "Montar o trono da Clemencia"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "trono-clemencia"
+   }
+  },
+  {
+   "id": "enseres",
+   "nombre": {
+    "es": "Preparar cruz de guía, hachones y enseres",
+    "gl": "Preparar cruz de guía, hachóns e enseres"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "enseres"
+   }
+  },
+  {
+   "id": "plateria",
+   "nombre": {
+    "es": "Limpiar candelería y orfebrería",
+    "gl": "Limpar candearía e ourivaría"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "plateria"
+   }
+  },
+  {
+   "id": "tunicas",
+   "nombre": {
+    "es": "Repartir las túnicas",
+    "gl": "Repartir as túnicas"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "tunicas"
+   }
+  },
+  {
+   "id": "mantos",
+   "nombre": {
+    "es": "Preparar los mantos de la Clemencia",
+    "gl": "Preparar os mantos da Clemencia"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "grupo",
+    "id": "mantos"
+   }
+  },
+  {
+   "id": "cortejo",
+   "nombre": {
+    "es": "Aprobar el orden del cortejo",
+    "gl": "Aprobar a orde do cortexo"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "cortejo"
+   }
+  },
+  {
+   "id": "recorrido",
+   "nombre": {
+    "es": "Revisar todos los tramos del recorrido",
+    "gl": "Revisar todos os tramos do percorrido"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "recorrido",
+    "v": 55
+   }
+  },
+  {
+   "id": "reunion-final",
+   "nombre": {
+    "es": "Celebrar la reunión final",
+    "gl": "Celebrar a reunión final"
+   },
+   "limite": 12,
+   "comprueba": {
+    "t": "bandera",
+    "id": "reunion-final"
+   }
+  }
+ ]
+}
