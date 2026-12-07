@@ -40,6 +40,8 @@ for (const d of DOCS) {
   d.bytes = statSync(join(BASE, d.archivo)).size;
 }
 const DOC = Object.fromEntries(DOCS.map(d => [d.id, d]));
+// Historia y patrimonio: texto largo que solo va en su propia página (secciones/historia.html)
+const HISTORIA = readFileSync(join(BASE, "secciones/historia.html"), "utf8");
 const SEC = SITIO_D.secretaria;
 // Donativos: el bloque solo aparece cuando la Cofradía facilita su código Bizum (5 cifras, el de las entidades sin ánimo de lucro)
 const DON = SITIO_D.donativos || { bizum: "", texto: ["", ""] };
@@ -86,6 +88,8 @@ const PAGINAS = [
     desc: "Historia, Sagrados Titulares (Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia) y sede de la Cofradía en la Capilla de la Misericordia de Viveiro." },
   { ruta: "procesion/", vista: "procesion", titulo: "Procesión de la Misericordia", og: "procesion", gl: { titulo: "Procesión da Misericordia", desc: "A Procesión da Misericordia sae a noite do Xoves Santo desde a Capela da Misericordia de Viveiro. Día e hora, percorrido, información para asistir, cortexo e bandas." },
     desc: "La Procesión de la Misericordia sale la noche del Jueves Santo desde la Capilla de la Misericordia de Viveiro. Día y hora, recorrido, información para asistir, cortejo y bandas." },
+  { ruta: "historia/", vista: "historia", titulo: "Historia y patrimonio", og: "la-cofradia", gl: { titulo: "Historia e patrimonio", desc: "Cronoloxía documentada desde a fundación da Capela da Misericordia en 1603, patrimonio da Confraría e investigación aberta." },
+    desc: "Cronología documentada desde la fundación de la Capilla de la Misericordia en 1603, patrimonio de la Cofradía e investigación abierta." },
   { ruta: "documentacion/", vista: "documentacion", titulo: "Documentación oficial", og: "la-cofradia", gl: { titulo: "Documentación oficial", desc: "Estatutos, Regulamento de Réxime Interno, formularios e programacións da Confraría da Misericordia de Viveiro, en PDF para descargar." },
     desc: "Estatutos, Reglamento de Régimen Interno, formularios y programaciones de la Cofradía de la Misericordia de Viveiro, en PDF para descargar." },
   { ruta: "noticias/", vista: "noticias", titulo: "Noticias", og: "noticias", gl: { titulo: "Novas", desc: "Avisos, comunicados e actualidade da Confraría da Misericordia de Viveiro." },
@@ -111,8 +115,8 @@ const PAGINAS = [
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
-const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad", documentacion: "Documentación oficial" },
-  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade", documentacion: "Documentación oficial" } };
+const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad", documentacion: "Documentación oficial", historia: "Historia y patrimonio" },
+  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade", documentacion: "Documentación oficial", historia: "Historia e patrimonio" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
 const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
@@ -373,6 +377,7 @@ function pagina(p, l = "es") {
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
   h = h.replace(/placeholder="[^"]*" data-es-placeholder="([^"]*)" data-gl-placeholder="([^"]*)"/g, (t, es, gl) => `placeholder="${esc(l === "gl" ? gl : es)}"`);
+  h = h.replace("<!--historia-->", p.vista === "historia" ? HISTORIA.replace(/^<!--[\s\S]*?-->\n/, "") : "");
   h = h.replace("<!--documentos-->", p.vista === "documentacion" ? DOCUMENTOS_HTML : "").replace("<!--descargaSolicitud-->", descargas(["solicitud-es", "solicitud-gl"])).replace("<!--descargaAutorizacion-->", descargas(["autorizacion-es", "autorizacion-gl"]));
   // Archivo histórico: contenido solo en sus páginas
   {
@@ -440,6 +445,9 @@ function pagina(p, l = "es") {
   const actual = x => !error && x === l ? ' aria-current="page"' : "";
   // El nombre accesible empieza por lo que se ve (ES/GL): quien usa control por voz dice «pulsar GL» (WCAG 2.5.3)
   h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="ES · Castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="GL · Galego"${actual("gl")}>GL</a></div>`);
+  // Pie: enlace a esta misma página en el otro idioma (la 404, que lleva los dos, ofrece los dos)
+  h = h.replace("<!--pieIdioma-->", error ? `<a class="pie-lang" href="gl/" hreflang="gl" lang="gl">Galego</a>`
+    : l === "es" ? `<a class="pie-lang" href="gl/${p.ruta}" hreflang="gl" lang="gl">Galego</a>` : `<a class="pie-lang" href="${p.ruta || "./"}" hreflang="es" lang="es">Castellano</a>`);
   // Rutas relativas a la raíz de la web
   if (pref) {
     const fuera = /^(https?:|mailto:|tel:|data:|#|\$|\/|javascript:)/;

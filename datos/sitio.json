@@ -80,6 +80,36 @@
         "Capilla de la Misericordia",
         "Capela da Misericordia"
       ]
+    },
+    {
+      "fecha": "2027-04-04",
+      "pendiente": true,
+      "es": "Domingo de la Divina Misericordia",
+      "gl": "Domingo da Divina Misericordia",
+      "lugar": [
+        "Capilla de la Misericordia",
+        "Capela da Misericordia"
+      ]
+    },
+    {
+      "fecha": "2027-09-06",
+      "pendiente": true,
+      "es": "Novena al Santísimo Ecce-Homo (del 6 al 14 de septiembre)",
+      "gl": "Novena ao Santísimo Ecce-Homo (do 6 ao 14 de setembro)",
+      "lugar": [
+        "Capilla de la Misericordia",
+        "Capela da Misericordia"
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "pendiente": true,
+      "es": "Eucaristía de Réquiem por los cofrades y devotos difuntos",
+      "gl": "Eucaristía de Réquiem polos confrades e devotos defuntos",
+      "lugar": [
+        "Capilla de la Misericordia",
+        "Capela da Misericordia"
+      ]
     }
   ],
   "video": {

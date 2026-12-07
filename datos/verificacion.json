@@ -58,7 +58,7 @@
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": true,
-   "notas": "Se publica con su fecha: «en marzo de 2026 superaba los 600»",
+   "notas": "Se publica con su fecha: «en marzo de 2026 superaba los 600» La Voz de Galicia (marzo de 2026) cita «más de 630» según el Cofrade Mayor; en 2016 la prensa habló de 715 socios.",
    "tipo_fuente": "archivo"
   },
   {
@@ -128,7 +128,8 @@
    "caduca": "2027-03-25",
    "responsable": "Junta",
    "requiere_junta": true,
-   "tipo_fuente": "archivo"
+   "tipo_fuente": "archivo",
+   "notas": "La investigación de diciembre de 2026 recoge una confirmación interna de 23:45 para 2027; falta que el responsable la confirme aquí para marcarla como confirmada."
   },
   {
    "id": "recorrido",
@@ -187,14 +188,15 @@
    "id": "actos-2027",
    "dato": "Actos religiosos de 2027",
    "campo": "sitio.json:agenda",
-   "estado": "pendiente",
-   "fuente": "Calendario 2026 del blog (histórico)",
+   "estado": "previsto",
+   "fuente": "Programaciones 2023–2026 (blog y circular): misma estructura cada año",
    "verificado": "2026-12-07",
    "revisar": "2027-01-31",
-   "caduca": null,
+   "caduca": "2027-11-06",
    "responsable": "Junta",
    "requiere_junta": true,
-   "tipo_fuente": "archivo"
+   "tipo_fuente": "documental+investigacion",
+   "notas": "Divina Misericordia 4-4-2027 (fecha litúrgica), novena 6–14 sept. (igual 2023–2026), Réquiem 6-11-2027 (primer sábado de noviembre 2023–2026). Se publican «por confirmar» hasta la circular de 2027."
   },
   {
    "id": "tres-gracias",
@@ -515,6 +517,132 @@
    "responsable": "Secretaría",
    "requiere_junta": false,
    "notas": "Los formularios revisados quedan con publicado: false hasta su visto bueno"
+  },
+  {
+   "id": "junta",
+   "dato": "Composición de la Junta de Gobierno 2024–2028",
+   "campo": "plantilla (La Cofradía, #junta)",
+   "estado": "confirmado",
+   "fuente": "Blog de la Cofradía, 06-11-2024 (comprobado el 7-12-2026)",
+   "tipo_fuente": "archivo",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Se publican diez cargos. Liturgia y Formación: su titular falleció en diciembre de 2024 según la investigación y no consta sustituto; se muestra «pendiente de confirmar». El blog escribe «Piñerio»; la web usa «Piñeiro» (confirmar)."
+  },
+  {
+   "id": "historia-antigua",
+   "dato": "Hitos 1603–1997 (Capilla, 1744, 1750, 1803, 1809, procesiones 1899–1901 y 1997)",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "Estatutos, reseña histórica",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "1648: diócesis y Libro Pregón 2022 según la investigación (no comprobado directamente)."
+  },
+  {
+   "id": "historia-2005-2008",
+   "dato": "Idea de 2005, Junta Constitutiva 22-09-2006, primer trono 14-03-2008",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "Libros Pregón 2007 y 2009, según la investigación de diciembre de 2026",
+   "tipo_fuente": "investigacion",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Pendiente de cotejar con los originales de los Pregones"
+  },
+  {
+   "id": "fiti",
+   "dato": "Semana Santa de Viveiro, Fiesta de Interés Turístico Internacional",
+   "campo": "plantilla (Procesión) y secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "BOE de 29-04-2013 (Resolución de 16-04-2013), comprobado",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "La declaración es de la Semana Santa en conjunto"
+  },
+  {
+   "id": "trono-ecce-homo",
+   "dato": "Trono del Ecce-Homo (José Sanjuan, Alcalá de Guadaíra, adaptaciones 2016)",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "Blog de la Cofradía, 19-03-2016 (comprobado); archivo 2016, 2020 y 2021",
+   "tipo_fuente": "archivo",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Año de factura en conflicto: 1964 (2016) frente a 1962 (2021)"
+  },
+  {
+   "id": "patrimonio-otros",
+   "dato": "Trono de la Clemencia, corona, San Juan y Magdalena, estandarte",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "Archivo histórico (2010, 2014, 2022–2023, 2025)",
+   "tipo_fuente": "archivo",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "cruz-2026",
+   "dato": "Cruz procesional con Cristo del s. XVII (2026)",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "La Voz de Galicia, 23-03-2026, según la investigación",
+   "tipo_fuente": "investigacion",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "No se ha podido abrir la noticia desde aquí; no se publican nombres de restauradores ni de la familia donante"
+  },
+  {
+   "id": "local-2023",
+   "dato": "Compra del local para los pasos (15-05-2023)",
+   "campo": "secciones/historia.html",
+   "estado": "confirmado",
+   "fuente": "Libro Pregón 2024, según la investigación",
+   "tipo_fuente": "investigacion",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "codigo-postal",
+   "dato": "Código postal de la sede",
+   "campo": "sitio.json:sede",
+   "estado": "pendiente",
+   "fuente": "Reglamento (regla 1) y Turismo de Galicia dan 27850; la web usa 27861 (del blog)",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Confirmar con la secretaría"
   }
  ]
 }
