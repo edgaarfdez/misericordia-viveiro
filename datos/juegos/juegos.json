@@ -1,0 +1,28 @@
+{
+  "_ayuda": "Catálogo de la sección Juegos. Solo aparecen en la web los juegos con publicado: true. Cada juego es una página propia (ruta) con su HTML, estilos y scripts de secciones/juegos/, que solo se cargan en esa página. Ver docs/juegos/manual-nuevos-juegos.md.",
+  "juegos": [
+    {
+      "id": "trivial",
+      "publicado": true,
+      "ruta": "juegos/trivial/",
+      "html": "trivial.html",
+      "css": "trivial.css",
+      "scripts": ["motor-preguntas.js", "trivial-textos.js", "trivial-logica.js", "trivial-ui.js"],
+      "banco": { "origen": "datos/juegos/preguntas.json", "destino": "juegos/trivial/preguntas.json" },
+      "ilustracion": "candelabro",
+      "titulo": { "es": "Trivial de la Misericordia", "gl": "Trivial da Misericordia" },
+      "descripcion": {
+        "es": "Recorre el camino de las capillas y enciende las seis velas del candelabro respondiendo sobre historia, Titulares, patrimonio, procesiones, cultos y vida cofrade.",
+        "gl": "Percorre o camiño das capelas e acende as seis velas do candelabro respondendo sobre historia, Titulares, patrimonio, procesións, cultos e vida cofrade."
+      },
+      "seo": {
+        "es": "Juego de preguntas sobre la Cofradía de la Misericordia de Viveiro: historia, Titulares, Capilla, procesión y tradiciones. Solo o con hasta cuatro jugadores.",
+        "gl": "Xogo de preguntas sobre a Confraría da Misericordia de Viveiro: historia, Titulares, Capela, procesión e tradicións. Só ou con ata catro xogadores."
+      },
+      "etiquetas": {
+        "es": ["De 1 a 4 jugadores", "Clásica, rápida, personalizada y reto del día", "Sin cronómetro o con él"],
+        "gl": ["De 1 a 4 xogadores", "Clásica, rápida, personalizada e reto do día", "Sen cronómetro ou con el"]
+      }
+    }
+  ]
+}

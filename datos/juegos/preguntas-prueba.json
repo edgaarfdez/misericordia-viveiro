@@ -1,0 +1,1418 @@
+{
+ "_ayuda": "DATOS DE PRUEBA para las pruebas automáticas del motor y del juego. No son información real y nunca se publican (scripts/paginas.mjs solo publica datos/juegos/preguntas.json con estado «verificada»).",
+ "version": 1,
+ "categorias": [
+  {
+   "id": "historia",
+   "nombre": {
+    "es": "Historia y fundación",
+    "gl": "Historia e fundación"
+   },
+   "corto": {
+    "es": "Historia",
+    "gl": "Historia"
+   },
+   "color": "#d9b45a",
+   "icono": "libro"
+  },
+  {
+   "id": "titulares",
+   "nombre": {
+    "es": "Santísimo Ecce-Homo y Nuestra Señora de la Clemencia",
+    "gl": "Santísimo Ecce-Homo e Nosa Señora da Clemencia"
+   },
+   "corto": {
+    "es": "Titulares",
+    "gl": "Titulares"
+   },
+   "color": "#e0504a",
+   "icono": "columna"
+  },
+  {
+   "id": "patrimonio",
+   "nombre": {
+    "es": "Patrimonio y Capilla",
+    "gl": "Patrimonio e Capela"
+   },
+   "corto": {
+    "es": "Patrimonio",
+    "gl": "Patrimonio"
+   },
+   "color": "#4f9fd1",
+   "icono": "capilla"
+  },
+  {
+   "id": "procesiones",
+   "nombre": {
+    "es": "Procesiones y Semana Santa",
+    "gl": "Procesións e Semana Santa"
+   },
+   "corto": {
+    "es": "Procesiones",
+    "gl": "Procesións"
+   },
+   "color": "#a77fd6",
+   "icono": "farol"
+  },
+  {
+   "id": "cultos",
+   "nombre": {
+    "es": "Cultos y tradiciones",
+    "gl": "Cultos e tradicións"
+   },
+   "corto": {
+    "es": "Cultos",
+    "gl": "Cultos"
+   },
+   "color": "#e8913f",
+   "icono": "caliz"
+  },
+  {
+   "id": "vida",
+   "nombre": {
+    "es": "Vida cofrade y Grupo Joven",
+    "gl": "Vida cofrade e Grupo Mozo"
+   },
+   "corto": {
+    "es": "Vida cofrade",
+    "gl": "Vida cofrade"
+   },
+   "color": "#5bb57a",
+   "icono": "medalla"
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "prueba-his-10",
+   "categoria": "historia",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-10 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-10 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-10",
+     "gl": "Correcta his-10"
+    },
+    {
+     "es": "Falsa A his-10",
+     "gl": "Falsa A his-10"
+    },
+    {
+     "es": "Falsa B his-10",
+     "gl": "Falsa B his-10"
+    },
+    {
+     "es": "Falsa C his-10",
+     "gl": "Falsa C his-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-his-11",
+   "categoria": "historia",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-11 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-11 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-11",
+     "gl": "Correcta his-11"
+    },
+    {
+     "es": "Falsa A his-11",
+     "gl": "Falsa A his-11"
+    },
+    {
+     "es": "Falsa B his-11",
+     "gl": "Falsa B his-11"
+    },
+    {
+     "es": "Falsa C his-11",
+     "gl": "Falsa C his-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-his-20",
+   "categoria": "historia",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-20 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-20 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-20",
+     "gl": "Correcta his-20"
+    },
+    {
+     "es": "Falsa A his-20",
+     "gl": "Falsa A his-20"
+    },
+    {
+     "es": "Falsa B his-20",
+     "gl": "Falsa B his-20"
+    },
+    {
+     "es": "Falsa C his-20",
+     "gl": "Falsa C his-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-his-21",
+   "categoria": "historia",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-21 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-21 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-21",
+     "gl": "Correcta his-21"
+    },
+    {
+     "es": "Falsa A his-21",
+     "gl": "Falsa A his-21"
+    },
+    {
+     "es": "Falsa B his-21",
+     "gl": "Falsa B his-21"
+    },
+    {
+     "es": "Falsa C his-21",
+     "gl": "Falsa C his-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-his-30",
+   "categoria": "historia",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-30 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-30 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-30",
+     "gl": "Correcta his-30"
+    },
+    {
+     "es": "Falsa A his-30",
+     "gl": "Falsa A his-30"
+    },
+    {
+     "es": "Falsa B his-30",
+     "gl": "Falsa B his-30"
+    },
+    {
+     "es": "Falsa C his-30",
+     "gl": "Falsa C his-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-his-31",
+   "categoria": "historia",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta his-31 de Historia: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta his-31 de Historia: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta his-31",
+     "gl": "Correcta his-31"
+    },
+    {
+     "es": "Falsa A his-31",
+     "gl": "Falsa A his-31"
+    },
+    {
+     "es": "Falsa B his-31",
+     "gl": "Falsa B his-31"
+    },
+    {
+     "es": "Falsa C his-31",
+     "gl": "Falsa C his-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-10",
+   "categoria": "titulares",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-10 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-10 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-10",
+     "gl": "Correcta tit-10"
+    },
+    {
+     "es": "Falsa A tit-10",
+     "gl": "Falsa A tit-10"
+    },
+    {
+     "es": "Falsa B tit-10",
+     "gl": "Falsa B tit-10"
+    },
+    {
+     "es": "Falsa C tit-10",
+     "gl": "Falsa C tit-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-11",
+   "categoria": "titulares",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-11 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-11 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-11",
+     "gl": "Correcta tit-11"
+    },
+    {
+     "es": "Falsa A tit-11",
+     "gl": "Falsa A tit-11"
+    },
+    {
+     "es": "Falsa B tit-11",
+     "gl": "Falsa B tit-11"
+    },
+    {
+     "es": "Falsa C tit-11",
+     "gl": "Falsa C tit-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-20",
+   "categoria": "titulares",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-20 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-20 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-20",
+     "gl": "Correcta tit-20"
+    },
+    {
+     "es": "Falsa A tit-20",
+     "gl": "Falsa A tit-20"
+    },
+    {
+     "es": "Falsa B tit-20",
+     "gl": "Falsa B tit-20"
+    },
+    {
+     "es": "Falsa C tit-20",
+     "gl": "Falsa C tit-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-21",
+   "categoria": "titulares",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-21 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-21 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-21",
+     "gl": "Correcta tit-21"
+    },
+    {
+     "es": "Falsa A tit-21",
+     "gl": "Falsa A tit-21"
+    },
+    {
+     "es": "Falsa B tit-21",
+     "gl": "Falsa B tit-21"
+    },
+    {
+     "es": "Falsa C tit-21",
+     "gl": "Falsa C tit-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-30",
+   "categoria": "titulares",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-30 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-30 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-30",
+     "gl": "Correcta tit-30"
+    },
+    {
+     "es": "Falsa A tit-30",
+     "gl": "Falsa A tit-30"
+    },
+    {
+     "es": "Falsa B tit-30",
+     "gl": "Falsa B tit-30"
+    },
+    {
+     "es": "Falsa C tit-30",
+     "gl": "Falsa C tit-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-tit-31",
+   "categoria": "titulares",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta tit-31 de Titulares: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta tit-31 de Titulares: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta tit-31",
+     "gl": "Correcta tit-31"
+    },
+    {
+     "es": "Falsa A tit-31",
+     "gl": "Falsa A tit-31"
+    },
+    {
+     "es": "Falsa B tit-31",
+     "gl": "Falsa B tit-31"
+    },
+    {
+     "es": "Falsa C tit-31",
+     "gl": "Falsa C tit-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-10",
+   "categoria": "patrimonio",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-10 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-10 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-10",
+     "gl": "Correcta pat-10"
+    },
+    {
+     "es": "Falsa A pat-10",
+     "gl": "Falsa A pat-10"
+    },
+    {
+     "es": "Falsa B pat-10",
+     "gl": "Falsa B pat-10"
+    },
+    {
+     "es": "Falsa C pat-10",
+     "gl": "Falsa C pat-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-11",
+   "categoria": "patrimonio",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-11 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-11 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-11",
+     "gl": "Correcta pat-11"
+    },
+    {
+     "es": "Falsa A pat-11",
+     "gl": "Falsa A pat-11"
+    },
+    {
+     "es": "Falsa B pat-11",
+     "gl": "Falsa B pat-11"
+    },
+    {
+     "es": "Falsa C pat-11",
+     "gl": "Falsa C pat-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-20",
+   "categoria": "patrimonio",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-20 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-20 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-20",
+     "gl": "Correcta pat-20"
+    },
+    {
+     "es": "Falsa A pat-20",
+     "gl": "Falsa A pat-20"
+    },
+    {
+     "es": "Falsa B pat-20",
+     "gl": "Falsa B pat-20"
+    },
+    {
+     "es": "Falsa C pat-20",
+     "gl": "Falsa C pat-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-21",
+   "categoria": "patrimonio",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-21 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-21 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-21",
+     "gl": "Correcta pat-21"
+    },
+    {
+     "es": "Falsa A pat-21",
+     "gl": "Falsa A pat-21"
+    },
+    {
+     "es": "Falsa B pat-21",
+     "gl": "Falsa B pat-21"
+    },
+    {
+     "es": "Falsa C pat-21",
+     "gl": "Falsa C pat-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-30",
+   "categoria": "patrimonio",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-30 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-30 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-30",
+     "gl": "Correcta pat-30"
+    },
+    {
+     "es": "Falsa A pat-30",
+     "gl": "Falsa A pat-30"
+    },
+    {
+     "es": "Falsa B pat-30",
+     "gl": "Falsa B pat-30"
+    },
+    {
+     "es": "Falsa C pat-30",
+     "gl": "Falsa C pat-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pat-31",
+   "categoria": "patrimonio",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pat-31 de Patrimonio: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pat-31 de Patrimonio: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pat-31",
+     "gl": "Correcta pat-31"
+    },
+    {
+     "es": "Falsa A pat-31",
+     "gl": "Falsa A pat-31"
+    },
+    {
+     "es": "Falsa B pat-31",
+     "gl": "Falsa B pat-31"
+    },
+    {
+     "es": "Falsa C pat-31",
+     "gl": "Falsa C pat-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-10",
+   "categoria": "procesiones",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-10 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-10 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-10",
+     "gl": "Correcta pro-10"
+    },
+    {
+     "es": "Falsa A pro-10",
+     "gl": "Falsa A pro-10"
+    },
+    {
+     "es": "Falsa B pro-10",
+     "gl": "Falsa B pro-10"
+    },
+    {
+     "es": "Falsa C pro-10",
+     "gl": "Falsa C pro-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-11",
+   "categoria": "procesiones",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-11 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-11 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-11",
+     "gl": "Correcta pro-11"
+    },
+    {
+     "es": "Falsa A pro-11",
+     "gl": "Falsa A pro-11"
+    },
+    {
+     "es": "Falsa B pro-11",
+     "gl": "Falsa B pro-11"
+    },
+    {
+     "es": "Falsa C pro-11",
+     "gl": "Falsa C pro-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-20",
+   "categoria": "procesiones",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-20 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-20 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-20",
+     "gl": "Correcta pro-20"
+    },
+    {
+     "es": "Falsa A pro-20",
+     "gl": "Falsa A pro-20"
+    },
+    {
+     "es": "Falsa B pro-20",
+     "gl": "Falsa B pro-20"
+    },
+    {
+     "es": "Falsa C pro-20",
+     "gl": "Falsa C pro-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-21",
+   "categoria": "procesiones",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-21 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-21 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-21",
+     "gl": "Correcta pro-21"
+    },
+    {
+     "es": "Falsa A pro-21",
+     "gl": "Falsa A pro-21"
+    },
+    {
+     "es": "Falsa B pro-21",
+     "gl": "Falsa B pro-21"
+    },
+    {
+     "es": "Falsa C pro-21",
+     "gl": "Falsa C pro-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-30",
+   "categoria": "procesiones",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-30 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-30 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-30",
+     "gl": "Correcta pro-30"
+    },
+    {
+     "es": "Falsa A pro-30",
+     "gl": "Falsa A pro-30"
+    },
+    {
+     "es": "Falsa B pro-30",
+     "gl": "Falsa B pro-30"
+    },
+    {
+     "es": "Falsa C pro-30",
+     "gl": "Falsa C pro-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-pro-31",
+   "categoria": "procesiones",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta pro-31 de Procesiones: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta pro-31 de Procesións: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta pro-31",
+     "gl": "Correcta pro-31"
+    },
+    {
+     "es": "Falsa A pro-31",
+     "gl": "Falsa A pro-31"
+    },
+    {
+     "es": "Falsa B pro-31",
+     "gl": "Falsa B pro-31"
+    },
+    {
+     "es": "Falsa C pro-31",
+     "gl": "Falsa C pro-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-10",
+   "categoria": "cultos",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-10 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-10 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-10",
+     "gl": "Correcta cul-10"
+    },
+    {
+     "es": "Falsa A cul-10",
+     "gl": "Falsa A cul-10"
+    },
+    {
+     "es": "Falsa B cul-10",
+     "gl": "Falsa B cul-10"
+    },
+    {
+     "es": "Falsa C cul-10",
+     "gl": "Falsa C cul-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-11",
+   "categoria": "cultos",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-11 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-11 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-11",
+     "gl": "Correcta cul-11"
+    },
+    {
+     "es": "Falsa A cul-11",
+     "gl": "Falsa A cul-11"
+    },
+    {
+     "es": "Falsa B cul-11",
+     "gl": "Falsa B cul-11"
+    },
+    {
+     "es": "Falsa C cul-11",
+     "gl": "Falsa C cul-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-20",
+   "categoria": "cultos",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-20 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-20 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-20",
+     "gl": "Correcta cul-20"
+    },
+    {
+     "es": "Falsa A cul-20",
+     "gl": "Falsa A cul-20"
+    },
+    {
+     "es": "Falsa B cul-20",
+     "gl": "Falsa B cul-20"
+    },
+    {
+     "es": "Falsa C cul-20",
+     "gl": "Falsa C cul-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-21",
+   "categoria": "cultos",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-21 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-21 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-21",
+     "gl": "Correcta cul-21"
+    },
+    {
+     "es": "Falsa A cul-21",
+     "gl": "Falsa A cul-21"
+    },
+    {
+     "es": "Falsa B cul-21",
+     "gl": "Falsa B cul-21"
+    },
+    {
+     "es": "Falsa C cul-21",
+     "gl": "Falsa C cul-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-30",
+   "categoria": "cultos",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-30 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-30 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-30",
+     "gl": "Correcta cul-30"
+    },
+    {
+     "es": "Falsa A cul-30",
+     "gl": "Falsa A cul-30"
+    },
+    {
+     "es": "Falsa B cul-30",
+     "gl": "Falsa B cul-30"
+    },
+    {
+     "es": "Falsa C cul-30",
+     "gl": "Falsa C cul-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-cul-31",
+   "categoria": "cultos",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta cul-31 de Cultos: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta cul-31 de Cultos: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta cul-31",
+     "gl": "Correcta cul-31"
+    },
+    {
+     "es": "Falsa A cul-31",
+     "gl": "Falsa A cul-31"
+    },
+    {
+     "es": "Falsa B cul-31",
+     "gl": "Falsa B cul-31"
+    },
+    {
+     "es": "Falsa C cul-31",
+     "gl": "Falsa C cul-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-10",
+   "categoria": "vida",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-10 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-10 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-10",
+     "gl": "Correcta vid-10"
+    },
+    {
+     "es": "Falsa A vid-10",
+     "gl": "Falsa A vid-10"
+    },
+    {
+     "es": "Falsa B vid-10",
+     "gl": "Falsa B vid-10"
+    },
+    {
+     "es": "Falsa C vid-10",
+     "gl": "Falsa C vid-10"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-11",
+   "categoria": "vida",
+   "dificultad": 1,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-11 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-11 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-11",
+     "gl": "Correcta vid-11"
+    },
+    {
+     "es": "Falsa A vid-11",
+     "gl": "Falsa A vid-11"
+    },
+    {
+     "es": "Falsa B vid-11",
+     "gl": "Falsa B vid-11"
+    },
+    {
+     "es": "Falsa C vid-11",
+     "gl": "Falsa C vid-11"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-20",
+   "categoria": "vida",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-20 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-20 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-20",
+     "gl": "Correcta vid-20"
+    },
+    {
+     "es": "Falsa A vid-20",
+     "gl": "Falsa A vid-20"
+    },
+    {
+     "es": "Falsa B vid-20",
+     "gl": "Falsa B vid-20"
+    },
+    {
+     "es": "Falsa C vid-20",
+     "gl": "Falsa C vid-20"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-21",
+   "categoria": "vida",
+   "dificultad": 2,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-21 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-21 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-21",
+     "gl": "Correcta vid-21"
+    },
+    {
+     "es": "Falsa A vid-21",
+     "gl": "Falsa A vid-21"
+    },
+    {
+     "es": "Falsa B vid-21",
+     "gl": "Falsa B vid-21"
+    },
+    {
+     "es": "Falsa C vid-21",
+     "gl": "Falsa C vid-21"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-30",
+   "categoria": "vida",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-30 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-30 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-30",
+     "gl": "Correcta vid-30"
+    },
+    {
+     "es": "Falsa A vid-30",
+     "gl": "Falsa A vid-30"
+    },
+    {
+     "es": "Falsa B vid-30",
+     "gl": "Falsa B vid-30"
+    },
+    {
+     "es": "Falsa C vid-30",
+     "gl": "Falsa C vid-30"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  },
+  {
+   "id": "prueba-vid-31",
+   "categoria": "vida",
+   "dificultad": 3,
+   "estado": "prueba",
+   "enunciado": {
+    "es": "[PRUEBA] Pregunta vid-31 de Vida cofrade: ¿cuál es la opción correcta?",
+    "gl": "[PROBA] Pregunta vid-31 de Vida cofrade: cal é a opción correcta?"
+   },
+   "respuestas": [
+    {
+     "es": "Correcta vid-31",
+     "gl": "Correcta vid-31"
+    },
+    {
+     "es": "Falsa A vid-31",
+     "gl": "Falsa A vid-31"
+    },
+    {
+     "es": "Falsa B vid-31",
+     "gl": "Falsa B vid-31"
+    },
+    {
+     "es": "Falsa C vid-31",
+     "gl": "Falsa C vid-31"
+    }
+   ],
+   "correcta": 0,
+   "explicacion": {
+    "es": "Dato de prueba: no es información real de la Cofradía.",
+    "gl": "Dato de proba: non é información real da Confraría."
+   },
+   "fuente": {
+    "es": "Datos de prueba",
+    "gl": "Datos de proba"
+   }
+  }
+ ]
+}

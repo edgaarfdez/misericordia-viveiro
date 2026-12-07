@@ -21,6 +21,7 @@ Orden tras cualquier cambio: `python3 scripts/imagenes.py` (solo si hay fotos nu
 | Galería | `/galeria/` |
 | Historia y patrimonio | `/historia/` (`#cronologia`, `#capilla`, `#patrimonio`). El texto está en `secciones/historia.html` y solo va en esa página |
 | Documentación oficial | `/documentacion/` (`#normas`, `#formularios`, `#programaciones`) |
+| Juegos | `/juegos/` (portada de juegos) y `/juegos/trivial/` (Trivial de la Misericordia). Su código y sus estilos solo van en esas páginas; ver `docs/juegos/` |
 | Hermandad | `/hermandad/` (`#hazte-hermano`, `#grupo-joven`) |
 | Contacto | `/contacto/` |
 | Aviso legal y privacidad | `/aviso-legal/` (`#privacidad`, `#cookies`, `#creditos`) |
@@ -56,6 +57,13 @@ Ponlos con estos nombres exactos; si falta alguno, la web muestra un emblema en 
 | `img/itinerario.jpg` | Plano del recorrido |
 | `img/logo.png` | Escudo de la cofradía (cuadrado, fondo transparente) |
 | `img/galeria/…` | Fotos de la galería; añádelas a `datos/galeria.json` y ejecuta `scripts/imagenes.py` |
+
+## Juegos
+
+- Preguntas del Trivial: `datos/juegos/preguntas.json` (solo se publican las `verificada`). Manual: `docs/juegos/manual-preguntas.md`; esquema: `docs/juegos/esquema-preguntas.json`.
+- Catálogo de juegos y nuevos juegos: `datos/juegos/juegos.json` y `docs/juegos/manual-nuevos-juegos.md`.
+- Código: `secciones/juegos/` (motor de preguntas reutilizable, reglas, textos en castellano y gallego, interfaz y estilos). Pruebas: `node scripts/pruebas_juegos.mjs`, JUE-PUB, JUE-NAV, JUE-OPC y A11Y-05.
+- Informe de seguridad, accesibilidad, rendimiento y limitaciones: `docs/juegos/informe.md`.
 
 ## Qué se edita y dónde
 

@@ -1,0 +1,27 @@
+<!-- Portada de la sección Juegos: solo se inserta en /juegos/ (scripts/paginas.mjs). Las tarjetas salen de
+     datos/juegos/juegos.json (solo los juegos publicados: nunca tarjetas que lleven a páginas que no existen). -->
+<style>
+.jg{padding-block:clamp(30px,5vw,60px)}
+.jg-intro{max-width:760px;font-size:18px;margin:0 0 28px}
+.jg-lista{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.jg-tarjeta{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);background:var(--tunica);color:#efe6dc;border-top:4px solid var(--terciopelo);overflow:hidden}
+.jg-ilus{background:radial-gradient(ellipse at 50% 70%,#3d1214 0,#141010 70%);display:grid;place-items:center;padding:24px}
+.jg-ilus svg{width:min(100%,300px);height:auto}
+.jg-tx{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.jg-tx h2{margin:0;font:700 clamp(24px,3vw,34px)/1.15 Cinzel,serif;color:#fff}
+.jg-tx p{margin:0;color:#d9cbc7}
+.jg-datos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jg-datos li{font:600 13px Montserrat,sans-serif;padding:5px 12px;border:1px solid #6f5955;border-radius:20px;color:#efe6dc}
+.jg-tx .btn{align-self:flex-start;background:var(--terciopelo);border-color:#c2333a;color:#fff}
+.jg-nota{max-width:760px;font:500 15px/1.6 Montserrat,sans-serif;color:var(--soft);margin:26px 0 0}
+.jg-ilus .br{fill:none;stroke:#b8954a;stroke-width:5;stroke-linecap:round}
+.jg-ilus .ve{stroke:#fff;stroke-width:2}.jg-ilus .ll{fill:#ffcf6b}
+@media(max-width:760px){.jg-tarjeta{grid-template-columns:1fr}.jg-ilus{padding:18px}.jg-ilus svg{width:220px}}
+</style>
+<div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Juegos</span><span class="gl">Xogos</span></div>
+  <h1 tabindex="-1"><span class="es">Juegos</span><span class="gl">Xogos</span></h1></div></div>
+<div class="in jg juegos-propia">
+  <p class="jg-intro"><span class="es">Descubre la historia de la Cofradía, sus Sagrados Titulares, la Capilla y la Procesión de la Misericordia jugando, solo o en compañía. Cada pregunta explica la respuesta y de dónde sale el dato.</span><span class="gl">Descobre a historia da Confraría, os seus Sagrados Titulares, a Capela e a Procesión da Misericordia xogando, só ou en compañía. Cada pregunta explica a resposta e de onde sae o dato.</span></p>
+  <ul class="jg-lista"><!--tarjetas--></ul>
+  <p class="jg-nota"><span class="es">Iremos añadiendo más juegos. Para jugar no hace falta registrarse ni dar ningún dato: no hay publicidad ni seguimiento, y los récords solo se guardan en tu navegador si tú lo activas.</span><span class="gl">Iremos engadindo máis xogos. Para xogar non fai falta rexistrarse nin dar ningún dato: non hai publicidade nin seguimento, e os récords só se gardan no teu navegador se ti o activas.</span></p>
+</div>

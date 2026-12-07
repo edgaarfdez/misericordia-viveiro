@@ -11,6 +11,7 @@ Lo **manual** no lo puede comprobar una máquina y tiene su calendario.
 | `python3 scripts/comprobar.py --sin-navegador` | datos, enlaces, idiomas, SEO, presupuestos (segundos) | antes de subir cualquier cambio |
 | `python3 scripts/comprobar.py` | lo anterior + todas las pruebas en Chromium (≈ 6 min) | antes de subir cambios de la plantilla |
 | `python3 scripts/pruebas_navegador.py --sitio _site --motor firefox` | pruebas en un navegador concreto | si algo falla solo en un navegador |
+| `node scripts/pruebas_juegos.mjs` (`--banco` para el informe del banco) | motor de preguntas y reglas del Trivial, sin navegador (segundos; también lo lanza JUE-PUB) | al tocar `secciones/juegos/` o `datos/juegos/` |
 | GitHub Actions, «Publicar web» | todo, en Chromium, Firefox y WebKit a la vez | automático |
 | GitHub Actions, trabajo «Pruebas sobre la web publicada» | las marcadas para la web pública | después de cada publicación |
 | GitHub Actions, «Prueba de las pruebas» | `scripts/mutaciones_pruebas.py` y `scripts/mutaciones_seguridad.py` | el día 3 de cada mes y a mano |
@@ -94,6 +95,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | ARC-02 | Archivo histórico en la web: una página por año y por idioma, cada ficha con su fecha original, su enlace original y su ancla; navegación entre años e índice completo | bloqueante | sin navegador | fidelidad documental · WCAG 2.4.5 |
 | ARC-03 | Las noticias antiguas no aparecen como recientes: ni en la portada ni en la lista de noticias actuales, ni dentro de los datos que llevan todas las páginas | bloqueante | sin navegador | veracidad |
 | ARC-04 | Importador del archivo: limpia HTML peligroso, normaliza direcciones, rechaza fechas malas, no duplica al repetir la importación y nunca escribe dentro del repositorio | bloqueante | sin navegador | seguridad · idempotencia |
+| JUE-PUB | Juegos publicados: solo preguntas verificadas (nada de prueba ni pendiente), enlaces de las explicaciones a páginas y anclas que existen, tarjetas solo de juegos con página, y el código de los juegos solo en su página | bloqueante | sin navegador | veracidad · seguridad |
 | REN-01 | La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada | bloqueante | sin navegador |  |
 | REN-02 | Presupuestos de peso: HTML de cada página, fuentes, foto de portada en móvil, variantes de fotos y paquete completo | bloqueante | sin navegador |  |
 | PKG-01 | El paquete que se publica lleva el Evangelio del repositorio y su huella en version.json | bloqueante | sin navegador |  |
@@ -125,6 +127,9 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | CAL-01 | Agenda: el calendario marca los días con culto y actos, y «Próximos actos» empieza en el día de hoy de Madrid | bloqueante | Chromium · Firefox · Webkit |  |
 | A11Y-01 | axe-core sin infracciones WCAG 2.2 A/AA en todas las secciones, en los dos idiomas, modo claro y oscuro, escritorio y móvil | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA (reglas automáticas) |
 | A11Y-02 | axe-core con el menú móvil abierto y con el visor de fotos abierto (los diálogos también cumplen) | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA |
+| JUE-NAV | Trivial en navegador real: partidas rápida, personalizada, reto y clásica (1 y 2 jugadores) hasta el final, con ratón y con teclado, sin errores | bloqueante | Chromium · Firefox · Webkit |  |
+| JUE-OPC | Trivial: gallego completo, cronómetro (agota, pausa con la pestaña oculta), récords solo si se activan y se borran al desactivarlos, compartir sin datos personales | bloqueante | Chromium · Firefox · Webkit |  |
+| A11Y-05 | axe-core en cada pantalla del Trivial (menú, configuración, pregunta, explicación, tablero y resultados), claro y oscuro, escritorio y móvil | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA |
 | A11Y-03 | Buenas prácticas de axe (no son WCAG): avisos para revisar | aviso | Chromium | axe best-practice |
 | A11Y-04 | Contraste del texto sobre fotos, degradados y vídeo (lo que axe no puede medir): se mide píxel a píxel el fondo real | bloqueante | Chromium | WCAG 1.4.3 · 1.4.11 |
 | ARC-05 | Buscador del archivo: encuentra por título, persona, año y categoría sin distinguir tildes ni mayúsculas, en castellano y gallego, y lleva a la ficha | bloqueante | Chromium · Firefox · Webkit |  |

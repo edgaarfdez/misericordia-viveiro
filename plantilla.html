@@ -146,6 +146,7 @@ main:focus{outline:none}
       <li><a href="galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
       <li><a href="hermandad/"><span class="es">Hermandad</span><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
         <ul><li><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li><li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
+      <li><a href="juegos/"><span class="es">Juegos</span><span class="gl">Xogos</span></a></li>
       <li><a href="contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
     </ul>
     <div class="cajon-pie">
@@ -622,6 +623,9 @@ html:not(.js) .solo-js{display:none!important}html.js .sin-js{display:none}.arc-
   </div>
 </section>
 
+<!-- Juegos: su contenido (portada de juegos o cada juego, con sus estilos y scripts) solo va en su propia página -->
+<section class="vista" data-vista="juegos" id="juegos" hidden><!--juegos--></section>
+
 <section class="vista" data-vista="noticias" id="noticias" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Noticias</span><span class="gl">Novas</span></div>
     <h1><span class="es">Noticias y comunicados</span><span class="gl">Novas e comunicados</span></h1></div></div>
@@ -715,8 +719,8 @@ html:not(.js) .solo-js{display:none!important}html.js .sin-js{display:none}.arc-
     <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle ou a {{correo1}}.</p>
     <p class="gl">Os formularios de <a href="documentacion/">Documentación oficial</a> descárganse en PDF, énchense a man e entréganse na secretaría. Cada formulario explica quen trata os datos, para que e como exercer os teus dereitos.</p>
     <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
-    <p class="es">La web no instala cookies propias. Para funcionar usa estos servicios de terceros:</p>
-    <p class="gl">A web non instala cookies propias. Para funcionar usa estes servizos de terceiros:</p>
+    <p class="es">La web no instala cookies propias. En <a href="juegos/">Juegos</a>, si activas «Guardar mis récords», tus récords se guardan en el almacenamiento de tu navegador: no salen de tu dispositivo y se borran al desactivar la opción. Los nombres de los jugadores no se guardan. Para funcionar, la web usa estos servicios de terceros:</p>
+    <p class="gl">A web non instala cookies propias. En <a href="juegos/">Xogos</a>, se activas «Gardar os meus récords», os teus récords gárdanse no almacenamento do teu navegador: non saen do teu dispositivo e bórranse ao desactivar a opción. Os nomes dos xogadores non se gardan. Para funcionar, a web usa estes servizos de terceiros:</p>
     <ul class="servicios">
       <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span><span class="gl">— o vídeo da portada cárgase ao abrir Inicio desde youtube-nocookie.com (modo de privacidade mellorada de Google). Aínda así, YouTube recibe o teu enderezo IP e pode gardar datos no teu navegador cando o vídeo se reproduce.</span></li>
       <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
@@ -867,6 +871,7 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
         <li><a href="la-cofradia/#junta"><span class="es">Junta de Gobierno</span><span class="gl">Xunta de Goberno</span></a></li>
         <li><a href="documentacion/">Documentación</a></li>
         <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
+        <li><a href="juegos/"><span class="es">Juegos</span><span class="gl">Xogos</span></a></li>
       </ul></div>
       <div class="pcol"><h2>Semana Santa</h2><ul class="penl">
         <li><a href="procesion/">Procesión</a></li>
@@ -1325,7 +1330,7 @@ fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json
 
 // Navegación entre páginas: cada sección tiene su dirección (/procesion/, /noticias/estrenamos-web/…)
 // y existe como archivo propio, pero dentro de la web se cambia de sección sin recargar.
-const RUTAS = { "inicio": "", "la-cofradia": "la-cofradia/", "documentacion": "documentacion/", "historia": "historia/", "procesion": "procesion/", "noticias": "noticias/", "galeria": "galeria/", "hermandad": "hermandad/", "legal": "aviso-legal/", "contacto": "contacto/" };
+const RUTAS = { "inicio": "", "la-cofradia": "la-cofradia/", "documentacion": "documentacion/", "historia": "historia/", "juegos": "juegos/", "procesion": "procesion/", "noticias": "noticias/", "galeria": "galeria/", "hermandad": "hermandad/", "legal": "aviso-legal/", "contacto": "contacto/" };
 const vistaDeRuta = Object.fromEntries(Object.entries(RUTAS).map(([v, r]) => [r.replace("/", ""), v]));
 const vistas = [...document.querySelectorAll(".vista")];
 $("saltar").addEventListener("click", e => { e.preventDefault(); const sec = vistas.find(x => !x.hidden), h = sec && sec.querySelector("h1"); if (h && !h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); (h || $("contenido")).focus(); });   // un h1 sin tabindex no acepta el foco
@@ -1352,6 +1357,7 @@ const mostrar = () => {
   else if (partes[0] === "noticias" && partes[1] === "archivo" && partes.length <= 3) { if ($("archivo").querySelector("h1").textContent.trim()) v = "archivo"; }
   else if (partes.length === 1 && partes[0] === "documentacion") { if ($("documentacion").querySelector(".docs")) v = "documentacion"; }   // la lista solo va en su propia página
   else if (partes.length === 1 && partes[0] === "historia") { if ($("historia-patrimonio").querySelector(".propia")) v = "historia"; }
+  else if (partes[0] === "juegos" && partes.length <= 2) { if ($("juegos").querySelector(".juegos-propia")) v = "juegos"; }   // portada de juegos y cada juego: solo en su página
   else if (partes[0] === "noticias" && partes.length === 2) { if (pintarNoticia(partes[1]) !== false) { v = "noticia"; noticiaActual = partes[1]; } }
   else if (partes.length === 1 && vistaDeRuta[partes[0]]) v = vistaDeRuta[partes[0]];
   const h = decodificar(location.hash.slice(1));
@@ -1378,7 +1384,7 @@ document.addEventListener("click", e => {
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin || !u.pathname.startsWith(RR) || (RR === R && u.pathname.startsWith(R + "gl/")) || /\.[a-z0-9]+$/i.test(u.pathname)) return;   // el otro idioma es otra página: navegación normal
   if (u.pathname.startsWith(RR + "noticias/archivo/") && u.pathname !== location.pathname) return;
-  if ((u.pathname === RR + "documentacion/" || u.pathname === RR + "historia/") && u.pathname !== location.pathname) return;   // contenido solo en su propia página: carga normal   // Documentación: su lista solo está en su página, carga normal   // cada año del archivo es su propia página: carga normal
+  if ((u.pathname === RR + "documentacion/" || u.pathname === RR + "historia/" || u.pathname.startsWith(RR + "juegos/")) && u.pathname !== location.pathname) return;   // contenido solo en su propia página: carga normal   // Documentación: su lista solo está en su página, carga normal   // cada año del archivo es su propia página: carga normal
   e.preventDefault();
   const misma = u.pathname === location.pathname;
   if (!misma) fijarRutas();

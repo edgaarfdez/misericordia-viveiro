@@ -53,7 +53,7 @@ class Analisis(HTMLParser):
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"): s.head["alternate"].append((a["hreflang"], a.get("href")))
         if tag == "meta" and a.get("name") == "robots": s.head["robots"] = a.get("content", "")
         if tag == "meta" and a.get("name") == "description": s.head["description"] = a.get("content", "")
-        if tag == "title": s._en = "title"
+        if tag == "title" and not s.head["title"]: s._en = "title"   # solo el <title> del documento (no los de los SVG)
         if tag == "use": return
         for k in ("href", "src", "data-src", "poster"):
             if a.get(k):
@@ -514,17 +514,60 @@ def archivo_importador(c):
         finally: os.environ.pop("ARCHIVO_PRIVADO", None)
 
 
+# ---------- Juegos ----------
+@prueba("JUE-PUB", "Juegos publicados: solo preguntas verificadas (nada de prueba ni pendiente), enlaces de las explicaciones a páginas y anclas que existen, tarjetas solo de juegos con página, y el código de los juegos solo en su página", motores=E, grupo="Juegos", norma="veracidad · seguridad")
+def juegos_publicados(c):
+    import subprocess
+    cat = json.loads((RAIZ / "datos/juegos/juegos.json").read_text(encoding="utf-8"))["juegos"]
+    pags = paginas()
+    for j in cat:
+        for l in ("", "gl/"):
+            r = f"{l}{j['ruta']}index.html"
+            if j.get("publicado") is not True: c.debe(r not in pags, f"{r}: el juego no está publicado pero tiene página"); continue
+            c.debe(r in pags, f"falta la página {r}")
+        if j.get("publicado") is not True: continue
+        for l in ("", "gl/"):
+            c.debe(re.search(rf'href="(\.\./)*{l}{re.escape(j["ruta"])}"', pags.get(f"{l}juegos/index.html", ("",))[0]), f"{l}juegos/: no enlaza a {l}{j['ruta']}")
+        if not j.get("banco"): continue
+        pub = SITIO / j["banco"]["destino"]
+        if not c.debe(pub.exists(), f"falta {j['banco']['destino']}"): continue
+        b = json.loads(pub.read_text(encoding="utf-8")); fuente = json.loads((RAIZ / j["banco"]["origen"]).read_text(encoding="utf-8"))
+        ver = {q["id"] for q in fuente["preguntas"] if q.get("estado") == "verificada"}
+        c.debe({q["id"] for q in b["preguntas"]} == ver, "el banco publicado no es exactamente el de las preguntas verificadas")
+        c.debe(not re.search(r"PRUEBA|PROBA|prueba-", pub.read_text(encoding="utf-8")), "el banco publicado contiene datos de prueba")
+        for q in fuente["preguntas"]:
+            if q.get("estado") == "verificada":
+                c.debe(not re.search(r"pendiente|pendente|sin cotejar|cotexar|contradictori", json.dumps([q.get("fuente"), q.get("notas")], ensure_ascii=False), re.I), f"{q['id']}: marcada «verificada» pero su fuente o sus notas dicen que está pendiente de comprobar")
+        c.debe(len(ver) >= 6 * 10, f"pocas preguntas verificadas para jugar ({len(ver)}; mínimo 60)")
+        for q in b["preguntas"]:
+            e = q.get("enlace")
+            if not e: continue
+            ruta, _, ancla = e.partition("#")
+            for l in ("", "gl/"):
+                r = f"{l}{ruta}index.html"
+                if not c.debe(r in pags, f"{q['id']}: enlace a una página que no existe ({l}{e})"): continue
+                if ancla: c.debe(ancla in pags[r][1].ids, f"{q['id']}: el ancla #{ancla} no existe en {r}")
+    for r, (h, a) in pags.items():
+        if not re.match(r"(gl/)?juegos/[a-z0-9-]+/index\.html$", r): c.debe("MotorPreguntas" not in h, f"{r}: lleva el código de los juegos (solo debe ir en su página)")
+    # Motor y reglas: las pruebas de node (sin navegador)
+    out = subprocess.run(["node", str(RAIZ / "scripts/pruebas_juegos.mjs")], capture_output=True, text=True)
+    c.debe(out.returncode == 0, "scripts/pruebas_juegos.mjs falla:\n" + "\n".join(x for x in out.stdout.splitlines() if x.startswith(("✘", "    "))))
+    c.nota((out.stdout.strip().splitlines() or ["?"])[-1])
+
+
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
     "html_kb": 210, "html_gz_kb": 56,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas); 195 → 210 (52 → 56 comprimido) el 7-12-2026: escudo y símbolos, admisión, participación en la procesión, secretaría y, solo en /documentacion/, la lista de documentos (pack 16)
     "propia_kb": 235, "propia_gz_kb": 62,    # Documentación, Historia y patrimonio y Galería (con el archivo 2007–2008): su contenido solo va en su página (7-12-2026)
     "error_kb": 240, "error_gz_kb": 60,      # 240 desde el 7-12-2026 (pie nuevo y agenda 2027). 404.html lleva los dos idiomas a la vez (no sabe en cuál llega el visitante); separada el 7-12-2026
+    "juego_kb": 310, "juego_gz_kb": 88,       # cada juego (/juegos/trivial/): la página común + su motor, interfaz y estilos en línea (≈95 KB, 28 KB comprimidos). Solo se descarga al abrir el juego (8-12-2026)
+    "banco_gz_kb": 40,                        # banco de preguntas publicado (juegos/trivial/preguntas.json): 148 preguntas ≈ 28 KB comprimido; cabe hasta ≈200
     "archivo_kb": 265, "archivo_gz_kb": 64,   # 265 desde el 7-12-2026 (pie nuevo, Junta y agenda 2027, comunes a todas las páginas); cada año del archivo histórico (≈45 fichas de texto; sin fotos)
     "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
     "fuentes_kb": 200,                        # todas las fuentes juntas
     "portada_movil_kb": 130,                  # variante de portada que descarga un móvil de 390 px (2x → 860w)
     "variante_kb": 420,                       # ninguna variante WebP de las fotos
-    "paquete_mb": 40,                         # todo lo publicado
+    "paquete_mb": 48,                         # todo lo publicado; 40 → 48 el 8-12-2026: archivo fotográfico 2007–2008 (+2,6 MB), PDF de documentación y sección Juegos (+1,2 MB). GitHub Pages admite 1 GB
 }
 @prueba("REN-01", "La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada", motores=E, grupo="Rendimiento")
 def primera_pantalla(c):
@@ -543,10 +586,17 @@ def presupuestos(c):
         b = h.encode(); kb, gz = len(b) / 1024, len(gzip.compress(b, 6)) / 1024
         if kb > mayor[0]: mayor = (kb, r)
         arc = "noticias/archivo/" in r
-        propia = re.match(r"(gl/)?(documentacion|historia|galeria)/index\.html$", r)
-        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["propia_kb"], P["propia_gz_kb"]) if propia else (P["html_kb"], P["html_gz_kb"])
+        propia = re.match(r"(gl/)?(documentacion|historia|galeria|juegos)/index\.html$", r)
+        juego = re.match(r"(gl/)?juegos/[a-z0-9-]+/index\.html$", r)
+        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["juego_kb"], P["juego_gz_kb"]) if juego else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["propia_kb"], P["propia_gz_kb"]) if propia else (P["html_kb"], P["html_gz_kb"])
         c.debe(kb <= mx, f"{r}: HTML de {kb:.0f} KB (máx. {mx})")
         c.debe(gz <= mxg, f"{r}: HTML comprimido de {gz:.0f} KB (máx. {mxg})")
+    for bq in (SITIO / "juegos").glob("*/preguntas.json"):
+        gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
+        c.debe(gzq <= P["banco_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['banco_gz_kb']})")
+    for bq in (SITIO / "juegos").glob("*/preguntas.json"):
+        gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
+        c.debe(gzq <= P["banco_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['banco_gz_kb']})")
     bj = SITIO / "noticias/archivo/buscar.json"
     if bj.exists():
         gzb = len(gzip.compress(bj.read_bytes(), 6)) / 1024

@@ -97,6 +97,21 @@ MUTACIONES = [
     ("sin JavaScript, el menú no se ve en el móvil", en(P, "html:not(.js) .cajon{position:static;display:block;visibility:visible", "html:not(.js) .cajon{position:static;display:block;visibility:hidden"), None, N, "SJS-01"),
     ("JavaScript bloqueado deja un botón «Menú» que no abre", en(P, 'addEventListener("DOMContentLoaded",function(){if(!window.__web)document.documentElement.classList.remove("js")});', ""), None, N, "FAL-01"),
     ("conexión a un dominio externo (y CSP que la permite)", varios(en("scripts/paginas.mjs", "\"img-src 'self'\"", "\"img-src 'self' https://estadisticas.example\""), en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><img src="https://estadisticas.example/p.gif" alt="" width="1" height="1">')), None, N, "RED-01"),
+    # Juegos
+    ("pregunta de prueba colada en el banco publicado", None, en("_site/juegos/trivial/preguntas.json", '"preguntas":[{', '"preguntas":[{"id":"prueba-x","categoria":"historia","dificultad":1,"estado":"verificada","revisada":"2026-12-07","enunciado":{"es":"[PRUEBA] x","gl":"[PROBA] x"},"respuestas":[{"es":"a","gl":"a"},{"es":"b","gl":"b"},{"es":"c","gl":"c"},{"es":"d","gl":"d"}],"correcta":0,"explicacion":{"es":"x","gl":"x"},"fuente":{"es":"x","gl":"x"}},{'), E, "JUE-PUB"),
+    ("pregunta pendiente de revisar publicada como verificada", en("datos/juegos/preguntas.json", '"estado": "revisar"', '"estado": "verificada"'), None, E, "JUE-PUB"),
+    ("explicación que enlaza a un ancla que no existe", en("datos/juegos/preguntas.json", '"enlace": "historia/#cronologia"', '"enlace": "historia/#cronologia-borrada"'), None, E, "JUE-PUB"),
+    ("el código de los juegos se carga en todas las páginas", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><script>window.MotorPreguntas = 1</script>'), None, E, "JUE-PUB"),
+    ("el motor repite preguntas en una partida", en("secciones/juegos/motor-preguntas.js", "usadas.add(p.id); ultima = p.id;", "ultima = p.id;"), None, E, "JUE-PUB"),
+    ("la respuesta correcta siempre en la misma posición", en("secciones/juegos/motor-preguntas.js", "const destino = bolsa.pop();", "const destino = 0; bolsa.pop();"), None, E, "JUE-PUB"),
+    ("el motor acepta HTML en las preguntas", en("secciones/juegos/motor-preguntas.js", "const PELIGROSO = /[<>]|&[#a-z0-9]+;|javascript:|data:|\\u0000/i;", "const PELIGROSO = /\\u0000/;"), None, E, "JUE-PUB"),
+    ("un fallo no pasa el turno", en("secciones/juegos/trivial-logica.js", "if (!acierto) { turno =", "if (false) { turno ="), None, E, "JUE-PUB"),
+    ("una vela se enciende en una casilla que no es su capilla", en("secciones/juegos/trivial-logica.js", 'casilla.tipo === "vela" && !j.velas', '!j.velas'), None, E, "JUE-PUB"),
+    ("tras responder, el foco no va al resultado", en("secciones/juegos/trivial-ui.js", "t.focus({ preventScroll: true });", ""), None, N, "JUE-NAV"),
+    ("el alias de un jugador se pinta como HTML", en("secciones/juegos/trivial-ui.js", 'h("span", { class: "tv-jn" }, h("b", { text: p.alias })', 'h("span", { class: "tv-jn" }, h("b", { text: p.alias.replace(/<[^>]+>/g, "") })'), None, N, "JUE-NAV"),
+    ("el cronómetro sigue con la pestaña oculta", en("secciones/juegos/trivial-ui.js", "if (!document.hidden) restante -=", "restante -="), None, N, "JUE-OPC"),
+    ("los récords se guardan sin activar la opción", en("secciones/juegos/trivial-ui.js", "activos() { try { return localStorage.getItem(CLAVE) != null;", "activos() { try { localStorage.setItem(CLAVE, \"{}\"); return true;"), None, N, "JUE-NAV"),
+    ("respuestas del Trivial sin contraste", en("secciones/juegos/trivial.css", ".tv-op{width:100%;display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px 12px;min-height:54px;padding:8px 14px 8px 8px;text-align:left;background:#120e0e;color:var(--claro)", ".tv-op{width:100%;display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px 12px;min-height:54px;padding:8px 14px 8px 8px;text-align:left;background:#120e0e;color:#3a2e2c"), None, N, "A11Y-05"),
     ("cambio de color del terciopelo (aspecto)", en(P, "--terciopelo:#8e1d22", "--terciopelo:#b0303a"), None, N, "VIS-02"),
 ]
 

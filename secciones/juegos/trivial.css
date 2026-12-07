@@ -1,0 +1,173 @@
+/* Trivial de la Misericordia · solo se carga en /juegos/trivial/ */
+.tv-sec{background:radial-gradient(ellipse at 50% 0,#2a0f11 0,var(--tunica) 55%);color:#efe6dc;padding-block:clamp(22px,4vw,48px) clamp(40px,6vw,72px)}
+.tv-sec .in{max-width:1120px}
+.tv{--oro:#d9b45a;--fondo:#1d1615;--borde:#3d2e2c;--claro:#f3e9de;--suave:#cbbab5;min-height:420px;font-size:17px}
+.tv a{color:#f5c9c4}
+.tv .btn{border-color:#e0504a;color:var(--claro)}.tv .btn.lleno{background:var(--terciopelo);border-color:#c2333a;color:#fff}
+.tv .btn[aria-disabled=true]{opacity:.6}
+.tv-tit{font:700 clamp(24px,3.4vw,36px)/1.15 Cinzel,serif;letter-spacing:.04em;color:#fff;margin:0 0 14px}
+.tv-tit:focus{outline:none}.tv-tit:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+.tv-intro{max-width:70ch;font-size:18px;color:var(--suave);margin:0 0 22px}
+.tv-nota{font:500 15px/1.5 Montserrat,sans-serif;color:var(--suave);margin:8px 0}
+.tv-carga,.tv-error{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:40px 0;font:500 16px Montserrat,sans-serif}
+.tv-giro{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff30;border-top-color:var(--oro);animation:tvgiro 1s linear infinite}
+@keyframes tvgiro{to{transform:rotate(1turn)}}
+.tv-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Menú */
+.tv-modos{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tv-modo{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px;background:var(--fondo);border:1px solid var(--borde);border-top:3px solid var(--terciopelo)}
+.tv-modo-clasica{grid-column:1/-1;background:linear-gradient(120deg,#2a1213,var(--fondo) 60%);border-top-color:var(--oro)}
+.tv-modo h3{margin:0 0 6px;font:700 clamp(19px,2.2vw,24px)/1.2 Cinzel,serif;color:#fff}
+.tv-modo p{margin:0;color:var(--suave)}
+.tv-modo .btn{align-self:flex-start}
+.tv-reglas{margin:0 0 22px;background:var(--fondo);border:1px solid var(--borde);padding:0 18px}
+.tv-reglas summary{cursor:pointer;padding:14px 0;font:600 15px Montserrat,sans-serif;color:var(--claro);min-height:24px}
+.tv-reglas ol{margin:0 0 16px;padding-left:22px}.tv-reglas li{margin:4px 0}
+.tv-cats h3,.tv-rec h3,.tv-porcat h3,.tv-repaso h3,.tv-clasif h3{font:600 14px/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);margin:26px 0 12px}
+.tv-cats ul,.tv-porcat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.tv-cats li,.tv-porcat li{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--fondo);border-left:4px solid var(--cat)}
+.tv-cats li .tv-ic,.tv-porcat li .tv-ic{color:var(--cat);width:26px;height:26px}
+.tv-cats .n,.tv-porcat .n{flex:1;font-weight:600}.tv-cats .c{font:500 13px Montserrat,sans-serif;color:var(--suave)}
+.tv-rec{margin-top:6px}
+.tv-check{display:flex;align-items:center;gap:10px;margin:0}
+.tv-check input,.tv-radio input{width:22px;height:22px;accent-color:var(--hachon);flex:none;margin:0}
+.tv-dl{margin:10px 0 0;display:grid;gap:6px}.tv-dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 12px;background:var(--fondo)}
+.tv-dl dt{color:var(--suave)}.tv-dl dd{margin:0;font-weight:700}
+.tv-priv{margin-top:22px}
+/* Formularios */
+.tv-form{max-width:760px}
+.tv-campo{border:0;margin:0 0 18px;padding:0}
+.tv-campo legend,.tv-campo-txt label{font:600 15px Montserrat,sans-serif;color:var(--claro);margin-bottom:8px;padding:0}
+.tv-opciones{display:flex;flex-wrap:wrap;gap:8px}
+.tv-radio{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;background:var(--fondo);border:1px solid var(--borde);border-left:4px solid var(--cat,var(--borde))}
+.tv-radio:has(input:checked){border-color:var(--hachon);border-left-color:var(--cat,var(--hachon));background:#2a1716}
+.tv-radio:has(input:focus-visible){outline:2px solid var(--oro);outline-offset:2px}
+.tv-radio label{cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.tv-radio .tv-ic{color:var(--cat)}
+.tv-opciones-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tv-todas{grid-column:1/-1}
+.tv-campo-txt{margin:0 0 10px;display:flex;flex-direction:column}
+.tv-campo-txt input{min-height:46px;padding:0 12px;font:500 17px Montserrat,sans-serif;background:#0f0b0b;color:#fff;border:1px solid #6f5955;border-radius:2px;max-width:360px}
+.tv-campo-txt input:focus-visible{outline:2px solid var(--oro);outline-offset:1px}
+.tv-alias{margin-bottom:12px}
+.tv-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+/* Barra superior y progreso */
+.tv-barra-sup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;font:500 15px Montserrat,sans-serif;color:var(--suave);margin-bottom:10px}
+.tv-cont{font-weight:600;color:var(--claro)}.tv-marc b{color:#fff}
+.tv-prog{height:6px;background:#ffffff1a;margin:0 0 18px;overflow:hidden}
+.tv-prog span{display:block;height:100%;background:linear-gradient(90deg,var(--terciopelo),var(--oro));transform-origin:0 50%;transform:scaleX(0);transition:transform .4s}
+.tv-enl-salir{background:none;border:0;color:#f5c9c4;font:600 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.tv-confirma{background:var(--fondo);border:1px solid var(--hachon);padding:12px 14px;max-width:460px}
+.tv-confirma p{margin:0}.tv-confirma .tv-acciones{margin-top:10px}
+/* Pregunta */
+.tv-preg{background:var(--fondo);border:1px solid var(--borde);border-top:4px solid var(--cat);padding:clamp(16px,3vw,28px)}
+.tv-pcab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+.tv-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border:1px solid var(--cat);border-radius:30px;font:600 14px Montserrat,sans-serif;color:#fff}
+.tv-chip .tv-ic{color:var(--cat)}
+.tv-nivel{font:500 14px Montserrat,sans-serif;color:var(--suave)}
+.tv-reloj{margin-left:auto;display:flex;align-items:baseline;gap:3px;font:700 22px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff;position:relative;padding-bottom:6px;min-width:70px;justify-content:flex-end}
+.tv-reloj .u{font-size:14px;color:var(--suave)}
+.tv-reloj .barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff20}.tv-reloj .barra span{display:block;height:100%;background:var(--oro);transform-origin:0 50%}
+.tv-reloj.poco{color:#ffb3ad}.tv-reloj.poco .barra span{background:var(--hachon)}
+.tv-enun{font:600 clamp(20px,2.6vw,26px)/1.35 "Cormorant Garamond",Georgia,serif;color:#fff;margin:4px 0 18px}
+.tv-enun:focus{outline:none}
+.tv-resp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tv-op{width:100%;display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px 12px;min-height:54px;padding:8px 14px 8px 8px;text-align:left;background:#120e0e;color:var(--claro);border:1px solid #4a3835;border-radius:3px;font:500 17px/1.35 Montserrat,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.tv-op:hover:not([aria-disabled]),.tv-op:focus-visible{border-color:var(--oro);background:#1f1615}
+.tv-op:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.tv-op .letra{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #6f5955;font:700 15px Cinzel,serif;color:var(--oro)}
+.tv-op .marca{grid-column:2;font:700 14px Montserrat,sans-serif}.tv-op .marca:empty{display:none}
+.tv-op[aria-disabled]{cursor:default}
+.tv-op.ok{background:#1d3b29;border-color:#59b07a;color:#fff}.tv-op.ok .letra{background:#59b07a;border-color:#59b07a;color:#0d1d13}.tv-op.ok .marca{color:#b9f0cc}
+.tv-op.mal{background:#4a1518;border-color:#e0504a;color:#fff}.tv-op.mal .letra{background:#e0504a;border-color:#e0504a;color:#2a0a0b}.tv-op.mal .marca{color:#ffc9c4}
+.tv-op.apagada{opacity:.62}
+.tv-fb{margin-top:18px;padding-top:16px;border-top:1px solid var(--borde)}
+.tv-fbtit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font:700 22px/1.2 Montserrat,sans-serif}
+.tv-fbtit:focus{outline:none}.tv-fbtit:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.tv-fbtit .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:20px}
+.tv-fb.ok .ic{background:#59b07a;color:#0d1d13}.tv-fb.mal .ic{background:#e0504a;color:#2a0a0b}
+.tv-pts{font:700 15px Montserrat,sans-serif;color:var(--oro);padding:3px 10px;border:1px solid var(--oro);border-radius:20px}
+.tv-expl{margin:8px 0;max-width:72ch}
+.tv-fuente{font:500 14px/1.5 Montserrat,sans-serif;color:var(--suave);margin:6px 0}
+.tv-msg{font:600 16px Montserrat,sans-serif;color:#fff;background:#ffffff10;border-left:3px solid var(--oro);padding:8px 12px;margin:12px 0 0}
+.tv-msg.vela{border-left-color:var(--hachon);background:#8e1d2240}
+/* Tablero */
+.tv-juego{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,34px);align-items:start}
+.tv-tabcaja{position:sticky;top:12px}
+.tv-tab{display:block;width:100%;max-width:520px;height:auto;margin:auto;touch-action:manipulation}
+.tv-camino{fill:none;stroke:#3d2e2c;stroke-width:26}
+.tv-cas circle,.tv-cas rect{fill:#120e0e;stroke:var(--cat,#6f5955);stroke-width:2.5}
+.tv-cas-vela rect{fill:var(--cat);stroke:#fff;stroke-width:2}
+.tv-cas-ic path{fill:none;stroke:#efe6dc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tv-cas-pregunta .tv-cas-ic path{stroke:var(--cat,#efe6dc)}
+.tv-cas-vela .tv-cas-ic path{stroke:#fff;stroke-width:2.2}
+.tv-cas-gracia circle{stroke:var(--oro);stroke-dasharray:3 2}.tv-cas-gracia .tv-cas-ic path{stroke:var(--oro)}
+.tv-cas.destino{cursor:pointer}
+.tv-aro{fill:none!important;stroke:var(--oro)!important;stroke-width:3!important;animation:tvaro 1.2s ease-in-out infinite}
+@keyframes tvaro{50%{stroke-opacity:.35;stroke-width:5}}
+.tv-brazo{fill:none;stroke:#b8954a;stroke-width:5;stroke-linecap:round}
+.tv-vela .cuerpo{fill:#2b2120;stroke:var(--cat);stroke-width:2}
+.tv-vela .llama{fill:#5a4a48;opacity:.5}
+.tv-vela.on .cuerpo{fill:var(--cat);stroke:#fff}
+.tv-vela.on .llama{fill:#ffcf6b;opacity:1;filter:drop-shadow(0 0 6px #ffb347);transform-origin:0 -14px;animation:tvllama 1.6s ease-in-out infinite alternate}
+@keyframes tvllama{to{transform:scale(.92,1.08) rotate(2deg)}}
+.tv-vela-ic path{fill:none;stroke:#efe6dc;stroke-width:2.4}.tv-vela.on .tv-vela-ic path{stroke:#fff}
+.tv-can-txt{fill:#fff;font:700 20px Cinzel,serif}.tv-can-sub{fill:#cbbab5;font:500 14px Montserrat,sans-serif}
+.tv-ficha circle{stroke:#fff;stroke-width:2}.tv-ficha text{fill:#000;font:700 12px Montserrat,sans-serif}
+.tv-ficha.turno circle{stroke:var(--oro);stroke-width:3.5}
+.f1{--f:#f4f1ea}.f2{--f:#e8b04a}.f3{--f:#7cc0e8}.f4{--f:#c49be8}
+.tv-ficha circle{fill:var(--f)}
+.tv-jug{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.tv-j{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"n a p" "n m m";align-items:center;gap:4px 10px;padding:8px 12px;background:var(--fondo);border:1px solid var(--borde)}
+.tv-j.turno{border-color:var(--oro);background:#2a1d17}
+.tv-num{grid-area:n;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--f);color:#000;font:700 14px Montserrat,sans-serif}
+.tv-jn{grid-area:a;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}.tv-jn b{overflow-wrap:anywhere}
+.tv-enjuego{font:700 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1a1210;background:var(--oro);padding:2px 7px;border-radius:10px}
+.tv-jp{grid-area:p;font:600 14px Montserrat,sans-serif;color:var(--suave)}
+.tv-mini{grid-area:m;display:flex;gap:4px}
+.tv-mini .m{display:grid;place-items:center;width:26px;height:26px;border-radius:4px;border:1px dashed #6f5955;color:#8d7a76}
+.tv-mini .m .tv-ic{width:17px;height:17px}
+.tv-mini .m.on{border:1px solid var(--cat);background:var(--cat);color:#fff}
+.tv-accion{background:#ffffff08;border:1px solid var(--borde);padding:16px}
+.tv-turno{font:700 20px/1.2 Cinzel,serif;color:#fff;margin:0 0 10px}
+.tv-dado-b{font-size:15px}
+.tv-dado{width:26px;height:26px}.tv-dado rect{fill:#fff;stroke:none}.tv-dado circle{fill:var(--terciopelo)}
+.tv-sacado{display:flex;align-items:center;gap:10px;font-weight:600}
+.tv-sacado .tv-dado{width:40px;height:40px}
+.tv-dests{display:grid;gap:8px}
+.tv-dest{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;text-align:left;background:#120e0e;color:var(--claro);border:1px solid var(--oro);border-radius:3px;font:500 16px/1.35 Montserrat,sans-serif;cursor:pointer}
+.tv-dest:hover,.tv-dest:focus-visible{background:#2a1d17}.tv-dest:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.tv-dest .dir{font-size:24px;color:var(--oro)}
+.tv-accion .tv-preg{margin:0 -16px -16px;border-left:0;border-right:0;border-bottom:0}
+/* Resultados */
+.tv-res-cab{background:var(--fondo);border:1px solid var(--borde);border-top:3px solid var(--oro);padding:18px 20px}
+.tv-gran{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 6px}.tv-gran b{font:700 clamp(26px,4vw,40px)/1.1 Cinzel,serif;color:#fff}.tv-gran span{font:700 20px Montserrat,sans-serif;color:var(--oro)}
+.tv-res-cab p:last-child{margin-bottom:0}
+.tv-record{font:700 17px Montserrat,sans-serif;color:var(--oro)}
+.tv-porcat li{flex-wrap:wrap}.tv-porcat .v{font:700 15px Montserrat,sans-serif}
+.tv-porcat .b{flex-basis:100%;height:4px;background:#ffffff18}.tv-porcat .b span{display:block;height:100%;background:var(--cat);transform-origin:0 50%;transform:scaleX(var(--p))}
+.tv-repaso ol{margin:0;padding-left:22px;display:grid;gap:14px}
+.tv-repaso li{background:var(--fondo);padding:12px 14px}
+.tv-repaso p{margin:4px 0}.tv-repaso .q{font-weight:700;color:#fff}
+.tv-repaso .mal{color:#ffc9c4}.tv-repaso .ok{color:#b9f0cc}
+.tv-clasif ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tv-clasif li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;background:var(--fondo)}
+.tv-clasif li:first-child{border:1px solid var(--oro)}
+.tv-clasif li > span:last-child{flex-basis:100%;color:var(--suave);font:500 14px Montserrat,sans-serif}
+.tv-victoria{display:flex;gap:10px;margin:4px 0 14px}.tv-victoria .v{color:var(--cat)}.tv-victoria .tv-ic{width:36px;height:36px;filter:drop-shadow(0 0 6px #ffb34780)}
+.tv-comp{display:inline-flex;flex-direction:column;gap:6px}.tv-comp textarea{width:min(100%,420px);font:500 14px Montserrat,sans-serif}
+@media (max-width:860px){
+  .tv-modos{grid-template-columns:1fr 1fr}.tv-modo-reto{grid-column:1/-1}
+  .tv-juego{grid-template-columns:1fr}
+  .tv-tabcaja{position:static}
+  .tv-tab{max-width:440px}
+}
+@media (max-width:600px){
+  .tv{font-size:16px}
+  .tv-modos{grid-template-columns:1fr}
+  .tv-op{font-size:16px;grid-template-columns:32px 1fr;padding-left:6px}.tv-op .letra{width:30px;height:30px}
+  .tv-accion{padding:12px}.tv-accion .tv-preg{margin:0 -12px -12px}
+  .tv-reloj{min-width:56px}
+}
+@media (prefers-reduced-motion:reduce){.tv *{animation:none!important;transition:none!important}}
+.tv-volver{margin:30px 0 0;font:600 15px Montserrat,sans-serif}

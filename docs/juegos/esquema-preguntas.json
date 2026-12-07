@@ -1,0 +1,269 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://edgaarfdez.github.io/misericordia-viveiro/esquemas/preguntas-v1.json",
+ "title": "Banco de preguntas de los juegos de la Cofradía de la Misericordia (versión 1)",
+ "description": "Formato de datos/juegos/preguntas.json. La validación real la hace secciones/juegos/motor-preguntas.js (validarBanco), que además comprueba lo que JSON Schema no puede: ids y enunciados no repetidos, cuatro respuestas distintas en cada idioma, categorías existentes, sin entidades HTML ni direcciones javascript:/data:. Manual: docs/juegos/manual-preguntas.md",
+ "type": "object",
+ "required": [
+  "version",
+  "categorias",
+  "preguntas"
+ ],
+ "properties": {
+  "_ayuda": {
+   "type": "string"
+  },
+  "version": {
+   "const": 1
+  },
+  "categorias": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nombre",
+     "color",
+     "icono"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$"
+     },
+     "nombre": {
+      "type": "object",
+      "description": "Nombre completo de la categoría",
+      "required": [
+       "es",
+       "gl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "es": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[^<>]*$"
+       },
+       "gl": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[^<>]*$"
+       }
+      }
+     },
+     "corto": {
+      "type": "object",
+      "description": "Nombre corto (etiquetas y tablero)",
+      "required": [
+       "es",
+       "gl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "es": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30,
+        "pattern": "^[^<>]*$"
+       },
+       "gl": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30,
+        "pattern": "^[^<>]*$"
+       }
+      }
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color de la categoría (velas, bordes). Debe verse bien sobre #141010"
+     },
+     "icono": {
+      "enum": [
+       "libro",
+       "columna",
+       "capilla",
+       "farol",
+       "caliz",
+       "medalla"
+      ],
+      "description": "Icono dibujado por el juego (secciones/juegos/trivial-ui.js, ICONOS)"
+     }
+    }
+   }
+  },
+  "preguntas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "categoria",
+     "dificultad",
+     "estado",
+     "enunciado",
+     "respuestas",
+     "correcta",
+     "explicacion",
+     "fuente"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "description": "Único y estable (no se reutiliza aunque se borre la pregunta). Recomendado: prefijo de categoría + tema, p. ej. his-fecha-fundacion"
+     },
+     "categoria": {
+      "type": "string",
+      "description": "id de una de las categorias"
+     },
+     "dificultad": {
+      "enum": [
+       1,
+       2,
+       3
+      ],
+      "description": "1 fácil · 2 media · 3 difícil"
+     },
+     "estado": {
+      "enum": [
+       "verificada",
+       "revisar",
+       "borrador",
+       "prueba"
+      ],
+      "description": "Solo «verificada» se publica. «prueba» solo en preguntas-prueba.json"
+     },
+     "revisada": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Fecha de la última revisión. Obligatoria si está verificada"
+     },
+     "enunciado": {
+      "type": "object",
+      "description": "Pregunta, en los dos idiomas",
+      "required": [
+       "es",
+       "gl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "es": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^<>]*$"
+       },
+       "gl": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^<>]*$"
+       }
+      }
+     },
+     "respuestas": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "description": "Respuesta",
+       "required": [
+        "es",
+        "gl"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "es": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 110,
+         "pattern": "^[^<>]*$"
+        },
+        "gl": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 110,
+         "pattern": "^[^<>]*$"
+        }
+       }
+      }
+     },
+     "correcta": {
+      "enum": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "description": "Índice de la respuesta correcta en «respuestas». El juego las baraja al mostrarlas"
+     },
+     "explicacion": {
+      "type": "object",
+      "description": "Lo que se aprende tras responder: por qué es así, con contexto",
+      "required": [
+       "es",
+       "gl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "es": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 700,
+        "pattern": "^[^<>]*$"
+       },
+       "gl": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 700,
+        "pattern": "^[^<>]*$"
+       }
+      }
+     },
+     "fuente": {
+      "type": "object",
+      "description": "Referencia documental (documento, artículo o regla, fecha)",
+      "required": [
+       "es",
+       "gl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "es": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^<>]*$"
+       },
+       "gl": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^<>]*$"
+       }
+      }
+     },
+     "enlace": {
+      "type": "string",
+      "pattern": "^(la-cofradia|historia|documentacion|procesion|hermandad|galeria|contacto|noticias/archivo(/\\d{4})?)/(#[a-z0-9-]+)?$",
+      "description": "Página de esta web donde ampliar (opcional)"
+     },
+     "notas": {
+      "type": "string",
+      "description": "Notas internas de revisión. No se publican"
+     }
+    }
+   }
+  }
+ }
+}

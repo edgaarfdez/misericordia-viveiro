@@ -27,7 +27,7 @@ def leer(f): return json.loads((RAIZ / "datos" / f).read_text(encoding="utf-8"))
 
 # Direcciones de cada sección, en los dos idiomas
 SECCIONES = {"": "inicio", "la-cofradia/": "la-cofradia", "procesion/": "procesion", "noticias/": "noticias", "galeria/": "galeria",
-             "hermandad/": "hermandad", "contacto/": "contacto", "aviso-legal/": "legal"}
+             "hermandad/": "hermandad", "contacto/": "contacto", "aviso-legal/": "legal", "juegos/": "juegos", "juegos/trivial/": "juegos"}
 NOTICIAS = [n["id"] for n in leer("noticias.json")]
 # Archivo histórico: el índice y dos años (primero y uno intermedio) entran en todas las pruebas generales
 ARC_ANIOS = sorted(json.loads((RAIZ / "datos/archivo/indice.json").read_text(encoding="utf-8"))["anios"]) if (RAIZ / "datos/archivo/indice.json").exists() else []
@@ -523,7 +523,7 @@ def axe(p, contexto="document", tags=REGLAS):
         .then(r => ({v: r.violations.map(v => ({id: v.id, impacto: v.impact, n: v.nodes.length, ej: v.nodes.slice(0, 3).map(x => x.target.join(' '))})),
                      inc: r.incomplete.map(v => ({id: v.id, nodos: v.nodes.map(x => x.target.join(' '))}))}))""", [contexto, tags])
 
-PAGINAS_AXE = ["", "la-cofradia/", "procesion/", "noticias/", f"noticias/{NOTICIAS[0]}/", "galeria/", "hermandad/", "contacto/", "aviso-legal/", "no-existe/", "gl/", "gl/procesion/", "gl/galeria/"]
+PAGINAS_AXE = ["", "la-cofradia/", "procesion/", "noticias/", f"noticias/{NOTICIAS[0]}/", "galeria/", "hermandad/", "contacto/", "aviso-legal/", "no-existe/", "gl/", "gl/procesion/", "gl/galeria/", "juegos/", "juegos/trivial/", "gl/juegos/trivial/"]
 if ARC_ANIOS: PAGINAS_AXE += ["noticias/archivo/", "noticias/archivo/2013/", "gl/noticias/archivo/2010/"]
 
 ESQUEMAS = ("light", "dark")   # la web tiene modo claro y oscuro (light-dark()): cada uno con sus colores
@@ -543,6 +543,155 @@ def axe_dialogos(c, n):
     for v in axe(p)["v"]: c.debe(False, f"menú abierto: {v['id']} ×{v['n']} → {', '.join(v['ej'])[:140]}")
     p.keyboard.press("Escape"); n.ir(p, "galeria/"); p.locator(".galeria a[data-i]").first.click(); p.wait_for_timeout(400)
     for v in axe(p)["v"]: c.debe(False, f"visor abierto: {v['id']} ×{v['n']} → {', '.join(v['ej'])[:140]}")
+
+# ============================================================ Juegos
+def jugar_hasta(p, que, maximo=400, acertar=0.8, semilla=1, al_ver=None):
+    """Juega con el ratón o el dedo hasta que aparezca `que` (selector). Acierta con probabilidad `acertar`
+    consultando el banco publicado (la página no expone la respuesta correcta)."""
+    import random
+    rnd = random.Random(semilla)
+    banco = json.loads((RAIZ / "juegos/trivial/preguntas.json").read_text(encoding="utf-8"))
+    lang = p.evaluate("document.documentElement.lang")
+    correcta = {q["enunciado"][lang]: q["respuestas"][q["correcta"]][lang] for q in banco["preguntas"]}
+    for _ in range(maximo):
+        if p.locator(que).count(): return True
+        if p.locator(".tv-dado-b:not([aria-disabled])").count(): p.locator(".tv-dado-b").click(); p.wait_for_timeout(550); continue
+        if p.locator(".tv-dest").count():
+            if al_ver: al_ver("tablero")
+            ds = p.locator(".tv-dest"); t = [ds.nth(i).inner_text() for i in range(ds.count())]
+            k = next((i for i, x in enumerate(t) if ("Capilla" in x or "Capela" in x) and "ya encendida" not in x and "xa acesa" not in x), 0)
+            ds.nth(k).click(); continue
+        if p.locator(".tv-op:not([aria-disabled])").count():
+            if al_ver: al_ver("pregunta")
+            ops = p.locator(".tv-op .tx"); t = [ops.nth(i).inner_text() for i in range(4)]
+            i = t.index(correcta[p.locator("#tvEnun").inner_text()])
+            p.locator(".tv-op").nth(i if rnd.random() < acertar else (i + 1) % 4).click()
+            if al_ver: al_ver("explicacion")
+            continue
+        if p.locator(".tv-fb .btn").count(): p.locator(".tv-fb .btn").click(); continue
+        p.wait_for_timeout(150)
+    return p.locator(que).count() > 0
+
+@nprueba("JUE-NAV", "Trivial en navegador real: partidas rápida, personalizada, reto y clásica (1 y 2 jugadores) hasta el final, con ratón y con teclado, sin errores", grupo="Juegos", reintentos=2)
+def juegos_partidas(c, n):
+    p = n.nueva(ruta="juegos/")
+    c.debe(p.locator(".jg-tarjeta").count() >= 1 and p.locator('.jg-tarjeta a[href$="juegos/trivial/"]').count() == 1, "la portada de juegos no enlaza al Trivial")
+    p.locator(".jg-tarjeta a").first.click(); p.wait_for_load_state("load"); n.listo(p)
+    c.debe(esperar(p, "document.querySelector('.tv-modos')", 8000), "el Trivial no carga sus preguntas")
+    # Partida rápida de 10 solo con teclado: Tab hasta el botón, Intro/Espacio para responder y seguir
+    p.locator('button[aria-label$="Partida rápida"]').focus(); p.keyboard.press("Enter")
+    c.debe(p.evaluate("document.activeElement.matches('.tv-tit')"), "al cambiar de pantalla el foco no va al encabezado")
+    p.locator(".tv-form button[type=submit]").focus(); p.keyboard.press("Enter")
+    for i in range(10):
+        c.debe(esperar(p, "document.querySelector('.tv-op:not([aria-disabled])')"), f"pregunta {i + 1}: no aparece"); 
+        c.debe(p.evaluate("document.activeElement.id") == "tvEnun", f"pregunta {i + 1}: el foco no va al enunciado")
+        p.keyboard.press("Tab"); p.keyboard.press("Enter" if i % 2 else " ")
+        c.debe(p.evaluate("document.activeElement.matches('.tv-fbtit')"), f"pregunta {i + 1}: el foco no va al resultado")
+        txt = p.locator(".tv-fb").inner_text()
+        c.debe(re.search(r"Correcto|No es correcta", txt) and "Fuente:" in txt, f"pregunta {i + 1}: falta el resultado en texto o la fuente")
+        c.debe(p.locator(".tv-op.ok .marca").inner_text().strip().endswith("Correcta"), "la correcta no se marca con texto (solo color)")
+        p.keyboard.press("Tab"); 
+        while not p.evaluate("document.activeElement.matches('.tv-fb .btn')"): p.keyboard.press("Tab")
+        p.keyboard.press("Enter")
+    c.debe(esperar(p, "document.querySelector('.tv-res-cab')"), "no llega al resultado")
+    res = p.locator(".tv-res-cab").inner_text()
+    c.debe(re.search(r"\d+ de 10 aciertos", res), f"resultado sin aciertos: {res[:80]}")
+    fallos = p.locator(".tv-repaso li").count()
+    if fallos:
+        p.get_by_role("button", name="Practicar las falladas").click()
+        c.debe(esperar(p, "document.querySelector('.tv-op')"), "practicar falladas no empieza")
+        c.debe(p.locator(".tv-cont").inner_text() == f"Pregunta 1 de {fallos}", f"la práctica no tiene las {fallos} falladas: {p.locator('.tv-cont').inner_text()}")
+        c.debe(jugar_hasta(p, ".tv-res-cab", acertar=1), "la práctica no termina")
+    # Personalizada: una sola categoría y dificultad; aviso de banco insuficiente
+    p.get_by_role("button", name="Volver al menú del Trivial").click()
+    p.locator('button[aria-label$="Partida personalizada"]').click()
+    p.locator('label[for="tvCatTodas"]').click()
+    c.debe("al menos una categoría" in p.locator("#tvDisp").inner_text(), "sin categorías no avisa")
+    p.locator('label[for="tvCat-cultos"]').click(); p.locator('label[for="tv-dif-1"]').click(); p.locator('label[for="tv-num-30"]').click()
+    c.debe("solo hay" in p.locator("#tvDisp").inner_text(), f"no avisa de banco insuficiente: {p.locator('#tvDisp').inner_text()}")
+    p.locator(".tv-form button[type=submit]").click()
+    c.debe(esperar(p, "document.querySelector('.tv-op')"), "la personalizada no empieza")
+    m = re.search(r"de (\d+)", p.locator(".tv-cont").inner_text())
+    c.debe(m and int(m.group(1)) >= 1 and "Cultos" in p.locator(".tv-chip").inner_text(), "la personalizada no respeta la categoría")
+    # Terminar partida: confirmación propia (sin ventanas del navegador) y resultado parcial
+    p.get_by_role("button", name="Terminar partida").click(); p.get_by_role("button", name="No, seguir jugando").click()
+    c.debe(p.locator(".tv-op").count() == 4, "«seguir jugando» rompe la partida")
+    p.get_by_role("button", name="Terminar partida").click(); p.get_by_role("button", name="Sí, terminar").click()
+    c.debe(esperar(p, "document.querySelector('.tv-res-cab')"), "terminar no muestra el resultado")
+    # Reto del día: cinco preguntas, las mismas al repetir
+    p.get_by_role("button", name="Volver al menú del Trivial").click()
+    p.locator('button[aria-label$="Reto del día"]').click(); p.wait_for_timeout(100)
+    primera = p.locator("#tvEnun").inner_text()
+    c.debe(p.locator(".tv-cont").inner_text() == "Pregunta 1 de 5", "el reto no tiene cinco preguntas")
+    c.debe(jugar_hasta(p, ".tv-res-cab"), "el reto no termina")
+    p.get_by_role("button", name="Jugar otra vez").click(); p.wait_for_timeout(100)
+    c.debe(p.locator("#tvEnun").inner_text() == primera, "el reto cambia al repetirlo el mismo día")
+    # Clásica con dos jugadores hasta que alguien gane; turnos anunciados y marcados con texto
+    n.ir(p, "juegos/trivial/"); esperar(p, "document.querySelector('.tv-modos')")
+    p.locator('button[aria-label$="Partida clásica"]').click(); p.locator('label[for="tv-jug-2"]').click()
+    p.fill("#tvAlias0", "<b>Ana</b>"); p.locator(".tv-form button[type=submit]").click()
+    c.debe(p.locator(".tv-j.turno .tv-enjuego").count() == 1, "el turno no se indica con texto")
+    c.debe(p.locator(".tv-jn b").first.inner_text() == "<b>Ana</b>", "el alias no se pinta como texto (posible inyección)")
+    c.debe(jugar_hasta(p, ".tv-clasif", maximo=900), "la partida clásica no termina")
+    c.debe(re.search(r"Gana|ganado", p.locator(".tv-tit").inner_text()), "no hay pantalla de victoria")
+    # Nada sale del dispositivo ni se guarda sin permiso
+    c.debe(p.evaluate("localStorage.length") == 0 and p.evaluate("document.cookie") == "", "el juego guarda datos sin que se active la opción")
+
+@nprueba("JUE-OPC", "Trivial: gallego completo, cronómetro (agota, pausa con la pestaña oculta), récords solo si se activan y se borran al desactivarlos, compartir sin datos personales", grupo="Juegos")
+def juegos_opciones(c, n):
+    p = n.nueva(ruta="gl/juegos/trivial/"); esperar(p, "document.querySelector('.tv-modos')", 8000)
+    txt = p.locator("#trivial").inner_text()
+    c.debe("Escolle como queres xogar" in txt and "Elige" not in txt and "jugar" not in txt.lower().replace("xogar", ""), "el menú en gallego tiene textos en castellano")
+    p.locator('button[aria-label$="Partida rápida"]').click()
+    p.locator('label[for="tv-crono-15"]').click(); p.locator(".tv-form button[type=submit]").click()
+    c.debe(p.locator(".tv-reloj").count() == 1 and "Pregunta 1 de 10" in p.locator(".tv-cont").inner_text(), "no hay cronómetro")
+    # Pestaña oculta: el cronómetro se detiene (no se pierde la pregunta por cambiar de aplicación)
+    p.wait_for_timeout(1200)
+    p.evaluate("Object.defineProperty(document, 'hidden', {configurable: true, get: () => true}); document.dispatchEvent(new Event('visibilitychange'))")
+    antes = int(p.locator(".tv-reloj .n").inner_text()); p.wait_for_timeout(3000)
+    c.debe(int(p.locator(".tv-reloj .n").inner_text()) >= antes - 1, "el cronómetro sigue corriendo con la pestaña oculta")
+    p.evaluate("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+    p.wait_for_timeout(16500)
+    c.debe("Acabouse o tempo" in p.locator(".tv-fb").inner_text(), "el tiempo no se agota a los 15 s")
+    c.debe(p.locator(".tv-op.ok").count() == 1, "al agotarse no muestra la correcta")
+    # Récords: activar, guardar, desactivar y borrar
+    n.ir(p, "juegos/trivial/"); esperar(p, "document.querySelector('.tv-modos')")
+    p.locator('label[for="tvGuardar"]').click()
+    c.debe(p.evaluate("localStorage.getItem('misericordia-trivial-v1')") is not None, "no se activa el guardado")
+    p.locator('button[aria-label$="Partida rápida"]').click(); p.locator(".tv-form button[type=submit]").click()
+    jugar_hasta(p, ".tv-res-cab", acertar=1)
+    guardado = p.evaluate("localStorage.getItem('misericordia-trivial-v1')") or ""
+    c.debe('"rapida10"' in guardado and "Ana" not in guardado, f"récord no guardado o con datos de más: {guardado[:120]}")
+    p.context.grant_permissions(["clipboard-read", "clipboard-write"]) if n.motor == "chromium" else None
+    p.evaluate("delete navigator.share")
+    p.get_by_role("button", name="Compartir el resultado").click(); p.wait_for_timeout(200)
+    if n.motor == "chromium":
+        t = p.evaluate("navigator.clipboard.readText()")
+        url = re.search(r"https?://\S+", t)
+        c.debe("Trivial de la Misericordia" in t and url and url.group(0).endswith("/juegos/trivial/"), f"texto compartido sin la dirección limpia del juego: {t[:160]}")
+    p.get_by_role("button", name="Volver al menú del Trivial").click()
+    c.debe("Partida rápida de 10" in p.locator(".tv-rec").inner_text(), "no muestra el récord")
+    p.locator('label[for="tvGuardar"]').click()
+    c.debe(p.evaluate("localStorage.getItem('misericordia-trivial-v1')") is None, "al desactivar no se borran los récords")
+
+@nprueba("A11Y-05", "axe-core en cada pantalla del Trivial (menú, configuración, pregunta, explicación, tablero y resultados), claro y oscuro, escritorio y móvil", grupo="Accesibilidad", norma="WCAG 2.2 A y AA")
+def axe_juegos(c, n):
+    for esquema in ESQUEMAS:
+        for vp in ({"width": 1280, "height": 900}, {"width": 390, "height": 844}):
+            p = n.nueva(viewport=vp, bypass_csp=True, color_scheme=esquema).new_page()
+            n.ir(p, "juegos/trivial/"); esperar(p, "document.querySelector('.tv-modos')", 8000)
+            vistas = set()
+            def revisar(nombre):
+                if nombre in vistas: return
+                vistas.add(nombre)
+                for v in axe(p)["v"]: c.debe(False, f"Trivial · {nombre} ({vp['width']} px, {esquema}): {v['id']} [{v['impacto']}] ×{v['n']} → {', '.join(v['ej'])[:140]}")
+            revisar("menú")
+            p.locator('button[aria-label$="Partida personalizada"]').click(); revisar("configuración")
+            p.get_by_role("button", name="Cancelar").click()
+            p.locator('button[aria-label$="Partida clásica"]').click(); p.locator('label[for="tv-jug-3"]').click(); p.locator(".tv-form button[type=submit]").click()
+            jugar_hasta(p, ".tv-clasif", maximo=40, al_ver=revisar)
+            p.get_by_role("button", name="Terminar partida").click(); revisar("confirmación"); p.get_by_role("button", name="Sí, terminar").click()
+            revisar("resultados")
 
 @nprueba("A11Y-03", "Buenas prácticas de axe (no son WCAG): avisos para revisar", nivel="aviso", motores=("chromium",), grupo="Accesibilidad", norma="axe best-practice")
 def axe_practicas(c, n):
