@@ -375,7 +375,7 @@ function pagina(p, l = "es") {
   h = h.replace('<html lang="es" data-lang="es">', `<html lang="${l}" data-lang="${l}"${pref ? ` data-raiz="${pref}"` : ""}${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""}${alt}>`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
-  h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
+  h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => k === "galeriaGrid" && p.vista !== "galeria" ? "" : ESTATICOS[l][k]);   // la galería estática solo en su página (el script la pinta al abrirla)
   h = h.replace(/placeholder="[^"]*" data-es-placeholder="([^"]*)" data-gl-placeholder="([^"]*)"/g, (t, es, gl) => `placeholder="${esc(l === "gl" ? gl : es)}"`);
   h = h.replace("<!--historia-->", p.vista === "historia" ? HISTORIA.replace(/^<!--[\s\S]*?-->\n/, "") : "");
   h = h.replace("<!--documentos-->", p.vista === "documentacion" ? DOCUMENTOS_HTML : "").replace("<!--descargaSolicitud-->", descargas(["solicitud-es", "solicitud-gl"])).replace("<!--descargaAutorizacion-->", descargas(["autorizacion-es", "autorizacion-gl"]));
@@ -425,7 +425,7 @@ function pagina(p, l = "es") {
   {
     const [yy, mm, dd] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" })
       .format(process.env.EVANGELIO_AHORA ? new Date(process.env.EVANGELIO_AHORA) : new Date()).split("-").map(Number);
-    const fotos = GALERIA.fotos, n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 0, 1)) / 86400000);
+    const fotos = GALERIA.fotos.filter(f => f.cat !== "archivo"), n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 0, 1)) / 86400000);
     const f = fotos[((n % fotos.length) + fotos.length) % fotos.length], ruta = "galeria/" + f.archivo, m = IMG[ruta];
     const ALT = { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
     if (m && h.includes('<img id="evFoto"')) {

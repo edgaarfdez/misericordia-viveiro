@@ -640,7 +640,7 @@ html:not(.js) .solo-js{display:none!important}html.js .sin-js{display:none}.arc-
 
 <section class="vista" data-vista="galeria" id="galeria" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
-  <div class="in bloque"><div id="galeriaGrid"><!--galeriaGrid--></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong>, salvo cinco cuyo autor está pendiente de identificar (se indica al ampliarlas). Todos los derechos reservados.</span><span class="gl">Fotografías: <strong>María Simón</strong>, agás cinco cuxo autor está pendente de identificar (indícase ao amplialas). Todos os dereitos reservados.</span></p></div>
+  <div class="in bloque"><div id="galeriaGrid"><!--galeriaGrid--></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong>, salvo cinco cuyo autor está pendiente de identificar (se indica al ampliarlas). Las de 2007 y 2008 proceden del archivo de la Cofradía. Todos los derechos reservados.</span><span class="gl">Fotografías: <strong>María Simón</strong>, agás cinco cuxo autor está pendente de identificar (indícase ao amplialas). As de 2007 e 2008 proceden do arquivo da Confraría. Todos os dereitos reservados.</span></p></div>
 </section>
 
 <section class="vista" data-vista="hermandad" id="hermandad" hidden>
@@ -724,8 +724,8 @@ html:not(.js) .solo-js{display:none!important}html.js .sin-js{display:none}.arc-
     <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
     <p class="gl">As ligazóns a Instagram, Facebook, X, WhatsApp e Google Maps levan a eses servizos, que teñen as súas propias políticas.</p>
     <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
-    <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
-    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar y las de 2007 y 2008, del archivo de la Cofradía. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar e as de 2007 e 2008, do arquivo da Confraría. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
   </div>
 </section>
 <section class="vista" data-vista="contacto" id="contacto" hidden>
@@ -1133,7 +1133,7 @@ $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++;
   const ALT = { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
   const [yy, mm, dd] = hoyMadrid.split("-").map(Number);
   const n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 0, 1)) / 86400000);   // el generador hace la misma cuenta
-  const [f, cat] = GALERIA[((n % GALERIA.length) + GALERIA.length) % GALERIA.length];
+  const DIA = GALERIA.filter(g => g[1] !== "archivo"); const [f, cat] = DIA[((n % DIA.length) + DIA.length) % DIA.length];
   if ($("evFoto").dataset.foto !== f) {
   $("evSrc").dataset.srcset = srcset("galeria/" + f); $("evFoto").dataset.src = R + "img/galeria/" + f; $("evFoto").alt = ALT[cat] || "";
   if (IMG["galeria/" + f]) { const [w, h] = IMG["galeria/" + f]; $("evFoto").width = w; $("evFoto").height = h; $("evFoto").classList.add(h > w ? "vert" : "hor"); }

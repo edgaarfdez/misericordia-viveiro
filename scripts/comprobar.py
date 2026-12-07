@@ -517,7 +517,7 @@ def archivo_importador(c):
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
     "html_kb": 210, "html_gz_kb": 56,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas); 195 → 210 (52 → 56 comprimido) el 7-12-2026: escudo y símbolos, admisión, participación en la procesión, secretaría y, solo en /documentacion/, la lista de documentos (pack 16)
-    "propia_kb": 235, "propia_gz_kb": 62,    # Documentación e Historia y patrimonio: su contenido solo va en su página (7-12-2026)
+    "propia_kb": 235, "propia_gz_kb": 62,    # Documentación, Historia y patrimonio y Galería (con el archivo 2007–2008): su contenido solo va en su página (7-12-2026)
     "error_kb": 240, "error_gz_kb": 60,      # 240 desde el 7-12-2026 (pie nuevo y agenda 2027). 404.html lleva los dos idiomas a la vez (no sabe en cuál llega el visitante); separada el 7-12-2026
     "archivo_kb": 265, "archivo_gz_kb": 64,   # 265 desde el 7-12-2026 (pie nuevo, Junta y agenda 2027, comunes a todas las páginas); cada año del archivo histórico (≈45 fichas de texto; sin fotos)
     "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
@@ -543,7 +543,7 @@ def presupuestos(c):
         b = h.encode(); kb, gz = len(b) / 1024, len(gzip.compress(b, 6)) / 1024
         if kb > mayor[0]: mayor = (kb, r)
         arc = "noticias/archivo/" in r
-        propia = re.match(r"(gl/)?(documentacion|historia)/index\.html$", r)
+        propia = re.match(r"(gl/)?(documentacion|historia|galeria)/index\.html$", r)
         mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["propia_kb"], P["propia_gz_kb"]) if propia else (P["html_kb"], P["html_gz_kb"])
         c.debe(kb <= mx, f"{r}: HTML de {kb:.0f} KB (máx. {mx})")
         c.debe(gz <= mxg, f"{r}: HTML comprimido de {gz:.0f} KB (máx. {mxg})")
