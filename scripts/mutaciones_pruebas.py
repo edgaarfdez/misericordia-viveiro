@@ -52,6 +52,9 @@ MUTACIONES = [
     ("página que supera el presupuesto de peso", None, engordar_html, E, "REN-02"),
     ("precarga de la portada distinta de la foto (doble descarga)", None, en("_site/index.html", 'imagesizes="', 'imagesizes="50vw, ', 1), E, "REN-01"),
 
+    ("procesión marcada «confirmada» sin acuerdo en el registro", en("datos/sitio.json", '"confirmada": false', '"confirmada": true'), None, E, "VER-01"),
+    ("cuota marcada confirmada sin fuente", en("datos/sitio.json", '"cuota_confirmada": false', '"cuota_confirmada": true'), None, E, "VER-01"),
+    ("un DNI en el registro de verificación", en("datos/verificacion.json", '"responsable": "Tesorería"', '"responsable": "Tesorería 12345678Z"'), None, E, "VER-01"),
     ("recorrido de 2027 presentado como confirmado", en(P, '<p class="pendiente" data-provisional><span class="es">Recorrido de 2026; pendiente de confirmación oficial para 2027.</span><span class="gl">Percorrido de 2026; pendente de confirmación oficial para 2027.</span></p>', ""), None, E, "CON-01"),
     ("la web vuelve a guardar el idioma en el navegador (el aviso legal dice que no)", en(P, 'const ponerIdioma = l => {', 'const ponerIdioma = l => { try { localStorage.setItem("idioma", l); } catch (e) {}'), None, N, "PRI-01"),
     ("sin indicador de foco", en(P, ":focus-visible{outline:2px solid #ff8a80;outline-offset:3px}\n", ":focus-visible{outline:none}\n"), None, N, "TEC-01"),
