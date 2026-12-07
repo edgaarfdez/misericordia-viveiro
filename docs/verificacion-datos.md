@@ -36,3 +36,14 @@ Estados: **Respaldado** (fuente de la Cofradía), **Corregido** (se ajustó el t
 - Número de hermanos con fecha de referencia actualizada.
 - Confirmar si «Dolorosa» de la galería (`clemencia-rostro.jpg`) es Nuestra Señora de la Clemencia.
 - Autor de las cinco fotos sin autor identificado y autorización de uso de todas las fotografías.
+
+
+## Registro de verificación (`datos/verificacion.json`)
+
+Desde diciembre de 2026 cada dato oficial tiene una entrada con: `estado` (confirmado, previsto, historico, pendiente, sin_respaldo), `fuente`, fecha `verificado`, fecha `revisar`, `caduca` (obligatoria en las previsiones), `responsable` (un **cargo**, nunca un nombre) y `requiere_junta`.
+
+- **Cómo se confirma un dato**: la Junta lo acuerda (acta o mensaje escrito) → en un pull request se cambia la entrada a `confirmado` con su `fuente` y fecha → solo entonces se pone a `true` la bandera correspondiente de `sitio.json` (`procesion.confirmada`, `cuota_confirmada`).
+- **VER-01 (bloqueante)**: entradas completas, estados válidos, previsiones con caducidad, campos existentes, nada que parezca un DNI, NIE, correo o cuenta bancaria, y ninguna bandera «confirmada» sin entrada confirmada con fuente.
+- **VER-02 (aviso)**: revisiones vencidas, previsiones caducadas y datos publicados sin respaldo. Hoy avisa de la Eucaristía semanal de los sábados, que se publica sin fuente.
+- Un dato de un año anterior es `historico`: nunca confirma el año siguiente.
+- El archivo no se publica en la web (queda fuera del paquete), pero el repositorio es público: no guardar actas, firmas ni datos personales.

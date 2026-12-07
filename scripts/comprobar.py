@@ -292,6 +292,47 @@ def provisionales(c):
         c.debe("hora prevista" in ini, "Inicio: la hora de la procesión no está confirmada y no dice «hora prevista»")
 
 
+ESTADOS = {"confirmado", "previsto", "historico", "pendiente", "sin_respaldo"}
+ENLAZADOS = {"procesion-hora": ("procesion", "confirmada"), "cuota": ("cuota_confirmada",)}   # entrada del registro → bandera de sitio.json
+
+@prueba("VER-01", "Registro de verificación (verificacion.json): entradas completas, sin datos personales, y ninguna bandera «confirmada» de sitio.json sin su entrada confirmada con fuente", motores=E, grupo="Contenido", norma="veracidad (docs/verificacion-datos.md)")
+def verificacion(c):
+    v, s = leer("verificacion.json"), leer("sitio.json")
+    ids = [d.get("id") for d in v["datos"]]
+    c.debe(len(ids) == len(set(ids)), "verificacion.json: ids repetidos")
+    por = {d["id"]: d for d in v["datos"]}
+    for d in v["datos"]:
+        i = d.get("id")
+        c.debe(d.get("estado") in ESTADOS, f"{i}: estado «{d.get('estado')}» no válido")
+        c.debe(fecha_ok(d.get("verificado")) and fecha_ok(d.get("revisar")), f"{i}: faltan fechas de verificación o revisión")
+        c.debe(d.get("caduca") is None or fecha_ok(d["caduca"]), f"{i}: fecha de caducidad no válida")
+        c.debe(isinstance(d.get("requiere_junta"), bool) and d.get("responsable"), f"{i}: falta responsable o requiere_junta")
+        if d.get("estado") == "confirmado":
+            c.debe(d.get("fuente"), f"{i}: «confirmado» sin fuente")
+        if d.get("estado") == "previsto":
+            c.debe(d.get("caduca"), f"{i}: una previsión necesita fecha de caducidad")
+        campo = (d.get("campo") or "")
+        if campo.startswith("sitio.json:"):
+            c.debe(campo.split(":", 1)[1] in s, f"{i}: el campo {campo} no existe")
+        texto = json.dumps(d, ensure_ascii=False)
+        c.debe(not re.search(r"@|\b\d{8}[A-Z]\b|\b[XYZ]\d{7}[A-Z]\b|\bES\d{22}\b", texto), f"{i}: parece contener datos personales (correo, DNI/NIE o cuenta)")
+    for i, ruta in ENLAZADOS.items():
+        x = s
+        for k in ruta: x = x.get(k) if isinstance(x, dict) else None
+        if x is True:
+            d = por.get(i, {})
+            c.debe(d.get("estado") == "confirmado" and d.get("fuente"), f"sitio.json marca {'/'.join(ruta)} como confirmado, pero el registro ({i}) no lo respalda con una fuente")
+
+
+@prueba("VER-02", "Datos oficiales al día: ninguna revisión vencida, ninguna previsión caducada y ningún dato publicado sin respaldo", nivel="aviso", motores=E, grupo="Contenido", norma="veracidad (docs/verificacion-datos.md)")
+def verificacion_al_dia(c):
+    hoy = date.today().isoformat()
+    for d in leer("verificacion.json")["datos"]:
+        c.debe(d["revisar"] >= hoy, f"{d['id']}: revisión vencida el {d['revisar']} ({d['dato']})")
+        c.debe(not d.get("caduca") or d["estado"] != "previsto" or d["caduca"] >= hoy, f"{d['id']}: la previsión caducó el {d['caduca']}; confirmarla o retirarla")
+        c.debe(d["estado"] != "sin_respaldo" or not d.get("campo"), f"{d['id']}: se publica sin respaldo ({d['dato']}); confirmarlo o quitarlo")
+
+
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
     "html_kb": 190, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro)
