@@ -84,6 +84,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | SEO-02 | Dirección canónica: una sola por página, absoluta, https y apuntando a sí misma; la 404 no se indexa | bloqueante | sin navegador |  |
 | SEO-03 | hreflang recíproco: cada página enlaza su equivalente es/gl y x-default, y la otra le devuelve el enlace | bloqueante | sin navegador |  |
 | SEO-04 | Títulos y descripciones propios de cada página e idioma, de longitud útil en los resultados de búsqueda | aviso | sin navegador |  |
+| CON-01 | Ningún dato sin confirmar se presenta como hecho: hora, recorrido, bandas y cuota llevan su aviso mientras no estén confirmados | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | REN-01 | La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada | bloqueante | sin navegador |  |
 | REN-02 | Presupuestos de peso: HTML de cada página, fuentes, foto de portada en móvil, variantes de fotos y paquete completo | bloqueante | sin navegador |  |
 | PKG-01 | El paquete que se publica lleva el Evangelio del repositorio y su huella en version.json | bloqueante | sin navegador |  |
@@ -129,6 +130,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | FAL-01 | JavaScript que no llega a ejecutarse (bloqueado o con error al arrancar): el contenido de cada página sigue a la vista | bloqueante | Chromium · Firefox · Webkit | mejora progresiva |
 | FAL-02 | Fallos del entorno: Evangelio dañado o ausente, almacenamiento bloqueado, fotos o fuentes que no cargan, navegadores sin IntersectionObserver | bloqueante | Chromium · Firefox · Webkit | resiliencia |
 | RED-01 | Ninguna conexión inesperada: la web solo pide sus propios archivos, y YouTube solo en Inicio | bloqueante | Chromium · Firefox · Webkit | privacidad · CSP |
+| PRI-01 | Privacidad: la web no guarda nada en el navegador (ni cookies ni almacenamiento local), como dice el aviso legal | bloqueante | Chromium · Firefox · Webkit | aviso legal · LSSI art. 22.2 |
 | REN-03 | Presupuesto de primera carga en Inicio (sin contar YouTube): peticiones y kilobytes en móvil y escritorio | bloqueante | Chromium |  |
 | REN-04 | Tiempos en un navegador sin limitar (orientativo): primera pintura con contenido y LCP de Inicio | informe | Chromium | Lighthouse en rendimiento.yml |
 | VIS-02 | Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con las capturas aprobadas (cualquier cambio de aspecto se detecta y se revisa) | bloqueante | Chromium |  |

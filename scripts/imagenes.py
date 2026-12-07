@@ -38,6 +38,26 @@ def anchos(w):
     return a or [w]
 
 
+def limpiar_metadatos():
+    """Quita de las fotos originales EXIF (fecha, cámara, a veces GPS), XMP, IPTC y comentarios, que se publicarían tal
+    cual. Gira la foto según su orientación antes de quitar el EXIF, para que no quede tumbada. Solo toca las que llevan
+    metadatos; las demás quedan intactas byte a byte. Mantiene el perfil de color."""
+    import io
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from pruebas_seguridad import metadatos_imagen
+    n = 0
+    for p in sorted(x for x in IMG.rglob("*") if x.suffix.lower() in (".jpg", ".jpeg", ".png") and "v" not in x.relative_to(IMG).parts[:1]):
+        if not metadatos_imagen(p.read_bytes()): continue
+        im = Image.open(p); icc = im.info.get("icc_profile")
+        im = ImageOps.exif_transpose(im)
+        b = io.BytesIO()
+        if p.suffix.lower() == ".png": im.save(b, "PNG", optimize=True, icc_profile=icc)
+        else: im.convert("RGB").save(b, "JPEG", quality=92, optimize=True, progressive=True, icc_profile=icc)
+        p.write_bytes(b.getvalue()); n += 1
+        print(f"  metadatos quitados: {p.relative_to(IMG.parent)}")
+    return n
+
+
 def variantes(forzar=False):
     manifiesto = {}
     fotos = sorted(p for p in IMG.glob("*.*") if p.suffix.lower() in (".jpg", ".jpeg", ".png") and p.name not in NO)
@@ -77,6 +97,7 @@ def og(nombre, origen, foco):
 
 
 if __name__ == "__main__":
+    limpiar_metadatos()
     m = variantes("--forzar" in sys.argv)
     (RAIZ / "datos" / "imagenes.json").write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")) + "\n")
     for k, (o, f) in OG.items():

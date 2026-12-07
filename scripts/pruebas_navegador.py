@@ -60,9 +60,13 @@ class Nav:
         op = dict(viewport={"width": 1280, "height": 900}, locale="es-ES", timezone_id=MADRID, reduced_motion="no-preference")
         op.update(kw)
         ctx = s.br.new_context(**op); ctx.set_default_timeout(8000); s.ctxs.append(ctx)
-        local = re.compile("^" + re.escape(re.match(r"https?://[^/]+", s.B).group(0)))
+        origen = re.match(r"https?://([^/]+)", s.B).group(1)
+        local = re.compile(r"^https?://" + re.escape(origen))
         def red(r):
             u = r.request.url
+            if not s.publica and u.startswith("https://" + origen):
+                # WebKit aplica upgrade-insecure-requests (CSP) también a 127.0.0.1: el servidor de pruebas es http
+                return r.fulfill(response=r.fetch(url="http://" + u[len("https://"):]))
             if local.match(u):
                 if evangelio is not None and u.split("?")[0].endswith("/datos/evangelio.json"):
                     return r.fulfill(status=200, content_type="application/json", body=json.dumps(evangelio) if isinstance(evangelio, dict) else evangelio)
@@ -307,12 +311,12 @@ def video_recupera(c, n):
     p.evaluate(oculta % ("false", "visible")); c.debe(esperar_yt(p, 1, 2000), "no se reanuda al volver a la pestaña")
     p.locator('#nav > li > a[href$="galeria/"]').click(); c.debe(esperar_yt(p, 2, 2000), "no se pausa al ir a otra sección")
     p.go_back(); c.debe(esperar_yt(p, 1, 3000), "no se reanuda al volver a Inicio")
-    p.mouse.wheel(0, 3000); p.wait_for_timeout(500); c.debe(esperar_yt(p, 2, 2000), "no se pausa al quedar fuera de la pantalla")
+    p.evaluate("scrollTo(0, 3000)"); c.debe(esperar_yt(p, 2, 3000), "no se pausa al quedar fuera de la pantalla")
     p.evaluate("scrollTo(0,0)"); c.debe(esperar_yt(p, 1, 3000), "no se reanuda al volver arriba")
     p.locator("#cine").click(position={"x": 600, "y": 300}); esperar_yt(p, 2, 2000)
     p.evaluate(oculta % ("true", "hidden")); p.evaluate(oculta % ("false", "visible")); p.wait_for_timeout(600)
     c.debe((yt(p) or {}).get("estado") == 2, "pausado por la persona, se reanuda solo al volver a la pestaña")
-    p.mouse.wheel(0, 3000); p.wait_for_timeout(300); p.evaluate("scrollTo(0,0)"); p.wait_for_timeout(600)
+    p.evaluate("scrollTo(0, 3000)"); p.wait_for_timeout(500); p.evaluate("scrollTo(0,0)"); p.wait_for_timeout(800)
     c.debe((yt(p) or {}).get("estado") == 2, "pausado por la persona, se reanuda solo al volver arriba")
 
 @nprueba("VID-05", "Movimiento reducido: el vídeo nunca arranca solo (ni al volver a la pestaña o a Inicio) y la portada queda fija", grupo="Movimiento", norma="WCAG 2.2.2 · 2.3.3")
@@ -373,7 +377,7 @@ def evangelio_fechas(c, n):
         ("2026-10-25T00:30:00Z", MADRID, "2026-10-25"), ("2026-10-25T01:30:00Z", MADRID, "2026-10-25"),   # 03:00 → 02:00
         ("2027-03-27T22:30:00Z", MADRID, "2027-03-27"), ("2027-03-27T23:30:00Z", MADRID, "2027-03-28"),
         ("2026-12-08T01:00:00Z", "America/New_York", "2026-12-08"), ("2026-12-07T15:30:00Z", "Pacific/Auckland", "2026-12-07"),
-        ("2026-12-07T23:30:00Z", "America/Buenos_Aires", "2026-12-08"),
+        ("2026-12-07T23:30:00Z", "America/Argentina/Buenos_Aires", "2026-12-08"),
     ]
     dias = sorted({x[2] for x in casos} | {"2026-12-09"})
     ev = evangelio_sintetico(dias)
@@ -597,7 +601,9 @@ def recorrer_teclado(c, n, p, r, capturas):
                     if dif.histogram()[255] < 20: sin_indicador.append(previo[0])
             except Exception: pass
         previo = None
-        if not d: continue
+        if not d:
+            if vistos: break   # el foco sale del documento (Firefox lo lleva a la interfaz del navegador): fin del recorrido
+            continue
         if d["clave"] in vistos and i > 5 and d["clave"] == orden[0]: break
         vistos.setdefault(d["clave"], len(vistos)); orden.append(d["clave"])
         c.debe(not all(d["tapado"]), f"/{r}: «{d['txt']}» recibe el foco pero queda completamente tapado (WCAG 2.4.11)")
@@ -790,7 +796,7 @@ def js_roto(c, n):
         v = SECCIONES.get(r[3:] if r.startswith("gl/") else r)
         c.debe(p.evaluate(VISTA) == v and p.locator(".vista:not([hidden]) h1").first.is_visible(), f"/{r}: con el JavaScript roto no se ve la sección")
         c.debe(not p.evaluate("document.documentElement.classList.contains('js')"), f"/{r}: con el JavaScript bloqueado la página no vuelve a la versión sin JavaScript")
-        c.debe(p.locator("#nav > li > a").first.is_visible() or p.locator("#burger").is_visible(), f"/{r}: con el JavaScript roto no hay forma de navegar")
+        c.debe(p.locator("#nav > li > a").first.is_visible() or p.locator("#burger").is_visible(), f"/{r}: con el JavaScript roto no hay forma de navegar ({p.evaluate('(n => [document.documentElement.className, getComputedStyle(n).display, getComputedStyle(n).visibility, n.getBoundingClientRect().height, getComputedStyle(document.getElementById(`cajon`)).visibility])(document.getElementById(`nav`))')})")
         burger = p.locator("#burger")
         if burger.is_visible():
             burger.click(); p.wait_for_timeout(400)
@@ -832,6 +838,16 @@ def conexiones(c, n):
     for de, a in n.externas:
         yt_ok = YOUTUBE.match(a) and (de.endswith(PREFIJO) or de.endswith("/gl/"))
         c.debe(yt_ok, f"conexión no prevista desde {de.split(PREFIJO)[-1] or 'Inicio'} → {a[:90]}")
+
+@nprueba("PRI-01", "Privacidad: la web no guarda nada en el navegador (ni cookies ni almacenamiento local), como dice el aviso legal", grupo="Red y privacidad", norma="aviso legal · LSSI art. 22.2", tras_publicar=True)
+def sin_rastro(c, n):
+    ctx = n.nueva(youtube="sin-reproducir" if not n.publica else "simulado"); p = ctx.new_page()
+    for r in ("", "procesion/", "galeria/", "gl/"):
+        n.ir(p, r)
+    p.locator('.idioma a[hreflang="es"]').click(); p.wait_for_load_state("load"); n.listo(p)
+    d = p.evaluate("({ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie})")
+    c.debe(d["ls"] == 0 and d["ss"] == 0 and not d["ck"], f"la web guarda datos en el navegador: {d}")
+    c.debe(not ctx.cookies(), f"cookies: {[x['name'] for x in ctx.cookies()]}")
 
 PRESUPUESTO_RED = {"peticiones": 30, "kb_movil": 700, "kb_escritorio": 1100}
 @nprueba("REN-03", "Presupuesto de primera carga en Inicio (sin contar YouTube): peticiones y kilobytes en móvil y escritorio", motores=("chromium",), grupo="Rendimiento")

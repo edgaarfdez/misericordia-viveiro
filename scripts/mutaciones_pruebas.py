@@ -52,6 +52,8 @@ MUTACIONES = [
     ("página que supera el presupuesto de peso", None, engordar_html, E, "REN-02"),
     ("precarga de la portada distinta de la foto (doble descarga)", None, en("_site/index.html", 'imagesizes="', 'imagesizes="50vw, ', 1), E, "REN-01"),
 
+    ("recorrido de 2027 presentado como confirmado", en(P, '<p class="pendiente" data-provisional><span class="es">Recorrido de 2026; pendiente de confirmación oficial para 2027.</span><span class="gl">Percorrido de 2026; pendente de confirmación oficial para 2027.</span></p>', ""), None, E, "CON-01"),
+    ("la web vuelve a guardar el idioma en el navegador (el aviso legal dice que no)", en(P, 'const ponerIdioma = l => {', 'const ponerIdioma = l => { try { localStorage.setItem("idioma", l); } catch (e) {}'), None, N, "PRI-01"),
     ("sin indicador de foco", en(P, ":focus-visible{outline:2px solid #ff8a80;outline-offset:3px}\n", ":focus-visible{outline:none}\n"), None, N, "TEC-01"),
     ("«Saltar al contenido» que no mueve el foco (h1 sin tabindex)", en(P, 'if (h && !h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); ', ""), None, N, "TEC-03"),
     ("el foco se escapa del menú móvil abierto", en(P, 'if (e.key === "Tab" && cajon.classList.contains("abierto"))', 'if (false && e.key === "Tab")'), None, N, "MEN-01"),

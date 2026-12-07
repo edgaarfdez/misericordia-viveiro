@@ -273,6 +273,25 @@ def titulos(c):
         c.debe(70 <= len(d) <= 170, f"{r}: descripción de {len(d)} caracteres (mejor entre 70 y 170)")
 
 
+# ---------- Contenido ----------
+@prueba("CON-01", "Ningún dato sin confirmar se presenta como hecho: hora, recorrido, bandas y cuota llevan su aviso mientras no estén confirmados", motores=E, grupo="Contenido", norma="veracidad (docs/verificacion-datos.md)")
+def provisionales(c):
+    s = leer("sitio.json")
+    for r, l in (("procesion/index.html", "es"), ("gl/procesion/index.html", "gl"), ("hermandad/index.html", "es"), ("gl/hermandad/index.html", "gl")):
+        h = paginas()[r][0]
+        texto = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S)
+        if not s["procesion"].get("confirmada") and "procesion" in r:
+            for que, patron in (("hora", r"Hora prevista \(la de 20\d\d\), pendiente|Hora prevista \(a de 20\d\d\), pendente"),
+                                ("recorrido", r"Recorrido de 20\d\d; pendiente|Percorrido de 20\d\d; pendente"),
+                                ("bandas", r"pendiente de confirmar para 20\d\d|pendente de confirmar para 20\d\d")):
+                c.debe(re.search(patron, texto), f"{r}: la {que} de la procesión no está confirmada y no lo indica")
+        if not s.get("cuota_confirmada") and "hermandad" in r:
+            c.debe(re.search(r"pendiente de confirmación oficial|pendente de confirmación oficial", texto), f"{r}: la cuota no está confirmada y no lo indica")
+    ini = (SITIO / "index.html").read_text()
+    if not s["procesion"].get("confirmada"):
+        c.debe("hora prevista" in ini, "Inicio: la hora de la procesión no está confirmada y no dice «hora prevista»")
+
+
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
     "html_kb": 190, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro)

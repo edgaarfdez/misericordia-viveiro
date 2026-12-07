@@ -228,7 +228,7 @@ def repositorio():
 
 
 TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}   # ficticios, usados en las pruebas
-PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
+PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}, "fotos.yml": {"preparar": {"contents"}}}
 
 
 # ---------------------------------------------------------------- 3. navegador
