@@ -1091,6 +1091,7 @@ fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json
   btn.addEventListener("click", e => { e.stopPropagation(); pulsar(); });
   let tipo = "mouse";
   cine.addEventListener("pointerdown", e => { tipo = e.pointerType; });
+  cine.addEventListener("touchstart", () => { tipo = "touch"; }, { passive: true });   // por si el navegador no informa bien del tipo de puntero
   cine.addEventListener("click", () => {
     if (tipo !== "mouse" && !cine.classList.contains("ver") && !parado) { revelar(4500); return; }
     pulsar();
