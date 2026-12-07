@@ -1,0 +1,236 @@
+{
+ "anio": 2021,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 20,
+ "no_publicadas": 1,
+ "fichas": [
+  {
+   "id": "2021-12-dia-de-nochebuena-celebracion-de-navidad",
+   "f": "2021-12-23",
+   "t": "Día de Nochebuena, celebración de Navidad",
+   "r": "Eucaristía navideña del 24 de diciembre con villancicos y un Portal de Belén infantil.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/12/dia-de-nochebuena-celebracion-de-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-11-loteria-de-navidad-de-nuestra-cofradia",
+   "f": "2021-11-27",
+   "t": "Lotería de Navidad de nuestra Cofradía",
+   "r": "Recuerda que todavía se pueden comprar participaciones de la lotería de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/11/loteria-de-navidad-de-nuestra-cofradia.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-11-funeral-por-todos-nuestros-difuntos",
+   "f": "2021-11-17",
+   "t": "Funeral por todos nuestros difuntos",
+   "r": "Misa de ánimas en noviembre por todos los difuntos, seguida por Facebook o en directo.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/11/funeral-por-todos-nuestros-difuntos.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-09-novena-al-santisimo-eccehomo",
+   "f": "2021-09-03",
+   "t": "Novena al Santísimo Eccehomo",
+   "r": "Entrada casi vacía; el título anuncia la novena al Santísimo Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/09/novena-al-santisimo-eccehomo.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-08-restauracion-del-trono-del-santisimo",
+   "f": "2021-08-31",
+   "t": "Restauración del trono del Santísimo Eccehomo",
+   "r": "Informa de la restauración del paso del Eccehomo, una pieza de 1962, aprobada en asamblea.",
+   "c": [
+    "ecce-homo",
+    "procesiones",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/08/restauracion-del-trono-del-santisimo.html",
+   "to": "Restauración del trono del Santisimo Eccehomo",
+   "rg": "Restauración do paso do Ecce-Homo, aprobada en asemblea.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2021-07-tercer-viernes-de-julio",
+   "f": "2021-07-16",
+   "t": "Tercer viernes de julio",
+   "r": "Eucaristía del tercer viernes de julio a las 19:00 y felicitación a la comunidad marinera.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/07/tercer-viernes-de-julio.html"
+  },
+  {
+   "id": "2021-07-bienvenido-sr-obispo",
+   "f": "2021-07-01",
+   "t": "Bienvenido Sr. Obispo",
+   "r": "Saluda el nombramiento de Fernando García Cadiñanos como obispo de Mondoñedo-Ferrol.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/07/bienvenido-sr-obispo.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-06-tercer-viernes-de-mes",
+   "f": "2021-06-18",
+   "t": "Tercer Viernes de mes",
+   "r": "Eucaristía del tercer viernes de junio por las intenciones de los cofrades presentes.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/06/tercer-viernes-de-mes.html"
+  },
+  {
+   "id": "2021-05-hoy-tercer-viernes-de-mes-eucaristia",
+   "f": "2021-05-21",
+   "t": "Hoy, tercer viernes de mes, eucaristía por los cofrades",
+   "r": "Eucaristía del tercer viernes de mayo a las 18:30 por los cofrades asistentes.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/05/hoy-tercer-viernes-de-mes-eucaristia.html",
+   "a": 1
+  },
+  {
+   "id": "2021-04-tercer-virnes-de-mes-eucaristia",
+   "f": "2021-04-16",
+   "t": "Tercer viernes de mes, eucaristía",
+   "r": "Anuncia la Eucaristía del tercer viernes de abril a las 18:30 por los cofrades.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/04/tercer-virnes-de-mes-eucaristia.html",
+   "to": "Tercer virnes de mes, eucaristía.",
+   "a": 1
+  },
+  {
+   "id": "2021-04-hoy-ii-domingo-de-pascua-es-el-dia-de",
+   "f": "2021-04-11",
+   "t": "Hoy, II Domingo de Pascua, es el día de la Divina Misericordia",
+   "r": "Oración a las 18:30 por la Divina Misericordia, con la Coronilla y adoración eucarística.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/04/hoy-ii-domingo-de-pascua-es-el-dia-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-04-hoy-las-2100-horas-oracion-ante-el",
+   "f": "2021-04-01",
+   "t": "Hoy, a las 21:00 horas, oración ante el Sagrario y nuestras imágenes titulares",
+   "r": "Oración el Jueves Santo a las 21:00 ante el Sagrario, retransmitida por redes sociales.",
+   "c": [
+    "semana-santa",
+    "cultos",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/04/hoy-las-2100-horas-oracion-ante-el.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2021-03-altares-de-culto-extraordinarios-para",
+   "f": "2021-03-27",
+   "t": "Altares de culto extraordinarios para esta Semana Santa",
+   "r": "Altares especiales en la capilla con las imágenes titulares para una Semana Santa sin procesiones.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "cultos",
+    "patrimonio",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/03/altares-de-culto-extraordinarios-para.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-03-hoy-asamblea-general-ordinaria-de-2021",
+   "f": "2021-03-20",
+   "t": "Hoy, Asamblea General Ordinaria de 2021",
+   "r": "Anuncia la asamblea general ordinaria de hoy en la capilla, con su orden del día.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/03/hoy-asamblea-general-ordinaria-de-2021.html",
+   "a": 1
+  },
+  {
+   "id": "2021-03-cartel-de-la-semana-santa-2021-y-hoy",
+   "f": "2021-03-19",
+   "t": "Cartel de la Semana Santa 2021 y hoy, Eucaristía de la Cofradía",
+   "r": "Presenta el cartel de Semana Santa 2021 y recuerda la Eucaristía de hoy.",
+   "c": [
+    "semana-santa",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/03/cartel-de-la-semana-santa-2021-y-hoy.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-03-programacion-anual-de-actividades",
+   "f": "2021-03-15",
+   "t": "Programación anual de actividades de 2021",
+   "r": "Detalla un programa reducido de actividades para 2021 por las restricciones de la Covid-19.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/03/programacion-anual-de-actividades.html",
+   "a": 1
+  },
+  {
+   "id": "2021-03-el-viernes-dia-de-las-tres-gracias",
+   "f": "2021-03-02",
+   "t": "El viernes, día de las \"Tres Gracias\"",
+   "r": "Entrada sin texto de resumen, solo con una imagen.",
+   "c": [
+    "tres-gracias",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/03/el-viernes-dia-de-las-tres-gracias.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-02-el-pasado-sabado-tuvimos-la-primera",
+   "f": "2021-02-22",
+   "t": "El pasado sábado, tuvimos la primera Junta de Gobierno del año",
+   "r": "La primera reunión de la junta del año se celebró por videollamada, fijando directrices.",
+   "c": [
+    "actividades",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/02/el-pasado-sabado-tuvimos-la-primera.html",
+   "fo": 1
+  },
+  {
+   "id": "2021-02-retomamos-nuestras-actividades",
+   "f": "2021-02-18",
+   "t": "Retomamos nuestras actividades",
+   "r": "Las actividades se reanudan de forma reducida, con misas mensuales y proyectos aprobados.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2021/02/retomamos-nuestras-actividades.html",
+   "fo": 1
+  }
+ ]
+}

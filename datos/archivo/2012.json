@@ -1,0 +1,240 @@
+{
+ "anio": 2012,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 21,
+ "no_publicadas": 1,
+ "fichas": [
+  {
+   "id": "2012-12-llego-navidad",
+   "f": "2012-12-24",
+   "t": "Llegó Navidad",
+   "r": "Felicitación navideña.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/12/llego-navidad.html",
+   "to": "LLegó Navidad."
+  },
+  {
+   "id": "2012-12-adviento-tiempo-de-esperanza-nuestra",
+   "f": "2012-12-07",
+   "t": "Adviento, tiempo de Esperanza. Nuestra Señora de la Clemencia vestida con los colores de la Inmaculada Concepción",
+   "r": "La Virgen de la Clemencia, vestida con los colores de la Inmaculada para el Adviento.",
+   "c": [
+    "clemencia"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/12/adviento-tiempo-de-esperanza-nuestra.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-11-el-sabado-1-de-diciembre-tendremos-la",
+   "f": "2012-11-24",
+   "t": "El Sábado 1 de diciembre tendremos la VI Cena de Hermandad",
+   "r": "Invitación a la VI Cena de Hermandad.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/11/el-sabado-1-de-diciembre-tendremos-la.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2012-11-el-dia-5-celebraremos-la-funcion-de",
+   "f": "2012-11-03",
+   "t": "El día 5 celebraremos la Función de Ánimas anual por los difuntos de nuestra hermandad",
+   "r": "Función de ánimas anual por los hermanos difuntos.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/11/el-dia-5-celebraremos-la-funcion-de.html",
+   "to": "El día 5 celebraremos la Función de Ánimas anual por los difuntos de nuestra hermanadad.",
+   "a": 1
+  },
+  {
+   "id": "2012-09-99494-loteria-de-navidad-de-2012-de",
+   "f": "2012-09-11",
+   "t": "99.494 Lotería de Navidad de 2012 de nuestra Hermandad",
+   "r": "Número de la lotería de Navidad de 2012.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/09/99494-loteria-de-navidad-de-2012-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-09-desde-el-dia-6-hasta-el-dia-14-se",
+   "f": "2012-09-05",
+   "t": "Desde el día 6 hasta el día 14 se celebra la novena en honor al Smo. Eccehomo",
+   "r": "Novena al Santísimo Eccehomo del 6 al 14 de septiembre.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/09/desde-el-dia-6-hasta-el-dia-14-se.html",
+   "to": "Desde el día 6 hasta el día 14 se celebra la novana en honor al Smo. Eccehomo",
+   "fo": 1
+  },
+  {
+   "id": "2012-06-la-xunta-de-cofradias-de-semana-santa",
+   "f": "2012-06-06",
+   "t": "La Xunta de Cofradías de Semana Santa de Viveiro ha renovado sus cargos para los próximos cuatro años",
+   "r": "Renovación de cargos de la Xunta de Cofradías; la Misericordia mantiene sus representantes.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/06/la-xunta-de-cofradias-de-semana-santa.html"
+  },
+  {
+   "id": "2012-05-ya-llega-la-romeria-de-la-cofradia",
+   "f": "2012-05-15",
+   "t": "Ya llega la romería de la Cofradía",
+   "r": "Anuncio de la romería de la cofradía del 26 de mayo.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/05/ya-llega-la-romeria-de-la-cofradia.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2012-04-video-promocional-del-i-encuentro",
+   "f": "2012-04-24",
+   "t": "Video promocional del I Encuentro Diocesano de Cofradías Penitenciales",
+   "r": "Vídeo promocional del I Encuentro Diocesano de Cofradías Penitenciales.",
+   "c": [
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/04/video-promocional-del-i-encuentro.html"
+  },
+  {
+   "id": "2012-04-i-encuentro-de-cofradias-penitenciales",
+   "f": "2012-04-18",
+   "t": "I Encuentro de Cofradías Penitenciales",
+   "r": "Presentación del I Encuentro Diocesano de Cofradías, celebrado en Viveiro.",
+   "c": [
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/04/i-encuentro-de-cofradias-penitenciales.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-04-este-domingo-15-de-abril-se-celebra-la",
+   "f": "2012-04-12",
+   "t": "Este domingo, 15 de abril, se celebra la festividad de la Divina Misericordia",
+   "r": "Domingo de la Divina Misericordia en la Capilla, con Eucaristía y turnos de vela.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/04/este-domingo-15-de-abril-se-celebra-la.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2012-03-nuestra-sagrada-titular-el-santisimo",
+   "f": "2012-03-15",
+   "t": "Nuestra Sagrada Titular, el Santísimo Eccehomo, portada del programa de mano de 2012",
+   "r": "El Santísimo Eccehomo ilustra la portada del programa de mano de 2012.",
+   "c": [
+    "ecce-homo",
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/03/nuestra-sagrada-titular-el-santisimo.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-03-comienzan-los-ensayos-de-llevadores-y",
+   "f": "2012-03-15",
+   "t": "Comienzan los ensayos de llevadores y llevadoras de ambos pasos",
+   "r": "Ensayos de los llevadores y llevadoras de los dos pasos.",
+   "c": [
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/03/comienzan-los-ensayos-de-llevadores-y.html",
+   "a": 1
+  },
+  {
+   "id": "2012-03-ya-tenemos-cartel-anunciador-para-esta",
+   "f": "2012-03-07",
+   "t": "Ya tenemos Cartel Anunciador para esta Semana Santa",
+   "r": "Presentación del cartel de la Semana Santa de 2012.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/03/ya-tenemos-cartel-anunciador-para-esta.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2012-03-ya-ha-comenzado-el-programa-de-difusion",
+   "f": "2012-03-07",
+   "t": "Ya ha comenzado el Programa de Difusión Cultural Adral de 2012",
+   "r": "Actos culturales de Cuaresma del programa Adral de la Xunta de Cofradías.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/03/ya-ha-comenzado-el-programa-de-difusion.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-03-luz-pozo-garza-autora-de-la-letra-del",
+   "f": "2012-03-07",
+   "t": "Luz Pozo Garza, autora de la letra del himno del Congreso Eucarístico de 1961, Pregonera de la Semana Santa vivariense de 2012",
+   "r": "Presenta a Luz Pozo Garza como pregonera de la Semana Santa de 2012.",
+   "c": [
+    "semana-santa",
+    "cultos",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/03/luz-pozo-garza-autora-de-la-letra-del.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-02-dia-de-las-tres-gracias",
+   "f": "2012-02-29",
+   "t": "Día de las tres gracias",
+   "r": "Invitación a visitar al Eccehomo el día de las Tres Gracias.",
+   "c": [
+    "ecce-homo",
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/02/dia-de-las-tres-gracias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2012-02-asamblea-general-ordinaria-y",
+   "f": "2012-02-10",
+   "t": "Asamblea General Ordinaria y Extraordinaria el Sábado 25 de Febrero",
+   "r": "Convocatoria de las asambleas de febrero.",
+   "c": [
+    "hermandad",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/02/asamblea-general-ordinaria-y.html",
+   "a": 1
+  },
+  {
+   "id": "2012-02-cuando-ntra-sra-de-la-clemencia-viste",
+   "f": "2012-02-04",
+   "t": "Cuando Ntra. Sra. de la Clemencia viste de Hebrea...",
+   "r": "La Virgen de la Clemencia vestida de hebrea para la Cuaresma.",
+   "c": [
+    "clemencia",
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/02/cuando-ntra-sra-de-la-clemencia-viste.html",
+   "fo": 1
+  },
+  {
+   "id": "2012-01-bocinas-de-pasion-el-blog-de-nuestra",
+   "f": "2012-01-05",
+   "t": "Bocinas de Pasión, el blog de nuestra Delegación Episcopal",
+   "r": "Presenta el blog de la Delegación Episcopal de Cofradías Penitenciales.",
+   "c": [
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2012/01/bocinas-de-pasion-el-blog-de-nuestra.html",
+   "fo": 1
+  }
+ ]
+}

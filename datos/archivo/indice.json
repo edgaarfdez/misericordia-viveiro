@@ -1,0 +1,106 @@
+{
+ "categorias": {
+  "historia": [
+   "Historia de la Cofradía",
+   "Historia da Confraría"
+  ],
+  "ecce-homo": [
+   "Santísimo Ecce-Homo",
+   "Santísimo Ecce-Homo"
+  ],
+  "clemencia": [
+   "Nuestra Señora de la Clemencia",
+   "Nosa Señora da Clemencia"
+  ],
+  "semana-santa": [
+   "Semana Santa",
+   "Semana Santa"
+  ],
+  "procesiones": [
+   "Procesiones",
+   "Procesións"
+  ],
+  "cultos": [
+   "Cultos y Eucaristías",
+   "Cultos e Eucaristías"
+  ],
+  "tres-gracias": [
+   "Tres Gracias",
+   "Tres Grazas"
+  ],
+  "patrimonio": [
+   "Patrimonio",
+   "Patrimonio"
+  ],
+  "tronos": [
+   "Tronos",
+   "Tronos"
+  ],
+  "orfebreria": [
+   "Orfebrería",
+   "Ourivaría"
+  ],
+  "musica": [
+   "Acompañamiento musical",
+   "Acompañamento musical"
+  ],
+  "grupo-joven": [
+   "Grupo Joven",
+   "Grupo Mozo"
+  ],
+  "hermandad": [
+   "Vida de Hermandad",
+   "Vida de Irmandade"
+  ],
+  "actividades": [
+   "Actividades",
+   "Actividades"
+  ],
+  "obra-social": [
+   "Obra social",
+   "Obra social"
+  ],
+  "comunicados": [
+   "Comunicados oficiales",
+   "Comunicados oficiais"
+  ],
+  "nombramientos": [
+   "Nombramientos",
+   "Nomeamentos"
+  ],
+  "aniversarios": [
+   "Aniversarios",
+   "Aniversarios"
+  ],
+  "in-memoriam": [
+   "In memoriam",
+   "In memoriam"
+  ],
+  "extraordinarias": [
+   "Procesiones extraordinarias",
+   "Procesións extraordinarias"
+  ]
+ },
+ "anios": {
+  "2009": 12,
+  "2010": 22,
+  "2011": 38,
+  "2012": 20,
+  "2013": 45,
+  "2014": 26,
+  "2015": 36,
+  "2016": 25,
+  "2017": 13,
+  "2018": 25,
+  "2019": 27,
+  "2020": 37,
+  "2021": 19,
+  "2022": 18,
+  "2023": 18,
+  "2024": 14,
+  "2025": 11,
+  "2026": 2
+ },
+ "total_blog": 420,
+ "total_fichas": 408
+}

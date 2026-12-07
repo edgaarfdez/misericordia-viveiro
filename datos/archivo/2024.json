@@ -1,0 +1,181 @@
+{
+ "anio": 2024,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 15,
+ "no_publicadas": 1,
+ "fichas": [
+  {
+   "id": "2024-12-feliz-navidad",
+   "f": "2024-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña que invoca el amor y la paz del Niño Dios.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2024-11-renovacion-de-junta-de-gobierno-y-toma",
+   "f": "2024-11-06",
+   "t": "Renovación de Junta de Gobierno y toma de posesión",
+   "r": "Tras no presentarse candidaturas, el cofrade mayor renueva los cargos de la junta de gobierno.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/11/renovacion-de-junta-de-gobierno-y-toma.html"
+  },
+  {
+   "id": "2024-11-funcion-de-animas",
+   "f": "2024-11-01",
+   "t": "Función de Ánimas",
+   "r": "Entrada de cartel de invitación a una misa de difuntos, sin texto adicional.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/11/funcion-de-animas.html",
+   "fo": 1
+  },
+  {
+   "id": "2024-09-este-sabado-asamblea-de-elecciones",
+   "f": "2024-09-19",
+   "t": "Este sábado, Asamblea de Elecciones",
+   "r": "Asamblea del sábado 21 para la elección de junta, sin votación al no presentarse candidaturas.",
+   "c": [
+    "hermandad",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/09/este-sabado-asamblea-de-elecciones.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2024-09-manana-nos-homenajean-en-valdeflores",
+   "f": "2024-09-07",
+   "t": "Mañana nos homenajean en Valdeflores",
+   "r": "La Real Cofradía de Valdeflores rinde homenaje a la hermandad, con el estandarte en su eucaristía y procesión.",
+   "c": [
+    "procesiones",
+    "cultos",
+    "patrimonio",
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/09/manana-nos-homenajean-en-valdeflores.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2024-09-el-viernes-6-comenzamos-la-novena-al",
+   "f": "2024-09-04",
+   "t": "El viernes 6 comenzamos la Novena al Santísimo Eccehomo",
+   "r": "Novena en honor al Eccehomo en la capilla, del 6 al 14 de septiembre a las siete de la tarde.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/09/el-viernes-6-comenzamos-la-novena-al.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2024-07-elecciones-cofrade-mayor-presentacion",
+   "f": "2024-07-15",
+   "t": "Elecciones a Cofrade Mayor: presentación de candidaturas",
+   "r": "Plazo abierto para presentar candidaturas a Cofrade Mayor, con requisitos de edad y antigüedad.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/07/elecciones-cofrade-mayor-presentacion.html",
+   "fo": 1
+  },
+  {
+   "id": "2024-03-estrenamos-libro-de-reglas",
+   "f": "2024-03-20",
+   "t": "Estrenamos Libro de Reglas",
+   "r": "Nuevo libro de reglas estrenado en la procesión del Viernes Santo, obra de orfebres ciudadrealeños.",
+   "c": [
+    "historia",
+    "procesiones",
+    "patrimonio",
+    "orfebreria"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/03/estrenamos-libro-de-reglas.html",
+   "rg": "Novo libro de regras estreado na procesión, obra de ourives de Ciudad Real.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2024-03-el-obispo-presidira-nuestra-procesion",
+   "f": "2024-03-18",
+   "t": "El Obispo presidirá nuestra procesión",
+   "r": "El obispo presidirá este año la procesión, tras la erección oficial de la cofradía.",
+   "c": [
+    "historia",
+    "procesiones",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/03/el-obispo-presidira-nuestra-procesion.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2024-02-el-dia-1-de-marzo-sera-primer-viernes",
+   "f": "2024-02-25",
+   "t": "El día 1 de marzo será primer viernes…",
+   "r": "Día de las Tres Gracias el primer viernes de marzo, pidiendo tres anhelos ante el Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/02/el-dia-1-de-marzo-sera-primer-viernes.html",
+   "to": null,
+   "fo": 1
+  },
+  {
+   "id": "2024-02-cartel-de-la-semana-santa-2024",
+   "f": "2024-02-24",
+   "t": "Cartel de la Semana Santa 2024",
+   "r": "Cartel de Semana Santa 2024 realizado por Dani Caxete, mostrando la sección de nazarenos.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/02/cartel-de-la-semana-santa-2024.html",
+   "fo": 1
+  },
+  {
+   "id": "2024-02-asamblea-general-ordinaria-de-2024",
+   "f": "2024-02-15",
+   "t": "Asamblea General Ordinaria de 2024",
+   "r": "Convocatoria a la asamblea general ordinaria del sábado 17 de febrero en la capilla.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/02/asamblea-general-ordinaria-de-2024.html",
+   "a": 1
+  },
+  {
+   "id": "2024-01-programacion-anual-de-actividades-para",
+   "f": "2024-01-28",
+   "t": "Programación Anual de Actividades para este 2024",
+   "r": "Calendario de actividades de 2024 y orden del día de la asamblea de febrero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/01/programacion-anual-de-actividades-para.html",
+   "a": 1
+  },
+  {
+   "id": "2024-01-eucaristias-por-las-concepcionistas",
+   "f": "2024-01-11",
+   "t": "Eucaristías por las Concepcionistas recientemente fallecidas",
+   "r": "Misas por las hermanas concepcionistas fallecidas, que colaboraron con la Semana Santa.",
+   "c": [
+    "semana-santa",
+    "cultos",
+    "in-memoriam"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2024/01/eucaristias-por-las-concepcionistas.html",
+   "fo": 1
+  }
+ ]
+}
