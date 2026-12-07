@@ -333,6 +333,69 @@ def verificacion_al_dia(c):
         c.debe(d["estado"] != "sin_respaldo" or not d.get("campo"), f"{d['id']}: se publica sin respaldo ({d['dato']}); confirmarlo o quitarlo")
 
 
+# ---------- Documentación oficial y contacto (docs/documentacion-oficial.md)
+def _documentos_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("documentos", RAIZ / "scripts" / "documentos.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+@prueba("DOC-02", "Documentación oficial: cada documento completo en los dos idiomas, PDF sin metadatos personales ni contenido activo, y ninguna propuesta de formulario enlazada ni publicada", motores=E, grupo="Contenido", norma="RGPD art. 5.1.c (minimización); docs/documentacion-oficial.md")
+def documentacion(c):
+    m = _documentos_mod()
+    docs = leer("documentos.json")["documentos"]
+    ids = [d.get("id") for d in docs]
+    c.debe(len(ids) == len(set(ids)), "documentos.json: ids repetidos")
+    pags = {r: h for r, (h, _) in paginas().items()}
+    for d in docs:
+        i = d.get("id")
+        for k in ("titulo", "desc", "fecha", "estado_txt"):
+            c.debe(isinstance(d.get(k), list) and len(d[k]) == 2 and all(isinstance(x, str) and x.strip() for x in d[k]), f"{i}: «{k}» debe tener texto en castellano y en gallego")
+        c.debe(d.get("estado") in {"vigente", "consulta", "historico", "borrador"}, f"{i}: estado no válido")
+        c.debe(d.get("idioma") in {"es", "gl"} and isinstance(d.get("publicado"), bool), f"{i}: falta idioma o «publicado»")
+        c.debe(d.get("estado") != "borrador" or d.get("publicado") is False, f"{i}: una propuesta (borrador) no puede publicarse")
+        if d.get("grupo") == "formularios" and d.get("publicado"):
+            c.debe(fecha_ok(d.get("aprobado")), f"{i}: formulario publicado sin fecha de aprobación («aprobado»)")
+        pdf = RAIZ / d.get("archivo", "")
+        if not c.debe(pdf.is_file() and pdf.read_bytes()[:5] == b"%PDF-", f"{i}: falta {d.get('archivo')} o no es un PDF"):
+            continue
+        datos = pdf.read_bytes()
+        c.debe(not m.problemas_info(datos), f"{i}: metadatos no permitidos en el PDF {m.problemas_info(datos)}")
+        c.debe(not re.search(rb"/(JavaScript|JS|AcroForm|EmbeddedFile|Launch)\b", datos), f"{i}: el PDF lleva JavaScript, campos rellenables, adjuntos o acciones")
+        enlazado = [r for r, h in pags.items() if re.search(r'href="(?:\.\./)*' + re.escape(d["archivo"]) + '"', h)]
+        if d["publicado"]:
+            c.debe(enlazado, f"{i}: está publicado pero ninguna página lo enlaza")
+        else:
+            c.debe(not enlazado, f"{i}: propuesta sin aprobar enlazada en {enlazado[:3]}")
+            if SITIO != RAIZ:   # comprobando el paquete que se va a publicar (_site)
+                c.debe(not (SITIO / d["archivo"]).exists(), f"{i}: propuesta sin aprobar dentro del paquete publicado")
+    for r in ("documentacion/index.html", "gl/documentacion/index.html"):
+        h = pags.get(r, "")
+        c.debe(h.count('class="doc ') == len(docs), f"{r}: no muestra todos los documentos")
+
+
+OFICIAL_TEL = re.compile(r"(?<!\d)(?:\+?34[ ]?)?622[ .]?259[ .]?734(?!\d)")
+@prueba("CON-02", "Contacto: todos los botones de WhatsApp y teléfono usan el número oficial, no se publican los teléfonos particulares de la circular y solo aparecen los correos oficiales", motores=E, grupo="Contenido", norma="veracidad; RGPD art. 5.1.c")
+def contacto_oficial(c):
+    s = leer("sitio.json")
+    num = s["contacto"]["whatsapp"]
+    correos = set(s["secretaria"]["correos"])
+    for r, (h, _) in paginas().items():
+        texto = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", h, flags=re.S))
+        for n in re.findall(r'href="https://wa\.me/(\d+)', h):
+            c.debe(n == num, f"{r}: botón de WhatsApp a un número que no es el oficial ({n})")
+        for n in re.findall(r'href="tel:([^"]+)"', h):
+            c.debe(re.sub(r"\D", "", n) == num, f"{r}: enlace de teléfono a un número que no es el oficial ({n})")
+        for x in re.findall(r"(?<![\d/=])(?:\+?34[ ]?)?[6789]\d{2}[ .]?\d{3}[ .]?\d{3}(?!\d)", texto):
+            c.debe(OFICIAL_TEL.fullmatch(x.strip()), f"{r}: aparece un teléfono que no es el oficial ({x})")
+        for x in {y.rstrip(".") for y in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", texto)}:
+            c.debe(x in correos, f"{r}: aparece un correo que no es de la Cofradía ({x})")
+    for r in ("contacto/index.html", "gl/contacto/index.html"):
+        h = paginas()[r][0]
+        c.debe('href="https://wa.me/' + num + '?text=ALTA"' in h, f"{r}: falta el botón para darse de alta en la lista de difusión")
+        c.debe(all(f'href="mailto:{x}"' in h for x in correos), f"{r}: faltan los correos de la secretaría")
+
+
 # ---------- Archivo histórico de noticias (docs/archivo-historico.md)
 DIR_ARC = RAIZ / "datos" / "archivo"
 CLAVES_FICHA = {"id", "f", "t", "to", "r", "rg", "c", "u", "a", "d", "fo"}   # nada más sale a la web: ni texto íntegro ni fotos del blog
@@ -453,7 +516,8 @@ def archivo_importador(c):
 
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
-    "html_kb": 195, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas)
+    "html_kb": 210, "html_gz_kb": 56,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas); 195 → 210 (52 → 56 comprimido) el 7-12-2026: escudo y símbolos, admisión, participación en la procesión, secretaría y, solo en /documentacion/, la lista de documentos (pack 16)
+    "error_kb": 235, "error_gz_kb": 60,      # 404.html lleva los dos idiomas a la vez (no sabe en cuál llega el visitante); separada el 7-12-2026
     "archivo_kb": 260, "archivo_gz_kb": 64,   # cada año del archivo histórico (≈45 fichas de texto; sin fotos)
     "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
     "fuentes_kb": 200,                        # todas las fuentes juntas
@@ -478,7 +542,7 @@ def presupuestos(c):
         b = h.encode(); kb, gz = len(b) / 1024, len(gzip.compress(b, 6)) / 1024
         if kb > mayor[0]: mayor = (kb, r)
         arc = "noticias/archivo/" in r
-        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["html_kb"], P["html_gz_kb"])
+        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["html_kb"], P["html_gz_kb"])
         c.debe(kb <= mx, f"{r}: HTML de {kb:.0f} KB (máx. {mx})")
         c.debe(gz <= mxg, f"{r}: HTML comprimido de {gz:.0f} KB (máx. {mxg})")
     bj = SITIO / "noticias/archivo/buscar.json"

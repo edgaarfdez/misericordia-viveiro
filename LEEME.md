@@ -15,10 +15,11 @@ Orden tras cualquier cambio: `python3 scripts/imagenes.py` (solo si hay fotos nu
 | Sección | Dirección |
 |---|---|
 | Inicio | `/` |
-| La Cofradía | `/la-cofradia/` (`#historia`, `#titulares`, `#sede`) |
-| Procesión | `/procesion/` (`#dia-hora`, `#itinerario`, `#asistir`, `#bandas`) |
+| La Cofradía | `/la-cofradia/` (`#historia`, `#titulares`, `#identidad`, `#sede`) |
+| Procesión | `/procesion/` (`#dia-hora`, `#itinerario`, `#asistir`, `#participar`, `#bandas`) |
 | Noticias | `/noticias/` y `/noticias/<id>/` para cada noticia |
 | Galería | `/galeria/` |
+| Documentación oficial | `/documentacion/` (`#normas`, `#formularios`, `#programaciones`) |
 | Hermandad | `/hermandad/` (`#hazte-hermano`, `#grupo-joven`) |
 | Contacto | `/contacto/` |
 | Aviso legal y privacidad | `/aviso-legal/` (`#privacidad`, `#cookies`, `#creditos`) |
@@ -63,7 +64,8 @@ Cada dato se escribe **una sola vez**; al generar, aparece en todos los sitios d
 
 | Para cambiar… | Campo |
 |---|---|
-| Teléfono / WhatsApp | `contacto.whatsapp` (solo cifras, con 34 delante) y `contacto.telefono` (como se muestra) |
+| Teléfono / WhatsApp | `contacto.whatsapp` (solo cifras, con 34 delante) y `contacto.telefono` (como se muestra). Solo el teléfono oficial: CON-02 impide publicar otros |
+| Secretaría | `secretaria`: `correos`, horario de `cuaresma` y del `resto` del año, `lugar` (castellano y gallego) y `vigencia` (año) |
 | Redes sociales | `redes.instagram`, `redes.facebook`, `redes.x` (siempre `https://…`) |
 | Dirección y mapa | `sede.direccion`, `sede.localidad`, `sede.mapa` |
 | Cuota | `cuota` (p. ej. `"20 €"`) y `cuota_confirmada` (`true` quita el aviso «pendiente de confirmación») |
@@ -73,6 +75,8 @@ Cada dato se escribe **una sola vez**; al generar, aparece en todos los sitios d
 | Recorrido de la procesión | `datos/recorrido.json`: tramos en orden con su nombre en castellano y gallego y los puntos del plano de /procesion/. Cambiar un nombre es directo; cambiar el trazado exige redibujar los puntos |
 | Otros actos (Tres Gracias, novena…) | `agenda`: `fecha`, `hora` opcional, `es`, `gl`, `lugar` y `pendiente: true` mientras no esté confirmado |
 | Vídeo de portada | `video` (ver «Vídeo de la portada») |
+
+**`datos/documentos.json`**: Estatutos, Reglamento, formularios y programaciones de `/documentacion/`. Ver `docs/documentacion-oficial.md` (cómo aprobar un formulario o añadir la programación de un año).
 
 **`datos/noticias.json`**: noticias, la más reciente primero. Cada una tiene `id` (que forma su dirección, `/noticias/<id>/`), `fecha`, `img` opcional, y `es`/`gl` con `t` (título), `r` (resumen) y `c` (párrafos). Opcionales: `actualizado` y `origen`.
 

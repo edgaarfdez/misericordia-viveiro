@@ -7,7 +7,7 @@
 //
 // Uso:  node scripts/paginas.mjs        (tras cambiar plantilla.html, una noticia o las fotos)
 // Si se añaden o cambian fotos, antes:   python3 scripts/imagenes.py
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -32,6 +32,17 @@ for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa 
   if (!/^https:\/\/[^\s"<>]+$/.test(v)) throw new Error(`datos/sitio.json: el enlace «${k}» debe empezar por https:// (${v})`);
 if (!/^\d{9,15}$/.test(SITIO_D.contacto.whatsapp)) throw new Error("datos/sitio.json: whatsapp debe ser solo cifras, con prefijo de país (p. ej. 34600000000)");
 const misa = SITIO_D.semanal[0] || { hora: "", dias: ["", ""] };
+// Documentación oficial (datos/documentos.json): solo se enlaza lo marcado como publicado; el tamaño sale del archivo
+const DOCS = leer("documentos.json").documentos;
+for (const d of DOCS) {
+  if (!/^documentos\/[a-z0-9-]+\.pdf$/.test(d.archivo)) throw new Error(`datos/documentos.json: archivo no válido (${d.archivo})`);
+  if (!existsSync(join(BASE, d.archivo))) throw new Error(`datos/documentos.json: falta ${d.archivo}`);
+  d.bytes = statSync(join(BASE, d.archivo)).size;
+}
+const DOC = Object.fromEntries(DOCS.map(d => [d.id, d]));
+const SEC = SITIO_D.secretaria;
+for (const c of SEC.correos) if (!/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(c)) throw new Error(`datos/sitio.json: correo no válido (${c})`);
+
 // Marcas {{…}} de plantilla.html: cada dato se escribe una sola vez, en datos/sitio.json
 const MARCAS = {
   whatsapp: SITIO_D.contacto.whatsapp, telefono: SITIO_D.contacto.telefono,
@@ -39,6 +50,9 @@ const MARCAS = {
   mapa: SITIO_D.sede.mapa, direccion: SITIO_D.sede.direccion, localidad: SITIO_D.sede.localidad, cuota: SITIO_D.cuota,
   proc_anio: SITIO_D.procesion.inicio.slice(0, 4), inicio: SITIO_D.procesion.inicio,
   proc_hora: new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date(SITIO_D.procesion.inicio)),
+  tel: "+" + SITIO_D.contacto.whatsapp, correo1: SEC.correos[0], correo2: SEC.correos[1] || SEC.correos[0],
+  sec_cuaresma_es: SEC.cuaresma[0], sec_cuaresma_gl: SEC.cuaresma[1], sec_resto_es: SEC.resto[0], sec_resto_gl: SEC.resto[1],
+  sec_lugar_es: SEC.lugar[0], sec_lugar_gl: SEC.lugar[1], sec_anio: SEC.vigencia,
   misa_hora: misa.hora, misa_dias_es: misa.dias[0], misa_dias_gl: misa.dias[1], Misa_dias_es: capital(misa.dias[0]), Misa_dias_gl: capital(misa.dias[1])
 };
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -68,6 +82,8 @@ const PAGINAS = [
     desc: "Historia, Sagrados Titulares (Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia) y sede de la Cofradía en la Capilla de la Misericordia de Viveiro." },
   { ruta: "procesion/", vista: "procesion", titulo: "Procesión de la Misericordia", og: "procesion", gl: { titulo: "Procesión da Misericordia", desc: "A Procesión da Misericordia sae a noite do Xoves Santo desde a Capela da Misericordia de Viveiro. Día e hora, percorrido, información para asistir, cortexo e bandas." },
     desc: "La Procesión de la Misericordia sale la noche del Jueves Santo desde la Capilla de la Misericordia de Viveiro. Día y hora, recorrido, información para asistir, cortejo y bandas." },
+  { ruta: "documentacion/", vista: "documentacion", titulo: "Documentación oficial", og: "la-cofradia", gl: { titulo: "Documentación oficial", desc: "Estatutos, Regulamento de Réxime Interno, formularios e programacións da Confraría da Misericordia de Viveiro, en PDF para descargar." },
+    desc: "Estatutos, Reglamento de Régimen Interno, formularios y programaciones de la Cofradía de la Misericordia de Viveiro, en PDF para descargar." },
   { ruta: "noticias/", vista: "noticias", titulo: "Noticias", og: "noticias", gl: { titulo: "Novas", desc: "Avisos, comunicados e actualidade da Confraría da Misericordia de Viveiro." },
     desc: "Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro." },
   { ruta: "galeria/", vista: "galeria", titulo: "Galería", og: "galeria", gl: { titulo: "Galería", desc: "Fotografías do Santísimo Ecce-Homo, Nosa Señora da Clemencia, o cortexo e a Capela da Misericordia na Semana Santa de Viveiro." },
@@ -91,8 +107,8 @@ const PAGINAS = [
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
-const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad" },
-  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade" } };
+const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad", documentacion: "Documentación oficial" },
+  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade", documentacion: "Documentación oficial" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
 const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
@@ -177,6 +193,34 @@ function estaticos(l = "es") {
     diaES: `Jueves Santo, ${dia}`, diaGL: `Xoves Santo, ${diaGL}`
   };
 }
+// ---------- Documentación oficial (HTML estático, en los dos idiomas: se ve igual sin JavaScript)
+const bi = (es, gl) => `<span class="es">${es}</span><span class="gl">${gl}</span>`;
+const tam = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.round(b / 1024) + " KB";
+const IDIOMA_DOC = { es: ["castellano", "castelán"], gl: ["gallego", "galego"] };
+function tarjetaDoc(d) {
+  const meta = `<dl class="doc-meta"><div><dt>${bi("Fecha", "Data")}</dt><dd>${bi(esc(d.fecha[0]), esc(d.fecha[1]))}</dd></div>`
+    + `<div><dt>${bi("Formato", "Formato")}</dt><dd>PDF · ${tam(d.bytes)} · ${d.paginas} ${bi(d.paginas === 1 ? "página" : "páginas", d.paginas === 1 ? "páxina" : "páxinas")}</dd></div>`
+    + `<div><dt>${bi("Idioma", "Idioma")}</dt><dd>${bi(IDIOMA_DOC[d.idioma][0], IDIOMA_DOC[d.idioma][1])}</dd></div></dl>`;
+  const boton = d.publicado
+    ? `<a class="btn lleno" href="${esc(d.archivo)}" download type="application/pdf" hreflang="${d.idioma}">${bi("Descargar PDF", "Descargar PDF")}<span class="u-sr"> · ${bi(esc(d.titulo[0]), esc(d.titulo[1]))}, ${tam(d.bytes)}</span></a>`
+    : `<p class="doc-secr">${bi("Mientras tanto, pide el formulario en la secretaría o por WhatsApp.", "Mentres tanto, pide o formulario na secretaría ou por WhatsApp.")}</p>`;
+  return `<article class="doc doc-${d.estado}" id="doc-${esc(d.id)}"><div class="doc-ic" aria-hidden="true">PDF</div><div class="doc-tx">`
+    + `<p class="doc-estado">${bi(esc(d.estado_txt[0]), esc(d.estado_txt[1]))}</p>`
+    + `<h3>${bi(esc(d.titulo[0]), esc(d.titulo[1]))}</h3><p>${bi(esc(d.desc[0]), esc(d.desc[1]))}</p>`
+    + (d.nota ? `<p class="doc-nota">${bi(esc(d.nota[0]), esc(d.nota[1]))}</p>` : "")
+    + meta + boton + `</div></article>`;
+}
+const GRUPOS_DOC = [["normas", "Normas de la Cofradía", "Normas da Confraría"], ["formularios", "Formularios", "Formularios"], ["programaciones", "Programaciones anuales", "Programacións anuais"]];
+function documentosHTML() {
+  return GRUPOS_DOC.map(([g, es, gl]) => `<section class="docs-grupo" id="${g}" aria-labelledby="dg-${g}"><h2 class="anio" id="dg-${g}">${bi(es, gl)}</h2><div class="docs">${DOCS.filter(d => d.grupo === g).map(tarjetaDoc).join("")}</div></section>`).join("");
+}
+// Botones de descarga de un formulario en otras secciones (Hermandad, Procesión): solo si está publicado
+function descargas(ids) {
+  const pub = ids.map(i => DOC[i]).filter(d => d && d.publicado);
+  if (!pub.length) return `<p class="nota">${bi("El formulario actualizado está pendiente de aprobación. Mientras tanto, pídelo en la secretaría o por WhatsApp.", "O formulario actualizado está pendente de aprobación. Mentres tanto, pídeo na secretaría ou por WhatsApp.")}</p>`;
+  return `<p class="descargas">${pub.map(d => `<a class="btn" href="${esc(d.archivo)}" download type="application/pdf" hreflang="${d.idioma}">${bi("Descargar", "Descargar")} (${bi(IDIOMA_DOC[d.idioma][0], IDIOMA_DOC[d.idioma][1])}) · PDF ${tam(d.bytes)}</a>`).join(" ")}</p>`;
+}
+
 // ---------- Archivo histórico (HTML estático: se ve y se navega sin JavaScript)
 const CAT = k => (ARC_IND.categorias[k] || [k, k]);
 const ARC_TXT = {
@@ -324,6 +368,7 @@ function pagina(p, l = "es") {
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
+  h = h.replace("<!--documentos-->", p.vista === "documentacion" ? DOCUMENTOS_HTML : "").replace("<!--descargaSolicitud-->", descargas(["solicitud-es", "solicitud-gl"])).replace("<!--descargaAutorizacion-->", descargas(["autorizacion-es", "autorizacion-gl"]));
   // Archivo histórico: contenido solo en sus páginas
   {
     const A = p.vista === "archivo" ? (p.archivo ? archivoAnio(p.archivo, l) : archivoIndice(l)) : { titulo: "", entradilla: "", cuerpo: "" };
@@ -420,6 +465,7 @@ function pagina(p, l = "es") {
 }
 
 let n = 0;
+const DOCUMENTOS_HTML = documentosHTML();
 for (const p of PAGINAS) for (const l of p.ruta === "404.html" ? ["es"] : IDIOMAS) {
   const destino = p.ruta === "404.html" ? join(BASE, "404.html") : join(BASE, PRE[l], p.ruta, "index.html");
   mkdirSync(dirname(destino), { recursive: true });

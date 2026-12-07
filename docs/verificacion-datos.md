@@ -47,3 +47,40 @@ Desde diciembre de 2026 cada dato oficial tiene una entrada con: `estado` (confi
 - **VER-02 (aviso)**: revisiones vencidas, previsiones caducadas y datos publicados sin respaldo. Hoy avisa de la Eucaristía semanal de los sábados, que se publica sin fuente.
 - Un dato de un año anterior es `historico`: nunca confirma el año siguiente.
 - El archivo no se publica en la web (queda fuera del paquete), pero el repositorio es público: no guardar actas, firmas ni datos personales.
+
+## Documentos oficiales (7 de diciembre de 2026, pack 16)
+
+Fuentes primarias incorporadas: Estatutos (2023), Reglamento de Régimen Interno (30-12-2007), solicitud de inscripción,
+autorización de llevadores menores y circular con la programación de 2026 (10-01-2026). Cada entrada de
+`datos/verificacion.json` lleva ahora `tipo_fuente`:
+
+- **documental**: lo dice uno de esos documentos (se cita artículo, regla o fecha).
+- **responsable**: lo confirma por escrito el responsable de la web en nombre de la Cofradía.
+- **archivo**: blog antiguo o archivo histórico.
+- Combinaciones (`documental+responsable`…) cuando hay ambas; **sin_fuente** cuando no hay ninguna.
+
+| Dato | Fuente | Estado |
+|---|---|---|
+| Fundación el 22-04-2006, en Santiago, por cinco estudiantes universitarios | Estatutos, reseña histórica | Respaldado |
+| Cuota social establecida el 30-12-2006 | Circular 2026 | Respaldado |
+| Primera salida el 06-04-2007, en la procesión de la Pasión del Cristo de la Piedad | Estatutos | **Corregido** (antes «Primera Procesión de la Misericordia») |
+| Reglamento de 30-12-2007; no hay otro posterior | Reglamento + responsable | Respaldado |
+| Clemencia: donación el 15-09-2009; bendición y traslado en 2010 | Estatutos + archivo 2010 | **Corregido** (antes «se incorpora en 2010») |
+| Autoría y materiales de los Titulares | Estatutos | Respaldado (antes pendiente) |
+| Primera procesión propia: Jueves Santo de 2011 | Estatutos | Respaldado |
+| Erección canónica (18-10-2023) y Estatutos | Estatutos + archivo 2023 | Respaldado; falta el decreto |
+| Grupo Joven creado en 2026 | Responsable | Respaldado |
+| 25.º aniversario el 22-04-2031 | Calculado de la fundación | Respaldado |
+| Escudo, medalla y colores | Reglamento, reglas 2, 3, 4 y 17 | Respaldado; sin significados añadidos |
+| Tradición marinera (proa hacia la Capilla, moneda, Cofradía de Pescadores, Armada) | Estatutos | Respaldado (recupera lo retirado por falta de fuente) |
+| Requisitos y etapas de admisión | Estatutos, art. 4 y 5 | Respaldado |
+| Cuota anual de 20 € | Circular 2026 + responsable (2027) | **Confirmado**: `cuota_confirmada: true` |
+| Formas de pago | Circular 2026 | Respaldado; la cuenta no se publica (decisión del responsable) |
+| Teléfono 622 259 734, lista de difusión «ALTA» y correos | Circular 2026 + responsable | Respaldado; los otros cuatro teléfonos no se publican |
+| Horario y lugar de secretaría | Circular 2026; el responsable confirma que sigue en 2027 | Respaldado |
+| Llevadores desde 16 años; autorización para menores de 18 | Responsable + formulario 2026 | Respaldado |
+| Normas de llevadores, nazarenos y mantillas | Reglamento, reglas 44 a 49 | Respaldado |
+| Entrada de participantes 22:00 y salida 23:45 | Programación 2026 | Histórico (2026) |
+| Eucaristía de los sábados a las 19:00 | Circular: hay Eucaristía los sábados, pero cita las 18:30 en enero | Pendiente de confirmar la hora |
+| Denominación jurídica | Estatutos, art. 1 | Respaldado; el título de los Estatutos usa otra variante |
+| NIF y composición de la Junta | — | Pendiente |

@@ -1,0 +1,102 @@
+{
+ "_ayuda": "Documentación oficial (/documentacion/). Cada documento: archivo en documentos/, títulos y descripciones en castellano y gallego, fecha, idioma del documento, estado y «publicado». Con «publicado»: false la web no lo enlaza y no se publica el PDF (queda solo en el repositorio, como propuesta). Un formulario se publica cuando el responsable lo aprueba: python3 scripts/formularios.py --oficial AAAA-MM-DD, «publicado»: true y «aprobado»: AAAA-MM-DD. Ver docs/documentacion-oficial.md.",
+ "documentos": [
+  {
+   "id": "estatutos",
+   "grupo": "normas",
+   "archivo": "documentos/estatutos-2023.pdf",
+   "titulo": ["Estatutos de la Cofradía", "Estatutos da Confraría"],
+   "desc": ["Norma principal de la Cofradía: naturaleza y fines, requisitos y admisión de hermanos, derechos y obligaciones, órganos de gobierno, actividades y bienes. Incluye una reseña histórica de la Capilla, los Sagrados Titulares y la Cofradía.", "Norma principal da Confraría: natureza e fins, requisitos e admisión de irmáns, dereitos e obrigas, órganos de goberno, actividades e bens. Inclúe unha reseña histórica da Capela, dos Sagrados Titulares e da Confraría."],
+   "fecha": ["Erección canónica: 18 de octubre de 2023", "Erección canónica: 18 de outubro de 2023"],
+   "idioma": "es",
+   "paginas": 15,
+   "estado": "vigente",
+   "estado_txt": ["Vigente", "Vixente"],
+   "publicado": true
+  },
+  {
+   "id": "reglamento",
+   "grupo": "normas",
+   "archivo": "documentos/reglamento-regimen-interno-2007.pdf",
+   "titulo": ["Reglamento de Régimen Interno (2007)", "Regulamento de Réxime Interno (2007)"],
+   "desc": ["Reglas sobre el escudo, la medalla y los colores, la Junta, las vocalías, las elecciones y las procesiones (llevadores, nazarenos y mantillas). No hay un reglamento posterior.", "Regras sobre o escudo, a medalla e as cores, a Xunta, as vogalías, as eleccións e as procesións (portadores, nazarenos e mantillas). Non hai un regulamento posterior."],
+   "fecha": ["30 de diciembre de 2007", "30 de decembro de 2007"],
+   "idioma": "es",
+   "paginas": 11,
+   "estado": "consulta",
+   "estado_txt": ["Anterior a los Estatutos de 2023: léase junto a ellos", "Anterior aos Estatutos de 2023: léase xunto a eles"],
+   "nota": ["Es anterior a los Estatutos de 2023, que son la norma principal y a los que el Reglamento debe completar (art. 1). Algunas reglas usan cargos o procedimientos que los Estatutos regulan de otra forma, como la composición de la Junta, la admisión de hermanos o las elecciones. En caso de duda, consulta en la secretaría.", "É anterior aos Estatutos de 2023, que son a norma principal e que o Regulamento debe completar (art. 1). Algunhas regras usan cargos ou procedementos que os Estatutos regulan doutra forma, como a composición da Xunta, a admisión de irmáns ou as eleccións. En caso de dúbida, consulta na secretaría."],
+   "publicado": true
+  },
+  {
+   "id": "solicitud-es",
+   "grupo": "formularios",
+   "archivo": "documentos/solicitud-inscripcion-es.pdf",
+   "titulo": ["Solicitud de inscripción (castellano)", "Solicitude de inscrición (castelán)"],
+   "desc": ["Para pedir el ingreso como hermano o hermana. Se entrega firmada en la secretaría con el certificado de Bautismo. Incluye el apartado para menores de 18 años.", "Para pedir o ingreso como irmán ou irmá. Entrégase asinada na secretaría co certificado de Bautismo. Inclúe o apartado para menores de 18 anos."],
+   "fecha": ["Versión 2027", "Versión 2027"],
+   "idioma": "es",
+   "paginas": 2,
+   "estado": "borrador",
+   "estado_txt": ["Propuesta pendiente de aprobación", "Proposta pendente de aprobación"],
+   "publicado": false,
+   "aprobado": null
+  },
+  {
+   "id": "solicitud-gl",
+   "grupo": "formularios",
+   "archivo": "documentos/solicitud-inscripcion-gl.pdf",
+   "titulo": ["Solicitud de inscripción (gallego)", "Solicitude de inscrición (galego)"],
+   "desc": ["El mismo formulario, en gallego.", "O mesmo formulario, en galego."],
+   "fecha": ["Versión 2027", "Versión 2027"],
+   "idioma": "gl",
+   "paginas": 2,
+   "estado": "borrador",
+   "estado_txt": ["Propuesta pendiente de aprobación", "Proposta pendente de aprobación"],
+   "publicado": false,
+   "aprobado": null
+  },
+  {
+   "id": "autorizacion-es",
+   "grupo": "formularios",
+   "archivo": "documentos/autorizacion-llevadores-menores-es.pdf",
+   "titulo": ["Autorización para llevadores de 16 y 17 años (castellano)", "Autorización para portadores de 16 e 17 anos (castelán)"],
+   "desc": ["La firman el padre, la madre o el representante legal para que un menor de 16 o 17 años lleve el paso en la Procesión de la Misericordia.", "Asínana o pai, a nai ou o representante legal para que un menor de 16 ou 17 anos leve o paso na Procesión da Misericordia."],
+   "fecha": ["Versión 2027", "Versión 2027"],
+   "idioma": "es",
+   "paginas": 2,
+   "estado": "borrador",
+   "estado_txt": ["Propuesta pendiente de aprobación", "Proposta pendente de aprobación"],
+   "publicado": false,
+   "aprobado": null
+  },
+  {
+   "id": "autorizacion-gl",
+   "grupo": "formularios",
+   "archivo": "documentos/autorizacion-llevadores-menores-gl.pdf",
+   "titulo": ["Autorización para llevadores de 16 y 17 años (gallego)", "Autorización para portadores de 16 e 17 anos (galego)"],
+   "desc": ["La misma autorización, en gallego.", "A mesma autorización, en galego."],
+   "fecha": ["Versión 2027", "Versión 2027"],
+   "idioma": "gl",
+   "paginas": 2,
+   "estado": "borrador",
+   "estado_txt": ["Propuesta pendiente de aprobación", "Proposta pendente de aprobación"],
+   "publicado": false,
+   "aprobado": null
+  },
+  {
+   "id": "programacion-2026",
+   "grupo": "programaciones",
+   "archivo": "documentos/programacion-anual-2026.pdf",
+   "titulo": ["Programación anual de actividades 2026", "Programación anual de actividades 2026"],
+   "desc": ["Calendario de 2026 enviado a los hermanos con la circular del 10 de enero: Asamblea General, montaje de la Capilla Procesional, Tres Gracias, Procesión, Divina Misericordia, Novena y Eucaristía de Réquiem.", "Calendario de 2026 enviado aos irmáns coa circular do 10 de xaneiro: Asemblea Xeral, montaxe da Capela Procesional, Tres Grazas, Procesión, Divina Misericordia, Novena e Eucaristía de Réquiem."],
+   "fecha": ["10 de enero de 2026", "10 de xaneiro de 2026"],
+   "idioma": "es",
+   "paginas": 1,
+   "estado": "historico",
+   "estado_txt": ["Histórico: año 2026", "Histórico: ano 2026"],
+   "nota": ["Se publica solo la página de la programación; la carta de la circular lleva datos que no son públicos. La programación de 2027 se añadirá cuando la Cofradía la envíe.", "Publícase só a páxina da programación; a carta da circular leva datos que non son públicos. A programación de 2027 engadirase cando a Confraría a envíe."],
+   "publicado": true
+  }
+ ]
+}

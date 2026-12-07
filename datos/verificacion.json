@@ -1,5 +1,5 @@
 {
- "_ayuda": "Registro de verificación de los datos oficiales (docs/verificacion-datos.md). Estados: confirmado, previsto, historico, pendiente, sin_respaldo. «confirmado» exige fuente (acta o acuerdo de la Junta) y fecha. Nunca datos personales: el responsable es un cargo. La comprobación VER-01 impide publicar una procesión o cuota «confirmada» sin su entrada confirmada; VER-02 avisa de revisiones vencidas y previsiones caducadas.",
+ "_ayuda": "Registro de verificación de los datos oficiales (docs/verificacion-datos.md). Estados: confirmado, previsto, historico, pendiente, sin_respaldo. «confirmado» exige fuente (acta o acuerdo de la Junta) y fecha. Nunca datos personales: el responsable es un cargo. La comprobación VER-01 impide publicar una procesión o cuota «confirmada» sin su entrada confirmada; VER-02 avisa de revisiones vencidas y previsiones caducadas. Desde el pack 16, «tipo_fuente» distingue: documental (Estatutos, Reglamento, formularios, circular), responsable (confirmación escrita del responsable de la web en nombre de la Cofradía), archivo (blog o archivo histórico) y sin_fuente.",
  "editable_por": {
   "responsable_web": "cualquier entrada, mediante pull request",
   "junta": "aprueba las entradas con requiere_junta: true (acta o mensaje escrito)"
@@ -9,14 +9,15 @@
    "id": "nombre-juridico",
    "dato": "Denominación jurídica",
    "campo": "",
-   "estado": "pendiente",
-   "fuente": null,
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), art. 1",
    "verificado": "2026-12-07",
-   "revisar": "2027-01-31",
+   "revisar": "2027-06-30",
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": true,
-   "notas": "La solicitud de inscripción usa «Confraría da Misericordia de Viveiro»"
+   "notas": "Art. 1: «Cofradía del Glorioso Eccehomo de la Misericordia y de su Santa Virginal Madre María Santísima de la Clemencia». El título de los Estatutos añade «y Señora Nuestra» y «de la Muy Noble y Muy Leal Ciudad de Viveiro», y los metadatos del Word otra variante: ver docs/revision-juridica.md. La solicitud antigua usa «Confraría da Misericordia de Viveiro».",
+   "tipo_fuente": "documental"
   },
   {
    "id": "nif",
@@ -29,20 +30,22 @@
    "caduca": null,
    "responsable": "Secretaría / Tesorería",
    "requiere_junta": true,
-   "notas": "No se publica hasta confirmarlo"
+   "notas": "Sigue pendiente (confirmado por el responsable el 7-12-2026). Bloquea cerrar B5 y la revisión jurídica de los formularios.",
+   "tipo_fuente": "sin_fuente"
   },
   {
    "id": "cuota",
    "dato": "Cuota anual",
    "campo": "sitio.json:cuota",
-   "estado": "previsto",
-   "fuente": null,
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026 (subida a 20 € por cofrade) y confirmación del responsable de 7-12-2026 para 2027",
    "verificado": "2026-12-07",
-   "revisar": "2027-01-31",
-   "caduca": "2027-03-01",
+   "revisar": "2027-12-31",
+   "caduca": null,
    "responsable": "Tesorería",
    "requiere_junta": true,
-   "notas": "La solicitud dice que la fija la Asamblea"
+   "notas": "La cuota anterior la estableció la Asamblea del 30-12-2006. La Asamblea de 24-01-2026 llevaba en el orden del día la «Actualización de Cuota Social»: falta el acta. Revisar cada año.",
+   "tipo_fuente": "documental+responsable"
   },
   {
    "id": "hermanos",
@@ -55,20 +58,22 @@
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": true,
-   "notas": "Se publica con su fecha: «en marzo de 2026 superaba los 600»"
+   "notas": "Se publica con su fecha: «en marzo de 2026 superaba los 600»",
+   "tipo_fuente": "archivo"
   },
   {
    "id": "eucaristia",
    "dato": "Eucaristía semanal",
    "campo": "sitio.json:semanal",
-   "estado": "sin_respaldo",
-   "fuente": null,
+   "estado": "pendiente",
+   "fuente": "Circular de 10-01-2026: menciona la Eucaristía de los sábados en la Capilla (horario de secretaría) y una «Misa de las 18:30» el sábado 24-01-2026",
    "verificado": "2026-12-07",
    "revisar": "2026-12-31",
    "caduca": null,
    "responsable": "Junta / Capellán",
    "requiere_junta": true,
-   "notas": "El calendario 2026 del blog solo recoge eucaristías concretas"
+   "notas": "La circular respalda que hay Eucaristía los sábados, pero la web publica las 19:00 y la circular cita las 18:30 en enero (¿horario de invierno?). Confirmar la hora.",
+   "tipo_fuente": "documental"
   },
   {
    "id": "capilla-horario",
@@ -81,31 +86,36 @@
    "caduca": null,
    "responsable": "Junta",
    "requiere_junta": true,
-   "notas": "Decidir si se publica"
+   "notas": "Decidir si se publica",
+   "tipo_fuente": "sin_fuente"
   },
   {
    "id": "canales",
    "dato": "Canales oficiales",
    "campo": "sitio.json:redes",
    "estado": "pendiente",
-   "fuente": "Enlaces del blog de la Cofradía",
+   "fuente": "Circular de 10-01-2026: cuentas activas de Facebook, Twitter y YouTube; Instagram empieza a usarse; el blog desaparece",
    "verificado": "2026-12-07",
    "revisar": "2027-01-31",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "documental",
+   "notas": "La circular confirma que existen, pero no da las direcciones exactas. Confirmar los enlaces de sitio.json."
   },
   {
    "id": "whatsapp",
    "dato": "Número de WhatsApp y su titular",
    "campo": "sitio.json:contacto",
-   "estado": "pendiente",
-   "fuente": "Blog de la Cofradía",
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026 (nuevo teléfono 622 259 734 y lista de difusión con «ALTA») y confirmación del responsable",
    "verificado": "2026-12-07",
-   "revisar": "2027-01-31",
+   "revisar": "2027-12-31",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "documental+responsable",
+   "notas": "Los otros cuatro teléfonos de la circular no se publican (decisión del responsable de 7-12-2026)."
   },
   {
    "id": "procesion-hora",
@@ -117,7 +127,8 @@
    "revisar": "2027-02-15",
    "caduca": "2027-03-25",
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "recorrido",
@@ -129,7 +140,8 @@
    "revisar": "2027-02-15",
    "caduca": "2027-03-25",
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "procesion-fin",
@@ -142,7 +154,8 @@
    "caduca": null,
    "responsable": "Junta",
    "requiere_junta": true,
-   "notas": "Uso interno; la web no anuncia el final sin confirmación"
+   "notas": "Uso interno; la web no anuncia el final sin confirmación",
+   "tipo_fuente": "sin_fuente"
   },
   {
    "id": "bandas",
@@ -154,7 +167,8 @@
    "revisar": "2027-02-15",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "cortejo",
@@ -166,7 +180,8 @@
    "revisar": "2027-02-15",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "actos-2027",
@@ -178,7 +193,8 @@
    "revisar": "2027-01-31",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "tres-gracias",
@@ -190,7 +206,8 @@
    "revisar": "2027-01-31",
    "caduca": "2027-03-05",
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "archivo"
   },
   {
    "id": "lluvia",
@@ -202,31 +219,302 @@
    "revisar": "2027-02-15",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "sin_fuente"
   },
   {
    "id": "titulares-autoria",
    "dato": "Autoría de los Sagrados Titulares",
    "campo": "plantilla (Titulares)",
-   "estado": "pendiente",
-   "fuente": "Blog: Ecce-Homo talla anónima del s. XVII",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), reseña histórica: Ecce-Homo, talla anónima del s. XVII; Clemencia, de Francisco Gijón, restaurada por Francisco Ramón Martín García, donada el 15-09-2009",
    "verificado": "2026-12-07",
-   "revisar": "2027-01-31",
+   "revisar": "2027-12-31",
    "caduca": null,
    "responsable": "Junta",
-   "requiere_junta": true
+   "requiere_junta": false,
+   "tipo_fuente": "documental",
+   "notas": "La entrada del blog de 30-09-2009 habla de donación anónima; los Estatutos nombran al donante. La web no publica su nombre."
   },
   {
    "id": "inscripcion",
    "dato": "Formulario oficial de inscripción",
    "campo": "",
    "estado": "pendiente",
-   "fuente": "PDF del blog (no revisado)",
+   "fuente": "Solicitud original en gallego (PDF de 3-3-2026) y Reglamento, reglas 5 y 6",
    "verificado": "2026-12-07",
    "revisar": "2027-01-31",
    "caduca": null,
    "responsable": "Secretaría",
-   "requiere_junta": true
+   "requiere_junta": true,
+   "tipo_fuente": "documental",
+   "notas": "El original imprime la cuenta bancaria y no informa sobre protección de datos: no se publica. Propuesta nueva en castellano y gallego en documentos/ (publicado: false) hasta la aprobación del responsable."
+  },
+  {
+   "id": "fundacion",
+   "dato": "Fundación (22-04-2006, Santiago de Compostela, cinco estudiantes universitarios)",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), reseña histórica",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "cuota-2006",
+   "dato": "Asamblea que establece la cuota social (30-12-2006)",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "primera-salida",
+   "dato": "Primera salida procesional (06-04-2007, en la procesión de la Pasión del Cristo de la Piedad)",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), reseña histórica",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Corrige la web anterior («Primera Procesión de la Misericordia» en 2007): la primera procesión propia es de 2011"
+  },
+  {
+   "id": "reglamento-fecha",
+   "dato": "Reglamento de Régimen Interno (30-12-2007) y que no hay otro posterior",
+   "campo": "documentos.json",
+   "estado": "confirmado",
+   "fuente": "Reglamento (fecha al pie) y confirmación del responsable",
+   "tipo_fuente": "documental+responsable",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "El archivo Word se modificó por última vez en 2017: no consta si cambió el texto. Faltan las figuras del anexo (escudo, blasón y medalla)."
+  },
+  {
+   "id": "clemencia",
+   "dato": "Nuestra Señora de la Clemencia: donación 15-09-2009; bendición y procesión extraordinaria de traslado en 2010",
+   "campo": "plantilla (Historia y Titulares)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (donación); archivo histórico 2010 (bendición y traslado)",
+   "tipo_fuente": "documental+archivo",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Corrige «se incorpora en 2010»"
+  },
+  {
+   "id": "primera-propia",
+   "dato": "Primera procesión propia: Jueves Santo de 2011",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), reseña histórica",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "ereccion",
+   "dato": "Erección canónica (18-10-2023) y Estatutos",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (otoño de 2023) y archivo histórico (2023-10-ereccion-de-la-cofradia)",
+   "tipo_fuente": "documental+archivo",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Falta el decreto: fecha exacta de aprobación de los Estatutos"
+  },
+  {
+   "id": "grupo-joven",
+   "dato": "Creación del Grupo Joven en 2026",
+   "campo": "plantilla (Historia y Hermandad)",
+   "estado": "confirmado",
+   "fuente": "Confirmación del responsable, 7-12-2026",
+   "tipo_fuente": "responsable",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Ningún documento lo recoge"
+  },
+  {
+   "id": "aniversario",
+   "dato": "25.º aniversario: 22-04-2031",
+   "campo": "plantilla (Historia)",
+   "estado": "confirmado",
+   "fuente": "Calculado desde la fecha de fundación de los Estatutos",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "simbologia",
+   "dato": "Escudo, medalla y colores",
+   "campo": "plantilla (Escudo y símbolos)",
+   "estado": "confirmado",
+   "fuente": "Reglamento, reglas 2, 3, 4 y 17",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Solo los significados que dan las reglas; no se añade simbolismo propio"
+  },
+  {
+   "id": "tradicion-marinera",
+   "dato": "Barcos de Celeiro que dirigen la proa a la Capilla; Cofradía de Pescadores; condecoración de la Armada",
+   "campo": "plantilla (Escudo y símbolos)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), reseña histórica",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Respalda lo que se quitó en 2026 por falta de fuente («antes de salir a faenar»)"
+  },
+  {
+   "id": "admision",
+   "dato": "Requisitos y etapas de admisión (aspirante 1 año, iniciado 3, admisión definitiva)",
+   "campo": "plantilla (Hazte hermano)",
+   "estado": "confirmado",
+   "fuente": "Estatutos (2023), art. 4 y 5",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "El Reglamento, regla 5, describe un ingreso más simple: prevalecen los Estatutos"
+  },
+  {
+   "id": "formas-pago",
+   "dato": "Formas de pago de la cuota",
+   "campo": "plantilla (Hazte hermano)",
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026",
+   "tipo_fuente": "documental+responsable",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "El responsable decidió no publicar la cuenta bancaria (7-12-2026): se facilita en la secretaría"
+  },
+  {
+   "id": "secretaria",
+   "dato": "Horario y lugar de secretaría",
+   "campo": "sitio.json:secretaria",
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026; el responsable confirma que sigue en 2027",
+   "tipo_fuente": "documental+responsable",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "correos",
+   "dato": "Correos electrónicos de la Cofradía",
+   "campo": "sitio.json:secretaria",
+   "estado": "confirmado",
+   "fuente": "Circular de 10-01-2026",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "edad-llevadores",
+   "dato": "Edad mínima de llevadores (16) y autorización de menores de 18",
+   "campo": "plantilla (Participar)",
+   "estado": "confirmado",
+   "fuente": "Confirmación del responsable, 7-12-2026; formulario de autorización de 2026",
+   "tipo_fuente": "responsable+documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Ni Estatutos ni Reglamento fijan edad. Pendiente: ¿16 cumplidos el día de la procesión?"
+  },
+  {
+   "id": "normas-procesion",
+   "dato": "Normas de llevadores, nazarenos y mantillas",
+   "campo": "plantilla (Participar)",
+   "estado": "confirmado",
+   "fuente": "Reglamento, reglas 44 a 49",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": ""
+  },
+  {
+   "id": "horario-participantes",
+   "dato": "Entrada de participantes 22:00 y salida 23:45 (2026)",
+   "campo": "plantilla (Participar)",
+   "estado": "historico",
+   "fuente": "Programación anual 2026",
+   "tipo_fuente": "documental",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "El Reglamento pide a los llevadores hora y media antes (22:15 con salida a las 23:45)"
+  },
+  {
+   "id": "documentacion",
+   "dato": "Publicación de Estatutos, Reglamento, formularios y programación",
+   "campo": "documentos.json",
+   "estado": "confirmado",
+   "fuente": "Autorización del responsable, 7-12-2026",
+   "tipo_fuente": "responsable",
+   "verificado": "2026-12-07",
+   "revisar": "2027-12-31",
+   "caduca": null,
+   "responsable": "Secretaría",
+   "requiere_junta": false,
+   "notas": "Los formularios revisados quedan con publicado: false hasta su visto bueno"
   }
  ]
 }

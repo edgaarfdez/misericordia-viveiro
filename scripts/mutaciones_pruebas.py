@@ -32,6 +32,12 @@ def quitar_url_sitemap(d: Path):
 def engordar_html(d: Path):
     p = d / "_site/procesion/index.html"; p.write_text(p.read_text().replace("</body>", "<!--" + "relleno " * 4000 + "--></body>"))
 
+def autor_en_pdf(d: Path):
+    """Un PDF público que conserva el nombre de quien lo editó (como el Word original de los Estatutos)."""
+    p = d / "documentos/estatutos-2023.pdf"; b = p.read_bytes()
+    if b"/Producer (" not in b: raise SystemExit("mutación imposible: el PDF no tiene /Producer")
+    p.write_bytes(b.replace(b"/Producer (", b"/Author (Nombre Apellido) /Producer (", 1))
+
 def varios(*fs):
     def f(d):
         for x in fs: x(d)
@@ -57,12 +63,16 @@ MUTACIONES = [
     ("enlace con protocolo peligroso en una ficha", en("datos/archivo/2010.json", '"u": "https://misericordiaviveiro.blogspot.com/2010/12/feliz-navidad.html"', '"u": "javascript:alert(1)"'), None, E, "ARC-01"),
     ("texto íntegro del blog sin autorización en la web", en("datos/archivo/2010.json", '"id": "2010-12-feliz-navidad",', '"id": "2010-12-feliz-navidad", "texto": "<p>Texto completo copiado del blog</p>",'), None, E, "ARC-01"),
     ("teléfono de una persona en un resumen", en("datos/archivo/2010.json", '"r": "Felicitación navideña."', '"r": "Felicitación navideña. Llamar al 622 259 734."'), None, E, "ARC-01"),
+    ("propuesta de formulario publicada sin aprobación", en("datos/documentos.json", '"publicado": false,\n   "aprobado": null', '"publicado": true,\n   "aprobado": null'), None, E, "DOC-02"),
+    ("PDF público con el autor en los metadatos", autor_en_pdf, None, E, "DOC-02"),
+    ("teléfono particular de la circular publicado", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><p>Tel. 635 153 946</p>'), None, E, "CON-02"),
+    ("botón de WhatsApp a un número que no es el oficial", None, en("_site/contacto/index.html", 'href="https://wa.me/34622259734?text=ALTA"', 'href="https://wa.me/34600000000?text=ALTA"'), E, "CON-02"),
     ("noticia del archivo colada en la portada como reciente", en("datos/noticias.json", '"id": "nueva-web"', '"id": "2010-12-feliz-navidad"'), None, E, "ARC-03"),
     ("ficha que no se publica en su página del año", None, en("_site/noticias/archivo/2010/index.html", '<article class="ficha" id="2010-12-feliz-navidad"', '<article class="borrada" id="x2010-12-feliz-navidad"'), E, "ARC-02"),
     ("el buscador del archivo distingue tildes («jose» no encuentra «José»)", en(P, '.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")', ''), None, N, "ARC-05"),
     ("los filtros del año del archivo dejan de filtrar", en(P, 'f.hidden = !ok; n += ok;', 'n += ok;'), None, N, "ARC-06"),
     ("procesión marcada «confirmada» sin acuerdo en el registro", en("datos/sitio.json", '"confirmada": false', '"confirmada": true'), None, E, "VER-01"),
-    ("cuota marcada confirmada sin fuente", en("datos/sitio.json", '"cuota_confirmada": false', '"cuota_confirmada": true'), None, E, "VER-01"),
+    ("cuota marcada confirmada sin fuente", en("datos/verificacion.json", '"fuente": "Circular de 10-01-2026 (subida', '"fuente": null, "fuente_quitada": "Circular de 10-01-2026 (subida'), None, E, "VER-01"),
     ("un DNI en el registro de verificación", en("datos/verificacion.json", '"responsable": "Tesorería"', '"responsable": "Tesorería 12345678Z"'), None, E, "VER-01"),
     ("recorrido de 2027 presentado como confirmado", en(P, '<p class="pendiente" data-provisional><span class="es">Recorrido de 2026; pendiente de confirmación oficial para 2027.</span><span class="gl">Percorrido de 2026; pendente de confirmación oficial para 2027.</span></p>', ""), None, E, "CON-01"),
     ("la web vuelve a guardar el idioma en el navegador (el aviso legal dice que no)", en(P, 'const ponerIdioma = l => {', 'const ponerIdioma = l => { try { localStorage.setItem("idioma", l); } catch (e) {}'), None, N, "PRI-01"),

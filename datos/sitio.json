@@ -4,6 +4,26 @@
     "whatsapp": "34622259734",
     "telefono": "+34 622 259 734"
   },
+  "secretaria": {
+    "_ayuda": "Fuente: circular de 10-01-2026; horario confirmado por el responsable para 2027. Solo el teléfono oficial: los demás teléfonos de la circular no se publican.",
+    "correos": [
+      "miserviveiro@gmail.com",
+      "eccehomo_misericordia_viveiro@hotmail.com"
+    ],
+    "cuaresma": [
+      "Viernes y sábados, de 17:00 a 20:30",
+      "Venres e sábados, de 17:00 a 20:30"
+    ],
+    "resto": [
+      "Sábados, después de la Eucaristía de la Capilla de la Misericordia y hasta las 20:30",
+      "Sábados, despois da Eucaristía da Capela da Misericordia e ata as 20:30"
+    ],
+    "lugar": [
+      "En la sacristía de la Capilla de la Misericordia o en la secretaría de la Cofradía",
+      "Na sancristía da Capela da Misericordia ou na secretaría da Confraría"
+    ],
+    "vigencia": "2027"
+  },
   "redes": {
     "instagram": "https://www.instagram.com/cofradiamisericordiaviveiro/",
     "facebook": "https://www.facebook.com/coframisericordia",
@@ -19,7 +39,7 @@
     "mapa": "https://www.google.com/maps/search/?api=1&query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"
   },
   "cuota": "20 €",
-  "cuota_confirmada": false,
+  "cuota_confirmada": true,
   "semanal": [
     {
       "dia": 6,

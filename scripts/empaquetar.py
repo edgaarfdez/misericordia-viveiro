@@ -3,7 +3,8 @@
 
     python3 scripts/empaquetar.py [_site]
 
-- Solo entra lo público: páginas generadas, 404, sitemap, robots, imágenes, fuentes y datos/evangelio.json.
+- Solo entra lo público: páginas generadas, 404, sitemap, robots, imágenes, fuentes, datos/evangelio.json y los PDF de
+  documentos/ marcados como publicados en datos/documentos.json (las propuestas de formularios no se publican).
 - Quedan fuera scripts/, docs/, plantilla.html, LEEME.md, la Biblia en bruto y el resto de datos/.
 - Añade version.json (commit, fecha, huella sha256 del Evangelio, de cada archivo de texto y del paquete entero)
   para verificar después que la web pública sirve exactamente esto y detectar cualquier cambio no autorizado.
@@ -22,7 +23,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site").resolve()
 CARPETAS = ["img", "fuentes"]
 ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json"]
-EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "node_modules"}
+EXCLUIR_RAIZ = {"scripts", "docs", "datos", "documentos", "img", "fuentes", ".git", ".github", "_site", "node_modules"}
 LIMITE = 900 * 1024 * 1024        # muy por debajo del límite de Pages; avisa de algo anómalo
 
 errores = []
@@ -41,6 +42,16 @@ for a in ARCHIVOS:
     shutil.copy2(origen, DESTINO / a)
 for c in CARPETAS:
     shutil.copytree(RAIZ / c, DESTINO / c, symlinks=True, ignore=shutil.ignore_patterns(".*"))   # sin .gitkeep ni otros ocultos
+# Documentación oficial: solo los PDF publicados (datos/documentos.json)
+DOCUMENTOS = json.loads((RAIZ / "datos" / "documentos.json").read_text(encoding="utf-8"))["documentos"]
+for d in DOCUMENTOS:
+    if d.get("publicado") is True:
+        origen = RAIZ / d["archivo"]
+        if not origen.is_file() or origen.is_symlink() or origen.suffix != ".pdf":
+            errores.append(f"falta el documento publicado {d['archivo']}")
+            continue
+        (DESTINO / d["archivo"]).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(origen, DESTINO / d["archivo"])
 # Cada carpeta de primer nivel con index.html es una página generada (la-cofradia/, procesion/, noticias/…)
 for d in sorted(RAIZ.iterdir()):
     if d.is_dir() and d.name not in EXCLUIR_RAIZ and not d.name.startswith(".") and (d / "index.html").exists():
@@ -81,10 +92,14 @@ for prohibido in ["scripts", "docs", "plantilla.html", "LEEME.md", "datos/biblia
 paginas = sorted(str(p.relative_to(DESTINO)) for p in DESTINO.rglob("index.html"))
 # Solo tipos de archivo esperados y ningún archivo oculto (.env, .git…)
 PERMITIDOS = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2"}
+PUBLICADOS = {d["archivo"] for d in DOCUMENTOS if d.get("publicado") is True}
 for p in DESTINO.rglob("*"):
     r = p.relative_to(DESTINO)
     if any(x.startswith(".") for x in r.parts):
         errores.append(f"archivo oculto no permitido: {r}")
+    elif p.is_file() and p.suffix.lower() == ".pdf":
+        if str(r) not in PUBLICADOS:
+            errores.append(f"PDF no publicado en datos/documentos.json: {r}")
     elif p.is_file() and p.suffix.lower().lstrip(".") not in PERMITIDOS:
         errores.append(f"tipo de archivo no permitido en la web: {r}")
 if len(paginas) < 9:
