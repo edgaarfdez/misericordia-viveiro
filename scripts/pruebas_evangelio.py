@@ -192,6 +192,10 @@ for nombre, ahora_, gen, hasta, evento, esperado in [
     prueba("decidir: " + nombre, s_ == esperado, m_)
 s_, m_ = _d.decidir("x", "schedule", leer=lambda: (_ for _ in ()).throw(OSError("caída")))
 prueba("decidir: web publicada ilegible: se publica (ante la duda, publicar)", s_ is True, m_)
+from datetime import datetime, timezone as _tz
+prueba("retraso de una tarea programada: «17 22 * * *» que arranca a las 03:32 del día siguiente = 315 min", _d.retraso("17 22 * * *", datetime(2026, 12, 7, 3, 32, tzinfo=_tz.utc)) == 315)
+prueba("retraso: elige la hora programada más reciente (02:47 para las 04:14 = 87 min)", _d.retraso("47 2,5,8,11,14,17,20 * * *", datetime(2026, 12, 7, 4, 14, tzinfo=_tz.utc)) == 87)
+prueba("retraso: expresión que no entiende → None, sin romper", _d.retraso("*/5 * * * *", datetime(2026, 12, 7, 4, 14, tzinfo=_tz.utc)) is None)
 _os.environ.pop("EVANGELIO_AHORA", None)
 
 print(f"\n{'✔ Todas las pruebas del Evangelio superadas' if not fallos else f'✘ {len(fallos)} prueba(s) fallida(s)'}")

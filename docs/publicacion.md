@@ -73,6 +73,35 @@ No se usa ningún token personal. Las acciones de terceros están fijadas por co
 
 El «hoy» del Evangelio y de la agenda se calcula con `Intl.DateTimeFormat(…, { timeZone: "Europe/Madrid" })`, así que un visitante de otro huso horario ve el Evangelio del día de Viveiro.
 
+### Tareas programadas: retrasos de GitHub y cómo comprobarlas
+
+Diagnóstico del 7 de diciembre de 2026: la configuración era correcta.
+
+- `main` es la rama predeterminada y el flujo está activo. Las expresiones cron están en UTC.
+- El primer día parecía que no se ejecutaban porque GitHub las **retrasó unas cinco horas**:
+  - la de las 22:17 UTC arrancó a las 03:32;
+  - la de las 23:17 UTC arrancó a las 04:14.
+- Las dos publicaron y la verificación pública salió en verde.
+- Esos retrasos son normales en GitHub, sobre todo a medianoche UTC, y a veces descarta alguna ejecución.
+
+Por eso:
+
+- Hay nueve intentos al día, siempre en minutos que no son el comienzo de la hora.
+- Cada intento empieza por `decidir`, que termina en segundos si la web ya está al día. Así un intento retrasado que se
+  solapa con otro no repite trabajo, y `concurrency` nunca deja dos publicaciones a la vez.
+- Se guardan 7 días de Evangelio por adelantado: un día entero sin ejecuciones no se nota.
+- `decidir` anota en el resumen de cada ejecución qué programación la lanzó y **cuántos minutos tardó GitHub en
+  arrancarla**. Si pasa de 3 horas, lo marca como aviso.
+- `version.json` de la web pública dice de qué ejecución sale lo publicado (`evento`: `schedule`, `push`… · `ejecucion`
+  · `programacion`).
+- Para comprobar desde fuera que una tarea programada llegó a la web, abre
+  `https://edgaarfdez.github.io/misericordia-viveiro/version.json`: tienes que ver `"evento": "schedule"`, una fecha
+  `generado` de hoy y `evangelio_hasta` hoy + 6 días.
+- **Ejecución manual** (no demuestra la automatización, pero publica): Actions → Publicar web → Run workflow.
+- Si un día no se publica nada, el issue «Avisos de la web» no puede avisar, porque nada se ejecutó. La web sigue
+  mostrando el Evangelio guardado, y cuando quedan menos de 3 días el aviso sale en la siguiente ejecución. La revisión
+  semanal de Actions (guía del responsable, apartado 6) cubre ese hueco.
+
 ## Migración (requiere autorización del responsable)
 
 1. Fusionar la rama `publicacion-con-actions` en `main`. Si en ese momento Pages sigue en «Deploy from a branch», `main` se publica por el sistema antiguo y el trabajo «desplegar» de la nueva tarea falla: el issue lo avisa, pero la web sigue bien.

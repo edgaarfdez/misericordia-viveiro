@@ -41,6 +41,22 @@ def decidir(url: str, evento: str, leer=None):
     return True, f"publicada hoy pero el Evangelio solo llega al {hasta}: se reintenta"
 
 
+def retraso(cron: str, momento: datetime):
+    """Minutos entre la hora programada más reciente («M H,H * * *», en UTC) y el momento real de arranque.
+    GitHub puede retrasar las tareas programadas varias horas: queda anotado en cada ejecución para vigilarlo."""
+    try:
+        m, h = cron.split()[:2]
+        horas = [int(x) for x in h.split(",")]
+        candidatos = []
+        for dia in (0, 1):
+            for hh in horas:
+                c = (momento - timedelta(days=dia)).replace(hour=hh, minute=int(m), second=0, microsecond=0)
+                if c <= momento: candidatos.append(c)
+        return round((momento - max(candidatos)).total_seconds() / 60) if candidatos else None
+    except (ValueError, IndexError):
+        return None
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", required=True)
@@ -48,6 +64,15 @@ if __name__ == "__main__":
     a = ap.parse_args()
     seguir, motivo = decidir(a.url, a.evento)
     print(("Publicar: " if seguir else "No publicar: ") + motivo)
+    cron = os.environ.get("PROGRAMACION", "")
+    if a.evento == "schedule" and cron:
+        from datetime import timezone
+        r = retraso(cron, datetime.now(timezone.utc))
+        linea = f"Ejecución programada «{cron}» (UTC): arrancó {r} min después de su hora" if r is not None else f"Ejecución programada «{cron}»"
+        print(linea)
+        if r is not None and r > 180: print(f"::warning::GitHub ha retrasado esta tarea programada {r} minutos")
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f: f.write(f"{linea}\n\n{('Publicar: ' if seguir else 'No publicar: ') + motivo}\n")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"seguir={'true' if seguir else 'false'}\nmotivo={motivo}\n")

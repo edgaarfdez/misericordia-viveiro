@@ -58,6 +58,7 @@ jobs:
         id: d
         env:
           EVENTO: ${{ github.event_name }}
+          PROGRAMACION: ${{ github.event.schedule }}
         run: python3 scripts/decidir_publicacion.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" --evento "$EVENTO"
 
   evangelio:
@@ -146,6 +147,8 @@ jobs:
           fi
       - name: Empaquetar lo que se publica
         id: paquete
+        env:
+          PROGRAMACION: ${{ github.event.schedule }}
         run: python scripts/empaquetar.py _site
       - name: Datos y enlaces del paquete
         run: python scripts/comprobar.py --sitio _site --sin-navegador
