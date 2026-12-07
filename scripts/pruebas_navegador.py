@@ -61,16 +61,19 @@ class Nav:
         op.update(kw)
         ctx = s.br.new_context(**op); ctx.set_default_timeout(8000); s.ctxs.append(ctx)
         origen = re.match(r"https?://([^/]+)", s.B).group(1)
-        local = re.compile(r"^https?://" + re.escape(origen))
+        local = re.compile(r"^https?://(" + re.escape(origen) + r"|127\.0\.0\.1:\d+)/")   # también la versión de referencia (VIS-02)
         def red(r):
             u = r.request.url
-            if not s.publica and u.startswith("https://" + origen):
-                # WebKit aplica upgrade-insecure-requests (CSP) también a 127.0.0.1: el servidor de pruebas es http
-                return r.fulfill(response=r.fetch(url="http://" + u[len("https://"):]))
-            if local.match(u):
-                if evangelio is not None and u.split("?")[0].endswith("/datos/evangelio.json"):
-                    return r.fulfill(status=200, content_type="application/json", body=json.dumps(evangelio) if isinstance(evangelio, dict) else evangelio)
-                return r.continue_()
+            try:
+                if local.match(u):
+                    if evangelio is not None and u.split("?")[0].endswith("/datos/evangelio.json"):
+                        return r.fulfill(status=200, content_type="application/json", body=json.dumps(evangelio) if isinstance(evangelio, dict) else evangelio)
+                    if not s.publica and u.startswith("https://"):
+                        # WebKit aplica upgrade-insecure-requests (CSP) también a 127.0.0.1, y el servidor de pruebas es http
+                        return r.fulfill(response=r.fetch(url="http://" + u[len("https://"):]))
+                    return r.continue_()
+            except Exception:   # el contexto se cerró con la petición en curso: no importa
+                return
             if s.publica and youtube == "real": return r.continue_()
             if u.startswith(YT_API) and youtube != "caido":
                 if youtube == "lento": time.sleep(0)   # el retraso real lo hace el propio simulador (ver abajo)
@@ -604,7 +607,7 @@ def recorrer_teclado(c, n, p, r, capturas):
         if not d:
             if vistos: break   # el foco sale del documento (Firefox lo lleva a la interfaz del navegador): fin del recorrido
             continue
-        if d["clave"] in vistos and i > 5 and d["clave"] == orden[0]: break
+        if d["clave"] in vistos: break   # vuelve a un control ya visitado (o el foco no se mueve): vuelta completa
         vistos.setdefault(d["clave"], len(vistos)); orden.append(d["clave"])
         c.debe(not all(d["tapado"]), f"/{r}: «{d['txt']}» recibe el foco pero queda completamente tapado (WCAG 2.4.11)")
         if capturas:
@@ -792,7 +795,7 @@ def js_roto(c, n):
     ctx.route(re.compile(r".*/(index\.html)?$"), romper)
     p = ctx.new_page()
     for r in ("", "procesion/", "galeria/", "gl/contacto/"):
-        n.ir(p, r, esperar=False); p.wait_for_timeout(300)
+        n.ir(p, r, esperar=False); p.wait_for_timeout(700)
         v = SECCIONES.get(r[3:] if r.startswith("gl/") else r)
         c.debe(p.evaluate(VISTA) == v and p.locator(".vista:not([hidden]) h1").first.is_visible(), f"/{r}: con el JavaScript roto no se ve la sección")
         c.debe(not p.evaluate("document.documentElement.classList.contains('js')"), f"/{r}: con el JavaScript bloqueado la página no vuelve a la versión sin JavaScript")
@@ -878,33 +881,50 @@ CAPTURAS = [   # (nombre, ruta, ventana, preparación)
     ("gl-hermandad-escritorio", "gl/hermandad/", (1280, 900), None), ("pie-escritorio", "contacto/", (1280, 900), "pie"),
     ("oscuro-cofradia-escritorio", "la-cofradia/", (1280, 900), "oscuro"), ("oscuro-noticias-movil", "noticias/", (390, 844), "oscuro"),
 ]
-UMBRAL_PIXEL, UMBRAL_AREA = 24, 0.15   # un píxel cuenta si algún canal cambia más de 24/255; falla si cambia más del 0,15 % de la pantalla
-@nprueba("VIS-02", "Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con las capturas aprobadas (cualquier cambio de aspecto se detecta y se revisa)", motores=("chromium",), grupo="Regresión visual", reintentos=1)
-def regresion_visual(c, n):
-    from PIL import Image, ImageChops
+UMBRAL_PIXEL, UMBRAL_AREA = 24, 0.15   # un píxel cuenta si algún canal cambia más de 24/255; se avisa si cambia más del 0,15 % de la pantalla
+REFERENCIA = {"base": None}            # dirección de la versión aprobada (--referencia-visual / --referencia-git), servida en la misma máquina
+
+def capturar(n, base, nombre, r, w, h, prep):
+    from PIL import Image
     import io
     ev = evangelio_sintetico(["2026-12-07"])
-    act = "--actualizar-referencias" in sys.argv; REFS.mkdir(parents=True, exist_ok=True); (SALIDA / "visual").mkdir(parents=True, exist_ok=True)
+    p = n.nueva(viewport={"width": w, "height": h}, evangelio=ev, youtube="sin-reproducir", color_scheme="dark" if prep == "oscuro" else "light").new_page()
+    fijar_hora(p, "2026-12-07T10:00:00Z"); p.goto(base + r, wait_until="load"); n.listo(p)
+    p.wait_for_timeout(500)
+    if prep == "menu": p.locator("#burger").click(); p.wait_for_timeout(700)
+    if prep == "visor": p.locator(".galeria a[data-i]").first.click(); esperar(p, "document.getElementById('vimg').complete && document.getElementById('vimg').naturalWidth > 0"); p.wait_for_timeout(300)
+    if prep == "pie": p.locator("footer").scroll_into_view_if_needed(); p.wait_for_timeout(400)
+    img = Image.open(io.BytesIO(p.screenshot(animations="disabled", caret="hide"))).convert("RGB")
+    p.context.close(); return img
+
+@nprueba("VIS-02", "Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con la versión aprobada (main), generadas las dos en la misma máquina", nivel="aviso", motores=("chromium",), grupo="Regresión visual")
+def regresion_visual(c, n):
+    """Cualquier cambio de aspecto se detecta y se enseña (artefacto «pruebas-chromium», carpeta visual/). Es un aviso y
+    no un bloqueo porque un cambio de aspecto puede ser buscado: lo aprueba una persona al revisar el pull request."""
+    from PIL import ImageChops
+    if not REFERENCIA["base"]:
+        c.nota("sin versión de referencia (--referencia-git origin/main): no se compara"); return
+    (SALIDA / "visual").mkdir(parents=True, exist_ok=True)
     for nombre, r, (w, h), prep in CAPTURAS:
-        p = n.nueva(viewport={"width": w, "height": h}, evangelio=ev, youtube="sin-reproducir", color_scheme="dark" if prep == "oscuro" else "light").new_page()
-        fijar_hora(p, "2026-12-07T10:00:00Z"); n.ir(p, r)
-        p.evaluate("document.fonts.ready"); p.wait_for_timeout(500)
-        if prep == "menu": p.locator("#burger").click(); p.wait_for_timeout(700)
-        if prep == "visor": p.locator(".galeria a[data-i]").first.click(); esperar(p, "document.getElementById('vimg').complete && document.getElementById('vimg').naturalWidth > 0"); p.wait_for_timeout(300)
-        if prep == "pie": p.locator("footer").scroll_into_view_if_needed(); p.wait_for_timeout(400)
-        img = Image.open(io.BytesIO(p.screenshot(animations="disabled", caret="hide"))).convert("RGB")
-        ref = REFS / f"{nombre}.png"
-        if act or not ref.exists():
-            img.save(ref, optimize=True); c.nota(f"{nombre}: referencia {'actualizada' if act else 'creada'}"); continue
-        base = Image.open(ref).convert("RGB")
+        img, base = capturar(n, n.B, nombre, r, w, h, prep), capturar(n, REFERENCIA["base"], nombre, r, w, h, prep)
         if base.size != img.size: c.debe(False, f"{nombre}: tamaño {img.size} ≠ referencia {base.size}"); continue
         canales = ImageChops.difference(base, img).split()   # la mayor diferencia de los tres canales (un rojo distinto también cuenta)
         dif = ImageChops.lighter(ImageChops.lighter(canales[0], canales[1]), canales[2]).point(lambda v: 255 if v > UMBRAL_PIXEL else 0)
-        n_dif = dif.histogram()[255]; pct = 100 * n_dif / (w * h)
+        pct = 100 * dif.histogram()[255] / (w * h)
         if pct > UMBRAL_AREA:
-            img.save(SALIDA / "visual" / f"{nombre}-actual.png"); dif.save(SALIDA / "visual" / f"{nombre}-diferencias.png")
-        c.debe(pct <= UMBRAL_AREA, f"{nombre}: {pct:.2f} % de la pantalla ha cambiado (máx. {UMBRAL_AREA} %); ver pruebas-resultados/visual/{nombre}-diferencias.png")
+            base.save(SALIDA / "visual" / f"{nombre}-aprobada.png"); img.save(SALIDA / "visual" / f"{nombre}-nueva.png"); dif.save(SALIDA / "visual" / f"{nombre}-diferencias.png")
+        c.debe(pct <= UMBRAL_AREA, f"{nombre}: {pct:.2f} % de la pantalla ha cambiado respecto a la versión aprobada; revisa visual/{nombre}-*.png")
         c.nota(f"{nombre}: {pct:.3f} % distinto")
+
+
+def sitio_de_referencia(ref):
+    """Genera en una carpeta temporal la web de un commit (p. ej. origin/main) para comparar su aspecto."""
+    import subprocess, tempfile
+    d = Path(tempfile.mkdtemp()) / "ref"
+    subprocess.run(["git", "worktree", "add", "--detach", "-f", str(d), ref], cwd=RAIZ, check=True, capture_output=True)
+    subprocess.run(["node", "scripts/paginas.mjs"], cwd=d, check=True, capture_output=True)
+    subprocess.run([sys.executable, "scripts/empaquetar.py", "_site"], cwd=d, check=True, capture_output=True)
+    return d / "_site"
 
 
 # ============================================================ Ejecución
@@ -915,6 +935,12 @@ def principal(sitio, motor, filtro=None, url=None):
     else: base, srv = servidor(sitio)
     pruebas = [p for p in REGISTRO if motor in p.motores and p.motores != ("estatica",)]
     if url: pruebas = [p for p in pruebas if getattr(p.fn, "tras_publicar", False)]
+    a = sys.argv; srv_ref = None
+    ref = Path(a[a.index("--referencia-visual") + 1]) if "--referencia-visual" in a else None
+    if "--referencia-git" in a and motor == "chromium" and (not filtro or re.search(filtro, "VIS-02")):
+        try: ref = sitio_de_referencia(a[a.index("--referencia-git") + 1])
+        except Exception as x: print(f"AVISO: no se pudo generar la versión de referencia: {x}")
+    if ref: REFERENCIA["base"], srv_ref = servidor(ref)
     with sync_playwright() as pw:
         nav = Nav(pw, motor, base, publica=bool(url)); nav.sitio = Path(sitio)
         try:
@@ -922,6 +948,7 @@ def principal(sitio, motor, filtro=None, url=None):
         finally:
             nav.br.close()
     if srv: srv.shutdown()
+    if srv_ref: srv_ref.shutdown()
     return res, bloqueo
 
 

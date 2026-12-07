@@ -195,10 +195,20 @@ jobs:
           python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
           python -m playwright install --with-deps "$MOTOR"
           npm ci --prefix scripts/accesibilidad --ignore-scripts --no-audit --no-fund
+      - name: Versión aprobada para comparar el aspecto (la de main antes de este cambio)
+        if: matrix.motor == 'chromium'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && git fetch --quiet --depth=1 origin "$BASE"; then
+            echo "REF_VISUAL=$BASE" >> "$GITHUB_ENV"
+          else
+            echo "Sin versión anterior con la que comparar (ejecución programada o manual): no se compara el aspecto."
+          fi
       - name: Pruebas en navegador (funcionamiento, accesibilidad, teclado, vídeo, fechas, fallos simulados…)
         env:
           MOTOR: ${{ matrix.motor }}
-        run: python scripts/pruebas_navegador.py --sitio _site --motor "$MOTOR"
+        run: python scripts/pruebas_navegador.py --sitio _site --motor "$MOTOR" ${REF_VISUAL:+--referencia-git "$REF_VISUAL"}
       - name: Seguridad en navegador (XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas)
         if: matrix.motor == 'chromium'
         run: python scripts/pruebas_seguridad.py --navegador _site

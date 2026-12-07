@@ -36,10 +36,11 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 
 ## Mantenimiento
 
-- **Cambio de aspecto aprobado** (colores, maqueta): las capturas de VIS-02 dejarán de coincidir. Revisa las diferencias
-  en el artefacto «pruebas-chromium» de la ejecución (carpeta `visual/`). Si el cambio es el buscado, ejecuta
-  `python3 scripts/pruebas_navegador.py --sitio _site --solo VIS-02 --actualizar-referencias` y sube las capturas nuevas
-  de `scripts/pruebas/referencias/`.
+- **Aspecto (VIS-02)**: en cada pull request, Chromium genera en la misma máquina la versión aprobada (la de `main`) y la
+  nueva, y compara 10 pantallas. Si algo cambia, avisa y deja en el artefacto «pruebas-chromium» (carpeta `visual/`) la
+  imagen aprobada, la nueva y las diferencias. Es un **aviso**: un cambio de aspecto puede ser buscado, y lo aprueba la
+  persona que revisa el pull request mirando esas imágenes. No hay capturas guardadas que mantener. En local:
+  `python3 scripts/pruebas_navegador.py --sitio _site --solo VIS-02 --referencia-git origin/main`.
 - **Presupuestos** (REN-02, REN-03): están en `PRESUPUESTO` (comprobar.py) y `PRESUPUESTO_RED` (pruebas_navegador.py).
   Subirlos ha de ser una decisión consciente, anotada en el commit.
 - **Actualizar Playwright o Pillow**: se cambia la versión y las huellas en `scripts/requisitos-pruebas.txt`, se ejecuta todo y
@@ -59,8 +60,8 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 - **Contraste sobre el vídeo.** A11Y-04 mide sobre la foto de portada. Los fotogramas del vídeo cambian y no se miden.
 - **Navegadores.** WebKit de Playwright no es Safari de iPhone, Firefox de Linux no es Firefox de Windows, y no se prueban
   navegadores antiguos (sí lo que ocurre cuando el JavaScript no se ejecuta: FAL-01 y SJS-01).
-- **Regresión visual.** Las capturas se comparan en Chromium para Linux. Una diferencia de tipografía solo en Mac o Windows
-  no se ve.
+- **Regresión visual.** Se compara en Chromium para Linux y solo en las ejecuciones con una versión anterior (pull
+  requests y cambios en `main`). Una diferencia de tipografía solo en Mac o Windows no se ve.
 - **Rendimiento.** Los presupuestos de peso son exactos. Los tiempos dependen de la máquina y solo se informan (REN-04).
   La medición seria es Lighthouse en «Medir rendimiento».
 - **Contenido.** Las pruebas comprueban que los datos tienen el formato correcto, no que sean ciertos (MAN-09).
@@ -133,7 +134,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | PRI-01 | Privacidad: la web no guarda nada en el navegador (ni cookies ni almacenamiento local), como dice el aviso legal | bloqueante | Chromium · Firefox · Webkit | aviso legal · LSSI art. 22.2 |
 | REN-03 | Presupuesto de primera carga en Inicio (sin contar YouTube): peticiones y kilobytes en móvil y escritorio | bloqueante | Chromium |  |
 | REN-04 | Tiempos en un navegador sin limitar (orientativo): primera pintura con contenido y LCP de Inicio | informe | Chromium | Lighthouse en rendimiento.yml |
-| VIS-02 | Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con las capturas aprobadas (cualquier cambio de aspecto se detecta y se revisa) | bloqueante | Chromium |  |
+| VIS-02 | Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con la versión aprobada (main), generadas las dos en la misma máquina | aviso | Chromium |  |
 | SEG-EST | CSP exacta con huellas, sin manejadores en línea, sin javascript:/http:, enlaces externos solo a dominios revisados, target=_blank con noopener, sin metadatos GPS en fotos, sin archivos internos publicados | bloqueante | `scripts/pruebas_seguridad.py --estatico` | |
 | SEG-REP | Tareas de GitHub con permisos mínimos, acciones fijadas por SHA, sin expresiones peligrosas en run:, sin secretos ni datos personales en el historial | bloqueante | `scripts/pruebas_seguridad.py --repositorio` | |
 | SEG-NAV | XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas de verdad | bloqueante | `scripts/pruebas_seguridad.py --navegador` | |

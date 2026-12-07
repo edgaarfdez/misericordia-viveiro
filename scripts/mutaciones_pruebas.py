@@ -76,6 +76,17 @@ MUTACIONES = [
 ]
 
 
+_ref = []
+def referencia():
+    """La web sin mutar, generada una vez: la versión «aprobada» para comparar el aspecto (VIS-02)."""
+    if not _ref:
+        d = Path(tempfile.mkdtemp()) / "web"
+        shutil.copytree(RAIZ, d, ignore=shutil.ignore_patterns("_site", "__pycache__", "node_modules", "pruebas-resultados"), symlinks=True)
+        for o in (["node", "scripts/paginas.mjs"], [PY, "scripts/empaquetar.py", "_site"]): subprocess.run(o, cwd=d, capture_output=True)
+        _ref.append(d / "_site")
+    return _ref[0]
+
+
 def main():
     a = sys.argv
     lista = [m for m in MUTACIONES if ("--rapidas" not in a or m[3] == E) and ("--solo" not in a or re.search(a[a.index("--solo") + 1], m[4]))]
@@ -90,8 +101,10 @@ def main():
             r = subprocess.run(o, cwd=tmp, capture_output=True, text=True, env=env); salida += r.stdout + r.stderr
         if paquete: paquete(tmp)
         o = [PY, "scripts/comprobar.py", "--sitio", "_site", "--sin-navegador", "--solo", f"^{id_}$"] if tipo == E else [PY, "scripts/pruebas_navegador.py", "--sitio", "_site", "--solo", f"^{id_}$"]
+        if id_ == "VIS-02": o += ["--referencia-visual", str(referencia())]
         r = subprocess.run(o, cwd=tmp, capture_output=True, text=True, env=env); salida += r.stdout + r.stderr
-        detectada = r.returncode != 0 and re.search(rf"^✘ {re.escape(id_)}\b", r.stdout, re.M)
+        # Bloqueante: debe fallar (✘ y código 1). De aviso (VIS-02): debe avisar (⚠)
+        detectada = (r.returncode != 0 and re.search(rf"^✘ {re.escape(id_)}\b", r.stdout, re.M)) or re.search(rf"^⚠ {re.escape(id_)}\b", r.stdout, re.M)
         malas += not detectada
         motivo = next((l.strip() for l in r.stdout.splitlines() if l.strip().startswith("·")), "")
         print(f"{'✔ detectada' if detectada else '✘ NO DETECTADA'} · {id_:<8} · {desc}" + (f"\n      {motivo[:150]}" if detectada else f"\n    código {r.returncode}; salida: {salida[-400:]}"), flush=True)
