@@ -64,12 +64,11 @@ MUTACIONES = [
     ("liturgia del Evangelio con un dominio", cambiar("datos/evangelio.json", '"liturgia": "Tercer Domingo de Adviento"', '"liturgia": "Tercer Domingo. Más en estafa.com"'), [[PY, "scripts/evangelio.py", "--comprobar-archivo"]], "liturgia no válida"),
 ]
 NAVEGADOR = [
+    # (El idioma ya no sale de localStorage: lo decide la dirección, raíz o gl/)
     ("%-codificación inválida en la dirección rompe el JavaScript", cambiar("plantilla.html", "const decodificar = s => { try { return decodeURIComponent(s); } catch (e) { return s; } };", "const decodificar = s => decodeURIComponent(s);"),
      [*GENERAR, [PY, "scripts/pruebas_seguridad.py", "--navegador", "_site"]], "URI malformed"),
     ("dato de noticia sin escapar (XSS)", cambiar("plantilla.html", "<h3>${esc(t.t)}</h3>", "<h3>${t.t}</h3>"),
      [*GENERAR, [PY, "scripts/pruebas_seguridad.py", "--navegador", "_site"]], "manejadores on* inyectados"),   # la CSP impide que se ejecute; se detecta igual
-    ("idioma de localStorage sin validar", cambiar("plantilla.html", 'if (guardado !== "es" && guardado !== "gl") guardado = null;', ""),
-     [*GENERAR, [PY, "scripts/pruebas_seguridad.py", "--navegador", "_site"]], "idioma inválido aceptado"),
 ]
 
 
