@@ -116,7 +116,9 @@ def validar(e: dict) -> dict:
     if not isinstance(e, dict) or set(e) != {"liturgia", "cita", "texto"}:
         raise ValueError("estructura de la entrada no válida")
     lit, cita, txt = e["liturgia"], e["cita"], e["texto"]
-    if not isinstance(lit, str) or len(lit) > 160 or re.search(r"[<>{}\[\]\\]|https?:", lit) or "\n" in lit:
+    # Liturgia: solo letras, cifras y puntuación corriente; nada que parezca un enlace, un dominio o un teléfono
+    if (not isinstance(lit, str) or len(lit) > 160 or not re.fullmatch(r"[\w\s.,;:()'’ªº«»\-–—]*", lit)
+            or re.search(r"https?:|www\.|\b[\w-]+\.(?:com|net|org|es|eu|info|io|va|ly|me|app|xyz|top|site|link|gal)\b|\d{5,}|_", lit, re.I)):
         raise ValueError(f"liturgia no válida: {lit!r:.80}")
     if not isinstance(cita, str) or len(cita) > 60 or not re.match(r"^(?:san\s+)?[A-Za-zÁÉÍÓÚáéíóú]+\.?\s+\d+\s*,\s*[\d\s,.;a-d\-–]+$", cita, re.I):
         raise ValueError(f"cita no válida: {cita!r:.80}")

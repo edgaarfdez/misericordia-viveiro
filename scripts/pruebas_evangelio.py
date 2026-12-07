@@ -128,6 +128,9 @@ casos = {
     "demasiados versículos": pagina(date(2026, 12, 14), "Mateo 5, 1-48. 6, 1-34. 7, 1-29"),
     "HTML/script en la cita": pagina(date(2026, 12, 14), "Juan 1, 1-5<script>alert(1)</script>"),
     "enlace en la liturgia": pagina(date(2026, 12, 14), "Juan 1, 1-5", lit="Visita https://malo.example"),
+    "dominio en la liturgia": pagina(date(2026, 12, 14), "Juan 1, 1-5", lit="Lunes de Adviento. Más en estafa.com"),
+    "teléfono en la liturgia": pagina(date(2026, 12, 14), "Juan 1, 1-5", lit="Llama al 600123456"),
+    "caracteres extraños en la liturgia": pagina(date(2026, 12, 14), "Juan 1, 1-5", lit="Lunes ‮ invertido"),
     "sin sección de evangelio": "<html><div id='dataFilter-text'>14/12/2026</div></html>",
 }
 for nombre, cuerpo in casos.items():

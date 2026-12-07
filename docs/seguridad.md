@@ -1,38 +1,61 @@
-# Revisión de seguridad
+# Seguridad de la web
 
-Revisión del 6 de diciembre de 2026 (punto 37 de la auditoría) sobre el repositorio completo. Solo se recogen hallazgos comprobados, con su archivo y evidencia.
+La auditoría completa con evidencias, del 6 de diciembre de 2026, está en el informe de seguridad. Este documento recoge lo que hay que saber para mantener la web sin perder lo conseguido.
 
-## Resultado
+## Qué protege la web
 
-No se ha encontrado ninguna vulnerabilidad explotable. Se han aplicado varias medidas de refuerzo.
+| Capa | Qué hace | Dónde |
+|---|---|---|
+| CSP estricta | `default-src 'none'`: solo se carga lo que se lista. Los scripts y estilos de la propia página se autorizan por su huella sha256, calculada al generar, sin `'unsafe-inline'`. De YouTube solo se admiten `iframe_api` y `/s/player/`, y como marco `youtube-nocookie.com`. Sin formularios, plugins ni `<base>`. Además lleva `upgrade-insecure-requests` | `scripts/paginas.mjs` |
+| Trusted Types | `require-trusted-types-for 'script'`: el navegador rechaza HTML o scripts creados a partir de texto que no pase por la política `web`. Todo `innerHTML` usa `html()`, y cada dato dentro va escapado con `esc()` | `plantilla.html` |
+| Datos | El Evangelio externo se valida al recibirlo, y su texto sale siempre de la Biblia local. Fotos, vídeo y enlaces de `datos/*.json` se validan al generar y al comprobar | `scripts/evangelio.py`, `scripts/comprobar.py`, `scripts/paginas.mjs` |
+| Paquete publicado | Solo lo público, con tipos de archivo permitidos y sin ocultos, enlaces simbólicos ni fuentes. `version.json` lleva la huella de cada archivo de texto | `scripts/empaquetar.py` |
+| Verificación pública | Tras cada publicación se descarga cada página de la URL pública y se exige que sea idéntica byte a byte a la publicada | `scripts/verificar_publicacion.py` |
+| GitHub Actions | Sin permisos por defecto y con permisos mínimos por trabajo. Acciones de `actions/*` fijadas por SHA, sin `${{ }}` en órdenes y sin token guardado en disco. El paquete se genera sin código de terceros; Playwright va en otro trabajo, con huellas fijadas | `.github/workflows/publicar.yml` |
 
-| # | Qué se revisó | Evidencia | Resultado |
-|---|---|---|---|
-| 1 | Secretos publicados (claves, tokens, contraseñas, cuentas bancarias) | Búsqueda en todo el repositorio, sin contar Biblia, imágenes y fuentes | No hay ninguno |
-| 2 | Inserción de HTML con datos variables (`innerHTML`) | `plantilla.html`: noticias, galería, agenda, calles y calendario pasan siempre por `esc()`; el resto de `innerHTML` son textos fijos | Correcto |
-| 3 | Evangelio, que llega de fuera (Vatican News) | La web lo pinta con `textContent`. Probado con una cita `<img src=x onerror=…>`: se muestra como texto y no se ejecuta | Correcto. **Refuerzo:** `scripts/evangelio.py` valida ahora formato y tamaño de liturgia, cita y texto antes de guardar (`validar()`) |
-| 4 | Datos editables (`datos/sitio.json`) | Redes y mapa iban directos a `href` | **Refuerzo:** `scripts/paginas.mjs` rechaza enlaces que no sean `https://` y teléfonos que no sean solo cifras |
-| 5 | Manejadores `onerror` escritos en el HTML | 6 en `plantilla.html` | **Cambiado** por `data-fallo` y un único manejador, para poder aplicar una CSP estricta |
-| 6 | Política de seguridad del contenido (CSP) | No había | **Añadida** en `<meta http-equiv>`. Solo se ejecutan los scripts de la propia página, identificados por su huella sha256 calculada al generar, y los de YouTube. Marcos permitidos: solo YouTube. Sin formularios ni plugins |
-| 7 | Permisos de las tareas de GitHub | `.github/workflows/publicar.yml`: `permissions: {}` global; `contents: write` solo en el trabajo del Evangelio, `pages: write` e `id-token: write` solo en el despliegue, `issues: write` solo en el aviso | Correcto |
-| 8 | Acciones de terceros en las tareas | `actions/checkout@v4` y `actions/setup-python@v5`, por etiqueta | **Refuerzo:** `checkout` queda fijada por commit (v4.4.0). `setup-python` se ha quitado porque el script solo usa la biblioteca estándar |
-| 9 | Dependencias | La web no carga ninguna librería. Los scripts de generación usan Node y Python estándar; `imagenes.py` usa Pillow, solo en local | Nada innecesario |
-| 10 | Enlaces externos | Ninguno abre pestaña nueva (`target="_blank"`), así que no hay riesgo de que la página abierta controle la nuestra (*tabnabbing*) | Correcto |
-| 11 | Servicios de terceros | YouTube (modo de privacidad mejorada), solo en Inicio. Las fuentes ya están alojadas en la web | Correcto |
+## Pruebas de seguridad
 
-## Lo que no se puede aplicar en GitHub Pages
+```
+python3 scripts/pruebas_seguridad.py --estatico _site    # CSP, URLs, sumideros de XSS, contenido mixto, metadatos de fotos
+python3 scripts/pruebas_seguridad.py --repositorio       # tareas de GitHub, secretos, correos y teléfonos en TODO el historial
+python3 scripts/pruebas_seguridad.py --navegador _site   # XSS con datos y direcciones manipuladas; CSP y Trusted Types activas
+python3 scripts/mutaciones_seguridad.py                  # reintroduce 20 problemas y comprueba que se detectan
+```
 
-GitHub Pages no permite cabeceras HTTP propias, y una etiqueta `<meta>` no las sustituye todas:
+Las tres primeras son **bloqueantes** en cada publicación. Además hay dos pruebas con red que **solo informan**:
+- `--youtube`: el reproductor arranca con la CSP;
+- `--publica URL`: qué cabeceras pone GitHub Pages y qué archivos sirve.
 
-- **Protección contra la inserción de la web en marcos ajenos** (`frame-ancestors`, `X-Frame-Options`): solo funciona como cabecera. La web no tiene formularios ni inicio de sesión, así que el riesgo es bajo.
-- **HSTS**: GitHub sirve `github.io` por HTTPS. Con dominio propio, hay que activar «Enforce HTTPS» en Settings → Pages.
-- **Avisos de infracciones de la CSP** (`report-uri`): no funcionan en `<meta>`.
+## Reglas al cambiar el código
 
-## Observación fuera del repositorio
+- **Nada de `style="…"`**: usa una clase. El generador lo rechaza.
+- **Nada de `onclick=`** ni otros manejadores en el HTML: usa `addEventListener`.
+- Todo HTML generado con JavaScript va así: `elemento.innerHTML = html(\`…${esc(dato)}…\`)`. Para texto, mejor `textContent`.
+- Un script o estilo nuevo escrito dentro de la página no necesita nada: el generador calcula su huella. **Un script de otro sitio** requiere añadirlo a `script-src` en `paginas.mjs` y a `CSP_EXACTA` en `pruebas_seguridad.py`: es una decisión de seguridad, no un trámite.
+- Un enlace a un dominio externo nuevo requiere añadirlo a `DOMINIOS_ENLACE` en `pruebas_seguridad.py`.
+- Las fotos nuevas pasan por `python3 scripts/imagenes.py`, que quita los metadatos. La prueba rechaza cualquier foto con EXIF, XMP o GPS.
 
-La solicitud de inscripción en PDF del blog antiguo publica el número de cuenta bancaria de la Cofradía. Es decisión de la Cofradía; la web nueva no lo incluye.
+## Lo que GitHub Pages no permite (sin cambiar de alojamiento)
 
-## Si se cambia el código
+GitHub Pages no admite cabeceras HTTP propias. Lo que solo funciona como cabecera **no se puede poner**; ponerlo en `<meta>` no tiene efecto:
+- Protección frente a la inserción en marcos ajenos: `frame-ancestors`, `X-Frame-Options`.
+- Informes de infracciones de la CSP: `report-uri`, `report-to`.
+- `X-Content-Type-Options`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`.
+- HSTS con `includeSubDomains` y precarga: lo decide GitHub. Hoy envía `max-age=31556952` sin subdominios.
 
-- Cualquier dato nuevo que se pinte con `innerHTML` debe pasar por `esc()`.
-- Los scripts escritos dentro de la página se autorizan solos al generar (por su huella). Un script nuevo de otro sitio hay que añadirlo a `script-src` en `scripts/paginas.mjs`.
+La web no tiene formularios, sesiones ni acciones que cambien nada, así que el riesgo de que otra página la incruste (*clickjacking*) es bajo. Sí permite que alguien la muestre dentro de una página propia.
+
+## Si la web aparece modificada sin autorización
+
+1. **Detectar.** La verificación pública de cada noche compara cada página servida con la publicada y abre un issue si no coinciden. También se puede lanzar a mano con Actions → Publicar web → Run workflow.
+2. **Ver qué cambió**:
+   - commits recientes de `main` (`git log`);
+   - Settings → Pages: origen «GitHub Actions» y sin dominio desconocido;
+   - Settings → Environments → github-pages: solo `main` puede publicar.
+3. **Restaurar**: `git revert` de los commits no autorizados, subir a `main` y comprobar que la verificación pública sale en verde.
+4. **Si la cuenta pudo estar comprometida**:
+   - cambiar la contraseña y revisar la verificación en dos pasos;
+   - cerrar sesiones abiertas (Settings → Sessions);
+   - revisar tokens personales, claves SSH, aplicaciones autorizadas, *deploy keys*, *webhooks* y colaboradores;
+   - revisar los cambios en `.github/workflows/`.
+5. **Volver atrás de emergencia**: Settings → Pages → «Deploy from a branch» publica `main` tal cual, incluidas las páginas generadas.

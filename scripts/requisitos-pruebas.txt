@@ -1,0 +1,13 @@
+# Dependencias de las pruebas en navegador (solo GitHub Actions y pruebas locales; la web no usa ninguna).
+# Versiones exactas y huellas sha256 comprobadas contra PyPI: pip rechaza cualquier archivo distinto.
+#   python -m pip install --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
+# Para actualizar: cambiar la versión y copiar las huellas nuevas de https://pypi.org/project/<paquete>/<versión>/#files
+playwright==1.63.0 \
+    --hash=sha256:ad21bc07516b187965a7521c5cf0df0bd657b17482eaad74335272d35a2b07de
+greenlet==3.2.5 \
+    --hash=sha256:45fcea7b697b91290b36eafc12fff479aca6ba6500d98ef6f34d5634c7119cbe \
+    --hash=sha256:f96e2bb8a56b7e1aed1dbfbbe0050cb2ecca99c7c91892fd1771e3afab63b3e3
+pyee==13.0.1 \
+    --hash=sha256:af2f8fede4171ef667dfded53f96e2ed0d6e6bd7ee3bb46437f77e3b57689228
+typing-extensions==4.16.0 \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8

@@ -5,7 +5,8 @@ name: Publicar web
 # publicación (GitHub no lo hace: los commits de GITHUB_TOKEN no lanzan builds de Pages ni otras tareas).
 #
 # Bloqueante (no se publica; la web sigue con la última versión buena): fallo del generador, datos
-# inválidos, evangelio.json dañado, enlaces/archivos rotos, errores de JavaScript o CSP, paquete inválido.
+# inválidos, evangelio.json dañado, enlaces/archivos rotos, errores de JavaScript o CSP, paquete inválido,
+# cualquier prueba de seguridad (CSP, XSS, acciones sin fijar, secretos, metadatos de fotos).
 # Aviso (se publica y se avisa por issue): Vatican News no responde o da datos rechazados, falta el
 # Evangelio de hoy, quedan menos de 3 días, páginas de main sin regenerar. La verificación pública
 # fallida es una alarma: lo publicado se queda, pero se avisa.
@@ -53,6 +54,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           ref: main
+          persist-credentials: false   # el token no queda en disco mientras se procesan datos externos
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
@@ -67,13 +69,17 @@ jobs:
         run: python -c "import json,os;e=json.load(open('estado.json')) if os.path.exists('estado.json') else {'avisos':['el script del Evangelio no generó informe']};open(os.environ['GITHUB_OUTPUT'],'a').write('estado='+json.dumps(e,ensure_ascii=False)+'\n')"
       - name: Guardar el Evangelio en main
         if: steps.ev.outputs.cambios == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "evangelio-del-dia"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datos/evangelio.json
           git commit -m "Evangelio del día $(TZ=Europe/Madrid date +%F)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          auth=(-c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)")
           for i in 1 2 3; do
-            if git pull --rebase --quiet origin main && git push --quiet origin HEAD:main; then exit 0; fi
+            if git "${auth[@]}" pull --rebase --quiet origin main && git "${auth[@]}" push --quiet origin HEAD:main; then exit 0; fi
             sleep $((i * 10))
           done
           echo "::error::No se pudo guardar el Evangelio en main tras 3 intentos"
@@ -83,21 +89,24 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   construir:
+    # Genera y sube el paquete SIN instalar nada de terceros: lo que se publica no pasa por código ajeno.
     name: Generar y comprobar (bloqueante)
     needs: evangelio
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
       commit: ${{ steps.paquete.outputs.commit }}
       evangelio_sha256: ${{ steps.paquete.outputs.evangelio_sha256 }}
+      manifiesto: ${{ steps.paquete.outputs.manifiesto }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           ref: ${{ needs.evangelio.outputs.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0                # historial completo: se revisa en busca de secretos y datos personales
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
@@ -105,6 +114,8 @@ jobs:
         run: python scripts/pruebas_evangelio.py
       - name: evangelio.json válido e íntegro
         run: python scripts/evangelio.py --comprobar-archivo
+      - name: Seguridad del repositorio (tareas, acciones fijadas, secretos e historial)
+        run: python scripts/pruebas_seguridad.py --repositorio
       - name: Generar páginas
         run: |
           node scripts/paginas.mjs
@@ -115,30 +126,65 @@ jobs:
       - name: Empaquetar lo que se publica
         id: paquete
         run: python scripts/empaquetar.py _site
-      - name: Instalar navegador de pruebas
-        run: |
-          python -m pip install --disable-pip-version-check playwright==1.63.0
-          python -m playwright install --with-deps chromium
-      - name: Comprobaciones sobre el paquete (datos, enlaces, navegador, CSP)
-        run: python scripts/comprobar.py --sitio _site
-      - name: "[Solo pull requests] Vatican News responde desde GitHub (aviso, no escribe nada)"
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        run: python scripts/evangelio.py --solo-comprobar --estado estado-pr.json && cat estado-pr.json
-      - name: "[Solo pull requests] Web pública actual (aviso)"
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        run: python scripts/verificar_publicacion.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" --solo-evangelio --espera 30
+      - name: Datos y enlaces del paquete
+        run: python scripts/comprobar.py --sitio _site --sin-navegador
+      - name: Seguridad del paquete (CSP, URLs, sumideros de XSS, metadatos de las fotos)
+        run: python scripts/pruebas_seguridad.py --estatico _site
       - name: Subir el paquete para GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0
         with:
           path: _site
 
+  navegador:
+    # Pruebas con Playwright y Chromium en un trabajo aparte: este código de terceros no toca el paquete
+    # publicado. Se regenera el mismo paquete y se exige la misma huella, así se prueba exactamente lo publicado.
+    name: Comprobar en navegador (bloqueante)
+    needs: [evangelio, construir]
+    if: ${{ !cancelled() && needs.construir.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: ${{ needs.construir.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: El mismo paquete que se publica
+        env:
+          MANIFIESTO: ${{ needs.construir.outputs.manifiesto }}
+        run: |
+          node scripts/paginas.mjs
+          python scripts/empaquetar.py _site
+          m=$(python -c "import json;print(json.load(open('_site/version.json'))['manifiesto_sha256'])")
+          if [ "$m" != "$MANIFIESTO" ]; then echo "::error::El paquete regenerado ($m) no es el publicado ($MANIFIESTO)"; exit 1; fi
+      - name: Instalar navegador de pruebas (versiones y huellas fijadas)
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
+          python -m playwright install --with-deps chromium
+      - name: Comprobaciones en navegador (secciones, idioma, menú, visor, plano, CSP)
+        run: python scripts/comprobar.py --sitio _site
+      - name: Seguridad en navegador (XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas)
+        run: python scripts/pruebas_seguridad.py --navegador _site
+      - name: "[Aviso] El vídeo de YouTube funciona con la CSP estricta (red real)"
+        continue-on-error: true
+        run: python scripts/pruebas_seguridad.py --youtube _site
+      - name: "[Solo pull requests] Vatican News responde desde GitHub (aviso, no escribe nada)"
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: python scripts/evangelio.py --solo-comprobar --estado estado-pr.json && cat estado-pr.json
+      - name: "[Informe] Cabeceras y archivos que sirve la web pública"
+        continue-on-error: true
+        run: python scripts/pruebas_seguridad.py --publica "https://edgaarfdez.github.io/misericordia-viveiro/"
+
   desplegar:
     name: Publicar en GitHub Pages
-    needs: construir
-    if: ${{ !cancelled() && needs.construir.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: [construir, navegador]
+    if: ${{ !cancelled() && needs.construir.result == 'success' && needs.navegador.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -180,11 +226,12 @@ jobs:
           URL: ${{ needs.desplegar.outputs.page_url }}
           COMMIT: ${{ needs.construir.outputs.commit }}
           HUELLA: ${{ needs.construir.outputs.evangelio_sha256 }}
-        run: python scripts/verificar_publicacion.py --url "$URL" --commit "$COMMIT" --sha256 "$HUELLA" --espera 600
+          MANIFIESTO: ${{ needs.construir.outputs.manifiesto }}
+        run: python scripts/verificar_publicacion.py --url "$URL" --commit "$COMMIT" --sha256 "$HUELLA" --manifiesto "$MANIFIESTO" --espera 600
 
   avisar:
     name: Avisar al responsable
-    needs: [evangelio, construir, desplegar, verificar]
+    needs: [evangelio, construir, navegador, desplegar, verificar]
     if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -201,6 +248,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RESULTADO_EVANGELIO: ${{ needs.evangelio.result }}
           RESULTADO_CONSTRUIR: ${{ needs.construir.result }}
+          RESULTADO_NAVEGADOR: ${{ needs.navegador.result }}
           RESULTADO_DESPLEGAR: ${{ needs.desplegar.result }}
           RESULTADO_VERIFICAR: ${{ needs.verificar.result }}
           ESTADO_EVANGELIO: ${{ needs.evangelio.outputs.estado }}

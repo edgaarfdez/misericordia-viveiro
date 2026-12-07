@@ -1,0 +1,10 @@
+# Avisa (con un pull request) cuando salen versiones nuevas de las acciones de GitHub que usa la publicación.
+# Las acciones están fijadas por SHA de commit; sin esto, una corrección de seguridad nunca llegaría.
+# Los pull requests de Dependabot solo construyen y comprueban: nunca publican. Revisar antes de fusionar.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

@@ -97,7 +97,7 @@ En GitHub, la tarea **Publicar web** (`.github/workflows/publicar.yml`) ejecuta 
 
 ## Seguridad
 
-Ver `docs/seguridad.md`: revisión del código, política de seguridad del contenido (CSP) y lo que GitHub Pages no permite configurar.
+Ver `docs/seguridad.md`: qué protege la web (CSP estricta, Trusted Types, validación de datos, verificación pública), las pruebas de seguridad (`scripts/pruebas_seguridad.py`, bloqueantes en cada publicación), las reglas al cambiar el código, lo que GitHub Pages no permite y qué hacer ante una modificación no autorizada.
 
 ## Publicar gratis en GitHub Pages
 

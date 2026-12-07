@@ -30,6 +30,7 @@ def fecha_ok(s):
     try: return re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) and date.fromisoformat(s)
     except ValueError: return None
 def hora_ok(s): return bool(re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", s or ""))
+FOTO = r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*\.(jpg|jpeg|png)"   # sin «..», espacios ni protocolos
 def par(x): return isinstance(x, list) and len(x) == 2 and all(isinstance(v, str) and v.strip() for v in x)
 
 # ---------- 1. Datos ----------
@@ -52,10 +53,16 @@ def comprobar_datos():
         if not fecha_ok(e.get("fecha", "")): fallo(f"sitio.json: acto con fecha no válida: {e}")
         if "hora" in e and not hora_ok(e["hora"]): fallo(f"sitio.json: acto con hora no válida: {e}")
         if not (e.get("es") and e.get("gl")): fallo(f"sitio.json: acto sin texto en los dos idiomas: {e}")
+    v = s.get("video", {})   # seguridad: solo un identificador de YouTube o un archivo propio, nunca una dirección
+    if v.get("youtube") and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]): fallo("sitio.json: video.youtube debe ser solo el identificador de 11 caracteres")
+    if v.get("archivo") and not re.fullmatch(r"(img|video)/[a-z0-9][a-z0-9/_-]*\.(mp4|webm)", v["archivo"]): fallo("sitio.json: video.archivo debe ser un archivo propio .mp4/.webm")
+    if not all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, (int, float)) and x >= 0 for x in c) for c in v.get("clips", [])): fallo("sitio.json: video.clips deben ser pares [inicio, fin] en segundos")
     r = leer("recorrido.json")["tramos"]
     if not r or r[0]["id"] != "salida": fallo("recorrido.json: el primer tramo debe ser la salida")
     for t in r:
         if not (t.get("es") and t.get("gl")) or not t.get("puntos"): fallo(f"recorrido.json: tramo incompleto {t.get('id')}")
+        if not re.fullmatch(r"[a-z0-9-]+", t.get("id", "")): fallo(f"recorrido.json: id de tramo no válido {t.get('id')}")
+        if t.get("foto") and not re.fullmatch(FOTO, t["foto"]): fallo(f"recorrido.json: nombre de foto no válido {t['foto']}")
         if t.get("foto") and not (RAIZ / "img" / t["foto"]).exists(): fallo(f"recorrido.json: no existe img/{t['foto']}")
     for a, b in zip(r[1:], r[2:]):
         if a["puntos"][-1] != b["puntos"][0]: fallo(f"recorrido.json: los tramos {a['id']} y {b['id']} no se unen")
@@ -70,11 +77,14 @@ def comprobar_datos():
         for l in ("es", "gl"):
             t = n.get(l, {})
             if not (t.get("t") and t.get("r") and t.get("c")): fallo(f"noticias.json: falta título, resumen o texto en {l} ({n['id']})")
+        if n.get("img") and not re.fullmatch(FOTO, n["img"]): fallo(f"noticias.json: nombre de foto no válido ({n['id']})")
         if n.get("img") and not (RAIZ / "img" / n["img"]).exists(): fallo(f"noticias.json: no existe img/{n['img']} ({n['id']})")
     if [n["fecha"] for n in ns] != sorted((n["fecha"] for n in ns), reverse=True): fallo("noticias.json: las noticias deben ir de la más reciente a la más antigua")
 
     g = leer("galeria.json"); vistos = set()
     for f in g["fotos"]:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png)", f.get("archivo", "")): fallo(f"galeria.json: nombre de archivo no válido {f.get('archivo')}")
+        if not re.fullmatch(r"[a-z0-9-]+", f.get("cat", "")): fallo(f"galeria.json: categoría no válida en {f.get('archivo')}")
         if not (RAIZ / "img/galeria" / f["archivo"]).exists(): fallo(f"galeria.json: no existe img/galeria/{f['archivo']}")
         if f["archivo"] in vistos: fallo(f"galeria.json: foto repetida {f['archivo']}")
         vistos.add(f["archivo"])
