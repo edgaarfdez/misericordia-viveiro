@@ -159,16 +159,4 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | MAN-07 | Comprensión y descubribilidad de la pausa del vídeo, también en iPhone | Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda, en un ordenador y en un iPhone (el toque en Safari real no se puede automatizar aquí); anotar si lo consiguen y cuánto tardan. | Tras cambiar el vídeo o su control |
 | MAN-08 | Calendario en aplicaciones reales | Abrir el .ics en Google Calendar, Apple Calendar y Outlook: hora correcta (Madrid), repetición semanal y días sin culto. | Cuando cambie el horario de culto |
 | MAN-09 | Exactitud del contenido | Fechas de la agenda, hora de la procesión y datos de contacto, revisados por la Junta de Gobierno. | Cada vez que cambien |
-
-| Id | Comprobación manual | Cómo | Cuándo |
-|---|---|---|---|
-| MAN-01 | Lectores de pantalla reales | NVDA + Firefox y JAWS + Chrome en Windows; VoiceOver + Safari en macOS e iPhone; TalkBack + Chrome en Android. Recorrer Inicio, menú, visor, plano y Evangelio: que se anuncie el cambio de sección, el título del diálogo, el estado del botón del vídeo y el paso del plano. | Antes de cada cambio de diseño o de estructura, y una vez al año |
-| MAN-02 | Calidad de los textos alternativos y de las traducciones | Que cada descripción de foto diga lo que aporta la imagen (no «foto 3») y que el gallego lo revise una persona nativa. | Cada vez que se añadan fotos o textos |
-| MAN-03 | Control por voz (Voice Control, Voice Access) | Decir «pulsar ES», «pulsar Menú», «pulsar Pausar vídeo»: el nombre accesible debe coincidir con lo visible. | Antes de cada cambio de controles |
-| MAN-04 | Uso real en móviles de gama baja y con conexión lenta | Abrir Inicio con datos móviles en un Android barato: que la portada aparezca pronto y el vídeo no bloquee el desplazamiento. | Antes de Semana Santa |
-| MAN-05 | Tamaño de letra del sistema | Android con «Tamaño de fuente» al máximo e iPhone con zoom de pantalla: que nada se corte ni se superponga. | Una vez al año |
-| MAN-06 | Modo de alto contraste de Windows (colores forzados) | Edge con un tema de contraste: iconos, botones y bordes visibles; el plano distinguible. | Una vez al año |
-| MAN-07 | Comprensión y descubribilidad de la pausa del vídeo, también en iPhone | Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda, en un ordenador y en un iPhone (el toque en Safari real no se puede automatizar aquí); anotar si lo consiguen y cuánto tardan. | Tras cambiar el vídeo o su control |
-| MAN-08 | Calendario en aplicaciones reales | Abrir el .ics en Google Calendar, Apple Calendar y Outlook: hora correcta (Madrid), repetición semanal y días sin culto. | Cuando cambie el horario de culto |
-| MAN-09 | Exactitud del contenido | Fechas de la agenda, hora de la procesión y datos de contacto, revisados por la Junta de Gobierno. | Cada vez que cambien |
 <!-- /inventario -->
