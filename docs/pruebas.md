@@ -107,7 +107,9 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | VID-05 | Movimiento reducido: el vídeo nunca arranca solo (ni al volver a la pestaña o a Inicio) y la portada queda fija | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2.2 · 2.3.3 |
 | VID-06 | YouTube caído, lento o con error: la portada sigue a la vista, sin errores y con la página usable | bloqueante | Chromium · Firefox · Webkit | resiliencia |
 | VID-07 | El marco de YouTube no recibe el foco ni se anuncia: es decorativo y el control es el botón propio | bloqueante | Chromium · Firefox · Webkit | WCAG 2.4.3 · 2.4.7 · 4.1.2 |
-| VID-08 | Pausa descubrible sin teclado: con ratón aparece un control visible al pasar por el vídeo, y en pausa queda a la vista cómo reanudar | aviso | Chromium · Firefox · Webkit | WCAG 2.2.2 (mecanismo que todos puedan encontrar) |
+| VID-08 | Pausa descubrible sin teclado: con ratón aparece un control visible al pasar por el vídeo, y en pausa queda a la vista cómo reanudar | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2.2 (mecanismo que todos puedan encontrar) |
+| VID-09 | Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista | bloqueante | Chromium · Webkit | WCAG 2.2.2 · 2.5.8 |
+| VID-10 | El control de pausa para lectores de pantalla: es un botón con nombre que dice el estado y está en el árbol de accesibilidad aunque no se vea | bloqueante | Chromium · Firefox · Webkit | WCAG 4.1.2 · 2.2.2 |
 | FEC-01 | Evangelio del día según la fecha de Madrid, también a medianoche, en los cambios de hora y para quien visita desde otro huso | bloqueante | Chromium · Firefox · Webkit | requisito del proyecto |
 | FEC-02 | Evangelio mostrado = evangelio.json publicado: misma cita, liturgia y texto completo, párrafo a párrafo | bloqueante | Chromium · Firefox · Webkit |  |
 | FEC-03 | Cuenta atrás de la procesión: correcta en cualquier huso, sin números negativos; «en la calle» y «concluida» solo con horario confirmado | bloqueante | Chromium · Firefox · Webkit |  |

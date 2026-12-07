@@ -1,29 +1,5 @@
 [
   {
-    "prueba": "A11Y-04",
-    "patron": "«Cofradía de la Misericordia · Viveiro» .*\\[\\.h1cine > \\.es\\]",
-    "motivo": "Subtítulo blanco sobre la parte clara de la foto de portada (3,2:1 medido con su sombra). Arreglarlo cambia el aspecto de la portada: propuesta pendiente de aprobación (docs/pruebas.md, «Problemas encontrados»).",
-    "revisar": "2027-01-31"
-  },
-  {
-    "prueba": "A11Y-04",
-    "patron": "\\[\\.acceso\\[href\\$=\"(la-cofradia/#titulares|hermandad/#hazte-hermano)\"\\]",
-    "motivo": "Texto rosado de los accesos de Inicio sobre fotos (2,9-3,4:1). Cambio de color u oscurecer la foto: pendiente de aprobación.",
-    "revisar": "2027-01-31"
-  },
-  {
-    "prueba": "A11Y-04",
-    "patron": "«(Cofradía de la|Confraría da)» .*\\[\\.(pie-cab|nombre) > \\.l1 > \\.(es|gl)\\]",
-    "motivo": "Rótulo pequeño en mayúsculas color hachón sobre fotos de la cabecera (390 px, 4,2:1) y del pie (3,7:1). Pendiente de aprobación.",
-    "revisar": "2027-01-31"
-  },
-  {
-    "prueba": "A11Y-04",
-    "patron": "\\(390 px[^)]*\\): «(Evangelio del día|Evanxeo do día|\\d+ de \\w+ de \\d{4}).*\\[(\\.lbl|#evLbl|#evFecha)\\]",
-    "motivo": "Etiqueta del Evangelio en móvil sobre el degradado (4,35:1, mínimo 4,5). Pendiente de aprobación.",
-    "revisar": "2027-01-31"
-  },
-  {
     "prueba": "LEC-01",
     "patron": "texto largo de menos de 16 px: .*(«Dejamos el antiguo blog|«Deixamos o antigo blog|«Será la noche del Jueves|«Será a noite do Xoves|«Hora prevista|«Banda Nuestra Señora|«Bandas que acompañaron|«Texto provisional|«Recorrido de 20\\d\\d; pendi|«Percorrido de 20\\d\\d; pend)",
     "motivo": "Resúmenes de noticias (15,5 px) y avisos «pendiente de confirmación» de Procesión y Aviso legal (13 px). Subirlos a 16 px cambia la maqueta: pendiente de aprobación.",

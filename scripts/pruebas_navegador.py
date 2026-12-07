@@ -353,16 +353,49 @@ def video_marco(c, n):
     if m: c.debe(m["tab"] < 0 and m["oculto"], f"el marco de YouTube se puede enfocar o lo lee el lector de pantalla: {m}")
 
 
-@nprueba("VID-08", "Pausa descubrible sin teclado: con ratón aparece un control visible al pasar por el vídeo, y en pausa queda a la vista cómo reanudar", nivel="aviso", grupo="Vídeo", norma="WCAG 2.2.2 (mecanismo que todos puedan encontrar)", reintentos=0)
+@nprueba("VID-08", "Pausa descubrible sin teclado: con ratón aparece un control visible al pasar por el vídeo, y en pausa queda a la vista cómo reanudar", grupo="Vídeo", norma="WCAG 2.2.2 (mecanismo que todos puedan encontrar)")
 def video_descubrible(c, n):
     p = n.nueva(ruta=""); esperar_yt(p, 1)
-    p.mouse.move(640, 300); p.wait_for_timeout(500)
-    caja = p.locator("#cinePausa").bounding_box() or {}
-    c.debe(caja.get("width", 0) >= 24 and p.locator("#cinePausa").evaluate("b => getComputedStyle(b).opacity !== '0' && getComputedStyle(b).visibility !== 'hidden'"),
-           "con el ratón sobre el vídeo no aparece ningún control de pausa: quien no usa teclado tiene que adivinar que se pausa pulsando el vídeo")
-    p.locator("#cine").click(position={"x": 640, "y": 300}); esperar_yt(p, 2); p.mouse.move(640, 880); p.wait_for_timeout(500)
-    caja = p.locator("#cinePausa").bounding_box() or {}
-    c.debe(caja.get("width", 0) >= 24, "en pausa no queda a la vista ningún control para reanudar")
+    p.mouse.move(640, 60); p.wait_for_timeout(5500)   # pasa la presentación inicial del control
+    c.debe(not control_visible(p), "el control de pausa no se oculta solo: quedaría fijo sobre la portada")
+    p.mouse.move(600, 500); p.mouse.move(640, 520); p.wait_for_timeout(450)
+    c.debe(control_visible(p), "con el ratón sobre el vídeo no aparece ningún control de pausa: quien no usa teclado tiene que adivinar que se pausa pulsando el vídeo")
+    p.mouse.move(640, 60); p.wait_for_timeout(500)
+    c.debe(not control_visible(p), "al sacar el ratón del vídeo, el control sigue a la vista")
+    p.locator("#cine").click(position={"x": 640, "y": 300}); esperar_yt(p, 2); p.mouse.move(640, 60); p.wait_for_timeout(500)
+    c.debe(control_visible(p), "en pausa no queda a la vista ningún control para reanudar")
+
+
+def control_visible(p):
+    return p.evaluate("(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return r.width >= 24 && r.height >= 24 && +s.opacity > .9 && s.visibility !== 'hidden' && s.pointerEvents !== 'none'; })(document.getElementById('cinePausa'))")
+
+@nprueba("VID-09", "Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista", motores=("chromium", "webkit"), grupo="Vídeo", norma="WCAG 2.2.2 · 2.5.8")
+def video_tactil(c, n):
+    p = n.nueva(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, ruta=""); esperar_yt(p, 1)
+    p.wait_for_timeout(600)
+    c.debe(control_visible(p), "al empezar el vídeo no se muestra el control de pausa unos segundos (nadie sabría que existe)")
+    p.wait_for_timeout(5200)
+    c.debe(not control_visible(p), "el control de pausa no se oculta solo: quedaría fijo sobre la portada")
+    caja = p.locator("#cine").bounding_box()
+    p.touchscreen.tap(caja["x"] + caja["width"] * 0.6, caja["y"] + caja["height"] * 0.5); p.wait_for_timeout(400)
+    c.debe(control_visible(p) and (yt(p) or {}).get("estado") == 1, "un primer toque en la portada debe mostrar el control sin pausar el vídeo")
+    b = p.locator("#cinePausa").bounding_box()
+    p.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+    c.debe(esperar_yt(p, 2, 2000), "tocar el control no pausa el vídeo")
+    p.wait_for_timeout(5500)
+    c.debe(control_visible(p) and "Reproducir" in p.locator("#cinePausa").inner_text(), "en pausa no queda a la vista «Reproducir vídeo»")
+    b = p.locator("#cinePausa").bounding_box()
+    p.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+    c.debe(esperar_yt(p, 1, 2000), "tocar «Reproducir vídeo» no lo reanuda")
+
+@nprueba("VID-10", "El control de pausa para lectores de pantalla: es un botón con nombre que dice el estado y está en el árbol de accesibilidad aunque no se vea", grupo="Vídeo", norma="WCAG 4.1.2 · 2.2.2")
+def video_lector(c, n):
+    p = n.nueva(ruta=""); esperar_yt(p, 1)
+    nombre = p.get_by_role("button", name=re.compile(r"Pausar vídeo"))
+    c.debe(nombre.count() == 1, "no hay un botón «Pausar vídeo» en el árbol de accesibilidad")
+    nombre.first.focus(); p.keyboard.press("Enter"); esperar_yt(p, 2, 2000)
+    c.debe(p.get_by_role("button", name=re.compile(r"Reproducir vídeo")).count() == 1, "tras pausar, el botón no pasa a llamarse «Reproducir vídeo»")
+    c.debe(p.locator("#cinePausa").get_attribute("aria-pressed") is None, "aria-pressed junto a un nombre que cambia hace que el lector diga el estado dos veces")
 
 
 # ============================================================ 3. Fechas, calendario y Evangelio
@@ -543,23 +576,53 @@ def contraste_pixeles(c, n):
                 p.evaluate("e => e.scrollIntoView({block: 'center'})", el); p.wait_for_timeout(30)
                 d = p.evaluate(CONTRASTE_JS, sel)
                 if not d or not d["lineas"]: continue
-                p.evaluate("document.body.classList.add('__sintexto')")
-                peor = 99
-                for b in d["lineas"]:
-                    if b["y"] < 0 or b["y"] + b["height"] > vp["height"] or b["x"] < 0 or b["x"] + b["width"] > vp["width"]: continue
-                    im = Image.open(io.BytesIO(p.screenshot(clip=b, animations="disabled"))).convert("RGB")
-                    pix = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
-                    alfa = d["color"][3] if len(d["color"]) > 3 else 1
-                    rs = sorted(razon(mezclar(d["color"][:3], alfa, q), q) for q in pix)
-                    v = rs[max(0, int(len(rs) * 0.05) - 1)]   # el 5 % más desfavorable del fondo (ignora bordes sueltos)
-                    if v < peor: peor, peor_im = v, im
-                p.evaluate("document.body.classList.remove('__sintexto')")
-                if peor == 99: continue
-                minimo = 3.0 if d["grande"] or not re.search(r"\w", d["txt"]) else 4.5   # símbolos sueltos (▼): elemento gráfico, 3:1 (1.4.11)
-                if c.debe(peor >= minimo, f"/{r} ({vp['width']} px{', oscuro' if esquema == 'dark' else ''}): «{d['txt']}» {peor:.2f}:1 (mín. {minimo}) [{sel}]") is False:
-                    (SALIDA / "contraste").mkdir(parents=True, exist_ok=True)
-                    peor_im.save(SALIDA / "contraste" / f"{re.sub(r'[^a-z0-9]+', '-', (r or 'inicio') + '-' + sel)[:70]}-{vp['width']}-{esquema}.png")
+                estados = [("", None)]
+                if p.evaluate("s => !!document.querySelector(s).closest('a, button')", sel): estados.append((" al pasar el ratón", sel))   # :hover también cuenta
+                for estado, hover in estados:
+                    if hover: el.hover(); p.wait_for_timeout(50)
+                    peor, peor_im = medir_contraste(p, d, vp)
+                    if hover: p.mouse.move(1, 1)
+                    if peor == 99: continue
+                    minimo = 3.0 if d["grande"] or not re.search(r"\w", d["txt"]) else 4.5   # símbolos sueltos (▼): elemento gráfico, 3:1 (1.4.11)
+                    MEDIDAS.append({"pagina": r, "ancho": vp["width"], "esquema": esquema, "estado": estado.strip(), "texto": d["txt"], "selector": sel, "razon": round(peor, 2), "minimo": minimo})
+                    if c.debe(peor >= minimo, f"/{r} ({vp['width']} px{', oscuro' if esquema == 'dark' else ''}{estado}): «{d['txt']}» {peor:.2f}:1 (mín. {minimo}) [{sel}]") is False:
+                        (SALIDA / "contraste").mkdir(parents=True, exist_ok=True)
+                        peor_im.save(SALIDA / "contraste" / f"{re.sub(r'[^a-z0-9]+', '-', (r or 'inicio') + '-' + sel)[:70]}-{vp['width']}-{esquema}.png")
             c.nota(f"/{r} {vp['width']} px {esquema}: {len(nodos)} textos sobre fondo no uniforme medidos")
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    (SALIDA / "contraste.json").write_text(json.dumps(MEDIDAS, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+MEDIDAS = []   # todas las razones de contraste medidas (pruebas-resultados/contraste.json): sirve de comparativa
+
+def medir_contraste(p, d, vp):
+    """Peor contraste de las líneas de un texto sobre su fondo real. Dos capturas por línea: con el texto y sin su relleno
+    (la sombra o el halo se quedan: WCAG los cuenta como parte del fondo). Los píxeles que cambian son las letras; el fondo
+    que se mide es el que las rodea, hasta 4 px alrededor de cada letra, que es con el que el ojo las compara. Se toma
+    el 5 % más desfavorable de ese fondo."""
+    from PIL import Image, ImageChops, ImageFilter
+    import io
+    lineas = [b for b in d["lineas"] if not (b["y"] < 0 or b["y"] + b["height"] > vp["height"] or b["x"] < 0 or b["x"] + b["width"] > vp["width"])]
+    con = [Image.open(io.BytesIO(p.screenshot(clip=b, animations="disabled"))).convert("RGB") for b in lineas]
+    p.evaluate("document.body.classList.add('__sintexto')")
+    peor, peor_im = 99, None
+    try:
+        for b, im_texto in zip(lineas, con):
+            im = Image.open(io.BytesIO(p.screenshot(clip=b, animations="disabled"))).convert("RGB")
+            ch = ImageChops.difference(im_texto, im).split()
+            letras = ImageChops.lighter(ImageChops.lighter(ch[0], ch[1]), ch[2]).point(lambda v: 255 if v > 40 else 0)
+            cerca = letras.filter(ImageFilter.MaxFilter(9))
+            todo = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
+            plano = lambda x: x.get_flattened_data() if hasattr(x, 'get_flattened_data') else x.getdata()
+            pix = [q for q, a1, a2 in zip(todo, plano(cerca), plano(letras)) if a1 and not a2]
+            if len(pix) < 30: pix = todo   # sin letras detectables: todo el recuadro
+            alfa = d["color"][3] if len(d["color"]) > 3 else 1
+            rs = sorted(razon(mezclar(d["color"][:3], alfa, q), q) for q in pix)
+            v = rs[max(0, int(len(rs) * 0.05) - 1)]
+            if v < peor: peor, peor_im = v, im
+    finally:
+        p.evaluate("document.body.classList.remove('__sintexto')")
+    return peor, peor_im
 
 
 # ============================================================ 5. Teclado y foco
