@@ -19,7 +19,7 @@ Orden tras cualquier cambio: `python3 scripts/imagenes.py` (solo si hay fotos nu
 | Procesión | `/procesion/` (`#dia-hora`, `#itinerario`, `#asistir`, `#participar`, `#bandas`) |
 | Noticias | `/noticias/` y `/noticias/<id>/` para cada noticia |
 | Galería | `/galeria/` |
-| Historia y patrimonio | `/historia/` (`#cronologia`, `#capilla`, `#patrimonio`, `#investigacion`). El texto está en `secciones/historia.html` y solo va en esa página |
+| Historia y patrimonio | `/historia/` (`#cronologia`, `#capilla`, `#patrimonio`). El texto está en `secciones/historia.html` y solo va en esa página |
 | Documentación oficial | `/documentacion/` (`#normas`, `#formularios`, `#programaciones`) |
 | Hermandad | `/hermandad/` (`#hazte-hermano`, `#grupo-joven`) |
 | Contacto | `/contacto/` |
