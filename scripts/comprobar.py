@@ -154,6 +154,16 @@ def comprobar_enlaces():
             fallo("version.json no corresponde al datos/evangelio.json del paquete")
         if (SITIO / "datos/evangelio.json").read_bytes() != (RAIZ / "datos/evangelio.json").read_bytes():
             fallo("el Evangelio del paquete no es el del repositorio")
+    # Rendimiento (docs/rendimiento.md): que no se pierdan las mejoras de la primera pantalla
+    ini = (SITIO / "index.html").read_text()
+    pre = re.search(r'<link rel="preload" as="image"[^>]*imagesrcset="([^"]+)" imagesizes="([^"]+)"', ini)
+    pos = re.search(r'<source type="image/webp" srcset="([^"]+)" sizes="([^"]+)"><img class="poster"', ini)
+    if not pre or not pos or pre.groups() != pos.groups():
+        fallo("portada: la precarga (imagesrcset/imagesizes) debe coincidir con la foto (srcset/sizes); si no, se descarga dos veces")
+    if not re.search(r'<img id="evFoto" data-foto="[^"]+" src="[^"]+"[^>]* width="\d+" height="\d+"', ini):
+        fallo("portada: la foto del Evangelio debe ir ya en el HTML con sus medidas (evita desplazamientos al arrancar)")
+    if not re.search(r'id="reloj"[^>]*data-inicio="\d{4}-', ini): fallo("portada: la cuenta atrás necesita data-inicio para pintarse antes del arranque")
+    if "fuentes/source-serif" in ini or 'family:"Source Serif' in ini: fallo("se usa la fuente original sin recortar (debe ser Serif Misericordia)")
     herm = (SITIO / "hermandad/index.html").read_text()
     if not re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', herm): fallo("hermandad: falta el enlace de inscripción por WhatsApp")
 
@@ -207,7 +217,7 @@ def comprobar_navegador():
         # Navegación interna sin recargar y botón Atrás
         def f0():
             pg.goto(B, wait_until="networkidle"); pg.evaluate("window.__sinRecarga = 1")
-            pg.locator('#nav > li > a[href$="/procesion/"]').click()
+            pg.locator('#nav > li > a[href$="procesion/"]').click()
             debe(pg.url.endswith("/procesion/") and pg.evaluate(vista) == "procesion" and pg.evaluate("window.__sinRecarga") == 1, "el menú no lleva a Procesión sin recargar")
             pg.go_back(); debe(pg.evaluate(vista) == "inicio", "el botón Atrás no vuelve a Inicio")
         paso('navegación interna', f0)
@@ -255,10 +265,10 @@ def comprobar_navegador():
             m = br.new_context(viewport={"width": 390, "height": 844}); m.set_default_timeout(6000); m.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
             q = m.new_page(); q.on("pageerror", lambda e: errores.append(str(e)))
             q.goto(B, wait_until="networkidle"); q.locator("#burger").click(); q.wait_for_timeout(300)
-            debe(q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.locator('#nav > li > a[href$="/contacto/"]').is_visible(), "el menú móvil no se abre")
+            debe(q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.locator('#nav > li > a[href$="contacto/"]').is_visible(), "el menú móvil no se abre")
             q.keyboard.press("Escape"); q.wait_for_timeout(200)
             debe(not q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.evaluate("document.activeElement.id") == "burger", "Escape no cierra el menú móvil o no devuelve el foco")
-            q.locator("#burger").click(); q.wait_for_timeout(300); q.locator('#nav > li > a[href$="/hermandad/"]').click(); q.wait_for_timeout(300)
+            q.locator("#burger").click(); q.wait_for_timeout(300); q.locator('#nav > li > a[href$="hermandad/"]').click(); q.wait_for_timeout(300)
             debe(q.url.endswith("/hermandad/") and q.evaluate(vista) == "hermandad", "un enlace del menú móvil no lleva a su sección")
         paso('menú móvil', f5)
         # Sin JavaScript: la información esencial sigue a la vista

@@ -31,7 +31,7 @@ const MARCAS = {
   whatsapp: SITIO_D.contacto.whatsapp, telefono: SITIO_D.contacto.telefono,
   instagram: SITIO_D.redes.instagram, facebook: SITIO_D.redes.facebook, x: SITIO_D.redes.x,
   mapa: SITIO_D.sede.mapa, direccion: SITIO_D.sede.direccion, localidad: SITIO_D.sede.localidad, cuota: SITIO_D.cuota,
-  proc_anio: SITIO_D.procesion.inicio.slice(0, 4),
+  proc_anio: SITIO_D.procesion.inicio.slice(0, 4), inicio: SITIO_D.procesion.inicio,
   proc_hora: new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date(SITIO_D.procesion.inicio)),
   misa_hora: misa.hora, misa_dias_es: misa.dias[0], misa_dias_gl: misa.dias[1], Misa_dias_es: capital(misa.dias[0]), Misa_dias_gl: capital(misa.dias[1])
 };
@@ -76,11 +76,17 @@ const PAGINAS = [
 const MIGAS = { "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad" };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
+const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
 const SIZES = {
-  "logo.png": "(max-width: 760px) 48px, 104px", "portada.jpg": "100vw",
+  "logo.png": "(max-width: 760px) 48px, 104px",
+  // Portada: la foto cubre la franja del vídeo (object-fit: cover, 3:2). En móvil la franja mide min(46vh, 78vw) de alto,
+  // así que la foto necesita más ancho que la pantalla. Debe coincidir con la precarga (imagesizes).
+  "portada.jpg": PORTADA_SIZES,
   "ecce-homo.jpg": "(max-width: 760px) 92vw, 530px", "clemencia.jpg": "(max-width: 760px) 92vw, 530px",
   // accesos de la portada: fotos oscurecidas de fondo, basta con menos resolución
   "galeria/hachones-calle.jpg": "(max-width: 760px) 60vw, 22vw", "galeria/ecce-homo-rostro.jpg": "(max-width: 760px) 60vw, 22vw", "galeria/capirotes-escudo.jpg": "(max-width: 760px) 60vw, 22vw",
+  // fotos de noticias: tarjetas y artículo, con el margen lateral descontado en móvil (como foto() en plantilla.html)
+  ...Object.fromEntries(NOTICIAS.filter(n => n.img).map(n => [n.img, "(max-width: 760px) calc(100vw - 36px), 640px"])),
   "sede.jpg": "(max-width: 900px) 90vw, 560px", "itinerario.jpg": "(max-width: 900px) 90vw, 480px"
 };
 const srcset = p => IMG[p][2].map(w => `img/v/${p.replace(/\.\w+$/, "")}-${w}.webp ${w}w`).join(", ");
@@ -212,11 +218,28 @@ function pagina(p) {
     else if (oculta) a = a.replace(/\s(loading|fetchpriority)="[^"]*"/g, "") + ' loading="lazy"';
     else if (!/\sloading=/.test(a) && !/fetchpriority/.test(a) && src !== "logo.png") a += ' loading="lazy"';
     if (!/\sdecoding=/.test(a)) a += ' decoding="async"';
-    const sizes = SIZES[src] || (src.startsWith("galeria/") ? "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px" : "(max-width: 760px) 100vw, 33vw");
+    const propio = (a.match(/\sdata-sizes="([^"]*)"/) || [])[1];   // tamaño propio de esta imagen concreta
+    if (propio) a = a.replace(/\sdata-sizes="[^"]*"/, "");
+    const sizes = propio || SIZES[src] || (src.startsWith("galeria/") ? "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px" : "(max-width: 760px) 100vw, 33vw");
     return `<picture><source type="image/webp" ${oculta && pos < finMain ? "data-srcset" : "srcset"}="${srcset(src)}" sizes="${sizes}"><img${a}></picture>`;
   });
+  // Foto del día junto al Evangelio ya puesta (misma cuenta que plantilla.html, con el día de Madrid de la
+  // generación, que se repite cada noche): así su hueco existe desde el primer pintado y nada se desplaza
+  {
+    const [yy, mm, dd] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(process.env.EVANGELIO_AHORA ? new Date(process.env.EVANGELIO_AHORA) : new Date()).split("-").map(Number);
+    const fotos = GALERIA.fotos, n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 0, 1)) / 86400000);
+    const f = fotos[((n % fotos.length) + fotos.length) % fotos.length], ruta = "galeria/" + f.archivo, m = IMG[ruta];
+    const ALT = { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
+    if (m && h.includes('<img id="evFoto"')) {
+      const visible = !/<section class="vista" data-vista="inicio"[^>]*\shidden>/.test(h);   // en Inicio: se carga ya
+      h = h.replace('<source type="image/webp" id="evSrc" ', `<source type="image/webp" id="evSrc" ${visible ? "srcset" : "data-srcset"}="${srcset(ruta)}" `);
+      h = h.replace('<img id="evFoto" alt=""', `<img id="evFoto" data-foto="${esc(f.archivo)}" ${visible ? "src" : "data-src"}="img/${esc(ruta)}" alt="${esc(ALT[f.cat] || "")}" width="${m[0]}" height="${m[1]}" class="${m[1] > m[0] ? "vert" : "hor"}"`);
+      h = h.replace('<figcaption id="evCred"></figcaption>', `<figcaption id="evCred">${f.autor === GALERIA.autor_principal ? "Foto: María Simón" : ""}</figcaption>`);
+    }
+  }
   // La foto principal de la portada, cuanto antes
-  if (p.vista === "inicio") h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="100vw" fetchpriority="high">`);
+  if (p.vista === "inicio") h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="${PORTADA_SIZES}" fetchpriority="high">`);
   // Rutas relativas a la raíz de la web
   if (pref) {
     const fuera = /^(https?:|mailto:|tel:|data:|#|\$|\/|javascript:)/;

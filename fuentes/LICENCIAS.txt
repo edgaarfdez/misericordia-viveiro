@@ -288,6 +288,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==== @fontsource-variable/source-serif-4 ====
+NOTA: la web usa una versión modificada (recortada a los pesos 400-700 con scripts/fuentes.py) llamada
+«Serif Misericordia», porque esta licencia reserva el nombre «Source» para las versiones originales.
+La fuente original sin modificar está en fuentes-origen/ del repositorio.
 Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -1,0 +1,6 @@
+{
+  "name": "medicion-rendimiento",
+  "private": true,
+  "description": "Solo para medir el rendimiento en GitHub Actions (la web no usa ninguna dependencia). Instalar con: npm ci --ignore-scripts",
+  "dependencies": { "lighthouse": "12.8.2" }
+}

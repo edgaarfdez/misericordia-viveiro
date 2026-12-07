@@ -15,7 +15,8 @@ from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
 IMG = RAIZ / "img"
-ANCHOS = [400, 720, 1080, 1600]
+ANCHOS = [400, 720, 860, 1080, 1600]   # 860: móviles de densidad media (412 px × 1,75 = 721 px no cabían en 720)
+EXTRA = {"portada.jpg": [1400]}          # portada en móviles de densidad 3 (390 px × 3 con el recorte del vídeo ≈ 1370 px)
 NO = {"favicon.png", "apple-touch-icon.png"}
 
 # Imágenes para compartir en redes: nombre -> (foto de origen, punto de interés vertical 0-1)
@@ -46,9 +47,9 @@ def variantes(forzar=False):
         im = ImageOps.exif_transpose(Image.open(p))
         w, h = im.size
         if p.name == "logo.png":
-            lista = [160, w] if w > 200 else [w]
+            lista = [96, 160, w] if w > 200 else [w]
         else:
-            lista = anchos(w)
+            lista = sorted(set(anchos(w) + [x for x in EXTRA.get(rel, []) if x < w]))
         for a in lista:
             dest = IMG / "v" / (rel.rsplit(".", 1)[0] + f"-{a}.webp")
             if dest.exists() and not forzar and dest.stat().st_mtime >= p.stat().st_mtime:
