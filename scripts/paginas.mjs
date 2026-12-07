@@ -41,6 +41,9 @@ for (const d of DOCS) {
 }
 const DOC = Object.fromEntries(DOCS.map(d => [d.id, d]));
 const SEC = SITIO_D.secretaria;
+// Donativos: el bloque solo aparece cuando la Cofradía facilita su código Bizum (5 cifras, el de las entidades sin ánimo de lucro)
+const DON = SITIO_D.donativos || { bizum: "", texto: ["", ""] };
+if (DON.bizum && !/^\d{5}$/.test(DON.bizum)) throw new Error("datos/sitio.json: donativos.bizum debe tener 5 cifras (o quedar vacío)");
 for (const c of SEC.correos) if (!/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(c)) throw new Error(`datos/sitio.json: correo no válido (${c})`);
 
 // Marcas {{…}} de plantilla.html: cada dato se escribe una sola vez, en datos/sitio.json
@@ -52,6 +55,7 @@ const MARCAS = {
   proc_hora: new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date(SITIO_D.procesion.inicio)),
   tel: "+" + SITIO_D.contacto.whatsapp, correo1: SEC.correos[0], correo2: SEC.correos[1] || SEC.correos[0],
   sec_cuaresma_es: SEC.cuaresma[0], sec_cuaresma_gl: SEC.cuaresma[1], sec_resto_es: SEC.resto[0], sec_resto_gl: SEC.resto[1],
+  bizum: DON.bizum, donativos_es: DON.texto[0], donativos_gl: DON.texto[1],
   sec_lugar_es: SEC.lugar[0], sec_lugar_gl: SEC.lugar[1], sec_anio: SEC.vigencia,
   misa_hora: misa.hora, misa_dias_es: misa.dias[0], misa_dias_gl: misa.dias[1], Misa_dias_es: capital(misa.dias[0]), Misa_dias_gl: capital(misa.dias[1])
 };
@@ -368,6 +372,7 @@ function pagina(p, l = "es") {
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
+  h = h.replace(/placeholder="[^"]*" data-es-placeholder="([^"]*)" data-gl-placeholder="([^"]*)"/g, (t, es, gl) => `placeholder="${esc(l === "gl" ? gl : es)}"`);
   h = h.replace("<!--documentos-->", p.vista === "documentacion" ? DOCUMENTOS_HTML : "").replace("<!--descargaSolicitud-->", descargas(["solicitud-es", "solicitud-gl"])).replace("<!--descargaAutorizacion-->", descargas(["autorizacion-es", "autorizacion-gl"]));
   // Archivo histórico: contenido solo en sus páginas
   {
@@ -376,7 +381,7 @@ function pagina(p, l = "es") {
     h = h.replace("<!--archivoMiga-->", p.vista === "archivo" ? miga : "").replace("<!--archivoTitulo-->", esc(A.titulo)).replace("<!--archivoEntradilla-->", A.entradilla).replace("<!--archivoCuerpo-->", A.cuerpo);
   }
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
-  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, archivo: p.vista === "archivo" };
+  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, archivo: p.vista === "archivo", donativos: !!DON.bizum };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\/\*si:(\w+)\*\/([\s\S]*?)\/\*\/si:\1\*\//g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });

@@ -40,6 +40,14 @@
   },
   "cuota": "20 €",
   "cuota_confirmada": true,
+  "donativos": {
+    "_ayuda": "Código Bizum para donativos (5 cifras). Vacío: el bloque de donativos no aparece en Inicio. Confirmarlo con la Tesorería antes de rellenarlo.",
+    "bizum": "",
+    "texto": [
+      "Tu donativo ayuda a la Cofradía a mantener su patrimonio, sus cultos y su labor de caridad.",
+      "O teu donativo axuda á Confraría a manter o seu patrimonio, os seus cultos e o seu labor de caridade."
+    ]
+  },
   "semanal": [
     {
       "dia": 6,
