@@ -107,7 +107,7 @@ def informes(dest: Path, filas: list):
                         "|".join(e["categorias"]), e["resumen_es"],
                         "sí (en el blog; no copiado)" if r.get("nivel") != "completo" else ("sí" if r.get("texto_disponible") else "no"),
                         "sí, en el original (no reproducidas)" if r.get("fotos") else "no consta",
-                        "Texto: blog institucional de la Cofradía; las entradas leídas completas las firma René Gómez. Fotos: autor no indicado" if r["id"] in C.LEIDAS else "Blog institucional de la Cofradía; autor de cada entrada y de sus fotos no registrado",
+                        (f"Texto: blog institucional de la Cofradía; entrada firmada por {r.get('autor_origen') or leer_json(dest / 'autores.json', {}).get(r['id']) or 'autor no registrado'}. Fotos: autor no indicado") if r["id"] in C.LEIDAS else "Blog institucional de la Cofradía; autor de cada entrada y de sus fotos no registrado",
                         "texto: pendiente de autorización de la Junta para reproducción íntegra; ficha propia publicable · fotos: pendiente (autor desconocido)",
                         "verificada con la entrada completa" if r["id"] in C.LEIDAS else "resumen del feed oficial, sin lectura completa",
                         "traducida (revisión nativa pendiente)" if e["resumen_gl"] else "pendiente",

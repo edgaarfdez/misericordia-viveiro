@@ -18,7 +18,7 @@ anuncio previo y el **enlace a la entrada original**. Cada ficha tiene direcció
 No se publican:
 
 - **El texto íntegro ni las fotografías del blog.** Las entradas están firmadas por personas concretas (las
-  leídas, por René Gómez) y las fotos no indican autor. Hace falta autorización de la Junta (y de los autores de
+  leídas, por un mismo autor; su nombre consta en el inventario privado) y las fotos no indican autor. Hace falta autorización de la Junta (y de los autores de
   las fotos) para reproducirlos. Cuando exista, ver «Publicar el texto completo».
 - **Las fichas de fallecimientos de personas concretas ni las que nombran a alguien en un cese** (12 entradas):
   quedan «pendientes de revisión» en el archivo privado hasta que la Junta decida. La página de cada año dice
