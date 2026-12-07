@@ -294,7 +294,8 @@ function pagina(p, l = "es") {
   if (PRE[l]) h = h.replace(/\shref="([^"]*)"/g, (t, v) => RUTA_PAGINA.test(v) ? ` href="${PRE[l]}${v === "./" ? "" : v}"` : t);
   // Selector de idioma: enlaces de verdad a la página equivalente (funcionan sin JavaScript)
   const actual = x => !error && x === l ? ' aria-current="page"' : "";
-  h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="Castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${actual("gl")}>GL</a></div>`);
+  // El nombre accesible empieza por lo que se ve (ES/GL): quien usa control por voz dice «pulsar GL» (WCAG 2.5.3)
+  h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="ES · Castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="GL · Galego"${actual("gl")}>GL</a></div>`);
   // Rutas relativas a la raíz de la web
   if (pref) {
     const fuera = /^(https?:|mailto:|tel:|data:|#|\$|\/|javascript:)/;

@@ -1,298 +1,365 @@
 #!/usr/bin/env python3
-"""Comprobaciones antes de publicar la web.
+"""Comprobaciones antes de publicar la web (ver docs/pruebas.md).
 
-    python3 scripts/comprobar.py                 # todo (necesita Playwright para la parte del navegador)
-    python3 scripts/comprobar.py --sin-navegador # solo archivos, enlaces y datos (rápido, sin dependencias)
+    python3 scripts/comprobar.py                      # todo: estáticas + navegador (Chromium)
+    python3 scripts/comprobar.py --sin-navegador      # solo archivos, datos, enlaces, SEO y presupuestos (segundos, sin dependencias)
+    python3 scripts/comprobar.py --sitio _site        # sobre el paquete que se va a publicar (scripts/empaquetar.py)
+    python3 scripts/comprobar.py --solo 'SEO|ENL'     # solo las pruebas cuyo id coincide
+    python3 scripts/comprobar.py --inventario         # tabla de todas las pruebas (docs/pruebas.md)
 
-1. Datos: sitio.json, noticias.json, galeria.json y evangelio.json con formato y fechas válidos.
-2. Archivos y enlaces: todo lo que enlazan las páginas generadas existe (páginas, fotos, fuentes, anclas #).
-3. Navegador: Inicio carga sin errores, cada dirección abre su sección, idioma, menú móvil, visor de fotos,
-   enlace de inscripción, direcciones antiguas con # y página de «no encontrada».
-
-Termina con código 1 si algo falla, para que la tarea de GitHub lo marque en rojo.
+Las pruebas de navegador están en scripts/pruebas_navegador.py (allí se elige el motor: Chromium, Firefox, WebKit).
+Termina con código 1 si falla alguna prueba bloqueante, para que la tarea de GitHub la marque en rojo y no publique.
 """
-import json, re, sys, os, threading, functools, tempfile, http.server
+import gzip, hashlib, json, re, sys, xml.etree.ElementTree as ET
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 
-RAIZ = Path(__file__).resolve().parent.parent
-# --sitio DIR: revisa enlaces y navegador sobre la carpeta que se va a publicar (p. ej. _site/ de empaquetar.py)
-SITIO = Path(sys.argv[sys.argv.index("--sitio") + 1]).resolve() if "--sitio" in sys.argv else RAIZ
-PREFIJO = "/misericordia-viveiro/"   # ruta de la web en GitHub Pages (ver SITIO en scripts/paginas.mjs)
-fallos, avisos = [], []
-def fallo(m): fallos.append(m)
-def aviso(m): avisos.append(m)
-def leer(f): return json.loads((RAIZ / "datos" / f).read_text(encoding="utf-8"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from prueba_comun import RAIZ, PREFIJO, REGISTRO, MANUALES, Contexto, prueba, ejecutar, resumen
 
+def arg(n, defecto=None): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else defecto
+SITIO = Path(arg("--sitio", RAIZ)).resolve()
+PUBLICA = "https://edgaarfdez.github.io" + PREFIJO   # dirección canónica (SITIO en scripts/paginas.mjs)
+E = "estatica"
+
+def leer(f): return json.loads((RAIZ / "datos" / f).read_text(encoding="utf-8"))
 def fecha_ok(s):
     try: return re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) and date.fromisoformat(s)
-    except ValueError: return None
+    except (ValueError, TypeError): return None
 def hora_ok(s): return bool(re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", s or ""))
 FOTO = r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*\.(jpg|jpeg|png)"   # sin «..», espacios ni protocolos
 def par(x): return isinstance(x, list) and len(x) == 2 and all(isinstance(v, str) and v.strip() for v in x)
 
+
+# ---------- Páginas generadas ----------
+class Analisis(HTMLParser):
+    """Lo que interesa de cada página: ids, enlaces y recursos, <head> y texto fuera de scripts."""
+    def __init__(s):
+        super().__init__(convert_charrefs=True)
+        s.ids, s.ids_rep, s.urls, s.anclas_locales = set(), [], [], []
+        s.head = {"canonical": [], "alternate": [], "robots": "", "title": "", "description": ""}
+        s.lang = None; s._en = None; s.clases_idioma = {"es": 0, "gl": 0}
+    def handle_starttag(s, tag, attrs):
+        a = dict(attrs)
+        if tag == "html": s.lang = a.get("lang")
+        if "id" in a:
+            (s.ids_rep.append(a["id"]) if a["id"] in s.ids else s.ids.add(a["id"]))
+        if tag in ("script", "style"): s._en = tag
+        for c in (a.get("class") or "").split():
+            if c in s.clases_idioma: s.clases_idioma[c] += 1
+        if tag == "link" and a.get("rel") == "canonical": s.head["canonical"].append(a.get("href"))
+        if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"): s.head["alternate"].append((a["hreflang"], a.get("href")))
+        if tag == "meta" and a.get("name") == "robots": s.head["robots"] = a.get("content", "")
+        if tag == "meta" and a.get("name") == "description": s.head["description"] = a.get("content", "")
+        if tag == "title": s._en = "title"
+        if tag == "use": return
+        for k in ("href", "src", "data-src", "poster"):
+            if a.get(k):
+                s.urls.append(a[k])
+                if k == "href" and a[k].startswith("#") and len(a[k]) > 1: s.anclas_locales.append(a[k][1:])
+        for k in ("srcset", "data-srcset", "imagesrcset"):
+            if a.get(k): s.urls += [x.strip().split()[0] for x in a[k].split(",") if x.strip()]
+    def handle_endtag(s, tag):
+        if tag == s._en: s._en = None
+    def handle_data(s, d):
+        if s._en == "title": s.head["title"] += d
+
+_paginas = None
+def paginas():
+    """{ruta relativa: (texto, análisis)} de todas las páginas generadas (y 404.html)."""
+    global _paginas
+    if _paginas is None:
+        _paginas = {}
+        for p in sorted(SITIO.rglob("index.html")) + [SITIO / "404.html"]:
+            r = p.relative_to(SITIO)
+            if any(x in r.parts for x in (".git", "_site", "node_modules", "pruebas")): continue
+            h = p.read_text(encoding="utf-8"); a = Analisis(); a.feed(h)
+            _paginas[r.as_posix()] = (h, a)
+    return _paginas
+def url_de(r): return PUBLICA + ("" if r == "index.html" else r[:-len("index.html")])
+
+
 # ---------- 1. Datos ----------
-def comprobar_datos():
+@prueba("DAT-01", "Datos generales (sitio.json): contacto, redes, cultos, procesión, agenda y vídeo bien escritos", motores=E, grupo="Datos")
+def datos_sitio(c):
     s = leer("sitio.json")
-    if not re.fullmatch(r"\d{9,15}", s["contacto"]["whatsapp"]): fallo("sitio.json: contacto.whatsapp debe ser solo cifras")
+    c.debe(re.fullmatch(r"\d{9,15}", s["contacto"]["whatsapp"]), "contacto.whatsapp debe ser solo cifras")
     for k, v in {**s["redes"], "mapa": s["sede"]["mapa"]}.items():
-        if not v.startswith("https://"): fallo(f"sitio.json: el enlace {k} debe empezar por https://")
+        c.debe(v.startswith("https://"), f"el enlace {k} debe empezar por https://")
     for x in s["semanal"]:
-        if x.get("dia") not in range(7) or not hora_ok(x.get("hora")) or not par(x.get("dias")): fallo(f"sitio.json: culto semanal mal escrito: {x}")
-    for f in s["sin_culto"]:
-        if not fecha_ok(f): fallo(f"sitio.json: sin_culto tiene una fecha no válida: {f}")
+        c.debe(x.get("dia") in range(7) and hora_ok(x.get("hora")) and par(x.get("dias")), f"culto semanal mal escrito: {x}")
+    for f in s["sin_culto"]: c.debe(fecha_ok(f), f"sin_culto tiene una fecha no válida: {f}")
     p = s["procesion"]
     try:
         ini, fin = datetime.fromisoformat(p["inicio"]), datetime.fromisoformat(p["fin"])
-        if ini.utcoffset() is None or fin <= ini: fallo("sitio.json: procesion.inicio/fin deben llevar zona horaria (+01:00) y fin ser posterior")
-        if ini.weekday() != 3: aviso(f"sitio.json: la procesión ({p['inicio'][:10]}) no cae en jueves")
-    except ValueError: fallo("sitio.json: procesion.inicio o fin no son fechas válidas")
+        c.debe(ini.utcoffset() is not None and fin > ini, "procesion.inicio/fin deben llevar zona horaria (+01:00) y fin ser posterior")
+        if ini.weekday() != 3: c.nota(f"la procesión ({p['inicio'][:10]}) no cae en jueves")
+    except ValueError: c.debe(False, "procesion.inicio o fin no son fechas válidas")
     for e in s["agenda"]:
-        if not fecha_ok(e.get("fecha", "")): fallo(f"sitio.json: acto con fecha no válida: {e}")
-        if "hora" in e and not hora_ok(e["hora"]): fallo(f"sitio.json: acto con hora no válida: {e}")
-        if not (e.get("es") and e.get("gl")): fallo(f"sitio.json: acto sin texto en los dos idiomas: {e}")
+        c.debe(fecha_ok(e.get("fecha", "")), f"acto con fecha no válida: {e}")
+        c.debe("hora" not in e or hora_ok(e["hora"]), f"acto con hora no válida: {e}")
+        c.debe(e.get("es") and e.get("gl"), f"acto sin texto en los dos idiomas: {e}")
     v = s.get("video", {})   # seguridad: solo un identificador de YouTube o un archivo propio, nunca una dirección
-    if v.get("youtube") and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]): fallo("sitio.json: video.youtube debe ser solo el identificador de 11 caracteres")
-    if v.get("archivo") and not re.fullmatch(r"(img|video)/[a-z0-9][a-z0-9/_-]*\.(mp4|webm)", v["archivo"]): fallo("sitio.json: video.archivo debe ser un archivo propio .mp4/.webm")
-    if not all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, (int, float)) and x >= 0 for x in c) for c in v.get("clips", [])): fallo("sitio.json: video.clips deben ser pares [inicio, fin] en segundos")
-    r = leer("recorrido.json")["tramos"]
-    if not r or r[0]["id"] != "salida": fallo("recorrido.json: el primer tramo debe ser la salida")
-    for t in r:
-        if not (t.get("es") and t.get("gl")) or not t.get("puntos"): fallo(f"recorrido.json: tramo incompleto {t.get('id')}")
-        if not re.fullmatch(r"[a-z0-9-]+", t.get("id", "")): fallo(f"recorrido.json: id de tramo no válido {t.get('id')}")
-        if t.get("foto") and not re.fullmatch(FOTO, t["foto"]): fallo(f"recorrido.json: nombre de foto no válido {t['foto']}")
-        if t.get("foto") and not (RAIZ / "img" / t["foto"]).exists(): fallo(f"recorrido.json: no existe img/{t['foto']}")
-    for a, b in zip(r[1:], r[2:]):
-        if a["puntos"][-1] != b["puntos"][0]: fallo(f"recorrido.json: los tramos {a['id']} y {b['id']} no se unen")
+    c.debe(not v.get("youtube") or re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]), "video.youtube debe ser solo el identificador de 11 caracteres")
+    c.debe(not v.get("archivo") or re.fullmatch(r"(img|video)/[a-z0-9][a-z0-9/_-]*\.(mp4|webm)", v["archivo"]), "video.archivo debe ser un archivo propio .mp4/.webm")
+    c.debe(all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, (int, float)) and y >= 0 for y in x) and x[1] > x[0] for x in v.get("clips", [])), "video.clips deben ser pares [inicio, fin] en segundos, con fin > inicio")
 
+@prueba("DAT-02", "Recorrido de la procesión (recorrido.json): tramos completos, en los dos idiomas y unidos entre sí", motores=E, grupo="Datos")
+def datos_recorrido(c):
+    r = leer("recorrido.json")["tramos"]
+    c.debe(r and r[0]["id"] == "salida", "el primer tramo debe ser la salida")
+    for t in r:
+        c.debe(t.get("es") and t.get("gl") and t.get("puntos"), f"tramo incompleto {t.get('id')}")
+        c.debe(re.fullmatch(r"[a-z0-9-]+", t.get("id", "")), f"id de tramo no válido {t.get('id')}")
+        if t.get("foto"):
+            c.debe(re.fullmatch(FOTO, t["foto"]), f"nombre de foto no válido {t['foto']}")
+            c.debe((RAIZ / "img" / t["foto"]).exists(), f"no existe img/{t['foto']}")
+    for a, b in zip(r[1:], r[2:]): c.debe(a["puntos"][-1] == b["puntos"][0], f"los tramos {a['id']} y {b['id']} no se unen")
+
+@prueba("DAT-03", "Noticias (noticias.json): ids únicos y válidos, fechas, textos en los dos idiomas, fotos existentes, orden", motores=E, grupo="Datos")
+def datos_noticias(c):
     ns = leer("noticias.json"); ids = set()
     for n in ns:
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", n.get("id", "")): fallo(f"noticias.json: id no válido (solo minúsculas, cifras y guiones): {n.get('id')}")
-        if n["id"] in ids: fallo(f"noticias.json: id repetido: {n['id']}")
-        ids.add(n["id"])
-        if not fecha_ok(n.get("fecha", "")): fallo(f"noticias.json: fecha no válida en {n['id']}")
-        if n.get("actualizado") and not fecha_ok(n["actualizado"]): fallo(f"noticias.json: actualizado no válido en {n['id']}")
+        c.debe(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", n.get("id", "")), f"id no válido (solo minúsculas, cifras y guiones): {n.get('id')}")
+        c.debe(n["id"] not in ids, f"id repetido: {n['id']}"); ids.add(n["id"])
+        c.debe(fecha_ok(n.get("fecha", "")), f"fecha no válida en {n['id']}")
+        c.debe(not n.get("actualizado") or fecha_ok(n["actualizado"]), f"actualizado no válido en {n['id']}")
         for l in ("es", "gl"):
-            t = n.get(l, {})
-            if not (t.get("t") and t.get("r") and t.get("c")): fallo(f"noticias.json: falta título, resumen o texto en {l} ({n['id']})")
-        if n.get("img") and not re.fullmatch(FOTO, n["img"]): fallo(f"noticias.json: nombre de foto no válido ({n['id']})")
-        if n.get("img") and not (RAIZ / "img" / n["img"]).exists(): fallo(f"noticias.json: no existe img/{n['img']} ({n['id']})")
-    if [n["fecha"] for n in ns] != sorted((n["fecha"] for n in ns), reverse=True): fallo("noticias.json: las noticias deben ir de la más reciente a la más antigua")
+            t = n.get(l, {}); c.debe(t.get("t") and t.get("r") and t.get("c"), f"falta título, resumen o texto en {l} ({n['id']})")
+        if n.get("img"):
+            c.debe(re.fullmatch(FOTO, n["img"]), f"nombre de foto no válido ({n['id']})")
+            c.debe((RAIZ / "img" / n["img"]).exists(), f"no existe img/{n['img']} ({n['id']})")
+    c.debe([n["fecha"] for n in ns] == sorted((n["fecha"] for n in ns), reverse=True), "las noticias deben ir de la más reciente a la más antigua")
 
+@prueba("DAT-04", "Galería (galeria.json): fotos existentes, sin repetir, con categoría, título y descripción en los dos idiomas y versión optimizada", motores=E, grupo="Datos")
+def datos_galeria(c):
     g = leer("galeria.json"); vistos = set()
-    for f in g["fotos"]:
-        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png)", f.get("archivo", "")): fallo(f"galeria.json: nombre de archivo no válido {f.get('archivo')}")
-        if not re.fullmatch(r"[a-z0-9-]+", f.get("cat", "")): fallo(f"galeria.json: categoría no válida en {f.get('archivo')}")
-        if not (RAIZ / "img/galeria" / f["archivo"]).exists(): fallo(f"galeria.json: no existe img/galeria/{f['archivo']}")
-        if f["archivo"] in vistos: fallo(f"galeria.json: foto repetida {f['archivo']}")
-        vistos.add(f["archivo"])
-        if f.get("cat") not in g["categorias"] or f["cat"] == "todas": fallo(f"galeria.json: categoría desconocida en {f['archivo']}")
-        if not (par(f.get("titulo")) and par(f.get("alt"))): fallo(f"galeria.json: falta título o descripción en los dos idiomas ({f['archivo']})")
     imgs = json.loads((RAIZ / "datos/imagenes.json").read_text())
-    for f in vistos:
-        if "galeria/" + f not in imgs: fallo(f"falta la versión optimizada de galeria/{f}: ejecuta python3 scripts/imagenes.py")
+    for f in g["fotos"]:
+        c.debe(re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png)", f.get("archivo", "")), f"nombre de archivo no válido {f.get('archivo')}")
+        c.debe(f.get("cat") in g["categorias"] and f["cat"] != "todas", f"categoría desconocida en {f.get('archivo')}")
+        c.debe((RAIZ / "img/galeria" / f["archivo"]).exists(), f"no existe img/galeria/{f['archivo']}")
+        c.debe(f["archivo"] not in vistos, f"foto repetida {f['archivo']}"); vistos.add(f["archivo"])
+        c.debe(par(f.get("titulo")) and par(f.get("alt")), f"falta título o descripción en los dos idiomas ({f['archivo']})")
+        alt = (f.get("alt") or ["", ""])
+        c.debe(all(len(x) >= 12 and not re.fullmatch(r"(foto|imagen|imaxe)\s*\d*", x.strip(), re.I) for x in alt), f"descripción demasiado pobre para un lector de pantalla ({f['archivo']}): {alt}")
+        c.debe("galeria/" + f["archivo"] in imgs, f"falta la versión optimizada de galeria/{f['archivo']}: ejecuta python3 scripts/imagenes.py")
 
-    sys.path.insert(0, str(RAIZ / "scripts"))
-    from evangelio import validar
+@prueba("DAT-05", "Evangelio (evangelio.json): estructura válida día a día, hoy presente y margen de días por delante", motores=E, grupo="Datos", norma="ver también scripts/pruebas_evangelio.py")
+def datos_evangelio(c):
+    from evangelio import validar, ahora
     ev = leer("evangelio.json").get("dias", {})
     for d, e in ev.items():
-        if not fecha_ok(d): fallo(f"evangelio.json: fecha no válida {d}")
+        c.debe(fecha_ok(d), f"fecha no válida {d}")
         try: validar(e)
-        except ValueError as x: fallo(f"evangelio.json {d}: {x}")
-    from evangelio import ahora
-    hoy = ahora().date().isoformat()          # fecha de Madrid, no la del ordenador
-    if hoy not in ev: aviso(f"evangelio.json no tiene el día de hoy ({hoy}); la web mostrará el último con su fecha real")
+        except ValueError as x: c.debe(False, f"{d}: {x}")
+    hoy = ahora().date()
+    c.nota(f"días: {min(ev) if ev else '—'} → {max(ev) if ev else '—'}")
+    if hoy.isoformat() not in ev: c.debe(False, f"no tiene el día de hoy ({hoy}); la web mostrará el último con su fecha real") if "--evangelio-estricto" in sys.argv else c.nota(f"AVISO: no tiene el día de hoy ({hoy})")
 
-# ---------- 2. Archivos y enlaces ----------
-class Enlaces(HTMLParser):
-    def __init__(s): super().__init__(); s.urls, s.ids = [], set()
-    def handle_starttag(s, tag, attrs):
-        a = dict(attrs)
-        if "id" in a: s.ids.add(a["id"])
-        if tag == "use": return
-        for k in ("href", "src", "data-src", "poster"):
-            if a.get(k): s.urls.append(a[k])
-        for k in ("srcset", "data-srcset", "imagesrcset"):
-            if a.get(k): s.urls += [x.strip().split()[0] for x in a[k].split(",") if x.strip()]
 
-def comprobar_enlaces():
-    paginas = {p: p for p in SITIO.rglob("index.html") if ".git" not in p.parts and "_site" not in p.relative_to(SITIO).parts} | {SITIO / "404.html": SITIO / "404.html"}
-    ids = {}
-    datos = {}
-    for p in paginas:
-        h = p.read_text(encoding="utf-8")
-        if "{{" in h or "<!--si:" in h: fallo(f"{p.relative_to(SITIO)}: quedan marcas sin sustituir")
-        e = Enlaces(); e.feed(h); ids[p] = e.ids
-        css = re.findall(r"url\(([^)\"']+)\)", h)
-        datos[p] = e.urls + css
-    for p, urls in datos.items():
-        base = p.parent
-        for u in urls:
-            if re.match(r"^(https?:|mailto:|tel:|data:|blob:|javascript:|\$\{)", u) or u.startswith("#"):
-                continue
-            ruta, _, ancla = u.partition("#")
-            ruta = unquote(ruta.split("?")[0])
+# ---------- 2. Páginas, enlaces e identificadores ----------
+@prueba("ENL-01", "Cada enlace, foto, fuente y recurso que usan las páginas existe en la web (sin 404 internos)", motores=E, grupo="Enlaces")
+def enlaces(c):
+    pags = paginas(); ids = {SITIO / r: a.ids for r, (h, a) in pags.items()}
+    for r, (h, a) in pags.items():
+        p = SITIO / r
+        c.debe("{{" not in h and "<!--si:" not in h, f"{r}: quedan marcas sin sustituir")
+        for u in a.urls + re.findall(r"url\(([^)\"']+)\)", h):
+            if re.match(r"^(https?:|mailto:|tel:|data:|blob:|javascript:|\$\{)", u) or u.startswith("#"): continue
+            ruta, _, ancla = u.partition("#"); ruta = unquote(ruta.split("?")[0])
             if ruta.startswith(PREFIJO): destino = SITIO / ruta[len(PREFIJO):]
-            elif ruta.startswith("/"): fallo(f"{p.relative_to(SITIO)}: ruta absoluta fuera de la web: {u}"); continue
-            else: destino = (base / ruta).resolve()
+            elif ruta.startswith("/"): c.debe(False, f"{r}: ruta absoluta fuera de la web: {u}"); continue
+            else: destino = (p.parent / ruta).resolve()
             if destino.is_dir() or ruta.endswith("/") or ruta == "": destino = destino / "index.html"
-            if not destino.exists(): fallo(f"{p.relative_to(SITIO)}: enlace roto → {u}"); continue
-            if ancla and destino in ids and ancla not in ids[destino]: fallo(f"{p.relative_to(SITIO)}: el ancla #{ancla} no existe en {destino.relative_to(SITIO)}")
-    imgs = json.loads((RAIZ / "datos/imagenes.json").read_text())
-    for foto, (w, h, anchos) in imgs.items():
-        for a in anchos:
-            if not (SITIO / "img/v" / f"{foto.rsplit('.', 1)[0]}-{a}.webp").exists(): fallo(f"falta img/v/{foto.rsplit('.', 1)[0]}-{a}.webp: ejecuta python3 scripts/imagenes.py")
-    for loc in re.findall(r"<loc>([^<]+)</loc>", (SITIO / "sitemap.xml").read_text()):
-        r = urlparse(loc).path[len(PREFIJO):]
-        if not (SITIO / r / "index.html").exists(): fallo(f"sitemap.xml: no existe la página {loc}")
-    if SITIO != RAIZ:
-        v = json.loads((SITIO / "version.json").read_text()) if (SITIO / "version.json").exists() else {}
-        import hashlib
-        if v.get("evangelio_sha256") != hashlib.sha256((SITIO / "datos/evangelio.json").read_bytes()).hexdigest():
-            fallo("version.json no corresponde al datos/evangelio.json del paquete")
-        if (SITIO / "datos/evangelio.json").read_bytes() != (RAIZ / "datos/evangelio.json").read_bytes():
-            fallo("el Evangelio del paquete no es el del repositorio")
-    # Rendimiento (docs/rendimiento.md): que no se pierdan las mejoras de la primera pantalla
+            if not c.debe(destino.exists(), f"{r}: enlace roto → {u}"): continue
+            if ancla and destino in ids: c.debe(ancla in ids[destino], f"{r}: el ancla #{ancla} no existe en {destino.relative_to(SITIO)}")
+    for foto, (w, h, anchos) in json.loads((RAIZ / "datos/imagenes.json").read_text()).items():
+        for x in anchos:
+            c.debe((SITIO / "img/v" / f"{foto.rsplit('.', 1)[0]}-{x}.webp").exists(), f"falta img/v/{foto.rsplit('.', 1)[0]}-{x}.webp: ejecuta python3 scripts/imagenes.py")
+
+@prueba("ENL-02", "Anclas de la misma página (#…) apuntan a un elemento que existe (saltar al contenido, índices, notas)", motores=E, grupo="Enlaces", norma="WCAG 2.4.1")
+def anclas(c):
+    for r, (h, a) in paginas().items():
+        for x in a.anclas_locales:
+            c.debe(x in a.ids, f"{r}: el enlace #{x} no lleva a ningún elemento")
+
+@prueba("ENL-03", "Identificadores HTML únicos en cada página (etiquetas, aria-controls, anclas y scripts dependen de ellos)", motores=E, grupo="Enlaces", norma="WCAG 4.1.1 (obsoleto en 2.2) · HTML")
+def ids_unicos(c):
+    for r, (h, a) in paginas().items():
+        c.debe(not a.ids_rep, f"{r}: ids repetidos {sorted(set(a.ids_rep))[:6]}")
+        for m in re.finditer(r'aria-(?:controls|labelledby|describedby)="([^"]+)"', h):
+            for i in m.group(1).split(): c.debe(i in a.ids, f"{r}: aria-* apunta al id inexistente «{i}»")
+        for m in re.finditer(r'<label[^>]* for="([^"]+)"', h): c.debe(m.group(1) in a.ids, f"{r}: <label for> apunta al id inexistente «{m.group(1)}»")
+
+@prueba("ENL-04", "Botón de inscripción por WhatsApp presente con mensaje prellenado", motores=E, grupo="Enlaces")
+def inscripcion(c):
+    for r in ("hermandad/index.html", "gl/hermandad/index.html"):
+        c.debe(re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', paginas()[r][0]), f"{r}: falta el enlace de inscripción por WhatsApp")
+
+
+# ---------- 3. Idiomas y buscadores ----------
+INDEXABLES = lambda: {r: x for r, x in paginas().items() if r != "404.html"}
+
+@prueba("IDI-01", "Cada página está entera en su idioma: lang correcto y sin bloques del otro idioma (fuera de los scripts)", motores=E, grupo="Idiomas")
+def idioma_paginas(c):
+    for r, (h, a) in INDEXABLES().items():
+        l = "gl" if r.startswith("gl/") else "es"; otro = "es" if l == "gl" else "gl"
+        c.debe(a.lang == l, f"{r}: <html lang> es «{a.lang}» y debería ser «{l}»")
+        c.debe(a.clases_idioma[otro] == 0, f"{r}: quedan {a.clases_idioma[otro]} bloques class=\"{otro}\" del otro idioma")
+        c.debe(f'data-lang="{l}"' in h[:400], f"{r}: data-lang no es «{l}»")
+    pares = {}
+    for r, (h, a) in INDEXABLES().items():
+        base = r[3:] if r.startswith("gl/") else r
+        pares.setdefault(base, set()).add("gl" if r.startswith("gl/") else "es")
+    for b, ls in pares.items(): c.debe(ls == {"es", "gl"}, f"{b}: falta la versión en {sorted({'es', 'gl'} - ls)}")
+
+@prueba("SEO-01", "sitemap.xml válido: XML correcto, todas las páginas indexables y solo ellas, con sus alternativas de idioma", motores=E, grupo="Buscadores")
+def sitemap(c):
+    try: raiz = ET.parse(SITIO / "sitemap.xml").getroot()
+    except ET.ParseError as x: c.debe(False, f"sitemap.xml no es XML válido: {x}"); return
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+    locs = {}
+    for u in raiz.findall("s:url", ns):
+        loc = u.findtext("s:loc", namespaces=ns)
+        c.debe(loc and loc.startswith(PUBLICA), f"loc fuera de la web: {loc}")
+        c.debe(loc not in locs, f"loc repetido: {loc}")
+        lm = u.findtext("s:lastmod", namespaces=ns)
+        c.debe(lm is None or fecha_ok(lm), f"lastmod no válido en {loc}: {lm}")
+        locs[loc] = {x.get("hreflang"): x.get("href") for x in u.findall("x:link", ns)}
+    esperadas = {url_de(r): r for r, (h, a) in INDEXABLES().items() if "noindex" not in a.head["robots"]}
+    for u in set(esperadas) - set(locs): c.debe(False, f"falta en el sitemap: {u}")
+    for u in set(locs) - set(esperadas): c.debe(False, f"el sitemap incluye algo que no es una página indexable: {u}")
+    for u, alt in locs.items():
+        r = esperadas.get(u)
+        if r: c.debe(alt == dict(paginas()[r][1].head["alternate"]), f"{u}: las alternativas del sitemap no coinciden con las de la página")
+    c.nota(f"{len(locs)} direcciones")
+    rob = (SITIO / "robots.txt").read_text() if (SITIO / "robots.txt").exists() else ""
+    c.debe(PUBLICA + "sitemap.xml" in rob, "robots.txt no menciona el sitemap (sirve cuando la web tenga dominio propio)")
+
+@prueba("SEO-02", "Dirección canónica: una sola por página, absoluta, https y apuntando a sí misma; la 404 no se indexa", motores=E, grupo="Buscadores")
+def canonical(c):
+    for r, (h, a) in paginas().items():
+        if r == "404.html":
+            c.debe("noindex" in a.head["robots"], "404.html debe llevar noindex"); continue
+        can = a.head["canonical"]
+        c.debe(len(can) == 1, f"{r}: {len(can)} canonical (debe haber uno)")
+        if can: c.debe(can[0] == url_de(r), f"{r}: canonical {can[0]} ≠ {url_de(r)}")
+        c.debe("noindex" not in a.head["robots"], f"{r}: lleva noindex")
+
+@prueba("SEO-03", "hreflang recíproco: cada página enlaza su equivalente es/gl y x-default, y la otra le devuelve el enlace", motores=E, grupo="Buscadores")
+def hreflang(c):
+    alt = {url_de(r): dict(a.head["alternate"]) for r, (h, a) in INDEXABLES().items()}
+    for u, m in alt.items():
+        c.debe(set(m) == {"es", "gl", "x-default"}, f"{u}: hreflang {sorted(m)} (deben ser es, gl y x-default)")
+        c.debe(u in m.values(), f"{u}: no se incluye a sí misma entre sus alternativas")
+        c.debe(m.get("x-default") == m.get("es"), f"{u}: x-default debe ser la versión en castellano")
+        for l, dest in m.items():
+            if l == "x-default": continue
+            c.debe(dest in alt, f"{u}: hreflang {l} → {dest}, que no es una página de la web")
+            if dest in alt: c.debe(alt[dest] == m, f"{u} ↔ {dest}: los hreflang no son recíprocos")
+
+@prueba("SEO-04", "Títulos y descripciones propios de cada página e idioma, de longitud útil en los resultados de búsqueda", nivel="aviso", motores=E, grupo="Buscadores")
+def titulos(c):
+    vistos_t, vistos_d = {}, {}
+    for r, (h, a) in INDEXABLES().items():
+        t, d = a.head["title"].strip(), a.head["description"].strip()
+        c.debe(t and t not in vistos_t, f"{r}: título vacío o repetido con {vistos_t.get(t)}")
+        c.debe(d and d not in vistos_d, f"{r}: descripción vacía o repetida con {vistos_d.get(d)}")
+        vistos_t[t] = r; vistos_d[d] = r
+        c.debe(len(t) <= 70, f"{r}: título de {len(t)} caracteres (Google corta hacia 60-70)")
+        c.debe(70 <= len(d) <= 170, f"{r}: descripción de {len(d)} caracteres (mejor entre 70 y 170)")
+
+
+# ---------- 4. Rendimiento ----------
+PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
+    "html_kb": 190, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro)
+    "fuentes_kb": 200,                        # todas las fuentes juntas
+    "portada_movil_kb": 130,                  # variante de portada que descarga un móvil de 390 px (2x → 860w)
+    "variante_kb": 420,                       # ninguna variante WebP de las fotos
+    "paquete_mb": 40,                         # todo lo publicado
+}
+@prueba("REN-01", "La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada", motores=E, grupo="Rendimiento")
+def primera_pantalla(c):
     ini = (SITIO / "index.html").read_text()
     pre = re.search(r'<link rel="preload" as="image"[^>]*imagesrcset="([^"]+)" imagesizes="([^"]+)"', ini)
     pos = re.search(r'<source type="image/webp" srcset="([^"]+)" sizes="([^"]+)"><img class="poster"', ini)
-    if not pre or not pos or pre.groups() != pos.groups():
-        fallo("portada: la precarga (imagesrcset/imagesizes) debe coincidir con la foto (srcset/sizes); si no, se descarga dos veces")
-    if not re.search(r'<img id="evFoto" data-foto="[^"]+" src="[^"]+"[^>]* width="\d+" height="\d+"', ini):
-        fallo("portada: la foto del Evangelio debe ir ya en el HTML con sus medidas (evita desplazamientos al arrancar)")
-    if not re.search(r'id="reloj"[^>]*data-inicio="\d{4}-', ini): fallo("portada: la cuenta atrás necesita data-inicio para pintarse antes del arranque")
-    if "fuentes/source-serif" in ini or 'family:"Source Serif' in ini: fallo("se usa la fuente original sin recortar (debe ser Serif Misericordia)")
-    herm = (SITIO / "hermandad/index.html").read_text()
-    if not re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', herm): fallo("hermandad: falta el enlace de inscripción por WhatsApp")
+    c.debe(pre and pos and pre.groups() == pos.groups(), "portada: la precarga (imagesrcset/imagesizes) debe coincidir con la foto (srcset/sizes); si no, se descarga dos veces")
+    c.debe(re.search(r'<img id="evFoto" data-foto="[^"]+" src="[^"]+"[^>]* width="\d+" height="\d+"', ini), "portada: la foto del Evangelio debe ir ya en el HTML con sus medidas (evita desplazamientos al arrancar)")
+    c.debe(re.search(r'id="reloj"[^>]*data-inicio="\d{4}-', ini), "portada: la cuenta atrás necesita data-inicio para pintarse antes del arranque")
+    c.debe("fuentes/source-serif" not in ini and 'family:"Source Serif' not in ini, "se usa la fuente original sin recortar (debe ser Serif Misericordia)")
 
-# ---------- 3. Navegador ----------
-def servidor():
-    """Sirve la web bajo /misericordia-viveiro/ y responde 404.html en direcciones inexistentes, como GitHub Pages."""
-    tmp = Path(tempfile.mkdtemp()); (tmp / PREFIJO.strip("/")).symlink_to(SITIO)
-    class H(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a): pass
-        def send_error(self, code, message=None, explain=None):
-            if code != 404: return super().send_error(code, message, explain)
-            b = (SITIO / "404.html").read_bytes()
-            self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(tmp)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return f"http://127.0.0.1:{srv.server_address[1]}{PREFIJO}", srv
+@prueba("REN-02", "Presupuestos de peso: HTML de cada página, fuentes, foto de portada en móvil, variantes de fotos y paquete completo", motores=E, grupo="Rendimiento")
+def presupuestos(c):
+    P = PRESUPUESTO; mayor = (0, "")
+    for r, (h, a) in paginas().items():
+        b = h.encode(); kb, gz = len(b) / 1024, len(gzip.compress(b, 6)) / 1024
+        if kb > mayor[0]: mayor = (kb, r)
+        c.debe(kb <= P["html_kb"], f"{r}: HTML de {kb:.0f} KB (máx. {P['html_kb']})")
+        c.debe(gz <= P["html_gz_kb"], f"{r}: HTML comprimido de {gz:.0f} KB (máx. {P['html_gz_kb']})")
+    f = sum(x.stat().st_size for x in (SITIO / "fuentes").glob("*.woff2")) / 1024
+    c.debe(f <= P["fuentes_kb"], f"fuentes: {f:.0f} KB (máx. {P['fuentes_kb']})")
+    pm = SITIO / "img/v/portada-860.webp"
+    c.debe(pm.exists() and pm.stat().st_size / 1024 <= P["portada_movil_kb"], f"portada en móvil: {pm.stat().st_size / 1024 if pm.exists() else 0:.0f} KB (máx. {P['portada_movil_kb']})")
+    for v in (SITIO / "img/v").glob("*.webp"):
+        c.debe(v.stat().st_size / 1024 <= P["variante_kb"], f"{v.name}: {v.stat().st_size / 1024:.0f} KB (máx. {P['variante_kb']})")
+    total = sum(x.stat().st_size for x in SITIO.rglob("*") if x.is_file() and ".git" not in x.parts and "node_modules" not in x.parts and "_site" not in x.relative_to(SITIO).parts) / 1e6
+    if SITIO != RAIZ: c.debe(total <= P["paquete_mb"], f"paquete de {total:.1f} MB (máx. {P['paquete_mb']})")
+    c.nota(f"HTML mayor {mayor[0]:.0f} KB ({mayor[1]}) · fuentes {f:.0f} KB · portada móvil {pm.stat().st_size / 1024 if pm.exists() else 0:.0f} KB · paquete {total:.1f} MB")
 
-def comprobar_navegador():
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        aviso("Playwright no está instalado: se omiten las pruebas en navegador (pip install playwright && playwright install chromium)")
-        return
-    B, srv = servidor()
-    vista = "[...document.querySelectorAll('.vista')].filter(s=>!s.hidden).map(s=>s.dataset.vista).join()"
-    with sync_playwright() as p:
-        br = p.chromium.launch()
-        ctx = br.new_context(viewport={"width": 1280, "height": 900})
-        # Fuera de la web (YouTube, etc.) no se descarga nada durante las pruebas
-        ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
-        pg = ctx.new_page(); errores = []
-        pg.on("pageerror", lambda e: errores.append(str(e)))
-        pg.on("console", lambda m: errores.append("CSP: " + m.text) if "Content Security Policy" in m.text else None)
-        rotas = []
-        pg.on("response", lambda r: rotas.append(f"{r.status} {r.url}") if r.status >= 400 and "127.0.0.1" in r.url and "no-existe" not in r.url else None)
-        def debe(cond, msg):
-            if not cond: fallo("navegador: " + msg)
-        ctx.set_default_timeout(6000)
-        def paso(nombre, fn):
-            """Cada prueba por separado: si una falla, se apunta y siguen las demás."""
-            try: fn()
-            except Exception as x: fallo(f"navegador: {nombre} → {str(x).splitlines()[0][:140]}")
-        rutas = {"": "inicio", "la-cofradia/": "la-cofradia", "procesion/": "procesion", "noticias/": "noticias", "galeria/": "galeria", "hermandad/": "hermandad", "contacto/": "contacto", "aviso-legal/": "legal"}
-        for n in leer("noticias.json"): rutas[f"noticias/{n['id']}/"] = "noticia"
-        for r, v in rutas.items():
-            def fr(r=r, v=v):
-                pg.goto(B + r, wait_until="networkidle")
-                debe(pg.evaluate(vista) == v, f"/{r} debería mostrar «{v}» y muestra «{pg.evaluate(vista)}»")
-                debe(pg.locator(".vista:not([hidden]) h1").first.inner_text().strip() != "", f"/{r} sin título h1")
-            paso(f"dirección /{r}", fr)
-        # Navegación interna sin recargar y botón Atrás
-        def f0():
-            pg.goto(B, wait_until="networkidle"); pg.evaluate("window.__sinRecarga = 1")
-            pg.locator('#nav > li > a[href$="procesion/"]').click()
-            debe(pg.url.endswith("/procesion/") and pg.evaluate(vista) == "procesion" and pg.evaluate("window.__sinRecarga") == 1, "el menú no lleva a Procesión sin recargar")
-            pg.go_back(); debe(pg.evaluate(vista) == "inicio", "el botón Atrás no vuelve a Inicio")
-        paso('navegación interna', f0)
-        # Idioma: direcciones propias (castellano en la raíz, gallego en gl/) y enlaces antiguos con ?lang=
-        def f1():
-            pg.goto(B + "procesion/", wait_until="networkidle")
-            pg.locator('.idioma a[hreflang="gl"]').click(); pg.wait_for_load_state("networkidle")
-            debe(pg.url.endswith("/gl/procesion/") and pg.evaluate("document.documentElement.lang") == "gl" and "Confraría" in pg.title(), "el enlace GL no lleva a la página equivalente en gallego")
-            debe(pg.locator('.idioma a[aria-current="page"]').get_attribute("hreflang") == "gl", "el selector no marca el idioma actual")
-            pg.evaluate("window.__sinRecarga = 1"); pg.locator('#nav > li > a[href$="noticias/"]').click()
-            debe(pg.url.endswith("/gl/noticias/") and pg.evaluate("window.__sinRecarga") == 1 and pg.evaluate("document.documentElement.lang") == "gl", "dentro del gallego, el menú no lleva a Novas sin recargar")
-            pg.locator('.idioma a[hreflang="es"]').click(); pg.wait_for_load_state("networkidle")
-            debe(pg.url.endswith("/misericordia-viveiro/noticias/") and pg.evaluate("document.documentElement.lang") == "es", "el enlace ES no vuelve a la página en castellano")
-            pg.goto(B + "?lang=gl#procesion", wait_until="networkidle")
-            debe(pg.url.endswith("/gl/procesion/") and pg.evaluate("document.documentElement.lang") == "gl", f"el enlace antiguo ?lang=gl#procesion no lleva a gl/procesion/ ({pg.url})")
-            pg.goto(B + "gl/?lang=es", wait_until="networkidle")
-            debe(pg.url.endswith("/misericordia-viveiro/") and pg.evaluate("document.documentElement.lang") == "es", "?lang=es en una página gallega no vuelve al castellano")
-        paso('idioma', f1)
-        # Visor de fotos
-        def f2():
-            pg.goto(B + "galeria/", wait_until="networkidle")
-            pg.locator(".galeria a").first.click()
-            debe(pg.locator("#visor").is_visible(), "el visor de fotos no se abre")
-            a = pg.evaluate("document.getElementById('vimg').src"); pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(100)
-            debe(pg.evaluate("document.getElementById('vimg').src") != a, "el visor no pasa a la foto siguiente")
-            pg.keyboard.press("Escape"); debe(not pg.locator("#visor").is_visible(), "Escape no cierra el visor")
-        paso('visor de fotos', f2)
-        # Plano del recorrido
-        def fplano():
-            pg.goto(B + "procesion/", wait_until="networkidle")
-            debe(pg.locator(".plano-svg").is_visible(), "no se ve el plano del recorrido")
-            pg.locator('.tramos button[data-tramo="puerta"]').click()
-            debe(pg.locator("#recFicha").is_visible() and "Carlos V" in pg.locator("#recFicha").inner_text(), "al elegir un tramo no se muestra su ficha")
-            pg.locator("#recPlay").click(); pg.wait_for_timeout(1500)
-            debe(pg.locator("#recLuz").get_attribute("visibility") == "visible", "el botón «Recorrer el itinerario» no arranca")
-            pg.locator("#recPlay").click()
-        paso("plano del recorrido", fplano)
-        # Inscripción
-        def f3():
-            pg.goto(B + "hermandad/", wait_until="networkidle")
-            debe(pg.evaluate("""[...document.querySelectorAll('#hazte-hermano a[href*="wa.me/"][href*="text="]')].some(a => a.offsetParent)"""), "no se ve el botón de inscripción por WhatsApp")
-        paso('inscripción', f3)
-        # Direcciones antiguas y página no encontrada
-        def f4():
-            pg.goto(B + "#noticia-" + leer("noticias.json")[0]["id"], wait_until="networkidle")
-            debe("/noticias/" in pg.url and pg.evaluate(vista) == "noticia", "una dirección antigua con #noticia- no lleva a la noticia")
-            r = pg.goto(B + "no-existe/", wait_until="networkidle")
-            debe(r.status == 404 and pg.evaluate(vista) == "error", "una dirección inexistente no muestra «Página no encontrada»")
-        paso('direcciones antiguas y 404', f4)
-        # Menú móvil
-        def f5():
-            m = br.new_context(viewport={"width": 390, "height": 844}); m.set_default_timeout(6000); m.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
-            q = m.new_page(); q.on("pageerror", lambda e: errores.append(str(e)))
-            q.goto(B, wait_until="networkidle"); q.locator("#burger").click(); q.wait_for_timeout(300)
-            debe(q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.locator('#nav > li > a[href$="contacto/"]').is_visible(), "el menú móvil no se abre")
-            q.keyboard.press("Escape"); q.wait_for_timeout(200)
-            debe(not q.locator("#cajon").evaluate("e => e.classList.contains('abierto')") and q.evaluate("document.activeElement.id") == "burger", "Escape no cierra el menú móvil o no devuelve el foco")
-            q.locator("#burger").click(); q.wait_for_timeout(300); q.locator('#nav > li > a[href$="hermandad/"]').click(); q.wait_for_timeout(300)
-            debe(q.url.endswith("/hermandad/") and q.evaluate(vista) == "hermandad", "un enlace del menú móvil no lleva a su sección")
-        paso('menú móvil', f5)
-        # Sin JavaScript: la información esencial sigue a la vista
-        def f6():
-            n = br.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844}); z = n.new_page()
-            z.goto(B + "contacto/")
-            debe(z.locator('.vista:not([hidden]) a[href*="wa.me"]').first.is_visible() and z.locator('#nav > li > a').first.is_visible(), "sin JavaScript no se ven el menú o el contacto")
-        paso('sin JavaScript', f6)
-        for e in errores: fallo("navegador: error de JavaScript o CSP → " + e[:160])
-        for x in rotas: fallo("navegador: recurso no encontrado → " + x)
-        br.close()
-    srv.shutdown()
+
+# ---------- 5. Paquete publicado ----------
+@prueba("PKG-01", "El paquete que se publica lleva el Evangelio del repositorio y su huella en version.json", motores=E, grupo="Publicación")
+def paquete(c):
+    if SITIO == RAIZ: c.nota("solo se comprueba con --sitio (paquete de scripts/empaquetar.py)"); return
+    v = json.loads((SITIO / "version.json").read_text()) if (SITIO / "version.json").exists() else {}
+    c.debe(v.get("evangelio_sha256") == hashlib.sha256((SITIO / "datos/evangelio.json").read_bytes()).hexdigest(), "version.json no corresponde al datos/evangelio.json del paquete")
+    c.debe((SITIO / "datos/evangelio.json").read_bytes() == (RAIZ / "datos/evangelio.json").read_bytes(), "el Evangelio del paquete no es el del repositorio")
+    for t, hh in (v.get("textos") or {}).items():
+        p = SITIO / t
+        c.debe(p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == hh, f"version.json: {t} no coincide con su huella")
+
+
+@prueba("DOC-01", "docs/pruebas.md recoge el inventario actual de pruebas (la documentación no se desfasa del código)", nivel="aviso", motores=E, grupo="Documentación")
+def doc_inventario(c):
+    d = (RAIZ / "docs/pruebas.md").read_text(encoding="utf-8") if (RAIZ / "docs/pruebas.md").exists() else ""
+    m = re.search(r"<!-- inventario:[^>]*-->\n(.*?)\n<!-- /inventario -->", d, re.S)
+    c.debe(m and m.group(1).strip() == inventario().strip(), "el inventario de docs/pruebas.md no coincide con las pruebas: ejecuta python3 scripts/comprobar.py --inventario y cópialo")
+
+
+# ---------- Inventario ----------
+OTRAS_SUITES = [   # comprobaciones que viven en otros scripts (se listan para que el inventario esté completo)
+    ("SEG-EST", "scripts/pruebas_seguridad.py --estatico", "CSP exacta con huellas, sin manejadores en línea, sin javascript:/http:, enlaces externos solo a dominios revisados, target=_blank con noopener, sin metadatos GPS en fotos, sin archivos internos publicados", "bloqueante"),
+    ("SEG-REP", "scripts/pruebas_seguridad.py --repositorio", "Tareas de GitHub con permisos mínimos, acciones fijadas por SHA, sin expresiones peligrosas en run:, sin secretos ni datos personales en el historial", "bloqueante"),
+    ("SEG-NAV", "scripts/pruebas_seguridad.py --navegador", "XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas de verdad", "bloqueante"),
+    ("SEG-YT", "scripts/pruebas_seguridad.py --youtube", "El reproductor real de YouTube arranca con la CSP estricta (red real)", "aviso"),
+    ("EVA-PRU", "scripts/pruebas_evangelio.py", "Fuente caída o manipulada, cambios de hora, medianoche de Madrid, decisión de publicar", "bloqueante"),
+    ("EVA-ARC", "scripts/evangelio.py --comprobar-archivo", "evangelio.json íntegro antes de generar", "bloqueante"),
+    ("PUB-VER", "scripts/verificar_publicacion.py", "La URL pública sirve exactamente el paquete aprobado (commit, huella del Evangelio y de cada archivo de texto)", "alarma tras publicar"),
+    ("MUT", "scripts/mutaciones_seguridad.py · scripts/mutaciones_pruebas.py", "Prueba de las pruebas: se rompe a propósito una copia y cada comprobación debe detectarlo", "manual / periódica"),
+]
+
+def inventario():
+    import pruebas_navegador  # noqa: F401  (registra las pruebas de navegador)
+    out = ["| Id | Qué protege | Nivel | Dónde | Norma |", "|---|---|---|---|---|"]
+    for p in REGISTRO:
+        donde = "sin navegador" if p.motores == (E,) else " · ".join(m.capitalize() for m in p.motores)
+        out.append(f"| {p.id} | {p.protege} | {p.nivel} | {donde} | {p.norma} |")
+    for i, s, q, n in OTRAS_SUITES: out.append(f"| {i} | {q} | {n} | `{s}` | |")
+    out += ["", "| Id | Comprobación manual | Cómo | Cuándo |", "|---|---|---|---|"]
+    out += [f"| {i} | {q} | {c} | {w} |" for i, q, c, w in MANUALES]
+    return "\n".join(out)
+
 
 if __name__ == "__main__":
-    comprobar_datos(); comprobar_enlaces()
-    if "--sin-navegador" not in sys.argv: comprobar_navegador()
-    for a in avisos: print("AVISO ", a)
-    for f in fallos: print("FALLO ", f)
-    print(f"\n{'✔ Todo correcto' if not fallos else f'✘ {len(fallos)} fallo(s)'} · {len(avisos)} aviso(s)")
-    sys.exit(1 if fallos else 0)
+    if "--inventario" in sys.argv: print(inventario()); sys.exit(0)
+    estaticas = [p for p in REGISTRO if p.motores == (E,)]
+    res, bloqueo = ejecutar(estaticas, lambda: Contexto(SITIO), filtro=arg("--solo"), salida=arg("--salida"))
+    if "--sin-navegador" not in sys.argv:
+        import pruebas_navegador
+        r2, b2 = pruebas_navegador.principal(SITIO, "chromium", filtro=arg("--solo"))
+        res += r2; bloqueo = bloqueo or b2
+    print("\n" + ("✔ " if not bloqueo else "✘ ") + resumen(res))
+    sys.exit(1 if bloqueo else 0)

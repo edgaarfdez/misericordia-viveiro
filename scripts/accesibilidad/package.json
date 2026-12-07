@@ -1,0 +1,8 @@
+{
+  "name": "pruebas-accesibilidad",
+  "private": true,
+  "description": "axe-core para las auditorías automáticas de accesibilidad (scripts/pruebas_navegador.py). Solo se usa en las pruebas, nunca se publica.",
+  "dependencies": {
+    "axe-core": "4.14.1"
+  }
+}

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Prueba de las pruebas: rompe a propósito una copia temporal de la web, una cosa cada vez, y comprueba que la
+comprobación que debe vigilarla la detecta (la publicación quedaría bloqueada). Si alguna NO se detecta, esa
+comprobación no protege lo que dice y hay que arreglarla.
+
+    python3 scripts/mutaciones_pruebas.py              # todas (unos 6-10 minutos; necesita Playwright y axe-core)
+    python3 scripts/mutaciones_pruebas.py --rapidas    # solo las que no usan navegador (segundos)
+    python3 scripts/mutaciones_pruebas.py --solo VID   # las de una prueba
+
+Complementa a scripts/mutaciones_seguridad.py (CSP, XSS, tareas de GitHub, secretos).
+"""
+import os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PY = sys.executable
+AXE = RAIZ / "scripts/accesibilidad/node_modules/axe-core/axe.min.js"
+
+
+def en(ruta, viejo, nuevo, n=1):
+    """Cambia un texto en un archivo de la copia (fuente o paquete _site). Si el texto no está, la mutación es inválida."""
+    def f(d: Path):
+        p = d / ruta; t = p.read_text(encoding="utf-8")
+        if viejo not in t: raise SystemExit(f"mutación imposible: no encuentro {viejo[:60]!r} en {ruta}")
+        p.write_text(t.replace(viejo, nuevo, n), encoding="utf-8")
+    return f
+
+def quitar_url_sitemap(d: Path):
+    p = d / "_site/sitemap.xml"; t = p.read_text()
+    p.write_text(re.sub(r"<url><loc>[^<]*/galeria/</loc>.*?</url>\n?", "", t, count=1))
+
+def engordar_html(d: Path):
+    p = d / "_site/procesion/index.html"; p.write_text(p.read_text().replace("</body>", "<!--" + "relleno " * 4000 + "--></body>"))
+
+def varios(*fs):
+    def f(d):
+        for x in fs: x(d)
+    return f
+
+P = "plantilla.html"
+E, N = "estatica", "navegador"
+MUTACIONES = [
+    # (qué se rompe, en la fuente (se regenera), en el paquete ya generado, tipo, prueba que debe fallar)
+    ("id repetido en una página", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><span id="saltar"></span>'), None, E, "ENL-03"),
+    ("aria-controls a un id que no existe", None, en("_site/index.html", 'aria-controls="cajon"', 'aria-controls="cajon-viejo"'), E, "ENL-03"),
+    ("enlace a un ancla de la misma página que no existe", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><a href="#seccion-borrada">x</a>'), None, E, "ENL-02"),
+    ("descripción de foto inútil para un lector de pantalla", en("datos/galeria.json", '"alt": [', '"alt": ["Foto 3", "Foto 3"], "alt_original": [', 1), None, E, "DAT-04"),
+    ("página que falta en el sitemap", None, quitar_url_sitemap, E, "SEO-01"),
+    ("canonical que apunta a otra página", None, en("_site/galeria/index.html", '<link rel="canonical" href="https://edgaarfdez.github.io/misericordia-viveiro/galeria/">', '<link rel="canonical" href="https://edgaarfdez.github.io/misericordia-viveiro/">'), E, "SEO-02"),
+    ("hreflang sin reciprocidad", None, en("_site/gl/procesion/index.html", 'hreflang="es" href="https://edgaarfdez.github.io/misericordia-viveiro/procesion/"', 'hreflang="es" href="https://edgaarfdez.github.io/misericordia-viveiro/la-cofradia/"'), E, "SEO-03"),
+    ("texto en castellano dentro de una página gallega", None, en("_site/gl/contacto/index.html", '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><p class="es">Horario</p>'), E, "IDI-01"),
+    ("página que supera el presupuesto de peso", None, engordar_html, E, "REN-02"),
+    ("precarga de la portada distinta de la foto (doble descarga)", None, en("_site/index.html", 'imagesizes="', 'imagesizes="50vw, ', 1), E, "REN-01"),
+
+    ("sin indicador de foco", en(P, ":focus-visible{outline:2px solid #ff8a80;outline-offset:3px}\n", ":focus-visible{outline:none}\n"), None, N, "TEC-01"),
+    ("«Saltar al contenido» que no mueve el foco (h1 sin tabindex)", en(P, 'if (h && !h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); ', ""), None, N, "TEC-03"),
+    ("el foco se escapa del menú móvil abierto", en(P, 'if (e.key === "Tab" && cajon.classList.contains("abierto"))', 'if (false && e.key === "Tab")'), None, N, "MEN-01"),
+    ("el visor no devuelve el foco a la miniatura", en(P, "if (origen && document.contains(origen)) origen.focus();", ""), None, N, "VIS-01"),
+    ("tras cambiar de sección el foco no va al h1", en(P, 'meta.focus({ preventScroll: true });', ""), None, N, "NAV-02"),
+    ("el plano no muestra la ficha del tramo elegido", en(P, "marcar(actual === b.dataset.tramo ? null : b.dataset.tramo)", "marcar(null)"), None, N, "PLA-01"),
+    ("el vídeo ignora el movimiento reducido al volver a la pestaña", en(P, "activo && quiere ? pl.playVideo() : pl.pauseVideo(); parado = !(activo && quiere);", "activo ? pl.playVideo() : pl.pauseVideo(); parado = !activo;"), None, N, "VID-05"),
+    ("el vídeo no se pausa al cambiar de pestaña", en(P, 'document.addEventListener("visibilitychange", ajustar);', ""), None, N, "VID-04"),
+    ("el marco de YouTube recibe el foco", en(P, "f.tabIndex = -1; ", ""), None, N, "VID-07"),
+    ("Evangelio según la fecha del ordenador y no la de Madrid", en(P, 'new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year', 'new Intl.DateTimeFormat("en-CA", { year'), None, N, "FEC-01"),
+    (".ics sin VTIMEZONE", en(P, '"BEGIN:VTIMEZONE","TZID:Europe/Madrid","BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","TZNAME:CEST","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT",\n    "BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","TZNAME:CET","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","END:VTIMEZONE",', ''), None, N, "ICS-01"),
+    ("imagen sin texto alternativo", en(P, '<img class="poster" id="cinePoster" src="img/portada.jpg" alt=""', '<img class="poster" id="cinePoster" src="img/portada.jpg"'), None, N, "A11Y-01"),
+    ("texto del pie oscuro sobre fondo oscuro", en(P, "color:#e9dedb;text-decoration:none;font:500 14.5px", "color:#5a4a48;text-decoration:none;font:500 14.5px"), None, N, "A11Y-04"),
+    ("texto del Evangelio a 14 px", en(P, ".evg .evtexto{display:flow-root;font-size:18px", ".evg .evtexto{display:flow-root;font-size:14px"), None, N, "LEC-01"),
+    ("algo más ancho que una pantalla de 320 px", en(P, ".evg .evtexto{display:flow-root;", ".evg .evtexto{display:flow-root;min-width:360px;"), None, N, "PAN-01"),
+    ("sin JavaScript, el menú no se ve en el móvil", en(P, "html:not(.js) .cajon{position:static;display:block;visibility:visible", "html:not(.js) .cajon{position:static;display:block;visibility:hidden"), None, N, "SJS-01"),
+    ("JavaScript bloqueado deja un botón «Menú» que no abre", en(P, 'addEventListener("DOMContentLoaded",function(){if(!window.__web)document.documentElement.classList.remove("js")});', ""), None, N, "FAL-01"),
+    ("conexión a un dominio externo (y CSP que la permite)", varios(en("scripts/paginas.mjs", "\"img-src 'self'\"", "\"img-src 'self' https://estadisticas.example\""), en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><img src="https://estadisticas.example/p.gif" alt="" width="1" height="1">')), None, N, "RED-01"),
+    ("cambio de color del terciopelo (aspecto)", en(P, "--terciopelo:#8e1d22", "--terciopelo:#b0303a"), None, N, "VIS-02"),
+]
+
+
+def main():
+    a = sys.argv
+    lista = [m for m in MUTACIONES if ("--rapidas" not in a or m[3] == E) and ("--solo" not in a or re.search(a[a.index("--solo") + 1], m[4]))]
+    env = {**os.environ, "AXE_CORE": str(AXE)}
+    malas = 0
+    for desc, fuente, paquete, tipo, id_ in lista:
+        tmp = Path(tempfile.mkdtemp()) / "web"
+        shutil.copytree(RAIZ, tmp, ignore=shutil.ignore_patterns("_site", "__pycache__", "node_modules", "pruebas-resultados"), symlinks=True)
+        if fuente: fuente(tmp)
+        salida = ""
+        for o in (["node", "scripts/paginas.mjs"], [PY, "scripts/empaquetar.py", "_site"]):
+            r = subprocess.run(o, cwd=tmp, capture_output=True, text=True, env=env); salida += r.stdout + r.stderr
+        if paquete: paquete(tmp)
+        o = [PY, "scripts/comprobar.py", "--sitio", "_site", "--sin-navegador", "--solo", f"^{id_}$"] if tipo == E else [PY, "scripts/pruebas_navegador.py", "--sitio", "_site", "--solo", f"^{id_}$"]
+        r = subprocess.run(o, cwd=tmp, capture_output=True, text=True, env=env); salida += r.stdout + r.stderr
+        detectada = r.returncode != 0 and re.search(rf"^✘ {re.escape(id_)}\b", r.stdout, re.M)
+        malas += not detectada
+        motivo = next((l.strip() for l in r.stdout.splitlines() if l.strip().startswith("·")), "")
+        print(f"{'✔ detectada' if detectada else '✘ NO DETECTADA'} · {id_:<8} · {desc}" + (f"\n      {motivo[:150]}" if detectada else f"\n    código {r.returncode}; salida: {salida[-400:]}"), flush=True)
+        shutil.rmtree(tmp.parent, ignore_errors=True)
+    print(f"\n{len(lista) - malas}/{len(lista)} fallos provocados detectados")
+    sys.exit(1 if malas else 0)
+
+
+if __name__ == "__main__":
+    main()
