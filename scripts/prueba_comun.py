@@ -125,7 +125,7 @@ MANUALES = [
     ("MAN-04", "Uso real en móviles de gama baja y con conexión lenta", "Abrir Inicio con datos móviles en un Android barato: que la portada aparezca pronto y el vídeo no bloquee el desplazamiento.", "Antes de Semana Santa"),
     ("MAN-05", "Tamaño de letra del sistema", "Android con «Tamaño de fuente» al máximo e iPhone con zoom de pantalla: que nada se corte ni se superponga.", "Una vez al año"),
     ("MAN-06", "Modo de alto contraste de Windows (colores forzados)", "Edge con un tema de contraste: iconos, botones y bordes visibles; el plano distinguible.", "Una vez al año"),
-    ("MAN-07", "Comprensión y descubribilidad de la pausa del vídeo", "Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda; anotar si lo consiguen y cuánto tardan.", "Tras cambiar el vídeo o su control"),
+    ("MAN-07", "Comprensión y descubribilidad de la pausa del vídeo, también en iPhone", "Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda, en un ordenador y en un iPhone (el toque en Safari real no se puede automatizar aquí); anotar si lo consiguen y cuánto tardan.", "Tras cambiar el vídeo o su control"),
     ("MAN-08", "Calendario en aplicaciones reales", "Abrir el .ics en Google Calendar, Apple Calendar y Outlook: hora correcta (Madrid), repetición semanal y días sin culto.", "Cuando cambie el horario de culto"),
     ("MAN-09", "Exactitud del contenido", "Fechas de la agenda, hora de la procesión y datos de contacto, revisados por la Junta de Gobierno.", "Cada vez que cambien"),
 ]

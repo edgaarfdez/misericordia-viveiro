@@ -108,7 +108,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | VID-06 | YouTube caído, lento o con error: la portada sigue a la vista, sin errores y con la página usable | bloqueante | Chromium · Firefox · Webkit | resiliencia |
 | VID-07 | El marco de YouTube no recibe el foco ni se anuncia: es decorativo y el control es el botón propio | bloqueante | Chromium · Firefox · Webkit | WCAG 2.4.3 · 2.4.7 · 4.1.2 |
 | VID-08 | Pausa descubrible sin teclado: con ratón aparece un control visible al pasar por el vídeo, y en pausa queda a la vista cómo reanudar | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2.2 (mecanismo que todos puedan encontrar) |
-| VID-09 | Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista | bloqueante | Chromium · Webkit | WCAG 2.2.2 · 2.5.8 |
+| VID-09 | Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista | bloqueante | Chromium | WCAG 2.2.2 · 2.5.8 · en iPhone real: MAN-07 |
 | VID-10 | El control de pausa para lectores de pantalla: es un botón con nombre que dice el estado y está en el árbol de accesibilidad aunque no se vea | bloqueante | Chromium · Firefox · Webkit | WCAG 4.1.2 · 2.2.2 |
 | FEC-01 | Evangelio del día según la fecha de Madrid, también a medianoche, en los cambios de hora y para quien visita desde otro huso | bloqueante | Chromium · Firefox · Webkit | requisito del proyecto |
 | FEC-02 | Evangelio mostrado = evangelio.json publicado: misma cita, liturgia y texto completo, párrafo a párrafo | bloqueante | Chromium · Firefox · Webkit |  |
@@ -154,7 +154,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | MAN-04 | Uso real en móviles de gama baja y con conexión lenta | Abrir Inicio con datos móviles en un Android barato: que la portada aparezca pronto y el vídeo no bloquee el desplazamiento. | Antes de Semana Santa |
 | MAN-05 | Tamaño de letra del sistema | Android con «Tamaño de fuente» al máximo e iPhone con zoom de pantalla: que nada se corte ni se superponga. | Una vez al año |
 | MAN-06 | Modo de alto contraste de Windows (colores forzados) | Edge con un tema de contraste: iconos, botones y bordes visibles; el plano distinguible. | Una vez al año |
-| MAN-07 | Comprensión y descubribilidad de la pausa del vídeo | Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda; anotar si lo consiguen y cuánto tardan. | Tras cambiar el vídeo o su control |
+| MAN-07 | Comprensión y descubribilidad de la pausa del vídeo, también en iPhone | Pedir a 2-3 personas (una mayor) que paren el vídeo sin ayuda, en un ordenador y en un iPhone (el toque en Safari real no se puede automatizar aquí); anotar si lo consiguen y cuánto tardan. | Tras cambiar el vídeo o su control |
 | MAN-08 | Calendario en aplicaciones reales | Abrir el .ics en Google Calendar, Apple Calendar y Outlook: hora correcta (Madrid), repetición semanal y días sin culto. | Cuando cambie el horario de culto |
 | MAN-09 | Exactitud del contenido | Fechas de la agenda, hora de la procesión y datos de contacto, revisados por la Junta de Gobierno. | Cada vez que cambien |
 <!-- /inventario -->

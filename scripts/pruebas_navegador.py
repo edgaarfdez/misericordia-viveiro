@@ -369,7 +369,7 @@ def video_descubrible(c, n):
 def control_visible(p):
     return p.evaluate("(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return r.width >= 24 && r.height >= 24 && +s.opacity > .9 && s.visibility !== 'hidden' && s.pointerEvents !== 'none'; })(document.getElementById('cinePausa'))")
 
-@nprueba("VID-09", "Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista", motores=("chromium", "webkit"), grupo="Vídeo", norma="WCAG 2.2.2 · 2.5.8")
+@nprueba("VID-09", "Pausa en pantallas táctiles: el control se ve al empezar el vídeo, un toque en la portada lo muestra (sin pausar), tocarlo pausa y en pausa sigue a la vista", motores=("chromium",), grupo="Vídeo", norma="WCAG 2.2.2 · 2.5.8 · en iPhone real: MAN-07")   # WebKit de Playwright en Linux no genera el clic que sigue a un toque
 def video_tactil(c, n):
     p = n.nueva(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, ruta=""); esperar_yt(p, 1)
     p.wait_for_timeout(600)
