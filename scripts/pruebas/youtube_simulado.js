@@ -21,15 +21,16 @@
       y.estado = e;
       if (op.events && op.events.onStateChange) op.events.onStateChange({ data: e, target: self });
     }
+    // Como en YouTube, los métodos del reproductor solo existen cuando está listo (antes de onReady no hay playVideo)
     function apunta(n, fn) { self[n] = function () { y.llamadas.push(n); return fn && fn.apply(self, arguments); }; }
-    apunta("playVideo", function () { cambiar(1); });
-    apunta("pauseVideo", function () { if (y.estado === 1 || y.estado === -1 || y.estado === 3) cambiar(2); });
-    apunta("mute"); apunta("setPlaybackQuality");
-    apunta("seekTo", function (s) { pos = s; t0 = Date.now(); });
-    self.getPlayerState = function () { return y.estado; };
-    self.getCurrentTime = function () { return pos + (y.estado === 1 ? (Date.now() - t0) / 1000 : 0); };
     self.getIframe = function () { return f; };
     setTimeout(function () {
+      apunta("playVideo", function () { cambiar(1); });
+      apunta("pauseVideo", function () { if (y.estado === 1 || y.estado === -1 || y.estado === 3) cambiar(2); });
+      apunta("mute"); apunta("setPlaybackQuality");
+      apunta("seekTo", function (s) { pos = s; t0 = Date.now(); });
+      self.getPlayerState = function () { return y.estado; };
+      self.getCurrentTime = function () { return pos + (y.estado === 1 ? (Date.now() - t0) / 1000 : 0); };
       y.estado = 5;
       if (op.events && op.events.onReady) op.events.onReady({ target: self });
       if (op.playerVars && op.playerVars.autoplay && y.estado !== 1) cambiar(1);
