@@ -111,7 +111,7 @@ Reglamento es de 2007 (el Word se modificó por última vez en 2017) y no se ha 
 | Voto en la Asamblea | Solo miembros de pleno derecho; nadie por delegación (arts. 7 y 8) | La Junta se abstiene (regla 12) |
 | Modificación del Reglamento | Lo aprueba la Junta (art. 9) / lo aprueba la Asamblea para presentarlo al Obispo (art. 7) | 2/3 en Asamblea Extraordinaria (disposición final) |
 | Remisiones | — | Regla 29.b cita «artículos 7 y 17 de los Estatutos», que eran los anteriores |
-| Código postal | — | 27850 (regla 1); la web usa 27861 (del blog). **Confirmar** |
+| Código postal | — | 27850 (regla 1), el general de Viveiro; la sede usa 27861, el del barrio (confirmado por el responsable) |
 
 La web explica las normas siguiendo los Estatutos y cita el Reglamento solo donde no hay contradicción (símbolos,
 procesiones). Recomendación: que la Junta adapte el Reglamento a los Estatutos y lo presente al Obispo. Faltan además las

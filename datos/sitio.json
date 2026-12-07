@@ -68,7 +68,7 @@
   "procesion": {
     "inicio": "2027-03-25T23:45:00+01:00",
     "fin": "2027-03-26T03:00:00+01:00",
-    "confirmada": false
+    "confirmada": true
   },
   "agenda": [
     {

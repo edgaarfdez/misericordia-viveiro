@@ -121,15 +121,15 @@
    "id": "procesion-hora",
    "dato": "Procesión 2027: día y hora",
    "campo": "sitio.json:procesion",
-   "estado": "previsto",
-   "fuente": "Calendario 2026 del blog (salida 23:45)",
+   "estado": "confirmado",
+   "fuente": "Confirmación escrita del responsable, 7-12-2026: Jueves Santo 25-3-2027, salida 23:45",
    "verificado": "2026-12-07",
-   "revisar": "2027-02-15",
-   "caduca": "2027-03-25",
+   "revisar": "2027-03-26",
+   "caduca": null,
    "responsable": "Junta",
    "requiere_junta": true,
-   "tipo_fuente": "archivo",
-   "notas": "La investigación de diciembre de 2026 recoge una confirmación interna de 23:45 para 2027; falta que el responsable la confirme aquí para marcarla como confirmada."
+   "tipo_fuente": "responsable",
+   "notas": "El recorrido, las bandas y la hora de llegada siguen pendientes"
   },
   {
    "id": "recorrido",
@@ -530,7 +530,7 @@
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": false,
-   "notas": "Se publican diez cargos. Liturgia y Formación: su titular falleció en diciembre de 2024 según la investigación y no consta sustituto; se muestra «pendiente de confirmar». El blog escribe «Piñerio»; la web usa «Piñeiro» (confirmar)."
+   "notas": "Diez cargos publicados. Liturgia y Formación: no consta titular (el responsable no lo sabe, 7-12-2026). «Saleta Balseiro Piñeiro» confirmado por el responsable (el blog escribe «Piñerio»)."
   },
   {
    "id": "historia-antigua",
@@ -586,7 +586,7 @@
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": false,
-   "notas": "Año de factura en conflicto: 1964 (2016) frente a 1962 (2021)"
+   "notas": "Año 1962, confirmado por el responsable el 7-12-2026 (la presentación de 2016 decía 1964)"
   },
   {
    "id": "patrimonio-otros",
@@ -634,15 +634,15 @@
    "id": "codigo-postal",
    "dato": "Código postal de la sede",
    "campo": "sitio.json:sede",
-   "estado": "pendiente",
-   "fuente": "Reglamento (regla 1) y Turismo de Galicia dan 27850; la web usa 27861 (del blog)",
-   "tipo_fuente": "documental",
+   "estado": "confirmado",
+   "fuente": "Responsable, 7-12-2026: 27850 es Viveiro y 27861 el barrio de la Capilla",
+   "tipo_fuente": "responsable",
    "verificado": "2026-12-07",
    "revisar": "2027-12-31",
    "caduca": null,
    "responsable": "Secretaría",
    "requiere_junta": false,
-   "notas": "Confirmar con la secretaría"
+   "notas": "La sede mantiene 27861; el Reglamento usa el general de Viveiro (27850)"
   }
  ]
 }
