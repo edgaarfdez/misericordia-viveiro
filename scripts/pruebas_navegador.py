@@ -1347,6 +1347,40 @@ def tamanos(c, n):
             for x in d["corrido"]: c.debe(False, f"/{r} ({vp['width']} px): texto largo de menos de 16 px: {x}")   # conocidas no tapan uno nuevo
             for x in d["interlineado"]: c.debe(False, f"/{r} ({vp['width']} px): interlineado apretado: {x}")
 
+@nprueba("LEC-03", "Evangelio con títulos litúrgicos inyectados (muy largo, corto, con palabra larga y cita larga), en castellano y gallego, de 320 a 1440 px y con espaciado de texto ampliado (WCAG 1.4.12): interlineado ≥ 1,4, sin cortes ni desbordes", grupo="Lectura", norma="WCAG 1.4.10 · 1.4.12 · criterio del proyecto")
+def evangelio_titulos(c, n):
+    # No depende del Evangelio real del día: el archivo se sustituye por uno con la fecha de hoy en Madrid
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    hoy = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    casos = {
+        "largo": "Solemnidad de la Inmaculada Concepción de la Bienaventurada Virgen María, Patrona principal de España y de la Infantería",
+        "corto": "Feria",
+        "palabra larga": "Conmemoración extraordinariamente-particularísima-interdiocesanamente-celebrada del Santísimo",
+    }
+    espaciado = "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}"
+    for nombre, lit in casos.items():
+        ev = {"dias": {hoy: {"cita": "Lucas 1, 26-38. 39-45. 46-56", "liturgia": lit, "texto": ["En aquel tiempo, el ángel Gabriel fue enviado por Dios a una ciudad de Galilea llamada Nazaret."]}}}
+        for w in (320, 375, 390, 430, 768, 1024, 1440):
+            for ruta in ("", "gl/"):
+                for ampliado in ((False, True) if w in (320, 390) else (False,)):
+                    # El espaciado ampliado imita una hoja de estilo del usuario (extensión o ajuste de accesibilidad), que el
+                    # navegador aplica aunque la CSP de la web no la permita: por eso solo ahí se salta la CSP
+                    p = n.nueva(viewport={"width": w, "height": 800}, youtube="sin-reproducir", evangelio=ev, **({"bypass_csp": True} if ampliado else {})).new_page()
+                    n.ir(p, ruta)
+                    if not esperar(p, f"document.getElementById('evLit').textContent === {json.dumps(lit)}", 4000):
+                        c.debe(False, f"/{ruta} {w}px «{nombre}»: no se pintó la liturgia inyectada"); continue
+                    if ampliado: p.add_style_tag(content=espaciado); p.wait_for_timeout(50)
+                    m = p.evaluate("""() => { const e = document.getElementById('evLit'), s = getComputedStyle(e), f = parseFloat(s.fontSize), lh = s.lineHeight === 'normal' ? 1.2 * f : parseFloat(s.lineHeight);
+                        const r = e.getBoundingClientRect(), cita = document.getElementById('evCita').getBoundingClientRect();
+                        return {ratio: lh / f, desborda: e.scrollWidth > e.clientWidth + 1, fuera: r.right > innerWidth + 1 || r.left < -1, pagina: document.documentElement.scrollWidth > innerWidth + 1, cita: cita.width > 0 && cita.right <= innerWidth + 1}; }""")
+                    t = f"/{ruta} {w}px{' con espaciado ampliado' if ampliado else ''} «{nombre}»"
+                    c.debe(m["ratio"] >= 1.4, f"{t}: interlineado de la liturgia {m['ratio']:.2f}")
+                    c.debe(not m["desborda"] and not m["fuera"], f"{t}: la liturgia se corta o sale de la pantalla")
+                    c.debe(not m["pagina"], f"{t}: la página desborda en horizontal")
+                    c.debe(m["cita"], f"{t}: la cita no se ve entera")
+                    p.context.close()
+
 @nprueba("LEC-02", "Estructura para lectores de pantalla: zonas (cabecera, navegación, principal, pie), encabezados sin saltos y nombres en todos los controles", grupo="Accesibilidad", norma="WCAG 1.3.1 · 2.4.6 · 4.1.2")
 def estructura(c, n):
     p = n.nueva(youtube="sin-reproducir").new_page()

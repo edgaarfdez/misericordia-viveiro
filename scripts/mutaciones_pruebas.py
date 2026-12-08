@@ -65,6 +65,7 @@ MUTACIONES = [
     ("teléfono de una persona en un resumen", en("datos/archivo/2010.json", '"r": "Felicitación navideña."', '"r": "Felicitación navideña. Llamar al 622 259 734."'), None, E, "ARC-01"),
     ("propuesta de formulario publicada sin aprobación", en("datos/documentos.json", '"publicado": false,\n   "aprobado": null', '"publicado": true,\n   "aprobado": null'), None, E, "DOC-02"),
     ("PDF público con el autor en los metadatos", autor_en_pdf, None, E, "DOC-02"),
+    ("liturgia del Evangelio con interlineado apretado (causa de LEC-01, pack 24)", en("plantilla.html", '21px/1.45 "Cormorant Garamond"', '21px/1.3 "Cormorant Garamond"'), None, N, "LEC-03"),
     ("un teléfono que no es el oficial aparece publicado", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><p>Tel. 600 000 000</p>'), None, E, "CON-02"),
     ("botón de WhatsApp a un número que no es el oficial", None, en("_site/contacto/index.html", 'href="https://wa.me/34622259734?text=ALTA"', 'href="https://wa.me/34600000000?text=ALTA"'), E, "CON-02"),
     ("noticia del archivo colada en la portada como reciente", en("datos/noticias.json", '"id": "nueva-web"', '"id": "2010-12-feliz-navidad"'), None, E, "ARC-03"),
