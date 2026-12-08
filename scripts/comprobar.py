@@ -650,6 +650,13 @@ def paquete(c):
         c.debe(p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == hh, f"version.json: {t} no coincide con su huella")
 
 
+@prueba("DER-01", "Inventario de fuentes y derechos al día: cada foto y documento publicado tiene ficha en datos/derechos.json, con un estado válido y sin documentación privada (pack 24)", motores=E, grupo="Documentación", norma="derechos de autor e imagen")
+def derechos(c):
+    import subprocess
+    out = subprocess.run([sys.executable, str(RAIZ / "scripts/inventario_derechos.py"), "--comprobar"], capture_output=True, text=True)
+    c.debe(out.returncode == 0, "inventario de derechos incompleto:\n" + out.stdout[-1500:] + "\n(ejecuta python3 scripts/inventario_derechos.py y revisa el estado de las fichas nuevas)")
+
+
 @prueba("DOC-01", "docs/pruebas.md recoge el inventario actual de pruebas (la documentación no se desfasa del código)", nivel="aviso", motores=E, grupo="Documentación")
 def doc_inventario(c):
     d = (RAIZ / "docs/pruebas.md").read_text(encoding="utf-8") if (RAIZ / "docs/pruebas.md").exists() else ""

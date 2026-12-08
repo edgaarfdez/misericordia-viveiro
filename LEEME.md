@@ -96,6 +96,10 @@ Cada dato se escribe **una sola vez**; al generar, aparece en todos los sitios d
 
 Programa de un año nuevo: cambia `procesion` (fecha, hora y `confirmada`) y `agenda` en `sitio.json`, y `recorrido.json` si cambia el itinerario, añade una noticia en `noticias.json` y ejecuta `node scripts/paginas.mjs` y `python3 scripts/comprobar.py`.
 
+## Mantenimiento a largo plazo
+
+Manual integral, copias, continuidad e incidencias: `docs/auditoria/pack24/` (empieza por `RESUMEN-EJECUTIVO.md` y `MANUAL-MANTENIMIENTO.md`).
+
 ## Comprobaciones antes de publicar
 
 `python3 scripts/comprobar.py` revisa en unos 15 segundos:

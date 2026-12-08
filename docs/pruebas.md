@@ -100,6 +100,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | REN-01 | La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada | bloqueante | sin navegador |  |
 | REN-02 | Presupuestos de peso: HTML de cada página, fuentes, foto de portada en móvil, variantes de fotos y paquete completo | bloqueante | sin navegador |  |
 | PKG-01 | El paquete que se publica lleva el Evangelio del repositorio y su huella en version.json | bloqueante | sin navegador |  |
+| DER-01 | Inventario de fuentes y derechos al día: cada foto y documento publicado tiene ficha en datos/derechos.json, con un estado válido y sin documentación privada (pack 24) | bloqueante | sin navegador | derechos de autor e imagen |
 | DOC-01 | docs/pruebas.md recoge el inventario actual de pruebas (la documentación no se desfasa del código) | aviso | sin navegador |  |
 | NAV-01 | Cada dirección (36 páginas en castellano y gallego) abre su sección, con su h1, su título y su idioma | bloqueante | Chromium · Firefox · Webkit |  |
 | NAV-02 | Navegación interna sin recargar, Atrás/Adelante y foco en el encabezado de la sección nueva (lo anuncia el lector de pantalla) | bloqueante | Chromium · Firefox · Webkit | WCAG 2.4.3 |
@@ -148,6 +149,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | PAN-03 | Móvil en horizontal: cabecera y menú fijos no tapan más de un tercio, el menú abierto se puede recorrer entero | bloqueante | Chromium · Firefox · Webkit | WCAG 1.3.4 · 1.4.10 |
 | PAN-04 | Espaciado de texto aumentado (interlineado 1,5, letras +0,12 em…): ningún texto queda cortado | bloqueante | Chromium | WCAG 1.4.12 |
 | LEC-01 | Letra adecuada para personas mayores: nada por debajo de 12 px y textos largos de al menos 16 px con interlineado ≥ 1,4 | bloqueante | Chromium · Firefox · Webkit | criterio del proyecto (WCAG no fija mínimo) |
+| LEC-03 | Evangelio con títulos litúrgicos inyectados (muy largo, corto, con palabra larga y cita larga), en castellano y gallego, de 320 a 1440 px y con espaciado de texto ampliado (WCAG 1.4.12): interlineado ≥ 1,4, sin cortes ni desbordes | bloqueante | Chromium · Firefox · Webkit | WCAG 1.4.10 · 1.4.12 · criterio del proyecto |
 | LEC-02 | Estructura para lectores de pantalla: zonas (cabecera, navegación, principal, pie), encabezados sin saltos y nombres en todos los controles | bloqueante | Chromium · Firefox · Webkit | WCAG 1.3.1 · 2.4.6 · 4.1.2 |
 | MOV-01 | Movimiento reducido: sin animaciones ni transiciones en marcha al abrir menú, cambiar de sección o abrir el visor | bloqueante | Chromium · Firefox · Webkit | WCAG 2.3.3 · preferencia del sistema |
 | SJS-01 | Sin JavaScript: todas las páginas muestran su contenido, el menú son enlaces que funcionan y el selector de idioma también | bloqueante | Chromium · Firefox · Webkit | mejora progresiva |
@@ -156,6 +158,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | RED-01 | Ninguna conexión inesperada: la web solo pide sus propios archivos, y YouTube solo en Inicio | bloqueante | Chromium · Firefox · Webkit | privacidad · CSP |
 | PRI-01 | Privacidad: la web no guarda nada en el navegador (ni cookies ni almacenamiento local), como dice el aviso legal | bloqueante | Chromium · Firefox · Webkit | aviso legal · LSSI art. 22.2 |
 | REN-03 | Presupuesto de primera carga en Inicio (sin contar YouTube): peticiones y kilobytes en móvil y escritorio | bloqueante | Chromium |  |
+| REN-05 | Con conexión lenta y CPU lenta (4G, 4×) ninguna página interior descarga la versión JPG de un fondo que tiene WebP (cabecera, banner, menú): el WebP va en la misma regla que su JPG | bloqueante | Chromium | presupuesto de peso del proyecto |
 | REN-04 | Tiempos en un navegador sin limitar (orientativo): primera pintura con contenido y LCP de Inicio | informe | Chromium | Lighthouse en rendimiento.yml |
 | VIS-02 | Regresión visual: 10 pantallas clave (modo claro y oscuro) comparadas con la versión aprobada (main), generadas las dos en la misma máquina | aviso | Chromium |  |
 | SEG-EST | CSP exacta con huellas, sin manejadores en línea, sin javascript:/http:, enlaces externos solo a dominios revisados, target=_blank con noopener, sin metadatos GPS en fotos, sin archivos internos publicados | bloqueante | `scripts/pruebas_seguridad.py --estatico` | |

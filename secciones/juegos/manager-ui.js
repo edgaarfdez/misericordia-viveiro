@@ -146,7 +146,7 @@
     const g = almacen.leer(), v1 = almacen.v1();
     const imp = h("input", { type: "file", accept: "application/json,.json", id: "mgImport", class: "u-sr", onchange: e => importar(e.target) });
     pantalla("mg-portada", T.titulo,
-      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto", "(max-width: 900px) 100vw, 1180px", true),
+      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto", "(max-width: 900px) 100vw, 1180px"),
         h("div", { class: "mg-hero-tx" }, h("p", { class: "mg-sub", text: T.subtitulo2 }), h("p", { class: "mg-intro", text: T.intro2 }),
           h("div", { class: "mg-acc" },
             h("button", { type: "button", class: "btn lleno", onclick: elegir, text: T.nuevaPartida }),
