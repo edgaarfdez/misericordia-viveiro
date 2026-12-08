@@ -87,7 +87,11 @@
   // ---------- Partidas guardadas (solo si se pide) ----------
   const CLAVE1 = "misericordia-manager-v1", CLAVE2 = "misericordia-manager-v2";
   const almacen = {
-    leer() { try { const x = JSON.parse(localStorage.getItem(CLAVE2) || "null"); if (!x) return { ranuras: [null, null, null], auto: false }; if (!Array.isArray(x.ranuras) || x.ranuras.length !== 3) throw new Error("dañado"); return x; } catch (e) { return { ranuras: [null, null, null], auto: false, danado: true }; } },
+    leer() { try { const x = JSON.parse(localStorage.getItem(CLAVE2) || "null"); if (!x) return { ranuras: [null, null, null], auto: false }; if (!x || typeof x !== "object" || !Array.isArray(x.ranuras) || x.ranuras.length !== 3) throw new Error("dañado");
+        // Cada ranura: vacía o con su resumen (solo valores conocidos) y el texto de la partida, que se valida al cargarla
+        const bien = r => r === null || (r && typeof r === "object" && typeof r.texto === "string" && r.texto.length <= 700000 && ["carrera", "temporada"].includes(r.modo) && Number.isInteger(r.anio) && r.anio >= 2027 && r.anio <= 2031 && Object.prototype.hasOwnProperty.call(T.etapas, r.etapa) && /^\d{4}-\d{2}-\d{2}$/.test(r.guardada));
+        if (!x.ranuras.every(bien)) throw new Error("dañado");
+        return { ranuras: x.ranuras, auto: x.auto === true }; } catch (e) { return { ranuras: [null, null, null], auto: false, danado: true }; } },
     escribir(x) { try { localStorage.setItem(CLAVE2, JSON.stringify({ ranuras: x.ranuras, auto: !!x.auto })); return true; } catch (e) { return false; } },
     guardar(k) { const x = this.leer(); if (x.danado) return false; x.ranuras[k] = { guardada: new Date().toISOString().slice(0, 10), modo: st.S.modo, anio: st.S.anio, etapa: st.S.etapa, texto: K.exportar(st.S) }; return this.escribir(x); },
     borrar(k) { const x = this.leer(); x.ranuras[k] = null; return this.escribir(x); },

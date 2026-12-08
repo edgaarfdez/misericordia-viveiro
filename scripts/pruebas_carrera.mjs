@@ -216,10 +216,16 @@ prueba("CAR-B03", "Varias estrategias son viables: al menos tres distintas termi
   const viables = ESTRATEGIAS.filter(s => s !== "imprudente" && media(fin(serie(s))) >= 58);
   ok(viables.length >= 3, `solo son viables: ${viables.join(", ")}`);
 });
-prueba("CAR-B04", "La seguridad prevalece: salir siempre, aunque haya riesgo grave, nunca supera a decidir con prudencia y limita la memoria", () => {
+prueba("CAR-B04", "La seguridad prevalece: salir siempre, aunque haya riesgo grave, nunca supera a decidir con prudencia y limita el año (50) y la memoria (60)", () => {
   const i = serie("imprudente"), e = serie("equilibrada");
   ok(media(fin(i)) < media(fin(e)), "la imprudencia no penaliza");
   ok(i.filter(c => c.resultados.some(r => r.imprudente)).every(c => c.final.global <= 60 && c.final.prudencia), "una carrera con salida imprudente supera 60 o no lo recoge la memoria");
+  const impAnios = i.flatMap(c => c.resultados.filter(r => r.imprudente).map(r => c.anuales.find(a => a.anio === r.anio)).filter(Boolean));
+  ok(impAnios.every(a => a.global <= 50), "un año con salida imprudente tiene un balance anual por encima de 50");
+  // Caso determinista: el mejor año de una carrera equilibrada, si su Jueves hubiera sido imprudente, queda en 50 como mucho
+  const b = copia(e[0]); b.anio = 2028; const r = b.resultados.find(x => x.anio === 2028);
+  ok(K.balanceAnual(D, C, b).global > 50, "el caso de control ya estaba por debajo de 50");
+  r.imprudente = true; ok(K.balanceAnual(D, C, b).global <= 50, "un año con salida imprudente tiene un balance anual por encima de 50");
   ok(e.flatMap(c => c.resultados).filter(r => r.responsable).every(r => r.global >= 58), "una suspensión responsable se valora como derrota");
 });
 prueba("CAR-B05", "Progresión razonable: hermandad sin crecimiento desbocado, recursos sin infinitos, patrimonio que se desgasta si no se cuida", () => {
