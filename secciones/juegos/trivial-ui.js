@@ -88,7 +88,9 @@
 
   // ---------- Carga del banco ----------
   function cargar() {
-    raiz.replaceChildren(h("p", { class: "tv-carga", role: "status" }, h("span", { class: "tv-giro", "aria-hidden": "true" }), T.cargando));
+    // La presentación que ya trae el HTML se queda mientras carga (es lo primero que se ve)
+    const intro = raiz.querySelector(".tv-intro");
+    raiz.replaceChildren(...(intro ? [intro] : []), h("p", { class: "tv-carga", role: "status" }, h("span", { class: "tv-giro", "aria-hidden": "true" }), T.cargando));
     fetch(R + "juegos/trivial/preguntas.json", { credentials: "same-origin", cache: "no-cache" })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(datos => {

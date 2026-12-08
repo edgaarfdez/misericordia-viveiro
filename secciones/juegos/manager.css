@@ -261,3 +261,6 @@ label.btn{cursor:pointer}
 .mg-check input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e0504a}
 .mg-logros li.no{opacity:1;background:#1a1414;border-left-color:#6f5955}.mg-logros li.no b{color:#d8c9c4}.mg-logros li.no span{color:#c2b2ad}
 @media (max-width:900px){html:has(.mg-fin-sem){scroll-padding-bottom:110px}}
+
+/* Pack 24: hueco reservado mientras arranca el juego, para que el pie no salte al pintarse (CLS) */
+.mg{min-height:min(85vh,720px)}

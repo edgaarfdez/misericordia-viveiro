@@ -77,10 +77,11 @@
   const corta = iso => { const [, m, dd] = iso.split("-").map(Number); return `${dd} ${MESES[lang][m - 1]}`; };
   const rango = (a, b) => { const ma = Number(a.slice(5, 7)), mb = Number(b.slice(5, 7)); return ma === mb ? `${Number(a.slice(8))}–${corta(b)}` : `${corta(a)} – ${corta(b)}`; };
   const hora = min => `${String(Math.floor((((min % 1440) + 1440) % 1440) / 60)).padStart(2, "0")}:${String(((min % 60) + 60) % 60).padStart(2, "0")}`;
-  const foto = (ruta, alt, clase, sizes) => {
+  // prioridad: la foto que se ve nada más abrir (portada); el resto, diferida
+  const foto = (ruta, alt, clase, sizes, prioridad) => {
     const f = st.D && st.D.fotos && st.D.fotos[ruta], base = ruta.replace(/\.\w+$/, "");
     return h("picture", { class: clase }, f ? h("source", { type: "image/webp", srcset: f[2].map(w => `${R}img/v/${base}-${w}.webp ${w}w`).join(", "), sizes: sizes || "(max-width: 700px) 92vw, 520px" }) : null,
-      h("img", { src: R + "img/" + ruta, alt: alt || "", loading: "lazy", decoding: "async", width: f ? f[0] : null, height: f ? f[1] : null }));
+      h("img", { src: R + "img/" + ruta, alt: alt || "", loading: prioridad ? "eager" : "lazy", fetchpriority: prioridad ? "high" : null, decoding: "async", width: f ? f[0] : null, height: f ? f[1] : null }));
   };
   Object.assign(U, { h, s, icono, anunciar, notificar, lim, nivel, barra, anillo, dato, seccion, corta, rango, hora, foto, ICONOS });
 
@@ -145,7 +146,7 @@
     const g = almacen.leer(), v1 = almacen.v1();
     const imp = h("input", { type: "file", accept: "application/json,.json", id: "mgImport", class: "u-sr", onchange: e => importar(e.target) });
     pantalla("mg-portada", T.titulo,
-      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto", "(max-width: 900px) 100vw, 1180px"),
+      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto", "(max-width: 900px) 100vw, 1180px", true),
         h("div", { class: "mg-hero-tx" }, h("p", { class: "mg-sub", text: T.subtitulo2 }), h("p", { class: "mg-intro", text: T.intro2 }),
           h("div", { class: "mg-acc" },
             h("button", { type: "button", class: "btn lleno", onclick: elegir, text: T.nuevaPartida }),

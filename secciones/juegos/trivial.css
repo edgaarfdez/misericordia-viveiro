@@ -171,3 +171,6 @@
 }
 @media (prefers-reduced-motion:reduce){.tv *{animation:none!important;transition:none!important}}
 .tv-volver{margin:30px 0 0;font:600 15px Montserrat,sans-serif}
+
+/* Pack 24: hueco reservado mientras arranca el juego, para que el pie no salte al pintarse (CLS) */
+.tv{min-height:min(85vh,720px)}
