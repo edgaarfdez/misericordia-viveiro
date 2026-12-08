@@ -12,8 +12,8 @@ import { cargarMotor, datosManager, datosCarrera, ARCHIVOS_MANAGER } from "./jue
 import { jugarCarrera, ESTRATEGIAS } from "./estrategias_carrera.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ctx = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-textos.js"]);
-const M = ctx.CofradiaManager, K = ctx.ManagerCarrera, CAL = ctx.ManagerCalendario, TX = ctx.ManagerTextos;
+const ctx = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-textos.js", "manager-textos2.js"]);
+const M = ctx.CofradiaManager, K = ctx.ManagerCarrera, CAL = ctx.ManagerCalendario, TX = ctx.ManagerTextos, TX2 = ctx.ManagerTextos2;
 const D = datosManager(BASE), C = datosCarrera(BASE);
 const copia = x => JSON.parse(JSON.stringify(x));
 const arg = process.argv.find(a => a.startsWith("--n="));
@@ -49,6 +49,14 @@ prueba("CAR-D03", "Calendario: Pascua y Jueves Santo correctos 2027–2031, 12 s
     ok(t.semanas.flatMap(s => s.hitos).every(h => ["confirmado", "liturgico", "tradicion", "juego"].includes(h.tipo)), `${y}: hito sin tipo`);
   }
   ok(CAL.resolver(2027, "sab1-11") === "2027-11-06" && CAL.resolver(2027, "pascua+7") === "2027-04-04", "fechas relativas (Réquiem, Divina Misericordia)");
+});
+prueba("CAR-D05", "Textos 2.0: castellano y gallego con las mismas claves (y las mismas funciones), y las partidas de prueba de las pruebas en navegador siguen siendo válidas", () => {
+  const claves = (o, p = "") => Object.entries(o).flatMap(([k, v]) => v && typeof v === "object" && !Array.isArray(v) ? claves(v, p + k + ".") : [p + k + (typeof v === "function" ? "()" : Array.isArray(v) ? "[" + v.length + "]" : "")]);
+  const es = new Set(claves(TX2.es)), gl = new Set(claves(TX2.gl));
+  const faltan = [...es].filter(k => !gl.has(k)).concat([...gl].filter(k => !es.has(k)).map(k => "gl sobra: " + k));
+  ok(!faltan.length, "claves distintas entre es y gl: " + faltan.slice(0, 8).join(", "));
+  ok(!/Cofrade Mayor/.test(JSON.stringify(claves(TX2.es))) , "«Cofrade Mayor» como clave");
+  for (const f of ["carrera-2029-post.json", "carrera-2031-aniversario.json", "partida-v1-en-curso.json", "partida-v1-terminada.json"]) K.importar(D, C, readFileSync(join(BASE, "scripts/datos-prueba", f), "utf8"));
 });
 prueba("CAR-D04", "Contenido respetuoso: sin euros, sin daños a las imágenes, restauraciones solo con profesionales, personajes por su función", () => {
   const todo = JSON.stringify(C);
@@ -158,7 +166,7 @@ prueba("CAR-M10", "Asistente: detecta equipos agotados, piezas en mal estado y p
   ok(a.some(x => x.clave === "fatiga" && x.eq === "montaje" && x.accion), "no avisa del equipo agotado (con acción en principiante)");
   ok(a.some(x => x.clave === "conservar" && x.id === "mantos"), "no avisa de la pieza en mal estado");
   c.dificultad = "mayor"; ok(K.asistente(D, C, c).every(x => x.nivel === "critico" && !x.accion), "en Hermano Mayor interviene demasiado");
-  for (const l of ["es", "gl"]) for (const k of ["agotado", "tarea", "recorrido", "lluvia", "fatiga", "revision-especial", "conservar", "revisar", "sin-proyectos", "documental", "proyecto-fondos", "proyecto-bloqueado", "proyecto-retraso", "aniversario"]) ok(TX[l].asistente && TX[l].asistente[k], `${l}: falta el texto del asistente «${k}»`);
+  for (const l of ["es", "gl"]) for (const k of ["agotado", "tarea", "recorrido", "lluvia", "fatiga", "revision-especial", "conservar", "revisar", "sin-proyectos", "documental", "proyecto-fondos", "proyecto-bloqueado", "proyecto-retraso", "aniversario"]) ok(TX2[l].asistente && typeof TX2[l].asistente[k] === "function", `${l}: falta el texto del asistente «${k}»`);
 });
 
 // ---------- Guardado ----------

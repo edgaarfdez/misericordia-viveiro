@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { datosManager, cargarMotor } from "./juegos_datos.mjs";
+import { datosManager, datosCarrera, cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 // Dirección pública de la web. Si la Cofradía estrena dominio propio, basta con cambiarla aquí y volver a generar.
 const SITIO = "https://edgaarfdez.github.io/misericordia-viveiro/";
@@ -72,11 +72,15 @@ for (const j of JUEGOS) {
   }
   if (j.datos) {
     // Datos de un juego de simulación: se reúnen y se validan con su propio motor; cualquier error detiene la generación
-    if (j.datos.generador !== "manager" || j.datos.destino !== `${j.ruta}datos.json`) throw new Error(`datos/juegos/juegos.json: datos no válidos (${j.id})`);
-    const d = datosManager(BASE), err = cargarMotor(BASE).CofradiaManager.validarDatos(d);
+    if (j.datos.generador !== "manager" || j.datos.destino !== `${j.ruta}datos.json` || j.datos.carrera !== `${j.ruta}carrera.json`) throw new Error(`datos/juegos/juegos.json: datos no válidos (${j.id})`);
+    const motor = cargarMotor(BASE, ARCHIVOS_MANAGER), d = datosManager(BASE), err = motor.CofradiaManager.validarDatos(d);
     if (err.length) throw new Error(`datos/juegos/manager:\n  ${err.join("\n  ")}`);
+    // Datos del modo carrera: se publican aparte y la página solo los pide al empezar o continuar una partida
+    const dc = datosCarrera(BASE), errC = motor.ManagerCarrera.validarCarrera(d, dc);
+    if (errC.length) throw new Error(`datos/juegos/manager-carrera:\n  ${errC.join("\n  ")}`);
+    j.publicado_carrera = dc;
     // Tamaños de las fotos que usa el juego (para servir las variantes .webp como el resto de la web)
-    const usadas = new Set(JSON.stringify(d).match(/galeria\/[a-z0-9-]+\.jpg/g).concat(["galeria/ecce-homo-frente.jpg", "galeria/clemencia-vertical.jpg"]));
+    const usadas = new Set(JSON.stringify([d, dc]).match(/galeria\/[a-z0-9-]+\.jpg/g).concat(["galeria/ecce-homo-frente.jpg", "galeria/clemencia-vertical.jpg"]));
     d.fotos = Object.fromEntries([...usadas].map(f => { if (!IMG[f]) throw new Error(`Cofradía Manager: falta la foto img/${f}`); return [f, IMG[f]]; }));
     j.publicado_datos = d;
   }
@@ -546,7 +550,7 @@ for (const l of IDIOMAS) {
     if (d.isDirectory() && !ARC.some(A => String(A.anio) === d.name)) rmSync(join(arc, d.name), { recursive: true });
 }
 // Bancos de preguntas publicados (solo las verificadas), junto a la página de su juego
-for (const j of JUEGOS) if (j.publicado_datos) { mkdirSync(dirname(join(BASE, j.datos.destino)), { recursive: true }); writeFileSync(join(BASE, j.datos.destino), JSON.stringify(j.publicado_datos)); }
+for (const j of JUEGOS) if (j.publicado_datos) { mkdirSync(dirname(join(BASE, j.datos.destino)), { recursive: true }); writeFileSync(join(BASE, j.datos.destino), JSON.stringify(j.publicado_datos)); writeFileSync(join(BASE, j.datos.carrera), JSON.stringify(j.publicado_carrera)); }
 for (const j of JUEGOS) if (j.publicado_banco) { mkdirSync(dirname(join(BASE, j.banco.destino)), { recursive: true }); writeFileSync(join(BASE, j.banco.destino), JSON.stringify(j.publicado_banco)); }
 // Juegos retirados del catálogo: quitar su carpeta (en los dos idiomas)
 for (const l of IDIOMAS) { const dir = join(BASE, PRE[l], "juegos"); if (existsSync(dir)) for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory() && !JUEGOS.some(j => j.id === d.name)) rmSync(join(dir, d.name), { recursive: true }); }

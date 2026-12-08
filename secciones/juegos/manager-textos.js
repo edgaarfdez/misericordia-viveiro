@@ -6,7 +6,7 @@
     es: {
       cargando: "Cargando la temporada…", errorCarga: "No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.", reintentar: "Volver a intentarlo",
       titulo: "Cofradía Manager", subtitulo: "Misericordia · Temporada 2027",
-      intro: "Eres el Cofrade Mayor. Quedan doce semanas para el Jueves Santo y tienes que preparar la Procesión de la Misericordia: cuadrillas, patrimonio, bandas, cortejo, recorrido y todo lo que surja por el camino. No podrás hacerlo todo: elige bien.",
+      intro: "Te pones en el papel del Hermano Mayor (en los Estatutos, «Cofrade Mayor»). Quedan doce semanas para el Jueves Santo y tienes que preparar la Procesión de la Misericordia: cuadrillas, patrimonio, bandas, cortejo, recorrido y todo lo que surja por el camino. No podrás hacerlo todo: elige bien.",
       aviso: "Simulador: los equipos, las cifras, los recursos y los acontecimientos son ficticios. Los datos reales (fechas oficiales, Titulares, bandas, recorrido) se señalan como tales.",
       nueva: "Nueva temporada", continuar: "Continuar la partida guardada", importar: "Importar una partida (.json)", eligeDificultad: "Elige la dificultad", empezar: "Empezar la temporada",
       comoSeJuega: "Cómo se juega",
@@ -50,7 +50,7 @@
       gjIntro: "El relevo generacional de la Cofradía. Las propuestas no gastan acciones, pero sí recursos y tiempo del Grupo Joven. Una por semana; si combinas dos con afinidad, rinden más.",
       aceptar: "Aceptar", aplazar: "Aplazar", combinar: "Combinar las dos", sinergia: "Combinan bien", enMarcha: "En marcha", terminadas: "Terminadas", termina: n => `termina en la semana ${n}`, sinPropuestas: "No hay propuestas nuevas esta semana.", gjSemana: "Esta semana el Grupo Joven ya tiene un proyecto en marcha.", coste: "Coste", duracion: n => n === 1 ? "1 semana" : `${n} semanas`,
       // Calendario
-      tipos: { confirmado: "Dato oficial", liturgico: "Calendario litúrgico", juego: "Fecha del juego" }, ahora: "Semana actual",
+      tipos: { confirmado: "Dato oficial o histórico", liturgico: "Calendario litúrgico", tradicion: "Tradición documentada (fecha prevista)", juego: "Fecha del juego" }, ahora: "Semana actual",
       // Tablón
       reg: {
         inicio: "Empieza la temporada.", semana: n => `Empieza la semana ${n}.`, accion: (a, o, v) => `${a}${o ? ": " + o : ""}${v != null ? ` (${v})` : ""}.`, evento: (t, o) => `${t}: ${o}.`, plazo: t => `Fuera de plazo: ${t}.`, gj: t => `El Grupo Joven empieza: ${t}.`, "gj-hecha": t => `El Grupo Joven termina: ${t}.`, "gj-aplazar": t => `Propuesta aplazada: ${t}.`, jueves: "¡Llega el Jueves Santo!", fin: "Temporada terminada.", azar: ok => ok ? "Salió bien." : "No salió como se esperaba."
@@ -94,7 +94,7 @@
     gl: {
       cargando: "Cargando a tempada…", errorCarga: "Non se puido cargar o xogo. Comproba a conexión e volve intentalo.", reintentar: "Volver intentalo",
       titulo: "Cofradía Manager", subtitulo: "Misericordia · Tempada 2027",
-      intro: "Es o Cofrade Maior. Quedan doce semanas para o Xoves Santo e tes que preparar a Procesión da Misericordia: cuadrillas, patrimonio, bandas, cortexo, percorrido e todo o que xurda polo camiño. Non poderás facelo todo: escolle ben.",
+      intro: "Pós no papel do Irmán Maior (nos Estatutos, «Cofrade Maior»). Quedan doce semanas para o Xoves Santo e tes que preparar a Procesión da Misericordia: cuadrillas, patrimonio, bandas, cortexo, percorrido e todo o que xurda polo camiño. Non poderás facelo todo: escolle ben.",
       aviso: "Simulador: os equipos, as cifras, os recursos e os acontecementos son ficticios. Os datos reais (datas oficiais, Titulares, bandas, percorrido) sinálanse como tales.",
       nueva: "Nova tempada", continuar: "Continuar a partida gardada", importar: "Importar unha partida (.json)", eligeDificultad: "Escolle a dificultade", empezar: "Comezar a tempada",
       comoSeJuega: "Como se xoga",
@@ -128,7 +128,7 @@
       planB: "Percorrido curto autorizado", planLluvia: "Plan de chuvia", si: "si", no: "non", seguridad: "Seguridade",
       gjIntro: "O relevo xeracional da Confraría. As propostas non gastan accións, pero si recursos e tempo do Grupo Mozo. Unha por semana; se combinas dúas con afinidade, renden máis.",
       aceptar: "Aceptar", aplazar: "Aprazar", combinar: "Combinar as dúas", sinergia: "Combinan ben", enMarcha: "En marcha", terminadas: "Rematadas", termina: n => `remata na semana ${n}`, sinPropuestas: "Non hai propostas novas esta semana.", gjSemana: "Esta semana o Grupo Mozo xa ten un proxecto en marcha.", coste: "Custo", duracion: n => n === 1 ? "1 semana" : `${n} semanas`,
-      tipos: { confirmado: "Dato oficial", liturgico: "Calendario litúrxico", juego: "Data do xogo" }, ahora: "Semana actual",
+      tipos: { confirmado: "Dato oficial ou histórico", liturgico: "Calendario litúrxico", tradicion: "Tradición documentada (data prevista)", juego: "Data do xogo" }, ahora: "Semana actual",
       reg: {
         inicio: "Comeza a tempada.", semana: n => `Comeza a semana ${n}.`, accion: (a, o, v) => `${a}${o ? ": " + o : ""}${v != null ? ` (${v})` : ""}.`, evento: (t, o) => `${t}: ${o}.`, plazo: t => `Fóra de prazo: ${t}.`, gj: t => `O Grupo Mozo comeza: ${t}.`, "gj-hecha": t => `O Grupo Mozo remata: ${t}.`, "gj-aplazar": t => `Proposta aprazada: ${t}.`, jueves: "Chega o Xoves Santo!", fin: "Tempada rematada.", azar: ok => ok ? "Saíu ben." : "Non saíu como se esperaba."
       },

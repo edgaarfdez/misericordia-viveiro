@@ -1,23 +1,23 @@
-/* Cofradía Manager — Misericordia: interfaz.
+/* Cofradía Manager 2.0 — interfaz: núcleo, partidas guardadas, portada, armazón de departamentos y vistas de la Cuaresma.
+ * Las vistas del modo carrera están en manager-ui-carrera.js y la jornada del Jueves Santo en manager-ui-jueves.js
+ * (se juntan en un único <script>; este archivo arranca el juego cuando ya están todos cargados).
  *
- * Todo el texto se pinta con textContent (nunca HTML) y sale de los datos del juego o de ManagerTextos: una partida
- * importada solo aporta números e identificadores, que el motor valida antes de usarlos. Sin cookies: la partida
- * se guarda en el navegador solo si la persona lo pide, y puede borrarla.
- * Accesibilidad: navegación con teclado, foco al encabezado de cada vista, acontecimientos en <dialog> modal,
- * estados con texto (no solo color), avisos en una región de estado y respeto a «movimiento reducido».
+ * Todo el texto se pinta con textContent (nunca HTML). Una partida importada solo aporta números e identificadores,
+ * que el motor valida antes de usarlos. Sin cookies: se guarda en el navegador solo si la persona lo pide.
  */
-(function () {
+(function (global) {
   "use strict";
-  const M = window.CofradiaManager, TX = window.ManagerTextos;
+  const M = global.CofradiaManager, K = global.ManagerCarrera, CAL = global.ManagerCalendario;
   const raiz = document.getElementById("manager");
-  if (!raiz || !M || !TX) return;
-  const lang = document.documentElement.lang === "gl" ? "gl" : "es", T = TX[lang];
+  if (!raiz || !M || !K || !CAL || !global.ManagerTextos || !global.ManagerTextos2) return;
+  const lang = document.documentElement.lang === "gl" ? "gl" : "es";
+  const T = Object.assign({}, global.ManagerTextos[lang], global.ManagerTextos2[lang]);
   const R = document.documentElement.dataset.raiz || "";
-  const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const aviso = document.getElementById("mgAviso");
-  const CLAVE = "misericordia-manager-v1";
+  const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = x => (x && x[lang]) || "";
-  let D = null, E = null, tab = "panel", primera = true, focoTras = null, volverFoco = false;
+  const U = global.ManagerUI = { M, K, CAL, T, R, L, lang, raiz, quieto, vistas: {}, est: { D: null, C: null, S: null, dep: "inicio", primera: true, focoTras: null, volverFoco: false, filtro: "pendientes", vistosDep: {} } };
+  const st = U.est;
 
   // ---------- DOM seguro ----------
   function h(tag, props, ...hijos) {
@@ -34,7 +34,7 @@
   function s(tag, attrs, ...hijos) {
     const el = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, String(v));
-    for (const x of hijos.flat(9)) if (x) el.append(x instanceof Node ? x : document.createTextNode(String(x)));
+    for (const x of hijos.flat(9)) if (x != null && x !== false) el.append(x instanceof Node ? x : document.createTextNode(String(x)));
     return el;
   }
   const ICONOS = {
@@ -48,379 +48,365 @@
     asamblea: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20c.5-3.5 2.8-5.5 5.5-5.5s5 2 5.5 5.5M10.5 20c.5-3.5 2.8-5.5 5.5-5.5s5 2 5.5 5.5", palma: "M12 21V9M12 9c0-3 2-5 5-6-1 3-2.5 5-5 6zM12 12c0-2.5-2-4.5-5-5.5 1 3 2.5 4.8 5 5.5zM12 15c0-2 2-3.5 4.5-4-1 2.2-2.3 3.5-4.5 4z",
     personas: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.6-4 3-6 6-6s5.4 2 6 6M16.5 11a3 3 0 1 0-1-5.8M18 14c2 .7 3.2 2.7 3.5 6", alerta: "M12 3l9.5 17H2.5zM12 10v4.5M12 17.5h.01",
     reloj: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2", foto: "M3 7h4l2-2.5h6L17 7h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", gota: "M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z",
-    moneda: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M9.5 9.5c0-1.4 1.1-2 2.5-2s2.5.7 2.5 2-1.1 1.8-2.5 2.2-2.5.9-2.5 2.3 1.1 2.1 2.5 2.1 2.5-.6 2.5-2",
     nube: "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z", lluvia: "M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3", sol: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
     mapa: "M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5zM9 3.5v14.5M15 6v14.5", tablon: "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5", calendario: "M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4",
-    rayo: "M13 2.5L5 13.5h6l-1 8 8-11h-6z", rombo: "M12 2.5l7.5 9.5L12 21.5 4.5 12z", panel: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z", subir: "M12 5l-6 7h4v7h4v-7h4z", bajar: "M12 19l6-7h-4V5h-4v7H6z", check: "M5 12.5l4.5 4.5L19 7.5", cruzX: "M6 6l12 12M18 6L6 18", candado: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"
+    rayo: "M13 2.5L5 13.5h6l-1 8 8-11h-6z", rombo: "M12 2.5l7.5 9.5L12 21.5 4.5 12z", panel: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z", subir: "M12 5l-6 7h4v7h4v-7h4z", bajar: "M12 19l6-7h-4V5h-4v7H6z", check: "M5 12.5l4.5 4.5L19 7.5", cruzX: "M6 6l12 12M18 6L6 18", candado: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",
+    bandeja: "M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5", grafica: "M4 20V4M4 20h16M7 15l4-4 3 3 5-6", moneda: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9.5h6M9 14.5h6M12 7v10", bandera: "M5 21V4M5 4h11l-2 4 2 4H5", libro: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13", viento: "M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7", menu: "M4 6h16M4 12h16M4 18h16", info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01", flecha: "M5 12h14M13 6l6 6-6 6"
   };
   const icono = (n, c) => s("svg", { class: "mg-ic " + (c || ""), viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, s("path", { d: ICONOS[n] || ICONOS.tablon }));
   function anunciar(t) { if (!aviso) return; aviso.textContent = ""; setTimeout(() => { aviso.textContent = t; }, 40); }
-  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
-  const barra = (v, etiqueta, clase) => h("span", { class: "mg-barra " + (clase || ""), role: "meter", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(v)), "aria-label": etiqueta }, h("span", { class: "rel" }, (() => { const x = h("span"); x.style.width = lim(v, 0, 100) + "%"; return x; })()));
-  const nivel = v => v >= 75 ? "alto" : v >= 50 ? "medio" : v >= 30 ? "bajo" : "critico";
-  function anillo(v, tam, etiqueta) {
-    const r = 42, c = 2 * Math.PI * r, svg = s("svg", { class: "mg-anillo " + nivel(v), viewBox: "0 0 100 100", width: tam, height: tam, role: "img", "aria-label": `${etiqueta}: ${Math.round(v)} %` },
-      s("circle", { cx: 50, cy: 50, r, class: "fondo" }), s("circle", { cx: 50, cy: 50, r, class: "valor", "stroke-dasharray": `${(c * v / 100).toFixed(1)} ${c.toFixed(1)}`, transform: "rotate(-90 50 50)" }),
-      s("text", { x: 50, y: 56, "text-anchor": "middle", class: "num" }, String(Math.round(v))));
-    return svg;
+  // Notificaciones dentro del juego: breves, sin bloquear, y también en la región de estado
+  function notificar(t, tipo) {
+    anunciar(t);
+    let z = document.getElementById("mgToasts"); if (!z) { z = h("div", { id: "mgToasts", class: "mg-toasts", "aria-hidden": "true" }); document.body.append(z); }
+    const n = h("p", { class: "mg-toast " + (tipo || "") }, icono(tipo === "mal" ? "alerta" : "check"), t); z.append(n);
+    setTimeout(() => n.classList.add("fuera"), 3200); setTimeout(() => n.remove(), 3800);
   }
-  const nombre = (col, id) => { const x = (D[col] || []).find(y => y.id === id); return x ? L(x.nombre || x.titulo) : id; };
-  const fmtFecha = iso => { const [y, m, d] = iso.split("-").map(Number); return { d, m }; };
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  const nivel = v => v >= 75 ? "alto" : v >= 50 ? "medio" : v >= 30 ? "bajo" : "critico";
+  const barra = (v, etiqueta, clase) => h("span", { class: "mg-barra " + (clase || ""), role: "meter", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(v)), "aria-label": etiqueta }, h("span", { class: "rel" }, (() => { const x = h("span"); x.style.width = lim(v, 0, 100) + "%"; return x; })()));
+  function anillo(v, tam, etiqueta) {
+    const r = 42, c = 2 * Math.PI * r;
+    return s("svg", { class: "mg-anillo " + nivel(v), viewBox: "0 0 100 100", width: tam, height: tam, role: "img", "aria-label": `${etiqueta}: ${Math.round(v)}` },
+      s("circle", { cx: 50, cy: 50, r, class: "fondo" }), s("circle", { cx: 50, cy: 50, r, class: "valor", "stroke-dasharray": `${(c * lim(v, 0, 100) / 100).toFixed(1)} ${c.toFixed(1)}`, transform: "rotate(-90 50 50)" }),
+      s("text", { x: 50, y: 57, "text-anchor": "middle", class: "num" }, String(Math.round(v))));
+  }
+  const dato = (t, v, pct, clase) => h("div", { class: "mg-dato " + (clase || "") }, h("dt", { text: t }), h("dd", {}, h("span", { class: "v", text: v }), pct == null ? null : barra(pct, t, clase)));
+  function seccion(titulo, ...cont) { return h("section", { class: "mg-sec" }, h("h3", { tabindex: "-1", text: titulo }), cont); }
   const MESES = { es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], gl: ["xan", "feb", "mar", "abr", "mai", "xuñ", "xul", "ago", "set", "out", "nov", "dec"] };
-  const rango = sm => { const a = fmtFecha(sm.inicio), b = fmtFecha(sm.fin); return a.m === b.m ? `${a.d}–${b.d} ${MESES[lang][a.m - 1]}` : `${a.d} ${MESES[lang][a.m - 1]} – ${b.d} ${MESES[lang][b.m - 1]}`; };
-  const utc = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
-  const diasHasta = sm => Math.round((utc(D.temporada.jueves) - utc(sm.inicio)) / 86400000);
-  const hora = min => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
-
-  // ---------- Guardado (solo si se pide) ----------
-  const almacen = {
-    leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { return null; } },
-    guardar(auto) { try { localStorage.setItem(CLAVE, JSON.stringify({ auto: !!auto, partida: M.exportar(E) })); return true; } catch (e) { return false; } },
-    borrar() { try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ } },
-    auto() { const x = this.leer(); return !!(x && x.auto); }
+  const corta = iso => { const [, m, dd] = iso.split("-").map(Number); return `${dd} ${MESES[lang][m - 1]}`; };
+  const rango = (a, b) => { const ma = Number(a.slice(5, 7)), mb = Number(b.slice(5, 7)); return ma === mb ? `${Number(a.slice(8))}–${corta(b)}` : `${corta(a)} – ${corta(b)}`; };
+  const hora = min => `${String(Math.floor((((min % 1440) + 1440) % 1440) / 60)).padStart(2, "0")}:${String(((min % 60) + 60) % 60).padStart(2, "0")}`;
+  const foto = (ruta, alt, clase, sizes) => {
+    const f = st.D && st.D.fotos && st.D.fotos[ruta], base = ruta.replace(/\.\w+$/, "");
+    return h("picture", { class: clase }, f ? h("source", { type: "image/webp", srcset: f[2].map(w => `${R}img/v/${base}-${w}.webp ${w}w`).join(", "), sizes: sizes || "(max-width: 700px) 92vw, 520px" }) : null,
+      h("img", { src: R + "img/" + ruta, alt: alt || "", loading: "lazy", decoding: "async", width: f ? f[0] : null, height: f ? f[1] : null }));
   };
-  const autoguardar = () => { if (almacen.auto()) almacen.guardar(true); };
+  Object.assign(U, { h, s, icono, anunciar, notificar, lim, nivel, barra, anillo, dato, seccion, corta, rango, hora, foto, ICONOS });
 
-  // ---------- Carga ----------
+  // ---------- Partidas guardadas (solo si se pide) ----------
+  const CLAVE1 = "misericordia-manager-v1", CLAVE2 = "misericordia-manager-v2";
+  const almacen = {
+    leer() { try { const x = JSON.parse(localStorage.getItem(CLAVE2) || "null"); if (!x) return { ranuras: [null, null, null], auto: false }; if (!Array.isArray(x.ranuras) || x.ranuras.length !== 3) throw new Error("dañado"); return x; } catch (e) { return { ranuras: [null, null, null], auto: false, danado: true }; } },
+    escribir(x) { try { localStorage.setItem(CLAVE2, JSON.stringify({ ranuras: x.ranuras, auto: !!x.auto })); return true; } catch (e) { return false; } },
+    guardar(k) { const x = this.leer(); if (x.danado) return false; x.ranuras[k] = { guardada: new Date().toISOString().slice(0, 10), modo: st.S.modo, anio: st.S.anio, etapa: st.S.etapa, texto: K.exportar(st.S) }; return this.escribir(x); },
+    borrar(k) { const x = this.leer(); x.ranuras[k] = null; return this.escribir(x); },
+    v1() { try { return localStorage.getItem(CLAVE1); } catch (e) { return null; } },
+    crudo() { try { return localStorage.getItem(CLAVE2); } catch (e) { return null; } },
+    borrarTodo() { try { localStorage.removeItem(CLAVE2); } catch (e) { /* nada */ } }
+  };
+  U.almacen = almacen;
+  const autoguardar = () => { const x = almacen.leer(); if (x.auto && st.S) almacen.guardar(0); };
+  U.autoguardar = autoguardar;
+  function descargar(texto, nombre) {
+    const blob = new Blob([texto], { type: "application/json" }), url = URL.createObjectURL(blob);
+    const a = h("a", { href: url, download: nombre }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  U.descargar = descargar;
+  const exportar = () => descargar(K.exportar(st.S), `cofradia-manager-${st.S.modo}-${st.S.anio}-${st.S.etapa}.json`);
+  U.exportar = exportar;
+
+  // ---------- Carga (datos de temporada al abrir; los de carrera, solo al elegir o continuar partida) ----------
   function cargar() {
     raiz.replaceChildren(h("p", { class: "mg-carga", role: "status" }, h("span", { class: "mg-giro", "aria-hidden": "true" }), T.cargando));
     fetch(R + "juegos/cofradia-manager/datos.json", { credentials: "same-origin", cache: "no-cache" })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { const err = M.validarDatos(d); if (err.length) throw new Error(err[0]); D = d; portada(); })
+      .then(dd => { const err = M.validarDatos(dd); if (err.length) throw new Error(err[0]); st.D = dd; portada(); })
       .catch(() => raiz.replaceChildren(h("div", { class: "mg-error", role: "alert" }, h("p", { text: T.errorCarga }), h("button", { type: "button", class: "btn lleno", onclick: cargar, text: T.reintentar }))));
   }
+  let pidiendoC = null;
+  function asegurarC() {
+    if (st.C) return Promise.resolve(st.C);
+    if (pidiendoC) return pidiendoC;
+    pidiendoC = fetch(R + "juegos/cofradia-manager/carrera.json", { credentials: "same-origin", cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(c => { const err = K.validarCarrera(st.D, c); if (err.length) throw new Error(err[0]); st.C = c; return c; })
+      .finally(() => { pidiendoC = null; });
+    return pidiendoC;
+  }
+  U.asegurarC = asegurarC;
   function pantalla(clase, titulo, ...contenido) {
     const h2 = h("h2", { class: "mg-tit", tabindex: "-1", text: titulo });
     raiz.replaceChildren(h("div", { class: "mg-pant " + clase }, h2, contenido));
-    if (!primera) { h2.focus({ preventScroll: true }); raiz.scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" }); }
-    primera = false;
+    if (!st.primera) { h2.focus({ preventScroll: true }); raiz.scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" }); }
+    st.primera = false;
     return h2;
   }
-  const foto = (ruta, alt, clase) => {
-    const f = D.fotos && D.fotos[ruta]; const base = ruta.replace(/\.\w+$/, "");
-    return h("picture", { class: clase }, f ? h("source", { type: "image/webp", srcset: f[2].map(w => `${R}img/v/${base}-${w}.webp ${w}w`).join(", "), sizes: "(max-width: 700px) 92vw, 520px" }) : null,
-      h("img", { src: R + "img/" + ruta, alt: alt || "", loading: "lazy", decoding: "async", width: f ? f[0] : null, height: f ? f[1] : null }));
-  };
+  U.pantalla = pantalla;
 
-  // ---------- Portada del juego ----------
+  // ---------- Portada ----------
+  let v1Oculto = false;
   function portada() {
-    const g = almacen.leer();
+    const g = almacen.leer(), v1 = almacen.v1();
     const imp = h("input", { type: "file", accept: "application/json,.json", id: "mgImport", class: "u-sr", onchange: e => importar(e.target) });
     pantalla("mg-portada", T.titulo,
-      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto"),
-        h("div", { class: "mg-hero-tx" }, h("p", { class: "mg-sub", text: T.subtitulo }), h("p", { class: "mg-intro", text: T.intro }),
+      h("div", { class: "mg-hero" }, foto("galeria/ecce-homo-noche.jpg", "", "mg-hero-foto", "(max-width: 900px) 100vw, 1180px"),
+        h("div", { class: "mg-hero-tx" }, h("p", { class: "mg-sub", text: T.subtitulo2 }), h("p", { class: "mg-intro", text: T.intro2 }),
           h("div", { class: "mg-acc" },
-            g ? h("button", { type: "button", class: "btn lleno", onclick: () => continuar(g), text: T.continuar }) : null,
-            h("button", { type: "button", class: g ? "btn" : "btn lleno", onclick: elegirDificultad, text: T.nueva }),
-            h("label", { class: "btn", for: "mgImport", tabindex: "0", onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); imp.click(); } } }, T.importar), imp))),
+            h("button", { type: "button", class: "btn lleno", onclick: elegir, text: T.nuevaPartida }),
+            g.ranuras.some(Boolean) ? h("button", { type: "button", class: "btn", onclick: () => { const x = raiz.querySelector(".mg-ranuras h3"); if (x) x.focus(); }, text: T.continuarPartida }) : null,
+            h("label", { class: "btn", for: "mgImport", tabindex: "0", onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); imp.click(); } } }, T.importarCarrera), imp))),
+      v1 && !v1Oculto ? h("section", { class: "mg-sec mg-v1", "aria-labelledby": "mgV1T" }, h("h3", { id: "mgV1T", text: T.v1Titulo }), h("p", { text: T.v1Texto }),
+        h("div", { class: "mg-acc" }, h("button", { type: "button", class: "btn lleno", onclick: () => abrirTexto(v1), text: T.v1Migrar }), h("button", { type: "button", class: "btn", onclick: () => descargar(v1, "cofradia-manager-v1.json"), text: T.v1Exportar }), h("button", { type: "button", class: "btn", onclick: () => { v1Oculto = true; portada(); }, text: T.v1Dejar }))) : null,
+      g.danado ? h("section", { class: "mg-sec mg-v1", role: "alert" }, h("p", { text: T.archivoDanado }), h("div", { class: "mg-acc" }, h("button", { type: "button", class: "btn", onclick: () => descargar(almacen.crudo() || "", "cofradia-manager-danada.json"), text: T.exportarOriginal }), botonBorrarTodo())) : null,
+      g.ranuras.some(Boolean) ? ranurasUI(g, true) : null,
       h("p", { class: "mg-nota", text: T.aviso }),
-      h("details", { class: "mg-reglas" }, h("summary", { text: T.comoSeJuega }), h("ol", {}, T.reglas.map(r => h("li", { text: r })))),
-      h("p", { class: "mg-nota", text: T.guardarAyuda }));
+      h("details", { class: "mg-reglas" }, h("summary", { text: T.guia }), guiaContenido()),
+      h("p", { class: "mg-nota", text: T.guardarAyuda2 }), h("p", { class: "mg-nota", text: T.sinSonido }));
   }
-  function continuar(g) {
-    try { E = M.importar(D, g.partida); tab = "panel"; abrir(); } catch (err) { almacen.borrar(); anunciar(T.importError(err.message)); portada(); }
+  U.portada = portada;
+  function guiaContenido() { return h("div", { class: "mg-guia" }, T.guiaSecciones.map(([t, x]) => h("div", {}, h("h4", { text: t }), h("p", { text: x })))); }
+  U.guiaContenido = guiaContenido;
+  // Borrar pide confirmación con botones propios (no se usan los diálogos del navegador)
+  function confirmacion(etiqueta, pregunta, alConfirmar, k) {
+    const cont = h("span", { class: "mg-borrar" });
+    const b = h("button", { type: "button", class: "btn", "data-k": k, onclick: () => {
+      cont.replaceChildren(h("span", { class: "mg-conf", role: "group", "aria-label": pregunta }, h("span", { text: pregunta }),
+        h("button", { type: "button", class: "btn lleno", onclick: alConfirmar, text: T.si }), h("button", { type: "button", class: "btn", onclick: () => { cont.replaceChildren(b); b.focus(); }, text: T.no })));
+      cont.querySelector("button").focus();
+    }, text: etiqueta });
+    cont.append(b); return cont;
+  }
+  const botonBorrarTodo = () => confirmacion(T.borrarRanura, T.confirmarBorrar, () => { almacen.borrarTodo(); portada(); }, "borrar-todo");
+  function ranurasUI(g, cargarModo) {
+    return h("section", { class: "mg-sec mg-ranuras" }, h("h3", { tabindex: "-1", text: T.ranuras }),
+      h("ol", { class: "mg-ranuras-l" }, g.ranuras.map((r, k) => h("li", { class: r ? "llena" : "vacia" },
+        h("b", { text: T.ranura(k + 1) }),
+        h("span", { class: "d", text: r ? T.resumenRanura(r.modo === "carrera" ? T.modos.carrera[0] : T.modos.temporada[0], r.anio, T.etapas[r.etapa] || "", r.guardada) : T.ranuraVacia }),
+        h("span", { class: "mg-acc" },
+          cargarModo && r ? h("button", { type: "button", class: "btn lleno", "data-k": "cargar:" + k, onclick: () => abrirTexto(r.texto), text: T.cargar }) : null,
+          !cargarModo && st.S ? h("button", { type: "button", class: "btn", "data-k": "guardar:" + k, onclick: () => { if (almacen.guardar(k)) notificar(T.guardadaEn(k + 1)); st.focoTras = "guardar:" + k; U.pintar(); }, text: T.guardarEn(k + 1) }) : null,
+          r ? confirmacion(T.borrarRanura, T.confirmarBorrar, () => { almacen.borrar(k); anunciar(T.borrada); if (st.S && ["semanas", "post"].includes(st.S.etapa)) U.pintar(); else portada(); }, "borrar:" + k) : null)))));
+  }
+  U.ranurasUI = ranurasUI;
+  function abrirTexto(texto) {
+    asegurarC().then(() => {
+      try { const r = K.importar(st.D, st.C, texto); st.S = r.carrera; st.dep = "inicio"; if (r.migrada) notificar(T.migrada); abrir(); }
+      catch (err) { notificar(T.importError(err.message), "mal"); }
+    }).catch(() => notificar(T.errorCarrera, "mal"));
   }
   function importar(input) {
     const f = input.files && input.files[0]; if (!f) return;
-    if (f.size > 250000) { anunciar(T.importError("archivo demasiado grande")); return; }
+    if (f.size > 700000) { notificar(T.importError("archivo demasiado grande"), "mal"); return; }
     const lector = new FileReader();
-    lector.onload = () => { try { E = M.importar(D, String(lector.result)); tab = "panel"; anunciar(T.importada); abrir(); } catch (err) { anunciar(T.importError(err.message)); const p = raiz.querySelector(".mg-nota"); if (p) p.after(h("p", { class: "mg-error-txt", role: "alert", text: T.importError(err.message) })); } };
+    lector.onload = () => asegurarC().then(() => {
+      try { const r = K.importar(st.D, st.C, String(lector.result)); st.S = r.carrera; st.dep = "inicio"; notificar(r.migrada ? T.migrada : T.importada); abrir(); }
+      catch (err) { const p = raiz.querySelector(".mg-nota"); if (p) p.after(h("p", { class: "mg-error-txt", role: "alert", text: T.importError(err.message) })); anunciar(T.importError(err.message)); }
+    }).catch(() => notificar(T.errorCarrera, "mal"));
     lector.readAsText(f);
   }
-  function elegirDificultad() {
-    const sem = h("input", { type: "text", id: "mgSemilla", inputmode: "numeric", autocomplete: "off", maxlength: "12", pattern: "[0-9]*" });
-    pantalla("mg-dif", T.eligeDificultad,
-      h("ul", { class: "mg-difs" }, D.dificultades.map(d => h("li", {}, h("button", { type: "button", class: "mg-dif-b mg-dif-" + d.id, onclick: () => empezar(d.id, sem.value) },
-        h("b", { text: L(d.nombre) }), h("span", { text: L(d.desc) }), h("span", { class: "mg-dif-dat" }, icono("rayo"), `${d.acciones} ${T.acciones.toLowerCase()} · `, icono("rombo"), `${d.recursos} ${T.recursos.toLowerCase()}`))))),
-      h("p", { class: "mg-campo" }, h("label", { for: "mgSemilla", text: T.semilla }), sem),
-      h("p", {}, h("button", { type: "button", class: "btn", onclick: portada, text: T.menuJuego })));
-  }
-  function empezar(dif, semilla) {
-    const n = /^\d{1,10}$/.test(semilla || "") ? Number(semilla) % 4294967296 : null;
-    E = M.nuevaPartida(D, { dificultad: dif, semilla: n });
-    tab = "panel"; abrir();
-  }
-  function abrir() { if (E.fase === "fin") informe(); else if (E.fase === "jueves") jueves(); else juego(); }
 
-  // ---------- Pantalla principal ----------
-  const dif = () => D.dificultades.find(x => x.id === E.dificultad);
-  function hud() {
-    const sm = D.temporada.semanas[E.semana - 1], tot = D.temporada.semanas.length, R0 = M.resumen(D, E);
-    const pips = h("span", { class: "mg-pips", role: "img", "aria-label": T.accionesQuedan(E.acciones, dif().acciones) }, Array.from({ length: Math.max(dif().acciones, E.acciones) }, (_, i) => h("span", { class: i < E.acciones ? "on" : "" })));
-    return h("header", { class: "mg-hud" },
-      h("div", { class: "mg-hud-fecha" }, h("b", { text: T.semana(E.semana, tot) }), h("span", { text: `${rango(sm)} · ${L(sm.titulo)}` })),
-      h("div", { class: "mg-hud-cuenta" }, icono("reloj"), h("span", { text: T.diasJueves(diasHasta(sm)) })),
-      h("div", { class: "mg-hud-dato" }, h("span", { class: "et" }, icono("rayo"), T.acciones), pips),
-      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("rombo"), T.recursos), h("b", { class: E.recursos < 10 ? "mg-rojo" : "", text: String(E.recursos) }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
-      h("div", { class: "mg-hud-prep" }, anillo(R0.general, 54, T.preparacion), h("span", { text: T.preparacion })));
+  // ---------- Elegir partida ----------
+  function elegir() {
+    let modo = "carrera", dific = "experimentado", esc = "normal", anio = 2027;
+    const sem = h("input", { type: "text", id: "mgSemilla", inputmode: "numeric", autocomplete: "off", maxlength: "10", pattern: "[0-9]*" });
+    const radio = (grupo, id, txt, desc, marcado, on) => h("label", { class: "mg-opcion" + (marcado ? " sel" : "") }, h("input", { type: "radio", name: grupo, value: String(id), checked: marcado, onchange: e => { on(id); e.target.closest(".mg-opciones").querySelectorAll(".mg-opcion").forEach(x => x.classList.toggle("sel", x.contains(e.target))); refrescar(); } }), h("b", { text: txt }), desc ? h("span", { text: desc }) : null);
+    const escenarios = h("fieldset", { class: "mg-campo-g" }, h("legend", { text: T.elegirEscenario }), h("div", { class: "mg-opciones" }));
+    const anios = h("fieldset", { class: "mg-campo-g", hidden: true }, h("legend", { text: T.elegirAnio }), h("div", { class: "mg-opciones fila" }, K.ANIOS.map(y => radio("mgAnio", y, String(y), null, y === 2027, v => { anio = v; }))));
+    const boton = h("button", { type: "button", class: "btn lleno mg-empezar", onclick: () => empezar() });
+    function refrescar() { escenarios.hidden = modo !== "carrera"; anios.hidden = modo !== "temporada"; boton.textContent = modo === "carrera" ? T.empezarCarrera : T.empezarTemporada; }
+    pantalla("mg-elegir", T.elegirModo,
+      h("fieldset", { class: "mg-campo-g" }, h("legend", { class: "u-sr", text: T.elegirModo }), h("div", { class: "mg-opciones grande" }, ["carrera", "temporada"].map(m => radio("mgModo", m, T.modos[m][0], T.modos[m][1], m === modo, v => { modo = v; })))),
+      h("fieldset", { class: "mg-campo-g" }, h("legend", { text: T.eligeDificultad }), h("div", { class: "mg-opciones" }, st.D.dificultades.map(x => radio("mgDif", x.id, L(x.nombre), L(x.desc), x.id === dific, v => { dific = v; })))),
+      escenarios, anios,
+      h("p", { class: "mg-campo" }, h("label", { for: "mgSemilla", text: T.semilla }), sem),
+      h("p", { class: "mg-acc" }, boton, h("button", { type: "button", class: "btn", onclick: portada, text: T.menuJuego })));
+    asegurarC().then(C => { escenarios.querySelector(".mg-opciones").replaceChildren(...C.escenarios.map(x => radio("mgEsc", x.id, L(x.nombre), L(x.desc), x.id === esc, v => { esc = v; }))); }).catch(() => notificar(T.errorCarrera, "mal"));
+    refrescar();
+    function empezar() {
+      const n = /^\d{1,10}$/.test(sem.value || "") ? Number(sem.value) % 4294967296 : null;
+      asegurarC().then(() => {
+        st.S = K.nuevaCarrera(st.D, st.C, { dificultad: dific, semilla: n, escenario: esc, modo, anio });
+        st.dep = "inicio"; st.vistosDep = {};
+        abrir();
+        if (modo === "carrera" && U.tutorial) U.tutorial();
+      }).catch(() => notificar(T.errorCarrera, "mal"));
+    }
   }
-  const TABS = ["panel", "equipos", "patrimonio", "bandas", "cortejo", "recorrido", "gj", "calendario", "tablon"];
-  const ICTAB = { panel: "panel", equipos: "personas", patrimonio: "trono", bandas: "musica", cortejo: "cruz", recorrido: "mapa", gj: "estrella", calendario: "calendario", tablon: "tablon" };
-  function juego() {
-    const vistas = { panel: vPanel, equipos: vEquipos, patrimonio: vPatrimonio, bandas: vBandas, cortejo: vCortejo, recorrido: vRecorrido, gj: vGJ, calendario: vCalendario, tablon: vTablon };
-    const nav = h("nav", { class: "mg-tabs", "aria-label": T.menuJuego }, h("ul", {}, TABS.map(t => h("li", {}, h("button", { type: "button", class: "mg-tab", "aria-current": t === tab ? "page" : null, "data-tab": t, onclick: () => { tab = t; juego(); const x = raiz.querySelector(".mg-vista h3"); if (x) x.focus({ preventScroll: false }); } }, icono(ICTAB[t]), h("span", { text: T.tabs[t] }))))));
+  U.elegir = elegir;
+
+  // ---------- Despacho por etapa ----------
+  function abrir() {
+    const e = st.S.etapa;
+    if (e === "plan") return U.vPlan();
+    if (e === "semanas" || e === "post") return pintar();
+    if (e === "jueves") return U.jueves();
+    if (e === "informe") return U.informeTemporada();
+    if (e === "balance") return U.vBalance();
+    if (e === "aniversario") return U.vAniversario();
+    if (e === "fin") return st.S.modo === "carrera" ? U.vMemoria() : U.informeTemporada();
+  }
+  U.abrir = abrir;
+  // Aplica una operación del motor y vuelve a pintar; los motivos de error se anuncian
+  function hacer(fn, msg, k) {
+    try { st.S = fn(st.S); } catch (err) { const m = (err.message || "").replace(/^no se puede(?: iniciar)?: /, ""); notificar(T.motivosC[m] || T.motivos[m] || m, "mal"); return false; }
+    if (msg) notificar(msg);
+    st.focoTras = k || null;
+    if (["semanas", "post"].includes(st.S.etapa)) pintar(); else abrir();
+    return true;
+  }
+  U.hacer = hacer;
+  const d = () => K.datos(st.D, st.C, st.S);
+  U.d = d;
+  const dif = () => st.D.dificultades.find(x => x.id === st.S.dificultad);
+  U.dif = dif;
+
+  // ---------- Armazón: cabecera, departamentos y fin de turno ----------
+  const DEPTOS = ["inicio", "bandeja", "calendario", "hermandad", "equipos", "patrimonio", "bandas", "recursos", "procesion", "gj", "p2031", "estadisticas", "archivo"];
+  const GRUPOS = { gestion: ["inicio", "bandeja", "calendario", "recursos"], personas: ["hermandad", "equipos", "gj", "bandas"], patrimonio: ["patrimonio", "procesion"], futuro: ["p2031", "estadisticas", "archivo"] };
+  const ICDEP = { inicio: "panel", bandeja: "bandeja", calendario: "calendario", hermandad: "asamblea", equipos: "personas", patrimonio: "trono", bandas: "musica", recursos: "moneda", procesion: "cruz", gj: "estrella", p2031: "bandera", estadisticas: "grafica", archivo: "libro" };
+  const deptosVisibles = () => st.S.modo === "carrera" ? DEPTOS : ["inicio", "calendario", "equipos", "patrimonio", "bandas", "procesion", "gj"];
+  const pendientesBandeja = () => st.S.bandeja.filter(m => m.tipo === "decision" && !["resuelto", "caducado"].includes(m.estado)).length + (st.S.temporada && st.S.etapa === "semanas" ? st.S.temporada.pendientes.length : 0);
+  U.pendientesBandeja = pendientesBandeja;
+  function fechaActual() {
+    const S = st.S;
+    if (S.etapa === "semanas") { const sm = d().temporada.semanas[S.temporada.semana - 1]; return { desde: sm.inicio, texto: `${rango(sm.inicio, sm.fin)} · ${L(sm.titulo)}`, titulo: T.semana(S.temporada.semana, d().temporada.semanas.length) }; }
+    if (S.etapa === "post") { const t = CAL.turnosDe(st.C, S.anio)[S.turno]; return { desde: t.desde, texto: rango(t.desde, t.hasta), titulo: L(t.nombre) }; }
+    return { desde: `${S.anio}-01-01`, texto: "", titulo: T.etapas[S.etapa] };
+  }
+  U.fechaActual = fechaActual;
+  function hud() {
+    const S = st.S, f = fechaActual(), sem = S.etapa === "semanas";
+    const proxJueves = sem ? d().temporada.jueves : CAL.liturgicas(S.anio + (S.etapa === "post" ? 1 : 0)).jueves;
+    const accTot = sem ? dif().acciones : st.C.acciones_turno[S.dificultad], acc = sem ? S.temporada.acciones : S.acciones;
+    const pips = h("span", { class: "mg-pips", role: "img", "aria-label": T.accionesTurno(acc, accTot) }, Array.from({ length: Math.max(accTot, acc) }, (_, i) => h("span", { class: i < acc ? "on" : "" })));
+    const fondos = sem ? S.temporada.recursos : Math.round(S.economia.fondos.funcionamiento);
+    const pend = pendientesBandeja();
+    const R0 = sem ? M.resumen(d(), S.temporada) : null;
+    return h("header", { class: "mg-hud" },
+      h("div", { class: "mg-hud-fecha" }, h("span", { class: "mg-etapa", text: `${T.temporadaN(S.anio)} · ${T.etapas[S.etapa]}` }), h("b", { tabindex: "-1", text: f.titulo }), h("span", { text: f.texto })),
+      h("div", { class: "mg-hud-cuenta" }, h("span", {}, icono("reloj"), T.diasSS(CAL.dias(f.desde, proxJueves))),
+        S.modo === "carrera" ? h("span", {}, icono("corona"), T.diasAniv(CAL.dias(f.desde, "2031-04-22"))) : null),
+      h("div", { class: "mg-hud-dato" }, h("span", { class: "et" }, icono("rayo"), T.acciones), pips),
+      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("rombo"), sem ? T.recursos : T.fondos.funcionamiento[0]), h("b", { class: fondos < 6 ? "mg-rojo" : "", text: String(fondos) }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
+      R0 ? h("div", { class: "mg-hud-prep" }, anillo(R0.general, 50, T.preparacion), h("span", { text: T.preparacion })) : null,
+      S.modo === "carrera" ? h("button", { type: "button", class: "mg-hud-bandeja" + (pend ? " hay" : ""), onclick: () => irDep("bandeja"), "aria-label": `${T.deptos.bandeja}: ${T.decisionesPendientes(pend)}` }, icono("bandeja"), pend ? h("span", { class: "n", text: String(pend) }) : null) : null);
+  }
+  function nav() {
+    const vis = deptosVisibles(), pend = pendientesBandeja();
+    const lista = h("ul", {}, vis.map(k => h("li", {}, h("button", { type: "button", class: "mg-dep", "data-dep": k, "aria-current": k === st.dep ? "page" : null, onclick: () => irDep(k) }, icono(ICDEP[k]), h("span", { text: T.deptos[k] }), k === "bandeja" && pend ? h("span", { class: "mg-insignia", "aria-hidden": "true", text: String(pend) }) : null))));
+    const sel = h("select", { id: "mgDepSel", class: "mg-dep-sel", onchange: e => irDep(e.target.value) }, Object.entries(GRUPOS).map(([g, ks]) => { const v = ks.filter(k => vis.includes(k)); return v.length ? h("optgroup", { label: T.grupos[g] }, v.map(k => h("option", { value: k, selected: k === st.dep }, T.deptos[k] + (k === "bandeja" && pend ? ` (${pend})` : "")))) : null; }));
+    return h("nav", { class: "mg-nav", "aria-label": T.menuDeptos }, h("p", { class: "mg-nav-movil" }, h("label", { for: "mgDepSel", text: T.irA }), sel), lista);
+  }
+  function irDep(k) { st.dep = k; pintar(); const t = raiz.querySelector(".mg-vista h3"); if (t) t.focus({ preventScroll: false }); }
+  U.irDep = irDep;
+  function finTurno() {
+    const S = st.S, sem = S.etapa === "semanas";
+    const quedan = sem ? S.temporada.acciones : S.acciones;
+    const ultima = sem && S.temporada.semana >= d().temporada.semanas.length;
+    const lbl = sem ? (ultima ? T.irJueves : T.terminarSemana(S.temporada.semana)) : T.terminarTurno(L(CAL.turnosDe(st.C, S.anio)[S.turno].nombre));
+    return h("div", { class: "mg-fin-sem" }, h("button", { type: "button", class: "btn lleno mg-terminar", onclick: terminar }, icono("calendario"), lbl), menuPartida());
+    function terminar() {
+      if (quedan > 0 && !raiz.querySelector(".mg-confirma")) {
+        const c = h("div", { class: "mg-confirma", role: "alertdialog", "aria-labelledby": "mgConfT" }, h("p", { id: "mgConfT", text: sem ? T.seguroTerminar(quedan) : T.finTurnoSeguro(quedan) }),
+          h("p", { class: "mg-acc" }, h("button", { type: "button", class: "btn lleno", onclick: () => { c.remove(); pasar(); }, text: T.siTerminar }), h("button", { type: "button", class: "btn", onclick: () => { c.remove(); raiz.querySelector(".mg-terminar").focus(); }, text: T.noSeguir })));
+        raiz.querySelector(".mg-fin-sem").prepend(c); c.querySelector("button").focus(); return;
+      }
+      pasar();
+    }
+    function pasar() {
+      const antes = st.S.nMsg;
+      try { st.S = sem ? K.terminarSemana(st.D, st.C, st.S) : K.terminarTurno(st.D, st.C, st.S); } catch (err) { notificar(err.message, "mal"); return; }
+      autoguardar();
+      const nuevos = st.S.bandeja.filter(m => m.n > antes && m.tipo === "decision").length;
+      if (["semanas", "post"].includes(st.S.etapa)) {
+        st.dep = "inicio"; pintar();
+        const t = raiz.querySelector(".mg-hud-fecha b"); if (t && !(st.S.temporada && st.S.temporada.pendientes.length)) t.focus();
+        anunciar(fechaActual().titulo + (nuevos ? ". " + T.decisionesPendientes(nuevos) : ""));
+      } else abrir();
+    }
+  }
+  function menuPartida() {
+    const g = almacen.leer();
+    const auto = h("input", { type: "checkbox", id: "mgAuto", checked: !!g.auto, onchange: e => { const x = almacen.leer(); x.auto = e.target.checked; almacen.escribir(x); if (x.auto) { almacen.guardar(0); notificar(T.guardadaEn(1)); } } });
+    return h("details", { class: "mg-partida", open: !!st.menuAbierto, ontoggle: e => { st.menuAbierto = e.currentTarget.open; } }, h("summary", { text: T.partida2 }),
+      h("div", { class: "mg-partida-c" }, ranurasUI(g, false),
+        h("p", { class: "mg-check" }, auto, h("label", { for: "mgAuto", text: T.autoRanura })),
+        h("button", { type: "button", class: "btn", onclick: exportar, text: T.exportarCarrera }),
+        h("button", { type: "button", class: "btn", onclick: () => { if (U.guiaDialogo) U.guiaDialogo(); }, text: T.guia }),
+        h("button", { type: "button", class: "btn", onclick: () => { st.primera = false; portada(); }, text: T.salirMenu }),
+        h("p", { class: "mg-nota", text: T.guardarAyuda2 })));
+  }
+  U.menuPartida = menuPartida;
+  function pintar() {
+    const S = st.S;
+    if (!["semanas", "post"].includes(S.etapa)) return abrir();
+    if (!deptosVisibles().includes(st.dep)) st.dep = "inicio";
     const cuerpo = h("div", { class: "mg-vista", id: "mgVista" });
-    vistas[tab](cuerpo);
-    const ultima = E.semana >= D.temporada.semanas.length;
-    const fin = h("div", { class: "mg-fin-sem" }, h("button", { type: "button", class: "btn lleno mg-terminar", onclick: terminar }, icono("calendario"), ultima ? T.irJueves : T.terminarSemana(E.semana)), menuPartida());
-    const sel = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
-    const ae = document.activeElement, enJuego = volverFoco || !!(ae && raiz.contains(ae)); volverFoco = false;
-    raiz.replaceChildren(h("div", { class: "mg-pant mg-juego" }, h("h2", { class: "u-sr", tabindex: "-1", text: `${T.titulo} · ${T.semana(E.semana, D.temporada.semanas.length)}` }), hud(), nav, cuerpo, fin));
-    if (primera) primera = false;
-    const k = focoTras || sel; focoTras = null;
+    if (T.consejosDepto[st.dep] && !st.vistosDep[st.dep] && S.modo === "carrera" && dif().id !== "mayor")
+      cuerpo.append(h("p", { class: "mg-consejo", role: "note" }, icono("info"), h("span", { text: T.consejosDepto[st.dep] }), h("button", { type: "button", class: "mg-x", "aria-label": T.entendido, onclick: e => { st.vistosDep[st.dep] = true; e.currentTarget.closest(".mg-consejo").remove(); const t = raiz.querySelector(".mg-vista h3"); if (t) t.focus(); } }, icono("cruzX"))));
+    (U.vistas[st.dep] || U.vistas.inicio)(cuerpo);
+    const ae = document.activeElement, sel = ae && ae.dataset ? ae.dataset.k : null, enJuego = st.volverFoco || !!(ae && raiz.contains(ae)); st.volverFoco = false;
+    raiz.replaceChildren(h("div", { class: "mg-pant mg-juego" }, h("h2", { class: "u-sr", tabindex: "-1", text: `${T.titulo} · ${T.temporadaN(S.anio)} · ${fechaActual().titulo}` }), hud(), h("div", { class: "mg-cuerpo" }, nav(), cuerpo), finTurno()));
+    st.primera = false;
+    const k = st.focoTras || sel; st.focoTras = null;
     if (!k && enJuego) { const t = raiz.querySelector(".mg-vista h3"); if (t) t.focus({ preventScroll: true }); }
     if (k) { let x = raiz.querySelector(`[data-k="${CSS.escape(k)}"]`); if (x && x.disabled) x = x.parentNode.querySelector("button:not([disabled])"); if (x) x.focus({ preventScroll: true }); else { const t = raiz.querySelector(".mg-vista h3"); if (t) t.focus({ preventScroll: true }); } }
-    if (E.pendientes.length) setTimeout(mostrarEvento, 30);
+    if (S.etapa === "semanas" && S.temporada.pendientes.length) setTimeout(mostrarEvento, 30);
   }
-  function seccion(titulo, ...cont) { return h("section", { class: "mg-sec" }, h("h3", { tabindex: "-1", text: titulo }), cont); }
+  U.pintar = pintar;
 
-  // Botón de acción con su coste y, si no se puede, el motivo (aria-disabled: sigue siendo enfocable y se lee)
+  // ---------- Botones de acción ----------
+  // Temporada (motor de temporada): aria-disabled para que siga siendo enfocable y se lea el motivo
   function botonAccion(id, obj, etiqueta, clase) {
-    const a = D.acciones.find(x => x.id === id), motivo = M.impedimento(D, E, a, obj == null ? null : obj);
+    const e = st.S.temporada, a = st.D.acciones.find(x => x.id === id), motivo = M.impedimento(d(), e, a, obj == null ? null : obj);
     const c = a.coste || {}, ca = c.acciones == null ? 1 : c.acciones;
     let rec = c.recursos || 0;
-    if (id === "mantenimiento") rec += (D.patrimonio.find(p => p.id === obj) || {}).coste_mant || 0;
+    if (id === "mantenimiento") rec += (st.D.patrimonio.find(p => p.id === obj) || {}).coste_mant || 0;
     const k = id + ":" + (obj || "");
-    const b = h("button", { type: "button", class: "mg-acc-b " + (clase || ""), "data-k": k, "aria-disabled": motivo ? "true" : null, "aria-describedby": null, onclick: () => { if (!motivo) hacer(id, obj, etiqueta || L(a.nombre)); else anunciar(T.motivos[motivo] || ""); } },
+    const b = h("button", { type: "button", class: "mg-acc-b " + (clase || ""), "data-k": k, "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivos[motivo] || ""); return; } hacerTemporada(id, obj, etiqueta || L(a.nombre)); } },
       h("span", { class: "n", text: etiqueta || L(a.nombre) }),
       h("span", { class: "c" }, ca ? [icono("rayo"), String(ca)] : null, rec ? [icono("rombo"), String(rec)] : null),
       motivo && T.motivos[motivo] ? h("span", { class: "m", text: T.motivos[motivo] }) : null);
     b.title = L(a.desc);
     return b;
   }
-  function hacer(id, obj, etiqueta) {
-    try { E = M.hacerAccion(D, E, id, obj == null ? null : obj); } catch (err) { anunciar(err.message); return; }
-    const ult = E.registro[E.registro.length - 1];
+  U.botonAccion = botonAccion;
+  function hacerTemporada(id, obj, etiqueta) {
+    if (!hacer(S => K.accionTemporada(st.D, st.C, S, id, obj == null ? null : obj), null, id + ":" + (obj || ""))) return;
+    const r = st.S.temporada ? st.S.temporada.registro : [], ult = r[r.length - 1];
     let extra = "";
     if (ult && ult.v != null) extra = id === "captar" ? T.captados(ult.v) : id === "revision-general" ? T.averias((ult.averias || []).length) : T.avance(ult.v);
-    anunciar(T.accionHecha(etiqueta) + (extra ? " " + extra + "." : ""));
-    focoTras = id + ":" + (obj || "");
-    juego();
+    notificar(T.accionHecha(etiqueta) + (extra ? " " + extra + "." : ""));
   }
-  function terminar() {
-    if (E.acciones > 0 && !raiz.querySelector(".mg-confirma")) {
-      const c = h("div", { class: "mg-confirma", role: "alertdialog", "aria-labelledby": "mgConfT" }, h("p", { id: "mgConfT", text: T.seguroTerminar(E.acciones) }),
-        h("p", { class: "mg-acc" }, h("button", { type: "button", class: "btn lleno", onclick: () => { c.remove(); pasar(); }, text: T.siTerminar }), h("button", { type: "button", class: "btn", onclick: () => { c.remove(); raiz.querySelector(".mg-terminar").focus(); }, text: T.noSeguir })));
-      raiz.querySelector(".mg-fin-sem").prepend(c); c.querySelector("button").focus(); return;
-    }
-    pasar();
+  // Carrera (turnos mensuales)
+  function botonCarrera(id, obj, etiqueta, clase) {
+    const C = st.C, a = C.acciones_carrera.find(x => x.id === id), motivo = K.impedimentoCarrera(st.D, C, st.S, a, obj == null ? null : obj);
+    const cs = id === "conservacion" ? (["trono-ecce", "trono-clemencia"].includes(obj) ? 6 : 3) : a.coste.v;
+    const k = "c:" + id + ":" + (obj || "");
+    const b = h("button", { type: "button", class: "mg-acc-b " + (clase || ""), "data-k": k, "aria-disabled": motivo ? "true" : null, onclick: () => {
+      if (motivo) { anunciar(T.motivosC[motivo] || ""); return; }
+      if (hacer(S => K.hacerCarrera(st.D, C, S, id, obj == null ? null : obj), null, k)) { const h0 = st.S.historial[st.S.historial.length - 1]; notificar(T.accionHecha(etiqueta || L(a.nombre)) + (h0 && h0.v != null ? ` (${h0.v})` : "")); }
+    } }, h("span", { class: "n", text: etiqueta || L(a.nombre) }),
+      h("span", { class: "c" }, icono("rayo"), "1", cs ? [icono("rombo"), `${cs} · ${T.fondos[a.coste.fondo][0]}`] : null),
+      motivo ? h("span", { class: "m", text: T.motivosC[motivo] || "" }) : null);
+    b.title = L(a.desc);
+    return b;
   }
-  function pasar() {
-    E = M.terminarSemana(D, E);
-    autoguardar();
-    if (E.fase === "jueves") { jueves(); return; }
-    tab = "panel"; anunciar(T.reg.semana(E.semana)); juego();
-    const t = raiz.querySelector(".mg-hud-fecha b"); if (t && !E.pendientes.length) { t.setAttribute("tabindex", "-1"); t.focus(); }
-  }
-  function menuPartida() {
-    const g = almacen.leer();
-    const auto = h("input", { type: "checkbox", id: "mgAuto", checked: !!(g && g.auto), onchange: e => { almacen.guardar(e.target.checked); anunciar(T.guardada); } });
-    return h("details", { class: "mg-partida" }, h("summary", { text: T.partida }),
-      h("div", { class: "mg-partida-c" },
-        h("button", { type: "button", class: "btn", onclick: () => { if (almacen.guardar(almacen.auto())) anunciar(T.guardada); }, text: T.guardar }),
-        h("p", { class: "mg-check" }, auto, h("label", { for: "mgAuto", text: T.autoGuardar })),
-        h("button", { type: "button", class: "btn", onclick: exportar, text: T.exportar }),
-        g ? h("button", { type: "button", class: "btn", onclick: () => { almacen.borrar(); anunciar(T.borrada); juego(); }, text: T.borrar }) : null,
-        h("button", { type: "button", class: "btn", onclick: () => { primera = false; portada(); }, text: T.salir }),
-        h("p", { class: "mg-nota", text: T.guardarAyuda })));
-  }
-  function exportar() {
-    const blob = new Blob([M.exportar(E)], { type: "application/json" }), url = URL.createObjectURL(blob);
-    const a = h("a", { href: url, download: `cofradia-manager-${E.temporada}-semana-${E.semana}.json` }); document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
+  U.botonCarrera = botonCarrera;
 
-  // ---------- Vistas ----------
-  function vPanel(c) {
-    const R0 = M.resumen(D, E), ts = M.tareas(D, E), sm = D.temporada.semanas[E.semana - 1];
-    const areas = ["equipos", "patrimonio", "bandas", "cortejo", "recorrido", "comunicacion", "gj"];
-    const ir = { equipos: "equipos", patrimonio: "patrimonio", bandas: "bandas", cortejo: "cortejo", recorrido: "recorrido", comunicacion: "panel", gj: "gj" };
-    c.append(seccion(T.estadoGeneral,
-      h("div", { class: "mg-estado" }, h("div", { class: "mg-estado-g" }, anillo(R0.general, 120, T.preparacion), h("span", { text: T.preparacion })),
-        h("ul", { class: "mg-areas" }, areas.map(a => h("li", { class: "n-" + nivel(R0[a]) }, h("button", { type: "button", class: "mg-area", onclick: () => { if (ir[a] !== "panel") { tab = ir[a]; juego(); } } }, h("span", { class: "t", text: T.areas[a] }), barra(R0[a], T.areas[a]), h("span", { class: "v", text: Math.round(R0[a]) + " %" })))))),
-      grafRecursos()));
-    // Consejos (principiante) o avisos (resto)
-    const cons = M.consejos(D, E), ayuda = dif().ayudas;
-    const urgentes = ts.filter(t => !t.hecha && (t.vencida || t.limite - E.semana <= 1));
-    c.append(seccion(ayuda ? T.consejos : T.decisiones,
-      h("div", { class: "mg-rapidas" }, (ayuda ? cons : cons.slice(0, 3)).map(x => botonAccion(x.id, x.obj, etiquetaObj(x.id, x.obj)))),
-      urgentes.length ? h("ul", { class: "mg-alertas", "aria-label": T.alertas }, urgentes.map(t => h("li", {}, icono("alerta"), h("span", { text: `${L(D.tareas.find(x => x.id === t.id).nombre)} — ${t.vencida ? T.vencida : T.hasta(t.limite)}` })))) : null));
-    const prox = D.temporada.semanas.slice(E.semana - 1, E.semana + 2).flatMap(sw => (sw.hitos || []).map(hh => ({ sw, hh })));
-    const pv = M.prevision(D, E);
-    c.append(h("div", { class: "mg-dos" },
-      seccion(T.pendientes, h("ul", { class: "mg-tareas" }, ts.map(t => h("li", { class: t.hecha ? "ok" : t.vencida ? "mal" : "" }, icono(t.hecha ? "check" : t.vencida ? "alerta" : "reloj"), h("span", { class: "n", text: L(D.tareas.find(x => x.id === t.id).nombre) }), h("span", { class: "e", text: t.hecha ? T.hecha : t.vencida ? T.vencida : T.hasta(t.limite) }))))),
-      h("div", {},
-        seccion(T.proximos, h("ul", { class: "mg-hitos" }, prox.map(({ sw, hh }) => h("li", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), h("b", { text: rango(sw) }), h("span", { text: L(hh.texto) })))),
-          h("p", { class: "mg-prev" }, icono(pv && pv.p >= 35 ? "lluvia" : pv ? "nube" : "sol"), pv ? T.prevision(pv.p, pv.min, pv.max) : T.sinPrevision)),
-        seccion(T.novedades, tablon(6)))));
-  }
-  function grafRecursos() {
-    const v = E.historialRecursos, max = Math.max(...v, 10), w = 220, hh = 60;
-    const pts = v.map((x, i) => `${(i / Math.max(1, D.temporada.semanas.length)) * w},${hh - (Math.max(0, x) / max) * (hh - 6) - 3}`).join(" ");
-    return h("figure", { class: "mg-graf" }, s("svg", { viewBox: `0 0 ${w} ${hh}`, role: "img", "aria-label": `${T.historialRec}: ${v.join(", ")}` }, s("polyline", { points: pts, class: "l" }), ...v.map((x, i) => s("circle", { cx: (i / Math.max(1, D.temporada.semanas.length)) * w, cy: hh - (Math.max(0, x) / max) * (hh - 6) - 3, r: 2.5 }))),
-      h("figcaption", {}, icono("rombo"), T.historialRec, " · ", h("span", { class: "mg-nota", text: T.recursosAyuda })));
-  }
-  function etiquetaObj(id, obj) {
-    const a = D.acciones.find(x => x.id === id);
-    if (!obj) return L(a.nombre);
-    const n = (D.equipos.find(x => x.id === obj) || D.patrimonio.find(x => x.id === obj) || D.bandas.find(x => x.id === obj) || {}).nombre;
-    const g = D.grupos_prep[obj];
-    return g ? L(g.nombre) : `${L(a.nombre)}: ${L(n)}`;
-  }
-  function tablon(n) {
-    const lista = E.registro.filter(r => !["azar"].includes(r.tipo)).slice(-(n || 400)).reverse();
-    if (!lista.length) return h("p", { class: "mg-nota", text: T.sinNovedades });
-    return h("ol", { class: "mg-tablon", reversed: true }, lista.map(r => h("li", {}, h("span", { class: "s", text: "S" + r.s }), h("span", { text: textoRegistro(r) }))));
-  }
-  function textoRegistro(r) {
-    const G = T.reg;
-    switch (r.tipo) {
-      case "inicio": return G.inicio;
-      case "semana": return G.semana(r.s);
-      case "accion": { const a = D.acciones.find(x => x.id === r.id); const o = r.obj ? (D.grupos_prep[r.obj] ? L(D.grupos_prep[r.obj].nombre) : nombre("equipos", r.obj) !== r.obj ? nombre("equipos", r.obj) : nombre("patrimonio", r.obj) !== r.obj ? nombre("patrimonio", r.obj) : nombre("bandas", r.obj)) : ""; return G.accion(L(a.nombre), o, r.v != null ? (r.id === "captar" ? T.captados(r.v) : r.id === "revision-general" ? T.averias((r.averias || []).length) : T.avance(r.v)) : null); }
-      case "evento": { const ev = D.eventos.find(x => x.id === r.id); return G.evento(L(ev.titulo), L(ev.opciones[r.op].texto)); }
-      case "plazo": return G.plazo(L(D.tareas.find(x => x.id === r.id).nombre));
-      case "gj": return G.gj(r.ids.map(id => nombre("grupo_joven", id)).join(" + "));
-      case "gj-hecha": case "gj-aplazar": return G[r.tipo](nombre("grupo_joven", r.id));
-      case "jueves": return G.jueves; case "fin": return G.fin;
-    }
-    return "";
-  }
-  function vEquipos(c) {
-    c.append(seccion(T.tabs.equipos, h("p", { class: "mg-nota", text: T.noPuntua }),
-      h("ul", { class: "mg-cartas" }, D.equipos.map(q => {
-        const x = E.equipos[q.id], disp = M.disponibilidad(x), carga = Math.round(x.carga);
-        const accs = ["ensayo", "captar", "formacion", "descanso", "repartir"].filter(id => { const a = D.acciones.find(y => y.id === id); return !a.equipos || a.equipos.includes(q.id); });
-        return h("li", { class: "mg-carta" + (carga >= 80 ? " agotado" : "") },
-          h("div", { class: "mg-carta-cab" }, icono(q.icono, "grande"), h("div", {}, h("h4", { text: L(q.nombre) }), h("p", { text: L(q.desc) }))),
-          h("dl", { class: "mg-datos" },
-            dato(T.miembros, `${x.miembros} · ${T.objetivo(q.objetivo)}`, Math.min(100, x.miembros / q.objetivo * 100)),
-            dato(T.preparacion, Math.round(x.preparacion) + " %", x.preparacion),
-            dato(T.disponibilidad, disp + " %", disp),
-            dato(T.experiencia, Math.round(x.experiencia) + " %", x.experiencia),
-            dato(T.carga, `${carga} % · ${T.nivelCarga(carga)}`, carga, "carga")),
-          carga >= 80 ? h("p", { class: "mg-aviso" }, icono("alerta"), T.aviso80) : null,
-          q.llevadores ? h("p", { class: "mg-nota", text: T.ensayos(x.ensayos) }) : null,
-          h("div", { class: "mg-carta-acc" }, accs.map(id => botonAccion(id, q.id))));
-      })),
-      h("div", { class: "mg-rapidas" }, botonAccion("reunion-coordinacion", null), botonAccion("actividad-hermandad", null), botonAccion("campana-comunicacion", null))));
-  }
-  const dato = (t, v, pct, clase) => h("div", { class: "mg-dato " + (clase || "") }, h("dt", { text: t }), h("dd", {}, h("span", { class: "v", text: v }), barra(pct, t, clase)));
-  function vPatrimonio(c) {
-    const grupos = Object.entries(D.grupos_prep);
-    c.append(seccion(T.tabs.patrimonio,
-      h("div", { class: "mg-rapidas" }, botonAccion("revision-general", null)),
-      h("ul", { class: "mg-cartas pat" }, D.patrimonio.filter(p => !p.especial).map(p => {
-        const x = E.patrimonio[p.id], g = D.grupos_prep[p.grupo];
-        return h("li", { class: "mg-carta est-" + x.estado },
-          p.foto ? h("figure", { class: "mg-foto" }, foto(p.foto, ""), h("figcaption", { text: T.fotoDe })) : null,
-          h("div", { class: "mg-carta-cab" }, icono(p.icono, "grande"), h("div", {}, h("h4", { text: L(p.nombre) }), h("p", { text: L(p.desc) }))),
-          h("p", { class: "mg-estado-pat" }, icono(x.estado === "listo" ? "check" : x.estado === "necesita" ? "alerta" : x.estado === "pendiente" ? "reloj" : "llave"), h("b", { text: T.estados[x.estado] }), ["preparacion", "revisado"].includes(x.estado) && x.progreso ? h("span", { text: ` · ${Math.round(x.progreso)} %` }) : null),
-          barra(M.estadoValor(x), T.estados[x.estado]),
-          h("p", { class: "mg-nota" }, `${T.responsable}: ${nombre("equipos", p.equipo)} · ${L(g.nombre)} (${T.ventana(g.semanas[0], g.semanas[1])})`, g.requiere ? ` · ${T.requiereMaterial}` : ""),
-          h("div", { class: "mg-carta-acc" }, botonAccion("mantenimiento", p.id), botonAccion("preparar", p.grupo, L(g.nombre))));
-      })),
-      (() => { const im = D.patrimonio.find(p => p.especial); return h("div", { class: "mg-imagenes" }, h("div", { class: "mg-fotos2" }, foto("galeria/ecce-homo-frente.jpg", L(im.nombre)), foto("galeria/clemencia-vertical.jpg", "")), h("div", {}, h("h4", { text: L(im.nombre) }), h("p", { text: T.imagenesNota }), h("p", { class: "mg-nota", text: T.fotoDe }), E.banderas["revision-imagenes"] ? h("p", { class: "mg-ok" }, icono("check"), L(D.eventos.find(x => x.id === "revision-imagenes-hecha").titulo)) : botonAccion("revision-especializada", im.id))); })()));
-    void grupos;
-  }
-  function vBandas(c) {
-    c.append(seccion(T.tabs.bandas, h("p", { class: "mg-nota", text: T.bandasNota }),
-      h("ul", { class: "mg-cartas" }, D.bandas.map(b => {
-        const x = E.bandas[b.id];
-        return h("li", { class: "mg-carta" }, h("div", { class: "mg-carta-cab" }, icono("musica", "grande"), h("div", {}, h("h4", { text: L(b.nombre) }), h("p", { text: L(b.lugar) }))),
-          h("p", { class: "mg-estado-pat" }, icono(x.confirmada ? "check" : "reloj"), h("b", { text: x.confirmada ? T.confirmada : T.sinConfirmar })),
-          h("dl", { class: "mg-datos" }, dato(T.coordinacion, Math.round(x.coordinacion) + " %", x.coordinacion)),
-          h("p", { class: "mg-nota", text: `${T.verificada}: ${b.verificado}` }),
-          h("div", { class: "mg-carta-acc" }, botonAccion("reunion-banda", b.id), botonAccion("ensayo-conjunto", b.id)));
-      }))));
-  }
-  function vCortejo(c) {
-    const ref = D.cortejo.map(x => x.id), prep = Object.fromEntries(M.preparacionCortejo(D, E).map(x => [x.id, x.v]));
-    const mal = E.cortejo.orden.filter((id, i) => ref[i] !== id).length, pista = dif().ayudas || E.semana >= 11;
-    const lista = h("ol", { class: "mg-cortejo" }, E.cortejo.orden.map((id, i) => {
-      const el = D.cortejo.find(x => x.id === id), ok = ref[i] === id, nm = L(el.nombre);
-      return h("li", { class: (pista ? (ok ? "ok" : "mal") : "") + (E.cortejo.aprobado ? " fijo" : "") },
-        h("span", { class: "pos", text: String(i + 1) }), icono(el.icono, "grande"),
-        h("span", { class: "n" }, h("b", { text: nm }), pista ? h("span", { class: "e" }, icono(ok ? "check" : "cruzX"), ok ? T.bienColocado : T.malColocado) : null),
-        h("span", { class: "p" }, h("span", { class: "u-sr", text: T.preparacionElem + ": " }), barra(prep[id], `${T.preparacionElem}: ${nm}`), `${prep[id]} %`),
-        E.cortejo.aprobado ? icono("candado") : h("span", { class: "mv" },
-          h("button", { type: "button", class: "mg-mv", "data-k": "sub:" + id, "aria-label": T.subir(nm), disabled: i === 0, onclick: () => mover(i, -1, "sub:" + id) }, icono("subir")),
-          h("button", { type: "button", class: "mg-mv", "data-k": "baj:" + id, "aria-label": T.bajar(nm), disabled: i === ref.length - 1, onclick: () => mover(i, 1, "baj:" + id) }, icono("bajar"))));
-    }));
-    c.append(seccion(T.tabs.cortejo, h("p", { class: "mg-nota", text: T.cortejoIntro }), lista,
-      h("p", { class: "mg-estado-pat", role: "status" }, E.cortejo.aprobado ? [icono("check"), T.aprobado] : mal ? [icono("alerta"), T.cortejoMal(mal)] : [icono("check"), T.cortejoListo]),
-      h("div", { class: "mg-rapidas" }, botonAccion("aprobar-cortejo", null))));
-  }
-  function mover(i, dir, k) { E = M.moverCortejo(D, E, i, dir); focoTras = k; juego(); const el = D.cortejo.find(x => x.id === E.cortejo.orden[i + dir]); anunciar(`${L(el.nombre)}: ${i + dir + 1}`); }
-  function mapa(opciones) {
-    const op = opciones || {};
-    const svg = s("svg", { class: "mg-mapa", viewBox: "120 250 680 1180", role: "img", "aria-label": op.etiqueta || T.recorridoIntro });
-    svg.append(s("path", { class: "agua", d: "M120 600C170 560 230 545 262 580C282 610 288 650 290 700L292 1236L200 1256L120 1274Z" }), s("path", { class: "agua", d: "M306 1225L304 900C312 885 322 882 330 880C345 840 360 790 380 750C420 680 470 610 560 530C620 490 700 440 800 410L800 1096C740 1100 700 1110 660 1120L500 1176L344 1230Z" }));
-    for (const t of D.tramos) {
-      if (t.puntos.length < 2) { const [x, y] = t.puntos[0]; svg.append(s("g", { class: "hito" }, s("circle", { cx: x, cy: y, r: 16 }), s("path", { d: `M${x} ${y - 9}v18M${x - 6} ${y - 3}h12` }))); continue; }
-      const v = E.tramos[t.id], act = op.tramo === t.id;
-      svg.append(s("path", { class: `tr n-${nivel(v)}${act ? " act" : ""}`, d: "M" + t.puntos.map(p => p.join(" ")).join("L"), "data-tramo": t.id }));
-    }
-    if (op.luz) svg.append(s("circle", { class: "luz", r: 14, cx: op.luz[0], cy: op.luz[1] }));
-    return svg;
-  }
-  function vRecorrido(c) {
-    c.append(seccion(T.tabs.recorrido, h("p", { class: "mg-nota", text: T.recorridoIntro }),
-      h("div", { class: "mg-rec" }, h("div", { class: "mg-rec-mapa" }, mapa()),
-        h("div", {}, h("ol", { class: "mg-tramos" }, D.tramos.map(t => h("li", { class: "n-" + nivel(E.tramos[t.id]) }, h("span", { class: "n", text: L(t.nombre) }), barra(E.tramos[t.id], L(t.nombre)), h("span", { class: "e", text: T.estadoTramo(E.tramos[t.id]) })))),
-          h("dl", { class: "mg-datos" }, dato(T.seguridad, Math.round(E.ind.seguridad) + " %", E.ind.seguridad)),
-          h("p", { class: "mg-nota" }, `${T.planB}: ${E.banderas["plan-b"] ? T.si : T.no} · ${T.planLluvia}: ${E.banderas["plan-lluvia"] ? T.si : T.no}`),
-          h("div", { class: "mg-rapidas" }, botonAccion("revisar-recorrido", null), botonAccion("coordinacion-seguridad", null), botonAccion("plan-lluvia", null), botonAccion("reunion-final", null))))));
-  }
-  function vGJ(c) {
-    const q = E.equipos["grupo-joven"], ps = E.gj.propuestas.map(id => D.grupo_joven.find(g => g.id === id));
-    const ocupado = !!E.banderas["gj-semana-" + E.semana];
-    const comb = ps.length === 2, sin = comb && (ps[0].sinergia || []).includes(ps[1].id), costeComb = comb ? Math.round((ps[0].coste + ps[1].coste) * 0.8) : 0;
-    c.append(seccion(T.tabs.gj, h("p", { class: "mg-nota", text: T.gjIntro }),
-      h("dl", { class: "mg-datos fila" }, dato(T.miembros, `${q.miembros} · ${T.objetivo(15)}`, Math.min(100, q.miembros / 15 * 100)), dato(T.preparacion, Math.round(q.preparacion) + " %", q.preparacion), dato(T.carga, Math.round(q.carga) + " %", q.carga, "carga")),
-      ocupado ? h("p", { class: "mg-aviso" }, icono("estrella"), T.gjSemana) : null,
-      ps.length ? h("ul", { class: "mg-cartas" }, ps.map(p => h("li", { class: "mg-carta" }, h("div", { class: "mg-carta-cab" }, icono("estrella", "grande"), h("div", {}, h("h4", { text: L(p.nombre) }), h("p", { text: L(p.desc) }))),
-        h("p", { class: "mg-nota", text: `${T.coste}: ${p.coste} · ${T.duracion(p.semanas)}` }),
-        h("div", { class: "mg-carta-acc" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:" + p.id, "aria-disabled": ocupado || p.coste > E.recursos ? "true" : null, onclick: () => gj([p.id]) }, h("span", { class: "n", text: T.aceptar }), h("span", { class: "c" }, icono("rombo"), String(p.coste))),
-          h("button", { type: "button", class: "mg-acc-b sec", "data-k": "gja:" + p.id, onclick: () => { E = M.aplazarPropuesta(D, E, p.id); anunciar(T.reg["gj-aplazar"](L(p.nombre))); juego(); } }, h("span", { class: "n", text: T.aplazar })))))) : h("p", { class: "mg-nota", text: T.sinPropuestas }),
-      comb ? h("p", { class: "mg-comb" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:comb", "aria-disabled": ocupado || costeComb > E.recursos ? "true" : null, onclick: () => gj(ps.map(p => p.id)) }, h("span", { class: "n", text: T.combinar }), h("span", { class: "c" }, icono("rombo"), String(costeComb))), sin ? h("span", { class: "mg-sinergia" }, icono("estrella"), T.sinergia) : null) : null,
-      E.gj.activas.length ? [h("h4", { text: T.enMarcha }), h("ul", { class: "mg-lista" }, E.gj.activas.map(a => h("li", { text: `${nombre("grupo_joven", a.id)} — ${T.termina(a.fin)}` })))] : null,
-      E.gj.hechas.length ? [h("h4", { text: T.terminadas }), h("ul", { class: "mg-lista ok" }, E.gj.hechas.map(id => h("li", {}, icono("check"), nombre("grupo_joven", id))))] : null));
-  }
-  function gj(ids) {
-    try { E = M.grupoJoven(D, E, ids); anunciar(T.reg.gj(ids.map(id => nombre("grupo_joven", id)).join(" + "))); focoTras = null; juego(); }
-    catch (err) { anunciar(E.banderas["gj-semana-" + E.semana] ? T.gjSemana : T.motivos["sin-recursos"]); }
-  }
-  function vCalendario(c) {
-    c.append(seccion(T.tabs.calendario,
-      h("ol", { class: "mg-cal" }, D.temporada.semanas.map(sw => h("li", { class: sw.n === E.semana ? "ahora" : sw.n < E.semana ? "pasada" : "", "aria-current": sw.n === E.semana ? "step" : null },
-        h("span", { class: "n", text: "S" + sw.n }), h("div", {}, h("b", { text: `${rango(sw)} · ${L(sw.titulo)}` }), sw.n === E.semana ? h("span", { class: "mg-tipo t-ahora", text: T.ahora }) : null,
-          (sw.hitos || []).map(hh => h("p", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), " ", L(hh.texto))))))
-        .concat([h("li", { class: "jueves" }, h("span", { class: "n", text: "JS" }), h("div", {}, D.temporada.procesion.map(hh => h("p", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), " ", L(hh.texto))))),
-          h("li", { class: "epilogo" }, h("span", { class: "n", text: "+" }), h("div", {}, D.temporada.epilogo.map(hh => h("p", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), " ", L(hh.texto)))))]))));
-  }
-  function vTablon(c) { c.append(seccion(T.tabs.tablon, tablon())); }
-
-  // ---------- Acontecimientos (diálogo modal) ----------
+  // ---------- Acontecimientos de la Cuaresma (diálogo modal) ----------
   function mostrarEvento() {
-    if (!E.pendientes.length || document.getElementById("mgDialogo")) return;
-    const total = E.pendientes.length, ev = D.eventos.find(x => x.id === E.pendientes[0].id);
+    const e = st.S.temporada;
+    if (!e || !e.pendientes.length || document.getElementById("mgDialogo")) return;
+    const total = e.pendientes.length, ev = st.D.eventos.find(x => x.id === e.pendientes[0].id);
     const dlg = h("dialog", { id: "mgDialogo", class: "mg-dlg tipo-" + ev.tipo, "aria-labelledby": "mgEvT", "aria-describedby": "mgEvTx" });
     const cuerpo = h("div", { class: "mg-dlg-c" },
       h("p", { class: "mg-dlg-tipo" }, icono(ev.icono), h("span", { text: `${T.tipoEv[ev.tipo]} · ${T.acontecimiento(1, total)}` })),
       h("h3", { id: "mgEvT", tabindex: "-1", text: L(ev.titulo) }), h("p", { id: "mgEvTx", text: L(ev.texto) }),
       h("ul", { class: "mg-ops" }, ev.opciones.map((o, k) => {
-        const c = o.coste || {}, falta = (c.recursos || 0) > E.recursos;
-        return h("li", {}, h("button", { type: "button", class: "mg-op", "aria-disabled": falta ? "true" : null, onclick: () => { if (falta) { anunciar(T.sinRecursos); return; } elegir(k); } },
+        const c = o.coste || {}, falta = (c.recursos || 0) > e.recursos;
+        return h("li", {}, h("button", { type: "button", class: "mg-op", "aria-disabled": falta ? "true" : null, onclick: () => { if (falta) { anunciar(T.sinRecursos); return; } elegirOp(k); } },
           h("span", { class: "n", text: L(o.texto) }), c.recursos || c.acciones ? h("span", { class: "c" }, c.acciones ? [icono("rayo"), String(c.acciones)] : null, c.recursos ? [icono("rombo"), String(c.recursos)] : null) : null, falta ? h("span", { class: "m", text: T.sinRecursos }) : null));
       })));
     dlg.append(cuerpo);
-    dlg.addEventListener("cancel", e => e.preventDefault());   // hay que decidir: Escape no lo cierra sin respuesta
+    dlg.addEventListener("cancel", ev2 => ev2.preventDefault());   // hay que decidir: Escape no lo cierra sin respuesta
     document.body.append(dlg);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     dlg.querySelector("h3").focus();
-    function elegir(k) {
-      E = M.resolverEvento(D, E, k);
+    function elegirOp(k) {
+      st.S = K.resolverTemporada(st.D, st.C, st.S, k);
       const o = ev.opciones[k];
       cuerpo.replaceChildren(h("p", { class: "mg-dlg-tipo" }, icono(ev.icono), h("span", { text: T.tipoEv[ev.tipo] })), h("h3", { tabindex: "-1", text: L(ev.titulo) }),
         h("p", { class: "mg-dlg-elegida" }, icono("check"), L(o.texto)), h("p", { class: "mg-dlg-res", text: L(o.resultado) }),
@@ -428,96 +414,168 @@
       cuerpo.querySelector("h3").focus();
       anunciar(L(o.resultado));
     }
-    function cerrar() { dlg.close && dlg.close(); dlg.remove(); volverFoco = true; juego(); }
+    function cerrar() { if (dlg.close) dlg.close(); dlg.remove(); st.volverFoco = true; pintar(); }
   }
+  U.mostrarEvento = mostrarEvento;
 
-  // ---------- Jueves Santo ----------
-  let notaJ = null;
-  function jueves() {
-    const { estado, info } = M.faseJueves(D, E); E = estado;
-    const j = E.jueves, fase = M.FASES[j.fase];
-    const paso = h("ol", { class: "mg-fases" }, M.FASES.slice(0, 9).map((f, i) => h("li", { class: i < j.fase ? "hecha" : i === j.fase ? "act" : "", "aria-current": i === j.fase ? "step" : null }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "t", text: T.fases[f] }))));
-    const tarjeta = h("div", { class: "mg-jtarjeta" }, h("h3", { tabindex: "-1", text: T.fases[fase] }));
-    if (notaJ) { tarjeta.append(h("p", { class: "mg-jnota" }, icono("check"), notaJ)); notaJ = null; }
-    tarjeta.append(...detalleFase(info));
-    const ops = h("ul", { class: "mg-ops" }, info.opciones.map(op => {
-      const [t, d] = op.startsWith("inc-") ? [L(D.jueves.incidencias.find(x => x.id === info.incidencia).opciones[+op.slice(4)].texto), ""] : (T.opJ[op] || [op, ""]);
-      return h("li", {}, h("button", { type: "button", class: "mg-op" + (op === "suspender" ? " susp" : ""), onclick: () => decidir(op, t, info) }, h("span", { class: "n", text: t }), d ? h("span", { class: "d", text: d }) : null));
-    }));
-    tarjeta.append(ops);
-    const ver = fase === "procesion" || fase === "regreso" || fase === "seguridad";
-    const t = D.tramos[Math.min(j.tramo, D.tramos.length - 1)];
-    const luz = fase === "procesion" && t ? t.puntos[0] : null;
-    pantalla("mg-jueves", T.jueves, h("p", { class: "mg-intro", text: T.juevesIntro }), paso,
-      h("div", { class: "mg-jcuerpo" + (ver ? " con-mapa" : "") }, tarjeta, ver ? h("div", { class: "mg-rec-mapa" }, mapa({ tramo: fase === "procesion" && t ? t.id : null, luz, etiqueta: t ? T.enTramo(L(t.nombre)) : T.recorridoIntro })) : null));
-    if (luz && !quieto()) animarLuz(t);
-    raiz.querySelector(".mg-jtarjeta h3").focus({ preventScroll: true });
-  }
-  function animarLuz(t) {
-    const c = raiz.querySelector(".mg-mapa .luz"); if (!c) return;
-    const pts = t.puntos, largo = []; let tot = 0;
-    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); largo.push(l); tot += l; }
-    const ini = performance.now(), dur = 2400;
-    const paso = ahora => {
-      if (!c.isConnected) return;
-      let d = Math.min(1, (ahora - ini) / dur) * tot, i = 0;
-      while (i < largo.length && d > largo[i]) d -= largo[i++];
-      const a = pts[Math.min(i, pts.length - 1)], b = pts[Math.min(i + 1, pts.length - 1)], f = largo[i] ? d / largo[i] : 0;
-      c.setAttribute("cx", a[0] + (b[0] - a[0]) * f); c.setAttribute("cy", a[1] + (b[1] - a[1]) * f);
-      if (ahora - ini < dur) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  }
-  function detalleFase(info) {
-    const out = [], j = E.jueves;
-    switch (info.fase) {
-      case "meteo": out.push(h("p", { class: "mg-cielo" }, icono(["lluvia", "fuerte", "llovizna"].includes(info.cielo) ? "lluvia" : info.cielo === "despejado" ? "sol" : "nube", "grande"), h("b", { text: T.cielos[info.cielo] })), h("p", { text: T.probLluvia(info.p) })); break;
-      case "llevadores": out.push(h("ul", { class: "mg-lista" }, Object.keys(info.presentes).map(id => { const n = info.presentes[id], o = info.objetivo[id]; return h("li", { class: n >= o ? "ok" : n >= info.minimo[id] ? "" : "mal" }, icono(n >= o ? "check" : "alerta"), h("b", { text: nombre("equipos", id) + ": " }), T.presentes(n, o), ` (${T.minimoSeguro(info.minimo[id])}) · ${T.preparacion}: ${info.preparacion[id]} %`); }))); break;
-      case "patrimonio": out.push(info.sinPreparar.length ? h("ul", { class: "mg-lista mal" }, info.sinPreparar.map(id => h("li", {}, icono("alerta"), `${nombre("patrimonio", id)} — ${T.sinPreparar}`))) : h("p", { class: "mg-ok" }, icono("check"), T.todoListo)); break;
-      case "bandas": out.push(h("ul", { class: "mg-lista" }, D.bandas.map(b => { const x = E.bandas[b.id]; const sin = !x.confirmada, poca = info.pocaCoordinacion.includes(b.id); return h("li", { class: sin ? "mal" : poca ? "" : "ok" }, icono(sin ? "cruzX" : poca ? "alerta" : "check"), h("b", { text: L(b.nombre) + ": " }), sin ? T.bandasSinConfirmar : `${T.coordinacion} ${Math.round(x.coordinacion)} %${poca ? " · " + T.pocaCoord : ""}`); }))); break;
-      case "cortejo": out.push(h("p", { class: info.aprobado ? "mg-ok" : "mg-aviso" }, icono(info.aprobado ? "check" : "alerta"), info.aprobado ? T.ordenOk : T.ordenNo), h("ol", { class: "mg-lista num" }, E.cortejo.orden.map(id => h("li", { text: L(D.cortejo.find(c => c.id === id).nombre) })))); break;
-      case "seguridad": out.push(h("ul", { class: "mg-lista" }, D.tramos.map(t => h("li", { class: info.flojos.includes(t.id) ? "mal" : "ok" }, icono(info.flojos.includes(t.id) ? "alerta" : "check"), `${L(t.nombre)}: ${T.estadoTramo(E.tramos[t.id])}`))), h("p", { class: "mg-nota" }, `${T.planB}: ${info.planB ? T.si : T.no} · ${T.planLluvia}: ${info.planLluvia ? T.si : T.no}`)); break;
-      case "decision": out.push(h("p", { class: "mg-cielo" }, icono(["lluvia", "fuerte", "llovizna"].includes(info.cielo) ? "lluvia" : info.cielo === "despejado" ? "sol" : "nube", "grande"), h("b", { text: T.cielos[info.cielo] })), h("p", { class: "mg-riesgo n-" + (info.riesgo >= 60 ? "critico" : info.riesgo >= 40 ? "bajo" : info.riesgo >= 25 ? "medio" : "alto"), text: T.riesgo(info.riesgo) }), j.retraso ? h("p", { text: T.retraso(j.retraso) }) : null, h("p", { class: "mg-nota", text: T.juevesIntro })); break;
-      case "procesion": {
-        if (info.terminado) break;
-        const t = D.tramos.find(x => x.id === info.tramo);
-        out.push(h("p", { class: "mg-tramo" }, icono("mapa"), h("b", { text: T.enTramo(L(t.nombre)) })));
-        if (info.lluvia) out.push(h("p", { class: "mg-aviso" }, icono("lluvia"), T.empiezaLluvia));
-        if (info.incidencia) out.push(h("p", { class: "mg-aviso" }, icono("alerta"), L(D.jueves.incidencias.find(x => x.id === info.incidencia).texto)));
-        break;
-      }
-      case "regreso": out.push(h("p", { text: E.jueves.suspendida ? T.suspendidaTxt : T.entradaTxt }), !E.jueves.suspendida && info.llegada ? h("p", {}, T.salida(hora(info.llegada.salida)), " · ", T.llegada(hora(info.llegada.llegada))) : null); break;
+  // ---------- Vistas de la Cuaresma (motor de temporada) ----------
+  const E = () => st.S.temporada;
+  const nombre = (col, id) => { const x = (st.D[col] || []).find(y => y.id === id); return x ? L(x.nombre || x.titulo) : id; };
+  U.nombre = nombre;
+  function textoRegistro(r) {
+    const G = T.reg;
+    switch (r.tipo) {
+      case "inicio": return G.inicio;
+      case "semana": return G.semana(r.s);
+      case "accion": { const a = st.D.acciones.find(x => x.id === r.id); const o = r.obj ? (st.D.grupos_prep[r.obj] ? L(st.D.grupos_prep[r.obj].nombre) : nombre("equipos", r.obj) !== r.obj ? nombre("equipos", r.obj) : nombre("patrimonio", r.obj) !== r.obj ? nombre("patrimonio", r.obj) : nombre("bandas", r.obj)) : ""; return G.accion(L(a.nombre), o, r.v != null ? (r.id === "captar" ? T.captados(r.v) : r.id === "revision-general" ? T.averias((r.averias || []).length) : T.avance(r.v)) : null); }
+      case "evento": { const ev = st.D.eventos.find(x => x.id === r.id); return G.evento(L(ev.titulo), L(ev.opciones[r.op].texto)); }
+      case "plazo": return G.plazo(L(st.D.tareas.find(x => x.id === r.id).nombre));
+      case "gj": return G.gj(r.ids.map(id => nombre("grupo_joven", id)).join(" + "));
+      case "gj-hecha": case "gj-aplazar": return G[r.tipo](nombre("grupo_joven", r.id));
+      case "jueves": return G.jueves; case "fin": return G.fin;
     }
-    return out;
+    return "";
   }
-  function decidir(op, texto, info) {
-    try { E = M.decidirJueves(D, E, op); } catch (err) { anunciar(err.message); return; }
-    const inc = op.startsWith("inc-") && D.jueves.incidencias.find(x => x.id === info.incidencia);
-    notaJ = inc ? `${texto}: ${L(inc.opciones[+op.slice(4)].resultado)}` : texto;
-    anunciar(notaJ);
-    autoguardar();
-    if (E.fase === "fin") informe(); else jueves();
+  function tablonTemporada(n) {
+    const lista = E().registro.filter(r => r.tipo !== "azar").slice(-(n || 400)).reverse();
+    if (!lista.length) return h("p", { class: "mg-nota", text: T.sinNovedades });
+    return h("ol", { class: "mg-tablon", reversed: true }, lista.map(r => h("li", {}, h("span", { class: "s", text: "S" + r.s }), h("span", { text: textoRegistro(r) }))));
   }
+  U.tablonTemporada = tablonTemporada;
+  function etiquetaObj(id, obj) {
+    const a = st.D.acciones.find(x => x.id === id);
+    if (!obj) return L(a.nombre);
+    const g = st.D.grupos_prep[obj];
+    if (g) return L(g.nombre);
+    const n = (st.D.equipos.find(x => x.id === obj) || st.D.patrimonio.find(x => x.id === obj) || st.D.bandas.find(x => x.id === obj) || {}).nombre;
+    return `${L(a.nombre)}: ${L(n)}`;
+  }
+  U.etiquetaObj = etiquetaObj;
+  function mover(i, dir, k) { if (hacer(S => K.moverCortejo(st.D, st.C, S, i, dir), null, k)) { const el = st.D.cortejo.find(x => x.id === E().cortejo.orden[i + dir]); anunciar(`${L(el.nombre)}: ${i + dir + 1}`); } }
+  U.vistasTemporada = {
+    panel(c) {
+      const e = E(), R0 = M.resumen(d(), e), ts = M.tareas(d(), e);
+      const areas = ["equipos", "patrimonio", "bandas", "cortejo", "recorrido", "comunicacion", "gj"];
+      const ir = { equipos: "equipos", patrimonio: "patrimonio", bandas: "bandas", cortejo: "procesion", recorrido: "procesion", comunicacion: st.S.modo === "carrera" ? "hermandad" : "inicio", gj: "gj" };
+      c.append(seccion(T.estadoGeneral,
+        h("div", { class: "mg-estado" }, h("div", { class: "mg-estado-g" }, anillo(R0.general, 120, T.preparacion), h("span", { text: T.preparacion })),
+          h("ul", { class: "mg-areas" }, areas.map(a => h("li", { class: "n-" + nivel(R0[a]) }, h("button", { type: "button", class: "mg-area", onclick: () => irDep(ir[a]) }, h("span", { class: "t", text: T.areas[a] }), barra(R0[a], T.areas[a]), h("span", { class: "v", text: Math.round(R0[a]) + " %" }))))))));
+      const cons = M.consejos(d(), e), ayuda = dif().ayudas;
+      const urgentes = ts.filter(t => !t.hecha && (t.vencida || t.limite - e.semana <= 1));
+      c.append(seccion(ayuda ? T.consejos : T.decisiones,
+        h("div", { class: "mg-rapidas" }, (ayuda ? cons : cons.slice(0, 3)).map(x => botonAccion(x.id, x.obj, etiquetaObj(x.id, x.obj)))),
+        urgentes.length ? h("ul", { class: "mg-alertas", "aria-label": T.alertas }, urgentes.map(t => h("li", {}, icono("alerta"), h("span", { text: `${L(st.D.tareas.find(x => x.id === t.id).nombre)} — ${t.vencida ? T.vencida : T.hasta(t.limite)}` })))) : null));
+      const prox = d().temporada.semanas.slice(e.semana - 1, e.semana + 2).flatMap(sw => (sw.hitos || []).map(hh => ({ sw, hh })));
+      const pv = M.prevision(d(), e);
+      c.append(h("div", { class: "mg-dos" },
+        seccion(T.pendientes, h("ul", { class: "mg-tareas" }, ts.map(t => h("li", { class: t.hecha ? "ok" : t.vencida ? "mal" : "" }, icono(t.hecha ? "check" : t.vencida ? "alerta" : "reloj"), h("span", { class: "n", text: L(st.D.tareas.find(x => x.id === t.id).nombre) }), h("span", { class: "e", text: t.hecha ? T.hecha : t.vencida ? T.vencida : T.hasta(t.limite) }))))),
+        h("div", {},
+          seccion(T.proximos, h("ul", { class: "mg-hitos" }, prox.map(({ sw, hh }) => h("li", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), h("b", { text: rango(sw.inicio, sw.fin) }), h("span", { text: L(hh.texto) })))),
+            h("p", { class: "mg-prev" }, icono(pv && pv.p >= 35 ? "lluvia" : pv ? "nube" : "sol"), pv ? T.prevision(pv.p, pv.min, pv.max) : T.sinPrevision)),
+          seccion(T.novedades, tablonTemporada(6)))));
+    },
+    equipos(c) {
+      c.append(seccion(T.tabs.equipos, h("p", { class: "mg-nota", text: T.noPuntua }),
+        h("ul", { class: "mg-cartas" }, st.D.equipos.map(q => {
+          const x = E().equipos[q.id], disp = M.disponibilidad(x), carga = Math.round(x.carga), k = st.S.equipos[q.id];
+          const accs = ["ensayo", "captar", "formacion", "descanso", "repartir"].filter(id => { const a = st.D.acciones.find(y => y.id === id); return !a.equipos || a.equipos.includes(q.id); });
+          return h("li", { class: "mg-carta" + (carga >= 80 ? " agotado" : "") },
+            h("div", { class: "mg-carta-cab" }, icono(q.icono, "grande"), h("div", {}, h("h4", { text: L(q.nombre) }), h("p", { text: L(q.desc) }))),
+            h("dl", { class: "mg-datos" },
+              dato(T.miembros, `${x.miembros} · ${T.objetivo(q.objetivo)}`, Math.min(100, x.miembros / q.objetivo * 100)),
+              dato(T.preparacion, Math.round(x.preparacion) + " %", x.preparacion), dato(T.disponibilidad, disp + " %", disp),
+              dato(T.experiencia, Math.round(x.experiencia) + " %", x.experiencia), dato(T.carga, `${carga} % · ${T.nivelCarga(carga)}`, carga, "carga"),
+              st.S.modo === "carrera" ? dato(T.formacionE, Math.round(k.formacion) + " %", k.formacion) : null),
+            carga >= 80 ? h("p", { class: "mg-aviso" }, icono("alerta"), T.aviso80) : null,
+            q.llevadores ? h("p", { class: "mg-nota", text: T.ensayos(x.ensayos) }) : null,
+            h("div", { class: "mg-carta-acc" }, accs.map(id => botonAccion(id, q.id))));
+        })),
+        h("div", { class: "mg-rapidas" }, botonAccion("reunion-coordinacion", null), botonAccion("actividad-hermandad", null), botonAccion("campana-comunicacion", null))));
+    },
+    patrimonio(c) {
+      c.append(seccion(T.tabs.patrimonio, h("div", { class: "mg-rapidas" }, botonAccion("revision-general", null)),
+        h("ul", { class: "mg-cartas pat" }, st.D.patrimonio.filter(p => !p.especial).map(p => {
+          const x = E().patrimonio[p.id], g = st.D.grupos_prep[p.grupo], k = st.S.patrimonio[p.id];
+          return h("li", { class: "mg-carta est-" + x.estado },
+            p.foto ? h("figure", { class: "mg-foto" }, foto(p.foto, ""), h("figcaption", { text: T.fotoDe })) : null,
+            h("div", { class: "mg-carta-cab" }, icono(p.icono, "grande"), h("div", {}, h("h4", { text: L(p.nombre) }), h("p", { text: L(p.desc) }))),
+            h("p", { class: "mg-estado-pat" }, icono(x.estado === "listo" ? "check" : x.estado === "necesita" ? "alerta" : x.estado === "pendiente" ? "reloj" : "llave"), h("b", { text: T.estados[x.estado] }), ["preparacion", "revisado"].includes(x.estado) && x.progreso ? h("span", { text: ` · ${Math.round(x.progreso)} %` }) : null),
+            barra(M.estadoValor(x), T.estados[x.estado]),
+            st.S.modo === "carrera" && k && k.cond != null ? h("p", { class: "mg-nota", text: `${T.cond}: ${Math.round(k.cond)} (${T.condNivel(k.cond)})` }) : null,
+            h("p", { class: "mg-nota" }, `${T.responsable}: ${nombre("equipos", p.equipo)} · ${L(g.nombre)} (${T.ventana(g.semanas[0], g.semanas[1])})`, g.requiere ? ` · ${T.requiereMaterial}` : ""),
+            h("div", { class: "mg-carta-acc" }, botonAccion("mantenimiento", p.id), botonAccion("preparar", p.grupo, L(g.nombre))));
+        })),
+        (() => { const im = st.D.patrimonio.find(p => p.especial); return h("div", { class: "mg-imagenes" }, h("div", { class: "mg-fotos2" }, foto("galeria/ecce-homo-frente.jpg", L(im.nombre)), foto("galeria/clemencia-vertical.jpg", "")), h("div", {}, h("h4", { text: L(im.nombre) }), h("p", { text: T.imagenesNota }), h("p", { class: "mg-nota", text: T.fotoDe }), E().banderas["revision-imagenes"] ? h("p", { class: "mg-ok" }, icono("check"), L(st.D.eventos.find(x => x.id === "revision-imagenes-hecha").titulo)) : botonAccion("revision-especializada", im.id))); })()));
+    },
+    bandas(c) {
+      c.append(seccion(T.tabs.bandas, h("p", { class: "mg-nota", text: T.bandasNota }),
+        h("ul", { class: "mg-cartas" }, st.D.bandas.map(b => {
+          const x = E().bandas[b.id];
+          return h("li", { class: "mg-carta" }, h("div", { class: "mg-carta-cab" }, icono("musica", "grande"), h("div", {}, h("h4", { text: L(b.nombre) }), h("p", { text: L(b.lugar) }))),
+            h("p", { class: "mg-estado-pat" }, icono(x.confirmada ? "check" : "reloj"), h("b", { text: x.confirmada ? T.confirmada : T.sinConfirmar })),
+            h("dl", { class: "mg-datos" }, dato(T.coordinacion, Math.round(x.coordinacion) + " %", x.coordinacion)),
+            h("p", { class: "mg-nota", text: `${T.verificada}: ${b.verificado}` }),
+            h("div", { class: "mg-carta-acc" }, botonAccion("reunion-banda", b.id), botonAccion("ensayo-conjunto", b.id)));
+        }))));
+    },
+    cortejo(c) {
+      const e = E(), ref = st.D.cortejo.map(x => x.id), prep = Object.fromEntries(M.preparacionCortejo(d(), e).map(x => [x.id, x.v]));
+      const mal = e.cortejo.orden.filter((id, i) => ref[i] !== id).length, pista = dif().ayudas || e.semana >= 11;
+      const lista = h("ol", { class: "mg-cortejo" }, e.cortejo.orden.map((id, i) => {
+        const el = st.D.cortejo.find(x => x.id === id), ok = ref[i] === id, nm = L(el.nombre);
+        return h("li", { class: (pista ? (ok ? "ok" : "mal") : "") + (e.cortejo.aprobado ? " fijo" : "") },
+          h("span", { class: "pos", text: String(i + 1) }), icono(el.icono, "grande"),
+          h("span", { class: "n" }, h("b", { text: nm }), pista ? h("span", { class: "e" }, icono(ok ? "check" : "cruzX"), ok ? T.bienColocado : T.malColocado) : null),
+          h("span", { class: "p" }, h("span", { class: "u-sr", text: T.preparacionElem + ": " }), barra(prep[id], `${T.preparacionElem}: ${nm}`), `${prep[id]} %`),
+          e.cortejo.aprobado ? icono("candado") : h("span", { class: "mv" },
+            h("button", { type: "button", class: "mg-mv", "data-k": "sub:" + id, "aria-label": T.subir(nm), disabled: i === 0, onclick: () => mover(i, -1, "sub:" + id) }, icono("subir")),
+            h("button", { type: "button", class: "mg-mv", "data-k": "baj:" + id, "aria-label": T.bajar(nm), disabled: i === ref.length - 1, onclick: () => mover(i, 1, "baj:" + id) }, icono("bajar"))));
+      }));
+      c.append(seccion(T.tabs.cortejo, h("p", { class: "mg-nota", text: T.cortejoIntro }), lista,
+        h("p", { class: "mg-estado-pat", role: "status" }, e.cortejo.aprobado ? [icono("check"), T.aprobado] : mal ? [icono("alerta"), T.cortejoMal(mal)] : [icono("check"), T.cortejoListo]),
+        h("div", { class: "mg-rapidas" }, botonAccion("aprobar-cortejo", null))));
+    },
+    recorrido(c) {
+      const e = E();
+      c.append(seccion(T.tabs.recorrido, h("p", { class: "mg-nota", text: T.recorridoDe(st.S.anio) }),
+        h("div", { class: "mg-rec" }, h("div", { class: "mg-rec-mapa" }, mapa()),
+          h("div", {}, h("ol", { class: "mg-tramos" }, st.D.tramos.map(t => h("li", { class: "n-" + nivel(e.tramos[t.id]) }, h("span", { class: "n", text: L(t.nombre) }), barra(e.tramos[t.id], L(t.nombre)), h("span", { class: "e", text: T.estadoTramo(e.tramos[t.id]) })))),
+            h("dl", { class: "mg-datos" }, dato(T.seguridad, Math.round(e.ind.seguridad) + " %", e.ind.seguridad)),
+            h("p", { class: "mg-nota" }, `${T.planB}: ${e.banderas["plan-b"] ? T.si : T.no} · ${T.planLluvia}: ${e.banderas["plan-lluvia"] ? T.si : T.no}`),
+            h("div", { class: "mg-rapidas" }, botonAccion("revisar-recorrido", null), botonAccion("coordinacion-seguridad", null), botonAccion("plan-lluvia", null), botonAccion("reunion-final", null))))));
+    },
+    gj(c) {
+      const e = E(), q = e.equipos["grupo-joven"], ps = e.gj.propuestas.map(id => st.D.grupo_joven.find(g => g.id === id));
+      const ocupado = !!e.banderas["gj-semana-" + e.semana];
+      const comb = ps.length === 2, sin = comb && (ps[0].sinergia || []).includes(ps[1].id), costeComb = comb ? Math.round((ps[0].coste + ps[1].coste) * 0.8) : 0;
+      const gjAcc = ids => hacer(S => K.grupoJoven(st.D, st.C, S, ids), T.reg.gj(ids.map(id => nombre("grupo_joven", id)).join(" + ")));
+      c.append(seccion(T.tabs.gj, h("p", { class: "mg-nota", text: T.gjIntro }),
+        h("dl", { class: "mg-datos fila" }, dato(T.miembros, `${q.miembros}`, Math.min(100, q.miembros / 17 * 100)), dato(T.preparacion, Math.round(q.preparacion) + " %", q.preparacion), dato(T.carga, Math.round(q.carga) + " %", q.carga, "carga")),
+        ocupado ? h("p", { class: "mg-aviso" }, icono("estrella"), T.gjSemana) : null,
+        ps.length ? h("ul", { class: "mg-cartas" }, ps.map(p => h("li", { class: "mg-carta" }, h("div", { class: "mg-carta-cab" }, icono("estrella", "grande"), h("div", {}, h("h4", { text: L(p.nombre) }), h("p", { text: L(p.desc) }))),
+          h("p", { class: "mg-nota", text: `${T.coste}: ${p.coste} · ${T.duracion(p.semanas)}` }),
+          h("div", { class: "mg-carta-acc" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:" + p.id, "aria-disabled": ocupado || p.coste > e.recursos ? "true" : null, onclick: () => { if (!ocupado && p.coste <= e.recursos) gjAcc([p.id]); else anunciar(ocupado ? T.gjSemana : T.motivos["sin-recursos"]); } }, h("span", { class: "n", text: T.aceptar }), h("span", { class: "c" }, icono("rombo"), String(p.coste))),
+            h("button", { type: "button", class: "mg-acc-b sec", "data-k": "gja:" + p.id, onclick: () => hacer(S => K.aplazarPropuesta(st.D, st.C, S, p.id), T.reg["gj-aplazar"](L(p.nombre))) }, h("span", { class: "n", text: T.aplazar })))))) : h("p", { class: "mg-nota", text: T.sinPropuestas }),
+        comb ? h("p", { class: "mg-comb" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:comb", "aria-disabled": ocupado || costeComb > e.recursos ? "true" : null, onclick: () => { if (!ocupado && costeComb <= e.recursos) gjAcc(ps.map(p => p.id)); } }, h("span", { class: "n", text: T.combinar }), h("span", { class: "c" }, icono("rombo"), String(costeComb))), sin ? h("span", { class: "mg-sinergia" }, icono("estrella"), T.sinergia) : null) : null,
+        e.gj.activas.length ? [h("h4", { text: T.enMarcha }), h("ul", { class: "mg-lista" }, e.gj.activas.map(a => h("li", { text: `${nombre("grupo_joven", a.id)} — ${T.termina(a.fin)}` })))] : null,
+        e.gj.hechas.length ? [h("h4", { text: T.terminadas }), h("ul", { class: "mg-lista ok" }, e.gj.hechas.map(id => h("li", {}, icono("check"), nombre("grupo_joven", id))))] : null));
+    }
+  };
+  // Plano esquemático del recorrido (los mismos tramos que el plano de la web)
+  function mapa(op) {
+    op = op || {};
+    const svg = s("svg", { class: "mg-mapa", viewBox: "120 250 680 1180", role: "img", "aria-label": op.etiqueta || T.recorridoDe(st.S.anio) });
+    svg.append(s("path", { class: "agua", d: "M120 600C170 560 230 545 262 580C282 610 288 650 290 700L292 1236L200 1256L120 1274Z" }), s("path", { class: "agua", d: "M306 1225L304 900C312 885 322 882 330 880C345 840 360 790 380 750C420 680 470 610 560 530C620 490 700 440 800 410L800 1096C740 1100 700 1110 660 1120L500 1176L344 1230Z" }));
+    const tr = st.S.temporada ? st.S.temporada.tramos : null;
+    for (const t of st.D.tramos) {
+      if (t.puntos.length < 2) { const [x, y] = t.puntos[0]; svg.append(s("g", { class: "hito" }, s("circle", { cx: x, cy: y, r: 16 }), s("path", { d: `M${x} ${y - 9}v18M${x - 6} ${y - 3}h12` }))); continue; }
+      const v = tr ? tr[t.id] : 60, hecho = op.hechos && op.hechos.includes(t.id);
+      svg.append(s("path", { class: `tr n-${nivel(v)}${op.tramo === t.id ? " act" : ""}${hecho ? " hecho" : ""}`, d: "M" + t.puntos.map(p => p.join(" ")).join("L"), "data-tramo": t.id }));
+    }
+    return svg;
+  }
+  U.mapa = mapa;
 
-  // ---------- Informe ----------
-  function informe() {
-    const I = E.informe || M.evaluar(D, E);
-    const res = [];
-    if (I.suspendida) res.push(I.responsable ? T.resumenResponsable : T.resumenEvitable);
-    else if (I.imprudente) res.push(T.resumenImprudente);
-    if (!I.suspendida) res.push(I.regresoAnticipado ? T.resumenRegreso : I.corto ? T.resumenCorto : T.resumenSalio);
-    if (!I.suspendida && Object.values(I.pasos).filter(Boolean).length === 1) res.push(T.soloUnPaso);
-    if (I.llegada) res.push(`${T.salida(hora(I.llegada.salida))} · ${T.llegada(hora(I.llegada.llegada))}`);
-    autoguardar();
-    pantalla("mg-informe", T.informe,
-      h("div", { class: "mg-inf-cab" }, anillo(I.global, 130, T.puntuacion), h("div", {}, h("p", { class: "mg-nivel", text: T.niveles[I.nivel] }), h("p", { class: "mg-nota", text: `${L(dif().nombre)} · ${T.tareasHechas(I.tareas.hechas, I.tareas.total)}` }), res.map(r => h("p", { text: r })))),
-      h("section", { class: "mg-sec" }, h("h3", { text: T.puntuacion }), h("ul", { class: "mg-indic" }, Object.entries(I.ind).map(([k, v]) => h("li", { class: "n-" + nivel(v) }, h("span", { class: "t", text: T.indicadores[k] }), barra(v, T.indicadores[k]), h("span", { class: "v", text: v + " %" }))))),
-      h("div", { class: "mg-dos" },
-        h("section", { class: "mg-sec" }, h("h3", { text: T.decisionesClave }), I.claves.length ? h("ul", { class: "mg-lista" }, I.claves.map(r => { const ev = D.eventos.find(x => x.id === r.id); return h("li", {}, h("b", { text: L(ev.titulo) + ": " }), L(ev.opciones[r.op].texto)); })) : h("p", { class: "mg-nota", text: T.sinClaves })),
-        h("section", { class: "mg-sec" }, h("h3", { text: T.recomendaciones }), h("ul", { class: "mg-lista" }, I.recomendaciones.map(k => h("li", {}, icono("estrella"), T.reco[k]))))),
-      h("p", { class: "mg-nota", text: T.nota }),
-      h("div", { class: "mg-acc" }, h("button", { type: "button", class: "btn lleno", onclick: () => empezar(E.dificultad, ""), text: T.otraTemporada }), h("button", { type: "button", class: "btn", onclick: elegirDificultad, text: T.otraDificultad }), h("button", { type: "button", class: "btn", onclick: exportar, text: T.exportar }), h("a", { class: "btn", href: R + (lang === "gl" ? "gl/" : "") + "juegos/", text: T.volverJuegos })));
-  }
-
-  cargar();
-})();
+  // Arranque cuando ya se han cargado las vistas de carrera y del Jueves Santo (van en el mismo <script>, detrás)
+  setTimeout(cargar, 0);
+})(typeof window !== "undefined" ? window : globalThis);

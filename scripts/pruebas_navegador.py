@@ -693,9 +693,13 @@ def axe_juegos(c, n):
             p.get_by_role("button", name="Terminar partida").click(); revisar("confirmación"); p.get_by_role("button", name="Sí, terminar").click()
             revisar("resultados")
 
-# ---------- Cofradía Manager ----------
+# ---------- Cofradía Manager 2.0 ----------
+PARTIDAS = Path(__file__).resolve().parent / "datos-prueba"
+def mg_etapa(p):
+    return p.evaluate("window.ManagerUI && ManagerUI.est.S ? ManagerUI.est.S.etapa : null")
+
 def mg_cerrar_eventos(p, al_ver=None):
-    """Resuelve los acontecimientos abiertos (primera opción posible) y devuelve cuántos había."""
+    """Resuelve los acontecimientos de temporada abiertos (primera opción posible) y devuelve cuántos había."""
     k = 0
     for _ in range(12):
         p.wait_for_timeout(60)
@@ -705,120 +709,280 @@ def mg_cerrar_eventos(p, al_ver=None):
         p.locator("#mgDialogo .btn.lleno").click(); k += 1
     return k
 
-def mg_temporada(p, c, hasta_semana=13, al_ver=None):
-    """Juega semanas con las «decisiones rápidas» del panel hasta la semana pedida o el Jueves Santo."""
-    for _ in range(14):
-        mg_cerrar_eventos(p, al_ver)
-        if p.locator(".mg-jueves").count() or not p.locator(".mg-hud").count(): return
-        sem = int(re.search(r"\d+", p.locator(".mg-hud-fecha b").inner_text()).group())
-        if sem >= hasta_semana: return
-        for _ in range(6):
-            b = p.locator(".mg-rapidas .mg-acc-b:not([aria-disabled])")
-            if not b.count() or p.locator("#mgDialogo").count(): break
-            b.first.click(); p.wait_for_timeout(30)
-        if p.locator("#mgDialogo").count(): continue
-        p.locator(".mg-terminar").click()
-        if p.locator(".mg-confirma").count(): p.locator(".mg-confirma .btn.lleno").click()
+def mg_turno(p):
+    """Usa las acciones recomendadas o rápidas del turno y lo termina (con confirmación si sobran acciones)."""
+    for _ in range(6):
+        b = p.locator(".mg-rapidas .mg-acc-b:not([aria-disabled]):visible")
+        if not b.count() or p.locator("#mgDialogo").count(): break
+        b.first.click(); p.wait_for_timeout(30)
+    if p.locator("#mgDialogo").count(): return
+    p.locator(".mg-terminar").click()
+    if p.locator(".mg-confirma").count(): p.locator(".mg-confirma .btn.lleno").click()
 
-@nprueba("CMG-NAV", "Cofradía Manager en navegador real: temporada completa hasta el informe, acontecimientos en diálogo, cortejo, Jueves Santo por fases y foco en cada pantalla, sin errores", grupo="Juegos", reintentos=2)
+def mg_temporada(p, c, hasta_semana=13, al_ver=None):
+    """Juega semanas de Cuaresma hasta la semana pedida o el Jueves Santo."""
+    for _ in range(16):
+        mg_cerrar_eventos(p, al_ver)
+        if mg_etapa(p) != "semanas": return
+        sem = p.evaluate("ManagerUI.est.S.temporada.semana")
+        if sem >= hasta_semana: return
+        mg_turno(p)
+
+def mg_jueves(p, c, al_ver=None, comprobar=True):
+    fases = 0
+    while p.locator(".mg-jueves").count() and fases < 40:
+        if al_ver: al_ver("jueves-" + p.locator(".mg-jtarjeta h3").inner_text())
+        if comprobar: c.debe(p.evaluate("document.activeElement.matches('.mg-jtarjeta h3')"), f"Jueves, fase {fases + 1}: el foco no va al encabezado")
+        ops = p.locator(".mg-jtarjeta .mg-op"); txt = " ".join(ops.all_inner_texts())
+        if "Salir a la hora" in txt: p.get_by_role("button", name=re.compile("^Salir a la hora")).click()
+        else: ops.first.click()
+        p.wait_for_timeout(60); fases += 1
+    return fases
+
+def mg_elegir(p, modo="carrera", dificultad="experimentado", semilla="2027", tutorial="omitir"):
+    p.get_by_role("button", name=re.compile("^(Nueva|Nova) partida$")).click()
+    esperar(p, "document.querySelector('.mg-elegir input[name=mgEsc]')", 5000)
+    p.locator(f"input[name=mgModo][value={modo}]").check(); p.locator(f"input[name=mgDif][value={dificultad}]").check()
+    p.locator("#mgSemilla").fill(semilla); p.locator(".mg-empezar").click()
+    if modo == "carrera":
+        esperar(p, "document.querySelector('#mgTut')", 3000)
+        if tutorial == "omitir" and p.locator("#mgTut").count(): p.locator("#mgTut .btn").last.click()
+
+def mg_importar(p, texto, nombre="partida.json"):
+    p.locator("#mgImport").set_input_files(files=[{"name": nombre, "mimeType": "application/json", "buffer": texto.encode() if isinstance(texto, str) else texto}])
+
+@nprueba("CMG-NAV", "Cofradía Manager, temporada independiente en navegador real: elección de modo, acontecimientos en diálogo, departamentos, cortejo, sala de control del Jueves Santo e informe, con foco correcto y sin errores", grupo="Juegos", reintentos=2)
 def manager_partida(c, n):
     p = n.nueva(ruta="juegos/")
     c.debe(p.locator('.jg-tarjeta a[href$="juegos/cofradia-manager/"]').count() == 1, "la portada de juegos no enlaza a Cofradía Manager")
     n.ir(p, "juegos/cofradia-manager/")
     c.debe(esperar(p, "document.querySelector('.mg-portada')", 8000), "Cofradía Manager no carga sus datos")
     c.debe(p.locator(".mg-hero img").count() == 1 and p.locator(".mg-hero img").evaluate("i => i.getBoundingClientRect().width > 200"), "falta la foto de portada o no se ve")
-    p.get_by_role("button", name="Nueva temporada").click()
+    c.debe("Hermano Mayor" in p.locator(".mg-portada").inner_text(), "la portada no habla del Hermano Mayor")
+    c.debe(p.evaluate("performance.getEntriesByType('resource').filter(r => r.name.includes('carrera.json')).length") == 0, "carga los datos de carrera antes de elegir partida")
+    p.get_by_role("button", name="Nueva partida").click()
     c.debe(p.evaluate("document.activeElement.matches('.mg-tit')"), "al cambiar de pantalla el foco no va al encabezado")
-    c.debe(p.locator(".mg-dif-b").count() == 3, "no hay tres dificultades")
-    p.locator("#mgSemilla").fill("2027"); p.locator(".mg-dif-b").nth(1).click()
+    c.debe(p.locator("input[name=mgDif]").count() == 3, "no hay tres dificultades")
+    c.debe(esperar(p, "document.querySelectorAll('input[name=mgEsc]').length === 6", 5000), "no aparecen los seis escenarios")
+    p.locator("input[name=mgModo][value=temporada]").check()
+    c.debe(p.locator("input[name=mgEsc]").first.is_hidden() and p.locator("input[name=mgAnio]").count() == 5, "el modo temporada no deja elegir el año")
+    p.locator("input[name=mgAnio][value='2029']").check(); p.locator("#mgSemilla").fill("2027")
+    p.locator(".mg-empezar").click()
     c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza la temporada")
+    c.debe("2029" in p.locator(".mg-hud").inner_text(), "la temporada no es del año elegido")
     c.debe(esperar(p, "document.querySelector('#mgDialogo[open]')", 3000), "la semana 1 no abre el acontecimiento de inicio de temporada")
     if p.locator("#mgDialogo").count():
-        c.debe(p.evaluate("document.querySelector('#mgDialogo').open && document.activeElement.closest('#mgDialogo') !== null"), "el acontecimiento no es un diálogo modal con el foco dentro")
+        c.debe(p.evaluate("document.activeElement.closest('#mgDialogo') !== null"), "el acontecimiento no es un diálogo modal con el foco dentro")
         p.keyboard.press("Escape"); c.debe(p.locator("#mgDialogo[open]").count() == 1, "Escape cierra el acontecimiento sin decidir")
     mg_cerrar_eventos(p)
     c.debe(p.locator(".mg-pips span.on").count() == 3, "experimentado no empieza con 3 acciones")
-    # Una acción bloqueada se explica con texto y sigue siendo enfocable
-    for t in ("equipos", "patrimonio", "bandas", "cortejo", "recorrido", "gj", "calendario", "tablon", "panel"):
-        p.locator(f'.mg-tab[data-tab="{t}"]').click()
-        c.debe(p.locator(f'.mg-tab[data-tab="{t}"][aria-current=page]').count() == 1, f"la pestaña {t} no queda marcada")
-    p.locator('.mg-tab[data-tab="recorrido"]').click()
+    deps = p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)")
+    c.debe(deps == ["inicio", "calendario", "equipos", "patrimonio", "bandas", "procesion", "gj"], f"departamentos de temporada inesperados: {deps}")
+    for d in deps:
+        p.locator(f'.mg-dep[data-dep="{d}"]').click()
+        c.debe(p.locator(f'.mg-dep[data-dep="{d}"][aria-current=page]').count() == 1, f"el departamento {d} no queda marcado")
+        c.debe(p.evaluate("document.activeElement.matches('.mg-vista h3')"), f"{d}: el foco no va al encabezado de la vista")
+    p.locator('.mg-dep[data-dep="procesion"]').click()
     c.debe(p.locator(".mg-mapa .tr").count() >= 6, "el plano esquemático no dibuja los tramos")
     c.debe("esquemático" in p.locator(".mg-vista").inner_text(), "el plano no avisa de que es esquemático")
     blo = p.locator(".mg-acc-b[aria-disabled]").first
     c.debe(blo.count() == 1 and blo.locator(".m").inner_text().strip() != "", "una acción bloqueada no explica por qué")
-    # Cortejo: subir y bajar con botones
-    p.locator('.mg-tab[data-tab="cortejo"]').click()
     antes = p.locator(".mg-cortejo li .n b").all_inner_texts()
     p.locator(".mg-cortejo li").nth(1).locator(".mg-mv").first.click()
     despues = p.locator(".mg-cortejo li .n b").all_inner_texts()
     c.debe(despues[0] == antes[1] and despues[1] == antes[0], "subir un elemento del cortejo no lo mueve")
     c.debe(p.evaluate("document.activeElement.classList.contains('mg-mv')"), "tras mover, el foco se pierde")
-    p.locator('.mg-tab[data-tab="panel"]').click()
-    # Terminar con acciones sin usar pide confirmación
+    p.locator('.mg-dep[data-dep="inicio"]').click()
     p.locator(".mg-terminar").click(); c.debe(p.locator(".mg-confirma").count() == 1, "no pide confirmación al terminar con acciones sin usar")
     p.get_by_role("button", name="No, seguir").click(); c.debe(p.locator(".mg-confirma").count() == 0, "no se puede volver atrás")
     mg_temporada(p, c)
     c.debe(esperar(p, "document.querySelector('.mg-jueves')"), "no llega al Jueves Santo")
-    fases = 0
-    while p.locator(".mg-jueves").count() and fases < 40:
-        c.debe(p.evaluate("document.activeElement.matches('.mg-jtarjeta h3')"), f"fase {fases + 1}: el foco no va al encabezado")
-        ops = p.locator(".mg-jtarjeta .mg-op")
-        txt = " ".join(ops.all_inner_texts())
+    c.debe(p.locator(".mg-horas li").count() == 9 and p.locator(".mg-sala").count() == 1, "el Jueves Santo no tiene línea de horas y sala de control")
+    vio_cortejo = False
+    for _ in range(40):
+        if not p.locator(".mg-jueves").count(): break
+        if p.locator(".mg-sala .cortejo .el").count() >= 6: vio_cortejo = True
+        c.debe(p.evaluate("document.activeElement.matches('.mg-jtarjeta h3')"), "Jueves Santo: el foco no va al encabezado de la fase")
+        ops = p.locator(".mg-jtarjeta .mg-op"); txt = " ".join(ops.all_inner_texts())
         if "Salir a la hora" in txt: p.get_by_role("button", name=re.compile("^Salir a la hora")).click()
         else: ops.first.click()
-        p.wait_for_timeout(60); fases += 1
+        p.wait_for_timeout(80)
+    c.debe(vio_cortejo, "la sala de control no dibuja las siluetas del cortejo")
     c.debe(esperar(p, "document.querySelector('.mg-informe')"), "no llega al informe")
     c.debe(p.locator(".mg-indic li").count() == 10, "el informe no tiene diez indicadores")
     c.debe("devoción" in p.locator(".mg-informe").inner_text(), "falta la nota de que no se valora la devoción")
-    c.debe(p.evaluate("localStorage.getItem('misericordia-manager-v1')") is None, "guarda la partida sin que se pida")
+    c.debe(p.evaluate("localStorage.length") == 0, "guarda la partida sin que se pida")
     p.get_by_role("button", name="Jugar otra temporada").click()
-    c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza otra temporada")
+    c.debe(esperar(p, "document.querySelector('.mg-elegir')"), "no deja empezar otra partida")
 
-@nprueba("CMG-OPC", "Cofradía Manager: gallego, guardado solo si se pide (continuar y borrar), exportar e importar con validación estricta, movimiento reducido y móvil sin desbordes", grupo="Juegos")
+@nprueba("CMG-CAR", "Cofradía Manager 2.0, carrera en navegador real: tutorial, planificación anual con validación, trece departamentos, bandeja, proyectos y delegación, reasignación de fondos, Cuaresma, Jueves Santo, turnos mensuales y balance hasta el plan del año siguiente", grupo="Juegos", reintentos=1)
+def manager_carrera(c, n):
+    p = n.nueva(ruta="juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')", 8000)
+    mg_elegir(p, dificultad="principiante", semilla="7", tutorial="ver")
+    c.debe(p.locator("#mgTut[open]").count() == 1, "la carrera no empieza con el tutorial")
+    pasos = 0
+    while p.locator("#mgTut").count() and pasos < 10:
+        c.debe(p.evaluate("document.activeElement.matches('#mgTut h3')"), f"tutorial, paso {pasos + 1}: el foco no va al título")
+        b = p.get_by_role("button", name=re.compile("^(Siguiente|Empezar a jugar)$")); b.click(); pasos += 1; p.wait_for_timeout(80)
+    c.debe(pasos == 5 and p.locator("#mgTut").count() == 0, f"el tutorial no tiene cinco pasos ({pasos})")
+    c.debe(esperar(p, "document.querySelector('.mg-plan')"), "no abre la planificación anual")
+    # El reparto no suma 100: no deja aprobar
+    p.locator('[data-k="rep-:funcionamiento"]').click()
+    c.debe(p.locator(".mg-suma.mal").count() == 1 and p.locator(".mg-plan .btn.lleno[aria-disabled]").count() == 1, "un reparto que no suma 100 se puede aprobar")
+    p.locator(".mg-plan .btn.lleno").click(force=True); c.debe(p.locator(".mg-plan").count() == 1, "aprueba un reparto inválido")
+    p.locator('[data-k="rep+:funcionamiento"]').click()
+    c.debe(p.locator(".mg-suma.ok").count() == 1, "al corregir el reparto no queda válido")
+    chk = p.locator(".mg-plan .mg-checks").nth(0).locator("input")
+    chk.nth(0).check(); chk.nth(1).check(); chk.nth(2).click()
+    c.debe(not chk.nth(2).is_checked(), "deja elegir más de dos objetivos secundarios")
+    p.locator(".mg-plan .mg-checks").nth(1).locator("input").first.check()
+    p.get_by_role("button", name="Aprobar el plan y empezar la Cuaresma").click()
+    c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza la Cuaresma")
+    mg_cerrar_eventos(p)
+    deps = p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)")
+    c.debe(len(deps) == 13, f"la carrera no tiene trece departamentos ({len(deps)})")
+    for d in deps:
+        p.locator(f'.mg-dep[data-dep="{d}"]').click()
+        c.debe(p.locator(".mg-vista h3").count() >= 1, f"{d}: la vista está vacía")
+        cons = p.locator(".mg-consejo .mg-x")
+        if cons.count(): cons.click(); c.debe(p.locator(".mg-consejo").count() == 0, f"{d}: el consejo no se cierra")
+    p.locator('.mg-dep[data-dep="p2031"]').click()
+    c.debe(p.locator(".mg-gantt").count() == 1, "Proyecto 2031 no tiene el diagrama de Gantt")
+    c.debe("José Bello Lagüela" in p.locator(".mg-vista").text_content(), "falta la entrevista a José Bello Lagüela como primer hito del documental")
+    c.debe("no se inventan" in p.locator(".mg-vista").inner_text(), "el documental no avisa de que no se inventan declaraciones")
+    mg_temporada(p, c)
+    c.debe(esperar(p, "document.querySelector('.mg-jueves')"), "la carrera no llega al Jueves Santo")
+    mg_jueves(p, c)
+    c.debe(esperar(p, "document.querySelector('.mg-informe')"), "la carrera no llega al informe de la Semana Santa")
+    p.locator(".mg-informe .btn.lleno").click()
+    c.debe(esperar(p, "ManagerUI.est.S.etapa === 'post'"), "no pasa a los turnos mensuales")
+    # Bandeja: responder una decisión pendiente
+    if p.locator(".mg-hud-bandeja .n").count():
+        p.locator(".mg-hud-bandeja").click()
+        op = p.locator(".mg-msg .mg-op:not([aria-disabled])").first
+        if op.count():
+            n0 = p.locator(".mg-msg.abierto").count(); op.click(); p.wait_for_timeout(100)
+            c.debe(p.locator(".mg-msg.abierto").count() == n0 - 1, "responder una decisión no la cierra")
+    # Recursos: reasignar con pérdida
+    p.locator('.mg-dep[data-dep="recursos"]').click()
+    antes = p.evaluate("ManagerUI.est.S.economia.fondos.reserva")
+    p.locator("#mgDe").select_option("reserva"); p.locator("#mgA").select_option("proyectos"); p.locator("#mgCant").fill("2")
+    p.locator('[data-k="reasignar"]').click(); p.wait_for_timeout(50)
+    c.debe(p.evaluate("ManagerUI.est.S.economia.fondos.reserva") <= antes - 2 or antes < 2, "reasignar no mueve fondos")
+    # Proyecto: delegar y dejar de delegar
+    p.locator('.mg-dep[data-dep="p2031"]').click()
+    dl = p.locator('[data-k$=":del"]').first
+    if dl.count():
+        k = dl.get_attribute("data-k"); estado = dl.get_attribute("aria-pressed"); dl.click(); p.wait_for_timeout(50)
+        c.debe(p.locator(f'[data-k="{k}"]').get_attribute("aria-pressed") != estado, "delegar no cambia el estado del proyecto")
+        c.debe(p.evaluate("document.activeElement.dataset.k") == k, "tras delegar, el foco se pierde")
+    turnos = 0
+    while mg_etapa(p) == "post" and turnos < 10:
+        p.locator('.mg-dep[data-dep="inicio"]').click(); mg_turno(p); p.wait_for_timeout(50); turnos += 1
+    c.debe(turnos == 6, f"el año no tiene seis turnos mensuales ({turnos})")
+    c.debe(esperar(p, "document.querySelector('.mg-balance')"), "no hay balance anual")
+    c.debe(p.locator(".mg-balance .mg-indic li").count() == 10, "el balance anual no tiene diez indicadores")
+    p.locator(".mg-balance .btn.lleno").click()
+    c.debe(esperar(p, "document.querySelector('.mg-plan')") and "2028" in p.locator(".mg-tit").inner_text(), "no empieza el plan de 2028")
+    c.debe(p.evaluate("localStorage.length") == 0, "la carrera guarda sin que se pida")
+
+@nprueba("CMG-FIN", "Cofradía Manager 2.0: partidas avanzadas importadas (estadísticas con gráficos de 2027–2028, aniversario de 2031 con capacidad de voluntarios y memoria final), móvil con menú de departamentos", grupo="Juegos")
+def manager_final(c, n):
+    p = n.nueva(ruta="juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')", 8000)
+    mg_importar(p, (PARTIDAS / "carrera-2029-post.json").read_text(encoding="utf-8"))
+    c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no importa una carrera de 2029")
+    p.locator('.mg-dep[data-dep="estadisticas"]').click()
+    c.debe(p.locator(".mg-graf2").count() >= 5, "estadísticas sin los gráficos de la evolución")
+    c.debe(p.locator(".mg-graf2").first.get_attribute("aria-label").count("2028") >= 1, "los gráficos no tienen descripción textual con los datos")
+    c.debe(p.locator(".mg-vista .mg-tabla").count() >= 2, "estadísticas sin tablas")
+    p.locator('.mg-dep[data-dep="archivo"]').click()
+    c.debe(p.locator(".mg-tablon li").count() >= 10, "el archivo histórico no tiene el historial de decisiones")
+    p.locator('.mg-dep[data-dep="patrimonio"]').click()
+    txt = p.locator(".mg-vista").inner_text()
+    c.debe("ficticio" in txt.lower() or "simulad" in txt.lower(), "el patrimonio no avisa de que los estados son simulados")
+    c.debe(p.locator(".ficha").count() == 14, "no están las catorce fichas")
+    n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+    mg_importar(p, (PARTIDAS / "carrera-2031-aniversario.json").read_text(encoding="utf-8"))
+    c.debe(esperar(p, "document.querySelector('.mg-aniv')"), "no abre el aniversario de 2031")
+    boton = p.get_by_role("button", name="Celebrar el aniversario")
+    c.debe(boton.get_attribute("aria-disabled") == "true", "deja celebrar sin elegir actos")
+    for i in range(p.locator(".mg-checks.actos input:not([disabled])").count()):
+        p.locator(".mg-checks.actos input:not([disabled])").nth(i).check()
+        if p.locator(".mg-aniv-estado .mg-aviso").count() or boton.get_attribute("aria-disabled"): p.locator(".mg-checks.actos input:not([disabled])").nth(i).uncheck()
+    c.debe(boton.get_attribute("aria-disabled") is None, "no se puede celebrar con actos viables")
+    boton.click()
+    c.debe(esperar(p, "document.querySelector('.mg-memoria')"), "no llega a la memoria final")
+    t = p.locator(".mg-memoria").inner_text()
+    c.debe("2031" in t and p.locator(".mg-memoria .mg-logros li").count() == 12, "la memoria final no muestra el aniversario y los doce logros")
+    c.debe("devoción" in t, "la memoria no recuerda que no se valora la devoción")
+    q = n.nueva(ruta="juegos/cofradia-manager/", viewport={"width": 390, "height": 844}); esperar(q, "document.querySelector('.mg-portada')", 8000)
+    mg_importar(q, (PARTIDAS / "carrera-2029-post.json").read_text(encoding="utf-8")); esperar(q, "document.querySelector('.mg-hud')")
+    c.debe(q.locator(".mg-dep-sel").is_visible() and not q.locator(".mg-nav ul").is_visible(), "en móvil no se usa el menú desplegable de departamentos")
+    for d in q.locator("#mgDepSel option").evaluate_all("l => l.map(o => o.value)"):
+        q.locator("#mgDepSel").select_option(d); q.wait_for_timeout(30)
+        c.debe(q.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"móvil: {d} desborda en horizontal")
+        pequenos = q.evaluate("[...document.querySelectorAll('.mg button:not([disabled]), .mg summary, .mg select')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43.5).map(b => b.className || b.textContent).slice(0, 3)")
+        c.debe(not pequenos, f"móvil ({d}): controles de menos de 44 px: {pequenos}")
+
+@nprueba("CMG-OPC", "Cofradía Manager: gallego, tres ranuras de guardado solo si se pide, autoguardado opcional, migración de partidas 1.0, recuperación de un guardado dañado, importación con validación estricta y movimiento reducido", grupo="Juegos")
 def manager_opciones(c, n):
     p = n.nueva(ruta="gl/juegos/cofradia-manager/", accept_downloads=True); esperar(p, "document.querySelector('.mg-portada')", 8000)
-    c.debe("nova tempada" in p.locator(".mg-portada").inner_text().lower(), "la portada no está en gallego")
-    p.get_by_role("button", name="Nova tempada").click(); p.locator(".mg-dif-b").first.click(); esperar(p, "document.querySelector('.mg-hud')")
+    c.debe("Irmán Maior" in p.locator(".mg-portada").inner_text(), "la portada no está en gallego")
+    mg_elegir(p, modo="temporada", dificultad="principiante", semilla="3")
+    esperar(p, "document.querySelector('.mg-hud')")
     mg_temporada(p, c, hasta_semana=3)
-    c.debe(re.search(r"Semana 3", p.locator(".mg-hud-fecha b").inner_text()), "no avanza semanas en gallego")
-    c.debe(p.evaluate("localStorage.length") == 0, "escribe en el navegador sin pedirlo")
-    p.locator(".mg-partida summary").click(); p.get_by_role("button", name="Gardar neste dispositivo").click()
-    g = p.evaluate("localStorage.getItem('misericordia-manager-v1')") or ""
-    c.debe('"juego":"cofradia-manager"' in g.replace('\\"', '"'), "no se guarda al pulsar Gardar")
-    c.debe(not re.search(r"nome|nombre|email|correo", g, re.I), "el guardado tiene datos personales")
-    with p.expect_download() as d: p.get_by_role("button", name=re.compile("Exportar")).click()
-    ruta = d.value.path(); txt = Path(ruta).read_text(encoding="utf-8")
-    c.debe(json.loads(txt)["juego"] == "cofradia-manager", "la exportación no es una partida")
-    # Continuar desde la portada
+    c.debe(p.evaluate("ManagerUI.est.S.temporada.semana") == 3 and re.search(r"Semana 3", p.locator(".mg-hud-fecha b").inner_text()), "no avanza semanas en gallego")
+    c.debe(p.evaluate("localStorage.length") == 0, "escribe en el navegador sen pedilo")
+    p.locator(".mg-partida summary").click(); p.locator('[data-k="guardar:1"]').click()
+    g = p.evaluate("localStorage.getItem('misericordia-manager-v2')") or ""
+    c.debe('cofradia-manager' in g and json.loads(g)["ranuras"][1] is not None, "non se garda na rañura 2")
+    c.debe(not re.search(r"nome|nombre|email|correo", g, re.I), "o gardado ten datos persoais")
+    with p.expect_download() as d: p.locator(".mg-partida").locator(".btn", has_text=re.compile("Exportar")).first.click()
+    txt = Path(d.value.path()).read_text(encoding="utf-8")
+    c.debe(json.loads(txt)["juego"] == "cofradia-manager" and json.loads(txt)["version"] == 2, "a exportación non é unha partida 2.0")
     n.ir(p, "gl/juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
-    p.get_by_role("button", name="Continuar a partida gardada").click(); esperar(p, "document.querySelector('.mg-hud')")
-    c.debe(re.search(r"Semana 3", p.locator(".mg-hud-fecha b").inner_text()), "continuar no recupera la semana guardada")
-    p.locator(".mg-partida summary").click(); p.get_by_role("button", name=re.compile("Borrar")).click()
-    c.debe(p.evaluate("localStorage.getItem('misericordia-manager-v1')") is None, "borrar no elimina la partida guardada")
-    # Importar: un archivo manipulado se rechaza con un aviso; el bueno se acepta
+    p.locator('[data-k="cargar:1"]').click(); esperar(p, "document.querySelector('.mg-hud')")
+    c.debe(p.evaluate("ManagerUI.est.S.temporada.semana") == 3, "cargar non recupera a semana gardada")
+    p.locator(".mg-partida summary").click(); p.locator('[data-k="borrar:1"]').click(); p.locator(".mg-conf .btn.lleno").click()
+    c.debe(json.loads(p.evaluate("localStorage.getItem('misericordia-manager-v2')"))["ranuras"][1] is None, "borrar non elimina a rañura")
+    p.locator("#mgAuto").check()
+    c.debe(json.loads(p.evaluate("localStorage.getItem('misericordia-manager-v2')"))["auto"] is True, "o autogardado non se activa")
+    mg_turno(p); mg_cerrar_eventos(p)
+    c.debe(json.loads(json.loads(p.evaluate("localStorage.getItem('misericordia-manager-v2')"))["ranuras"][0]["texto"])["carrera"]["temporada"]["semana"] == 4, "o autogardado non garda ao pasar de semana")
+    # Importar: un archivo manipulado se rechaza; con código no se ejecuta nada
     n.ir(p, "gl/juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
-    malo = json.loads(txt); malo["partida"]["recursos"] = 999999
-    p.locator("#mgImport").set_input_files(files=[{"name": "mala.json", "mimeType": "application/json", "buffer": json.dumps(malo).encode()}])
-    c.debe(esperar(p, "document.querySelector('.mg-error-txt')"), "un archivo manipulado no muestra aviso")
-    c.debe(p.locator(".mg-hud").count() == 0, "acepta una partida manipulada")
+    malo = json.loads(txt); malo["carrera"]["temporada"]["recursos"] = 999999
+    mg_importar(p, json.dumps(malo), "mala.json")
+    c.debe(esperar(p, "document.querySelector('.mg-error-txt')"), "un arquivo manipulado non mostra aviso")
+    c.debe(p.locator(".mg-hud").count() == 0, "acepta unha partida manipulada")
     p.evaluate("window.__x = 0")
-    trampa = json.loads(txt); trampa["partida"]["registro"] = [{"tipo": "<img src=x onerror=window.__x=1>", "s": 1}]
-    p.locator("#mgImport").set_input_files(files=[{"name": "t.json", "mimeType": "application/json", "buffer": json.dumps(trampa).encode()}])
-    p.wait_for_timeout(200); c.debe(p.evaluate("window.__x") == 0 and p.locator(".mg-hud").count() == 0, "un archivo importado ejecuta código o se acepta")
-    p.locator("#mgImport").set_input_files(files=[{"name": "boa.json", "mimeType": "application/json", "buffer": txt.encode()}])
-    c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no importa una partida exportada")
-    # Movimiento reducido y móvil
-    q = n.nueva(ruta="juegos/cofradia-manager/", reduced_motion="reduce", viewport={"width": 390, "height": 844}); esperar(q, "document.querySelector('.mg-portada')", 8000)
-    q.get_by_role("button", name="Nueva temporada").click(); q.locator(".mg-dif-b").first.click(); esperar(q, "document.querySelector('.mg-hud')"); mg_cerrar_eventos(q)
+    trampa = json.loads(txt); trampa["carrera"]["historial"] = [{"tipo": "<img src=x onerror=window.__x=1>", "a": 2027}]
+    mg_importar(p, json.dumps(trampa), "t.json"); p.wait_for_timeout(300)
+    c.debe(p.evaluate("window.__x") == 0 and p.locator(".mg-hud").count() == 0, "un arquivo importado executa código ou acéptase")
+    mg_importar(p, json.dumps(trampa).replace('"historial"', '"__proto__":{"x":1},"historial2"'), "p.json"); p.wait_for_timeout(300)
+    c.debe(p.evaluate("({}).x") is None and p.locator(".mg-hud").count() == 0, "un arquivo con __proto__ contamina obxectos ou acéptase")
+    mg_importar(p, txt, "boa.json")
+    c.debe(esperar(p, "document.querySelector('.mg-hud')"), "non importa unha partida exportada")
+    # Partida 1.0 en el navegador: se ofrece migrar, exportar o dejarla
+    v1 = (PARTIDAS / "partida-v1-en-curso.json").read_text(encoding="utf-8")
+    p.evaluate("t => { localStorage.clear(); localStorage.setItem('misericordia-manager-v1', t); }", v1)
+    n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+    c.debe(p.locator(".mg-v1").count() == 1, "no se ofrece migrar la partida 1.0")
+    p.locator(".mg-v1 .btn.lleno").click()
+    c.debe(esperar(p, "document.querySelector('.mg-hud')") and p.evaluate("ManagerUI.est.S.modo") == "temporada", "la partida 1.0 no se migra a temporada independiente")
+    c.debe(p.evaluate("ManagerUI.est.S.temporada.semana") == 2, "la migración no conserva la semana")
+    c.debe(p.evaluate("localStorage.getItem('misericordia-manager-v1')") == v1, "la migración borra o cambia la partida 1.0")
+    # Guardado dañado: se avisa y se puede exportar o borrar
+    p.evaluate("localStorage.setItem('misericordia-manager-v2', '{\"ranuras\":[1,2]')")
+    n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+    c.debe(p.locator(".mg-portada [role=alert]").count() == 1, "un guardado dañado no se avisa")
+    p.locator('[data-k="borrar-todo"]').click(); p.locator(".mg-conf .btn.lleno").click()
+    c.debe(p.evaluate("localStorage.getItem('misericordia-manager-v2')") is None and p.locator(".mg-portada [role=alert]").count() == 0, "no se puede borrar un guardado dañado")
+    q = n.nueva(ruta="juegos/cofradia-manager/", reduced_motion="reduce"); esperar(q, "document.querySelector('.mg-portada')", 8000)
+    mg_elegir(q, modo="temporada"); esperar(q, "document.querySelector('.mg-hud')"); mg_cerrar_eventos(q)
     c.debe(q.evaluate("getComputedStyle(document.querySelector('.mg-anillo .valor')).transitionDuration") in ("0s", "0s, 0s"), "con movimiento reducido sigue habiendo transiciones")
-    for t in ("panel", "equipos", "patrimonio", "cortejo", "recorrido", "gj", "calendario"):
-        q.locator(f'.mg-tab[data-tab="{t}"]').click()
-        c.debe(q.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"móvil: la pestaña {t} desborda en horizontal")
-        pequenos = q.evaluate("[...document.querySelectorAll('.mg button:not([disabled]), .mg summary')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43.5).map(b => b.className || b.textContent).slice(0, 3)")
-        c.debe(not pequenos, f"móvil ({t}): controles de menos de 44 px: {pequenos}")
 
-@nprueba("A11Y-06", "axe-core en cada pantalla de Cofradía Manager (portada, dificultad, pestañas, acontecimiento, Jueves Santo e informe), escritorio y móvil", grupo="Accesibilidad", norma="WCAG 2.2 A y AA")
+@nprueba("A11Y-06", "axe-core en cada pantalla de Cofradía Manager 2.0 (portada, elección, tutorial, plan, trece departamentos, acontecimiento, Jueves Santo, informe, balance, aniversario y memoria), escritorio y móvil", grupo="Accesibilidad", norma="WCAG 2.2 A y AA")
 def axe_manager(c, n):
     for vp in ({"width": 1280, "height": 900}, {"width": 390, "height": 844}):
         p = n.nueva(viewport=vp, bypass_csp=True).new_page()
@@ -827,19 +991,39 @@ def axe_manager(c, n):
         def revisar(nombre):
             if nombre in vistas: return
             vistas.add(nombre)
+            # Los avisos flotantes son pasajeros, sin puntero ni lectura (se anuncian por la región viva): se espera a que
+            # desaparezcan para que axe no los tome por algo que tapa los botones de debajo
+            esperar(p, "!document.querySelector('.mg-toast')", 5000)
+            # En móvil la barra de «terminar turno» es fija abajo y tapa durante el desplazamiento lo que pasa por debajo; axe
+            # lo mide en la posición de scroll del momento. Se revisa desde arriba (el foco nunca queda tapado: scroll-padding)
+            p.evaluate("scrollTo(0, 0)")
             for v in axe(p)["v"]: c.debe(False, f"Manager · {nombre} ({vp['width']} px): {v['id']} [{v['impacto']}] ×{v['n']} → {', '.join(v['ej'])[:140]}")
         revisar("portada")
-        p.get_by_role("button", name="Nueva temporada").click(); revisar("dificultad")
-        p.locator(".mg-dif-b").nth(2).click(); esperar(p, "document.querySelector('.mg-hud')")
+        p.get_by_role("button", name="Nueva partida").click(); esperar(p, "document.querySelector('input[name=mgEsc]')", 5000); revisar("elección")
+        p.locator("input[name=mgDif][value=mayor]").check(); p.locator(".mg-empezar").click(); esperar(p, "document.querySelector('#mgTut')", 3000); revisar("tutorial")
+        p.locator("#mgTut .btn").last.click(); esperar(p, "document.querySelector('.mg-plan')"); revisar("plan")
+        p.get_by_role("button", name="Aprobar el plan y empezar la Cuaresma").click(); esperar(p, "document.querySelector('.mg-hud')")
         mg_cerrar_eventos(p, revisar)
-        for t in ("panel", "equipos", "patrimonio", "bandas", "cortejo", "recorrido", "gj", "calendario", "tablon"):
-            p.locator(f'.mg-tab[data-tab="{t}"]').click(); revisar(t)
-        p.locator('.mg-tab[data-tab="panel"]').click()
+        def deptos(pre):
+            for d in p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)") if vp["width"] > 900 else p.locator("#mgDepSel option").evaluate_all("l => l.map(o => o.value)"):
+                if vp["width"] > 900: p.locator(f'.mg-dep[data-dep="{d}"]').click()
+                else: p.locator("#mgDepSel").select_option(d)
+                revisar(pre + d)
+            if vp["width"] > 900: p.locator('.mg-dep[data-dep="inicio"]').click()
+            else: p.locator("#mgDepSel").select_option("inicio")
+        deptos("cuaresma-")
         mg_temporada(p, c, al_ver=revisar)
-        k = 0
-        while p.locator(".mg-jueves").count() and k < 40:
-            revisar("jueves-" + p.locator(".mg-jtarjeta h3").inner_text()); p.locator(".mg-jtarjeta .mg-op").first.click(); p.wait_for_timeout(50); k += 1
+        mg_jueves(p, c, al_ver=revisar, comprobar=False)
         esperar(p, "document.querySelector('.mg-informe')"); revisar("informe")
+        n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+        mg_importar(p, (PARTIDAS / "carrera-2029-post.json").read_text(encoding="utf-8")); esperar(p, "document.querySelector('.mg-hud')")
+        deptos("turno-")
+        while mg_etapa(p) == "post": mg_turno(p); p.wait_for_timeout(40)
+        esperar(p, "document.querySelector('.mg-balance')"); revisar("balance")
+        n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+        mg_importar(p, (PARTIDAS / "carrera-2031-aniversario.json").read_text(encoding="utf-8")); esperar(p, "document.querySelector('.mg-aniv')"); revisar("aniversario")
+        p.locator(".mg-checks.actos input:not([disabled])").first.check(); p.get_by_role("button", name="Celebrar el aniversario").click()
+        esperar(p, "document.querySelector('.mg-memoria')"); revisar("memoria")
 
 @nprueba("A11Y-03", "Buenas prácticas de axe (no son WCAG): avisos para revisar", nivel="aviso", motores=("chromium",), grupo="Accesibilidad", norma="axe best-practice")
 def axe_practicas(c, n):

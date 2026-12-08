@@ -564,6 +564,13 @@ def juegos_publicados(c):
     out = subprocess.run(["node", str(RAIZ / "scripts/pruebas_manager.mjs")], capture_output=True, text=True)
     c.debe(out.returncode == 0, "scripts/pruebas_manager.mjs falla:\n" + "\n".join(x for x in out.stdout.splitlines() if x.startswith(("✘", "    "))))
     c.nota("Cofradía Manager: " + (out.stdout.strip().splitlines() or ["?"])[-1])
+    out = subprocess.run(["node", str(RAIZ / "scripts/pruebas_carrera.mjs")], capture_output=True, text=True)
+    c.debe(out.returncode == 0, "scripts/pruebas_carrera.mjs falla:\n" + "\n".join(x for x in out.stdout.splitlines() if x.startswith(("✘", "    "))))
+    c.nota("Cofradía Manager 2.0 (carrera): " + (out.stdout.strip().splitlines() or ["?"])[-1])
+    # La página del simulador no lleva los datos de carrera dentro: se piden aparte solo al empezar o continuar partida
+    for r, (h, a) in pags.items():
+        if "/cofradia-manager/" in "/" + r: c.debe('"eventos_carrera":' not in h and '"actos_aniversario":' not in h, f"{r}: lleva dentro los datos de carrera (deben ir en carrera.json)")
+    c.debe((SITIO / "juegos/cofradia-manager/carrera.json").exists(), "falta juegos/cofradia-manager/carrera.json")
 
 
 # ---------- 4. Rendimiento ----------
@@ -572,7 +579,9 @@ PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que se
     "propia_kb": 235, "propia_gz_kb": 62,    # Documentación, Historia y patrimonio y Galería (con el archivo 2007–2008): su contenido solo va en su página (7-12-2026)
     "error_kb": 240, "error_gz_kb": 60,      # 240 desde el 7-12-2026 (pie nuevo y agenda 2027). 404.html lleva los dos idiomas a la vez (no sabe en cuál llega el visitante); separada el 7-12-2026
     "juego_kb": 390, "juego_gz_kb": 110,      # cada juego: la página común + su motor, interfaz y estilos en línea. Trivial ≈298 KB; Cofradía Manager ≈365 KB / 99 KB comprimidos (motor de simulación + interfaz + textos es/gl). Solo se descarga al abrir ese juego (7-12-2026)
+    "simulador_kb": 600, "simulador_gz_kb": 165,  # Cofradía Manager 2.0 (8-12-2026): 366 → 572 KB, 101 → 156 KB comprimidos. Añade el modo carrera 2027–2031 (calendario, motor de carrera ≈21 KB gz), textos es/gl de 13 departamentos (≈13 KB gz) e interfaz de departamentos, Jueves por horas y gráficos (≈19 KB gz). La CSP solo admite scripts en línea con hash; sin dependencias ni minificador. Solo se descarga al abrir ese juego; el resto de juegos sigue con juego_kb
     "datos_juego_gz_kb": 35,                  # datos de un simulador (juegos/cofradia-manager/datos.json): ≈21 KB comprimidos
+    "carrera_gz_kb": 42,                      # datos del modo carrera (juegos/cofradia-manager/carrera.json): ≈35 KB comprimidos; solo se piden al empezar o continuar partida
     "banco_gz_kb": 40,                        # banco de preguntas publicado (juegos/trivial/preguntas.json): 148 preguntas ≈ 28 KB comprimido; cabe hasta ≈200
     "archivo_kb": 265, "archivo_gz_kb": 64,   # 265 desde el 7-12-2026 (pie nuevo, Junta y agenda 2027, comunes a todas las páginas); cada año del archivo histórico (≈45 fichas de texto; sin fotos)
     "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
@@ -600,7 +609,8 @@ def presupuestos(c):
         arc = "noticias/archivo/" in r
         propia = re.match(r"(gl/)?(documentacion|historia|galeria|juegos)/index\.html$", r)
         juego = re.match(r"(gl/)?juegos/[a-z0-9-]+/index\.html$", r)
-        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["juego_kb"], P["juego_gz_kb"]) if juego else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["propia_kb"], P["propia_gz_kb"]) if propia else (P["html_kb"], P["html_gz_kb"])
+        sim = re.match(r"(gl/)?juegos/cofradia-manager/index\.html$", r)
+        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["simulador_kb"], P["simulador_gz_kb"]) if sim else (P["juego_kb"], P["juego_gz_kb"]) if juego else (P["error_kb"], P["error_gz_kb"]) if r == "404.html" else (P["propia_kb"], P["propia_gz_kb"]) if propia else (P["html_kb"], P["html_gz_kb"])
         c.debe(kb <= mx, f"{r}: HTML de {kb:.0f} KB (máx. {mx})")
         c.debe(gz <= mxg, f"{r}: HTML comprimido de {gz:.0f} KB (máx. {mxg})")
     for bq in (SITIO / "juegos").glob("*/preguntas.json"):
@@ -609,6 +619,9 @@ def presupuestos(c):
     for bq in (SITIO / "juegos").glob("*/datos.json"):
         gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
         c.debe(gzq <= P["datos_juego_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['datos_juego_gz_kb']})")
+    for bq in (SITIO / "juegos").glob("*/carrera.json"):
+        gzq = len(gzip.compress(bq.read_bytes(), 6)) / 1024
+        c.debe(gzq <= P["carrera_gz_kb"], f"{bq.relative_to(SITIO)}: {gzq:.0f} KB comprimido (máx. {P['carrera_gz_kb']})")
     bj = SITIO / "noticias/archivo/buscar.json"
     if bj.exists():
         gzb = len(gzip.compress(bj.read_bytes(), 6)) / 1024

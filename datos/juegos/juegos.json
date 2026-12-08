@@ -51,12 +51,18 @@
       "css": "manager.css",
       "scripts": [
         "manager-motor.js",
+        "manager-calendario.js",
+        "manager-carrera.js",
         "manager-textos.js",
-        "manager-ui.js"
+        "manager-textos2.js",
+        "manager-ui.js",
+        "manager-ui-carrera.js",
+        "manager-ui-jueves.js"
       ],
       "datos": {
         "generador": "manager",
-        "destino": "juegos/cofradia-manager/datos.json"
+        "destino": "juegos/cofradia-manager/datos.json",
+        "carrera": "juegos/cofradia-manager/carrera.json"
       },
       "ilustracion": "trono",
       "titulo": {
@@ -68,8 +74,8 @@
         "gl": "Cofradía Manager"
       },
       "descripcion": {
-        "es": "Prepara la temporada 2027 semana a semana: equipos de llevadores, patrimonio, bandas, cortejo, recorrido y Grupo Joven, hasta la noche del Jueves Santo. Simulación ficticia: la seguridad siempre manda.",
-        "gl": "Prepara a tempada 2027 semana a semana: equipos de levadores, patrimonio, bandas, cortexo, percorrido e Grupo Xove, ata a noite do Xoves Santo. Simulación ficticia: a seguridade sempre manda."
+        "es": "Dirige la Cofradía de 2027 al 25.º aniversario de 2031: cada Cuaresma y su Jueves Santo, el patrimonio, los equipos, el Grupo Joven, los proyectos y el documental. O juega una sola temporada. Simulación ficticia: la seguridad siempre manda.",
+        "gl": "Dirixe a Confraría de 2027 ao 25.º aniversario de 2031: cada Coresma e o seu Xoves Santo, o patrimonio, os equipos, o Grupo Xove, os proxectos e o documental. Ou xoga unha soa tempada. Simulación ficticia: a seguridade sempre manda."
       },
       "seo": {
         "es": "Simulador de gestión de la Cofradía de la Misericordia de Viveiro: organiza una temporada de Semana Santa hasta el Jueves Santo. Gratis, sin registro ni publicidad.",
@@ -77,13 +83,13 @@
       },
       "etiquetas": {
         "es": [
-          "Un jugador · 12 semanas + Jueves Santo",
-          "Tres dificultades",
+          "Carrera 2027–2031 o temporada suelta",
+          "Tres dificultades y seis escenarios",
           "Guardado opcional en tu navegador"
         ],
         "gl": [
-          "Un xogador · 12 semanas + Xoves Santo",
-          "Tres dificultades",
+          "Carreira 2027–2031 ou tempada solta",
+          "Tres dificultades e seis escenarios",
           "Gardado opcional no teu navegador"
         ]
       }

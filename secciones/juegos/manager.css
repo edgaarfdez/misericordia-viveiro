@@ -163,3 +163,101 @@ label.btn{cursor:pointer}
   .mg-inf-cab{grid-template-columns:1fr;justify-items:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.mg *{animation:none!important;transition:none!important}}
+/* ===== Cofradía Manager 2.0 ===== */
+.mg-cuerpo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
+.mg-nav{position:sticky;top:80px;background:var(--fondo);border:1px solid var(--borde);padding:6px}
+.mg-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mg-dep{width:100%;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 10px;background:none;border:0;border-left:3px solid transparent;color:var(--claro);font:600 14.5px Montserrat,sans-serif;text-align:left;cursor:pointer}
+.mg-dep:hover{background:var(--fondo2)}.mg-dep[aria-current=page]{background:var(--fondo2);border-left-color:var(--oro);color:#fff}.mg-dep[aria-current=page] .mg-ic{color:var(--oro)}.mg-dep:focus-visible{outline:2px solid var(--oro);outline-offset:-2px}
+.mg-insignia{margin-left:auto;min-width:24px;height:24px;display:grid;place-items:center;border-radius:12px;background:var(--terciopelo);color:#fff;font:700 12.5px Montserrat,sans-serif;padding:0 6px}
+.mg-nav-movil{display:none;margin:0;font:600 14px Montserrat,sans-serif}.mg-dep-sel{width:100%;min-height:46px;padding:0 10px;font:600 16px Montserrat,sans-serif;background:#0f0b0b;color:#fff;border:1px solid #6f5955}
+.mg-etapa{display:block;font:600 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.mg-hud-cuenta{flex-direction:column;align-items:flex-start;gap:4px}.mg-hud-cuenta span{display:flex;gap:6px;align-items:center}
+.mg-hud-bandeja{position:relative;width:48px;height:48px;display:grid;place-items:center;background:var(--fondo2);color:var(--claro);border:1px solid var(--borde);border-radius:50%;cursor:pointer}.mg-hud-bandeja.hay{border-color:var(--oro);color:var(--oro)}.mg-hud-bandeja .n{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:var(--terciopelo);color:#fff;font:700 12px Montserrat,sans-serif}.mg-hud-bandeja:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.mg-hud{grid-template-columns:minmax(0,1.6fr) auto auto auto auto auto}
+/* Elegir partida */
+.mg-campo-g{border:0;margin:0 0 16px;padding:0}.mg-campo-g legend{font:600 14px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
+.mg-opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.mg-opciones.grande{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.mg-opciones.fila{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.mg-opcion{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 14px 44px;min-height:48px;background:var(--fondo);border:1px solid var(--borde);border-top:3px solid var(--borde);cursor:pointer;font:500 14.5px/1.45 Montserrat,sans-serif}
+.mg-opcion input{position:absolute;left:14px;top:16px;width:20px;height:20px;accent-color:#e0504a}.mg-opcion b{font:700 17px/1.2 Cinzel,serif;color:#fff}.mg-opciones.grande .mg-opcion b{font-size:21px}
+.mg-opcion.sel{border-color:var(--oro);background:var(--fondo2)}.mg-opcion:focus-within{outline:2px solid var(--oro);outline-offset:2px}
+.mg-ranuras-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mg-ranuras-l li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;background:var(--fondo2);border-left:4px solid var(--borde)}.mg-ranuras-l li.llena{border-left-color:var(--oro)}.mg-ranuras-l .d{font:500 14px Montserrat,sans-serif;color:var(--suave)}.mg-ranuras-l .mg-acc{margin:0}
+.mg-borrar,.mg-conf{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.mg-conf span{font:600 14px Montserrat,sans-serif}
+.mg-v1{border-color:var(--oro)}.mg-guia{display:grid;gap:4px;padding-bottom:12px}.mg-guia h4{margin:10px 0 2px}.mg-guia p{margin:0}
+/* Notificaciones y consejos */
+.mg-toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px;max-width:min(380px,90vw);pointer-events:none}
+.mg-toast{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 14px;background:#1d1615f2;color:#f3e9de;border:1px solid #d9b45a;border-left:4px solid #59b07a;border-radius:4px;box-shadow:0 8px 24px #0009;font:600 14.5px/1.4 Montserrat,sans-serif;transition:opacity .5s,transform .5s}.mg-toast.mal{border-left-color:#e0504a}.mg-toast.fuera{opacity:0;transform:translateY(8px)}
+.mg-consejo{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;background:#2e2117;border:1px solid var(--oro);font:500 15px/1.45 Montserrat,sans-serif}.mg-consejo span{flex:1}
+.mg-x{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:1px solid #6f5955;color:var(--claro);cursor:pointer}.mg-x:focus-visible{outline:2px solid var(--oro)}
+/* Asistente */
+.mg-asist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.mg-asist li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"nv t" "b b";gap:6px 10px;align-items:start;padding:10px;background:var(--fondo2);border-left:4px solid #6f5955}
+.mg-asist li.n-critico{border-left-color:#e0504a}.mg-asist li.n-aviso{border-left-color:#e8913f}.mg-asist li.n-consejo{border-left-color:var(--oro)}
+.mg-asist .nv{grid-area:nv;display:flex;gap:5px;align-items:center;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}.mg-asist .t{grid-area:t;font-size:15px}.mg-asist .mg-acc-b{grid-area:b;justify-self:start}
+.mg-asist li.n-critico .nv{color:#ff9e94}.mg-asist li.n-aviso .nv{color:#ffcf8a}
+/* Bandeja */
+.mg-filtros{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mg-chip{min-height:44px;padding:0 14px;border-radius:22px;background:var(--fondo2);color:var(--claro);border:1px solid #6f5955;font:600 14px Montserrat,sans-serif;cursor:pointer}.mg-chip[aria-pressed=true]{background:var(--terciopelo);border-color:#c2333a;color:#fff}.mg-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.mg-msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mg-msg{padding:12px 14px;background:var(--fondo2);border:1px solid var(--borde);border-left:4px solid #6f5955}.mg-msg.p-alta{border-left-color:#e0504a}.mg-msg.p-media{border-left-color:#e8913f}.mg-msg.e-resuelto,.mg-msg.e-caducado,.mg-msg.e-leido{opacity:.82}.mg-msg h4{font-size:19px;margin:6px 0}
+.mg-msg-cab{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:600 12.5px Montserrat,sans-serif;color:var(--suave)}.mg-prio{color:#ffcf8a}.mg-msg.p-alta .mg-prio{color:#ff9e94}.mg-cat{padding:3px 8px;border-radius:10px;border:1px solid #6f5955}
+.mg-plazo{display:flex;gap:6px;align-items:center;font:700 14px Montserrat,sans-serif;color:#ffcf8a;margin:6px 0}.mg-plazo.ya{color:#ff9e94}
+.mg-msgs.mini .mg-msg h4{font-size:16px}.mg-msgs.mini .mg-msg{padding:8px 10px}
+/* Inicio */
+.mg-turno{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}.mg-turno-n{font:700 clamp(22px,3vw,30px)/1.15 Cinzel,serif;color:#fff;margin:0}
+.mg-proy-min{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mg-mas{margin-top:12px}.mg-mas summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 14.5px Montserrat,sans-serif}.mg-grupo-acc h4{font-size:17px;margin:10px 0 4px}
+.mg-acc-b.rec{border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.mg-tabla{width:100%;border-collapse:collapse;font:500 14.5px Montserrat,sans-serif;margin:8px 0}.mg-tabla caption{text-align:left;font:600 13px Montserrat,sans-serif;color:var(--oro);letter-spacing:.1em;text-transform:uppercase;padding:6px 0}.mg-tabla th,.mg-tabla td{padding:7px 8px;border-bottom:1px solid #ffffff14;text-align:left;vertical-align:top}.mg-tabla thead th{color:var(--suave);font-size:13px}.mg-tabla td{font-variant-numeric:tabular-nums}
+.dif.sube{color:#9fdfb5}.dif.baja{color:#ff9e94}
+/* Gráficos */
+.mg-graf-f{margin:10px 0}.mg-graf2{width:100%;height:auto;display:block;max-height:240px}.mg-graf2 .rej{stroke:#ffffff1a}.mg-graf2 .eje{fill:#cbbab5;font:500 12px Montserrat,sans-serif}
+.mg-graf2 polyline{fill:none;stroke-width:2.5}.mg-graf2 .s0 polyline{stroke:#d9b45a}.mg-graf2 .s0 circle{fill:#d9b45a}.mg-graf2 .s1 polyline{stroke:#59b07a;stroke-dasharray:7 4}.mg-graf2 .s1 circle{fill:#59b07a}.mg-graf2 .s2 polyline{stroke:#e8913f;stroke-dasharray:2 4}.mg-graf2 .s2 circle{fill:#e8913f}
+.mg-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px Montserrat,sans-serif;color:var(--suave)}.mg-leyenda span{display:flex;gap:6px;align-items:center}.mg-leyenda i{width:18px;height:3px;background:#d9b45a}.mg-leyenda .s1 i{background:repeating-linear-gradient(90deg,#59b07a 0 6px,transparent 6px 9px)}.mg-leyenda .s2 i{background:repeating-linear-gradient(90deg,#e8913f 0 2px,transparent 2px 5px)}
+.mg-gantt{width:100%;height:auto;display:block}.mg-gantt .lbl{fill:#f3e9de;font:600 12px Montserrat,sans-serif}.mg-gantt .eje{fill:#cbbab5;font:600 12px Montserrat,sans-serif}.mg-gantt .rej{stroke:#ffffff1a}.mg-gantt .plan{fill:#ffffff14;stroke:#6f5955}.mg-gantt .hecho{fill:#d9b45a}.mg-gantt .fila.hecho .hecho{fill:#59b07a}.mg-gantt .fila.retraso .plan{stroke:#e0504a;stroke-dasharray:4 3}.mg-gantt .hoy{stroke:#ff8a80;stroke-width:2}
+.mg-doc-cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+/* Proyectos */
+.mg-carta.proy.est-hecho{border-top-color:var(--verde)}.mg-carta.proy.est-bloqueado,.mg-carta.proy.est-sin-fondos{border-top-color:#e8913f}.mg-carta.proy.retraso{border-top-color:#e0504a}.mg-carta.proy.est-nuevo{border-top-color:#6f5955}
+.mg-fases-p{margin:6px 0;padding-left:20px;font-size:14.5px}.mg-fases-p li.ok{color:#9fdfb5}.mg-fases-p li.act{color:#fff;font-weight:700}
+.mg-carta details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 14px Montserrat,sans-serif;color:var(--oro)}
+.mg-acc-b[aria-pressed=true]{background:#2e2117;border-color:var(--oro)}
+.mg-carta.ficha.mal{border-top-color:#e0504a}
+/* Plan anual */
+.mg-fondos{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mg-fondo{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:10px;align-items:center;padding:8px;background:var(--fondo2)}.mg-fondo .t b{display:block}.mg-fondo .ctl{display:flex;align-items:center;gap:6px}.mg-fondo output{min-width:52px;text-align:center;font:700 17px Montserrat,sans-serif;color:#fff}.mg-fondo .u{font:600 13px Montserrat,sans-serif;color:var(--oro);text-align:right}
+.mg-suma{font:700 15px Montserrat,sans-serif;margin:10px 0 0}.mg-suma.ok{color:#9fdfb5}.mg-suma.mal{color:#ff9e94}
+.mg-checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}.mg-checks .mg-check{align-items:flex-start;padding:8px;background:var(--fondo2);min-height:44px}.mg-checks li.no{opacity:.65}
+.mg-reasignar{border:1px solid var(--borde);padding:10px 14px;margin:12px 0}.mg-reasignar legend{font:600 14px Montserrat,sans-serif;color:var(--oro);padding:0 6px}.mg-campos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mg-campos select,.mg-campos input{min-height:44px;padding:0 8px;font:500 16px Montserrat,sans-serif;background:#0f0b0b;color:#fff;border:1px solid #6f5955}.mg-campos input{width:90px}
+/* Centro procesional */
+.mg-centro{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px 22px}.mg-centro h4{font-size:18px;margin:4px 0}
+.mg-prevdias{margin-top:14px}.mg-dias{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.mg-dias li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:var(--fondo2);text-align:center;font:600 13.5px Montserrat,sans-serif}.mg-dias li:last-child{border:1px solid var(--oro)}
+.mg-rec-mapa.ancho{max-width:520px}
+/* Jueves Santo: sala de control */
+.mg-horas{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.mg-horas li{display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--fondo);border-top:3px solid var(--borde);font:600 12px/1.25 Montserrat,sans-serif;color:var(--suave)}.mg-horas .hh{font:700 14px Montserrat,sans-serif;color:var(--claro)}.mg-horas li.hecha{border-top-color:var(--verde)}.mg-horas li.act{border-top-color:var(--oro);background:#2e2117;color:#fff}
+.mg-jhora{display:flex;gap:8px;align-items:center;margin:0 0 4px;font:700 13px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+.mg-sala{background:#0d1418;border:1px solid var(--borde);border-top:4px solid #5aa0c8;padding:12px}.mg-sala-t{font:600 14px/1.3 Montserrat,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#9cd0ee!important;margin:0 0 10px!important}.mg-sala .mg-rec-mapa{border:0;padding:0;margin-top:8px}
+.mg-viento{display:flex;gap:6px;align-items:center;font:600 14.5px Montserrat,sans-serif;color:#cfe3ff}
+.mg-mapa .tr.hecho{stroke:#9fdfb5;stroke-dasharray:none;opacity:.75}
+.mg-mapa .cortejo .el .halo{fill:#141010d9;stroke:#d9b45a;stroke-width:1}.mg-mapa .cortejo .el path{fill:#f3e9de;stroke:#141010;stroke-width:.6}.mg-mapa .cortejo .el.trono path{fill:#d9b45a}.mg-mapa .cortejo .el.banda path{fill:none;stroke:#cfe3ff;stroke-width:1.6}.mg-mapa .cortejo .el.hachones path{fill:#ffcf6b}
+/* Final */
+.mg-final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--fondo);border:1px solid var(--oro);overflow:hidden;margin-bottom:14px}
+.mg-final-foto img{display:block;width:100%;height:100%;max-height:420px;object-fit:cover;object-position:50% 30%;filter:brightness(.8)}
+.mg-final-tx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#3a1416,#1d1615 70%)}
+.mg-logros{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.mg-logros li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic b" "ic d";gap:2px 10px;padding:10px;background:var(--fondo2);border-left:4px solid var(--oro)}.mg-logros li .mg-ic{grid-area:ic;width:28px;height:28px;color:var(--oro)}.mg-logros li b{grid-area:b}.mg-logros li span{grid-area:d;font-size:13.5px;color:var(--suave)}.mg-logros li.no{opacity:.6;border-left-color:#6f5955}.mg-logros li.no .mg-ic{color:var(--suave)}
+.mg-aniv-estado{margin:12px 0;padding:10px 12px;background:var(--fondo2)}.mg-aniv-estado p{display:flex;gap:10px;align-items:center;margin:4px 0;font:600 14.5px Montserrat,sans-serif}
+.mg-leyenda-t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 13.5px Montserrat,sans-serif}.t-tradicion{color:#9cd0ee}
+.mg-cal li.pasada{opacity:.72}
+@media (max-width:1000px){.mg-horas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .mg-cuerpo{grid-template-columns:1fr}.mg-nav{position:static;padding:8px}.mg-nav ul{display:none}.mg-nav-movil{display:flex;flex-direction:column;gap:6px}
+  .mg-hud{grid-template-columns:1fr 1fr}.mg-turno,.mg-doc-cab,.mg-final{grid-template-columns:1fr}.mg-final-foto img{max-height:220px}
+  .mg-dias{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}
+}
+@media (max-width:600px){
+  .mg-ranuras-l li{grid-template-columns:1fr}.mg-fondo{grid-template-columns:1fr auto}.mg-fondo .u{grid-column:1/-1;text-align:left}
+  .mg-dias{grid-template-columns:repeat(5,minmax(70px,1fr))}.mg-dias li{font-size:12px}
+  .mg-tabla{font-size:13.5px}.mg-tabla th,.mg-tabla td{padding:6px 4px}
+  .mg-toasts{left:12px;right:12px;bottom:84px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.mg-toast{transition:none}}
+.mg-check input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e0504a}
+.mg-logros li.no{opacity:1;background:#1a1414;border-left-color:#6f5955}.mg-logros li.no b{color:#d8c9c4}.mg-logros li.no span{color:#c2b2ad}
+@media (max-width:900px){html:has(.mg-fin-sem){scroll-padding-bottom:110px}}
