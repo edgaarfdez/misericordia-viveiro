@@ -1510,6 +1510,20 @@ def peso_carga(c, n):
         c.debe(kb <= PRESUPUESTO_RED[clave], f"{vp['width']} px: {kb:.0f} KB (máx. {PRESUPUESTO_RED[clave]})")
         c.nota(f"{vp['width']} px: {total[0]} peticiones, {kb:.0f} KB sin comprimir")
 
+@nprueba("REN-05", "Con conexión lenta y CPU lenta (4G, 4×) ninguna página interior descarga la versión JPG de un fondo que tiene WebP (cabecera, banner, menú): el WebP va en la misma regla que su JPG", motores=("chromium",), grupo="Rendimiento", norma="presupuesto de peso del proyecto")
+def sin_jpg_de_fondo(c, n):
+    # Antes del pack 24 la regla WebP estaba al final del documento y, con red lenta, la cabecera se pintaba con la regla
+    # JPG: ≈480 KB de más (cabecera.jpg, cabecera-banner.jpg, hachones-calle.jpg) en cada página interior
+    for r in ("juegos/cofradia-manager/", "procesion/", "noticias/", "gl/contacto/"):
+        ctx = n.nueva(viewport={"width": 412, "height": 823}, youtube="sin-reproducir"); p = ctx.new_page(); jpg = []
+        cdp = ctx.new_cdp_session(p); cdp.send("Network.enable")
+        cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 1.6 * 1024 * 1024 / 8, "uploadThroughput": 750 * 1024 / 8})
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        p.on("request", lambda q: jpg.append(q.url.split("/img/")[1]) if "/img/" in q.url and q.url.endswith(".jpg") and "/img/v/" not in q.url else None)
+        n.ir(p, r); p.wait_for_timeout(800)
+        fondos = [x for x in set(jpg) if x in ("cabecera.jpg", "cabecera-banner.jpg", "galeria/hachones-calle.jpg", "galeria/hachones-arco.jpg")]
+        c.debe(not fondos, f"/{r}: descarga también el JPG de fondos con WebP: {sorted(fondos)}")
+
 @nprueba("REN-04", "Tiempos en un navegador sin limitar (orientativo): primera pintura con contenido y LCP de Inicio", nivel="informe", motores=("chromium",), grupo="Rendimiento", norma="Lighthouse en rendimiento.yml")
 def tiempos(c, n):
     p = n.nueva(viewport={"width": 390, "height": 844}, youtube="caido").new_page(); n.ir(p, ""); p.wait_for_timeout(800)
