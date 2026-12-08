@@ -85,7 +85,10 @@ def prueba(nombre, cond, detalle=""):
         fallos.append(nombre)
 
 
-real = json.loads((RAIZ / "datos" / "evangelio.json").read_text())
+# Archivo de partida CONGELADO (el publicado el 7-12-2026, días 6 a 13). Antes se leía datos/evangelio.json, que cambia
+# cada día: en cuanto la publicación diaria añadió el día 14, las pruebas de respuestas manipuladas para ese día
+# fallaban (el día ya estaba y se conservaba), y con ellas la publicación programada (pack 24).
+real = json.loads((RAIZ / "scripts" / "datos-prueba" / "evangelio-2026-12-07.json").read_text())
 D7 = date(2026, 12, 7)
 
 # 1. Funcionamiento normal: hoy y 6 días más, en hora de Madrid
