@@ -65,7 +65,7 @@ MUTACIONES = [
     ("teléfono de una persona en un resumen", en("datos/archivo/2010.json", '"r": "Felicitación navideña."', '"r": "Felicitación navideña. Llamar al 622 259 734."'), None, E, "ARC-01"),
     ("propuesta de formulario publicada sin aprobación", en("datos/documentos.json", '"publicado": false,\n   "aprobado": null', '"publicado": true,\n   "aprobado": null'), None, E, "DOC-02"),
     ("PDF público con el autor en los metadatos", autor_en_pdf, None, E, "DOC-02"),
-    ("teléfono particular de la circular publicado", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><p>Tel. 635 153 946</p>'), None, E, "CON-02"),
+    ("un teléfono que no es el oficial aparece publicado", en(P, '<main id="contenido" tabindex="-1">', '<main id="contenido" tabindex="-1"><p>Tel. 600 000 000</p>'), None, E, "CON-02"),
     ("botón de WhatsApp a un número que no es el oficial", None, en("_site/contacto/index.html", 'href="https://wa.me/34622259734?text=ALTA"', 'href="https://wa.me/34600000000?text=ALTA"'), E, "CON-02"),
     ("noticia del archivo colada en la portada como reciente", en("datos/noticias.json", '"id": "nueva-web"', '"id": "2010-12-feliz-navidad"'), None, E, "ARC-03"),
     ("ficha que no se publica en su página del año", None, en("_site/noticias/archivo/2010/index.html", '<article class="ficha" id="2010-12-feliz-navidad"', '<article class="borrada" id="x2010-12-feliz-navidad"'), E, "ARC-02"),

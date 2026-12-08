@@ -198,6 +198,8 @@ def repositorio():
     # 2c. Secretos, correos y teléfonos en TODO el historial (si el clon lo tiene completo)
     sitio = json.loads((RAIZ / "datos/sitio.json").read_text())
     tel_ok = {sitio["contacto"]["whatsapp"][-9:]}
+    # Correos oficiales de la Cofradía (publicados a propósito en Contacto): no son una filtración
+    correos_ok = set(sitio.get("secretaria", {}).get("correos", []))
     objetos = [l.split(" ", 1) for l in git("rev-list", "--objects", "--all").splitlines() if " " in l]
     if git("rev-parse", "--is-shallow-repository").strip() == "true": aviso("clon superficial: el historial completo no se revisa (usa fetch-depth: 0)")
     vistos, n_img = set(), 0
@@ -216,7 +218,7 @@ def repositorio():
             for x in re.findall(patron, t):
                 fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}): {str(x)[:12]}…")
         for c in set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", t)):
-            if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): fallo(f"historial: correo no previsto en {ruta} ({sha[:7]}): {c}")
+            if not CORREOS_OK.search(c) and c not in correos_ok and not c.endswith((".png", ".jpg", ".webp")): fallo(f"historial: correo no previsto en {ruta} ({sha[:7]}): {c}")
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
