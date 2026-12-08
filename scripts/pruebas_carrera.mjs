@@ -1,0 +1,239 @@
+#!/usr/bin/env node
+// Pruebas del modo carrera de Cofradía Manager 2.0 (sin navegador): datos, calendario, motor, proyectos, bandeja,
+// guardado y migración, y simulaciones de carreras completas 2027–2031 con doce estrategias.
+//
+// Uso:  node scripts/pruebas_carrera.mjs              (pruebas; simulaciones con 8 carreras por caso)
+//       node scripts/pruebas_carrera.mjs --informe    (además, tabla de equilibrio; con --n=30 más carreras por caso)
+// Sale con código 1 si alguna falla.
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { cargarMotor, datosManager, datosCarrera, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
+import { jugarCarrera, ESTRATEGIAS } from "./estrategias_carrera.mjs";
+
+const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ctx = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-textos.js"]);
+const M = ctx.CofradiaManager, K = ctx.ManagerCarrera, CAL = ctx.ManagerCalendario, TX = ctx.ManagerTextos;
+const D = datosManager(BASE), C = datosCarrera(BASE);
+const copia = x => JSON.parse(JSON.stringify(x));
+const arg = process.argv.find(a => a.startsWith("--n="));
+const N = arg ? +arg.slice(4) : process.argv.includes("--informe") ? 16 : 8;
+let fallos = 0, total = 0;
+function prueba(id, desc, f) { total++; try { f(); console.log(`✔ ${id}  ${desc}`); } catch (e) { fallos++; console.log(`✘ ${id}  ${desc}\n    ${e.message}`); } }
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const media = l => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length);
+const desv = l => { const m = media(l); return Math.sqrt(media(l.map(x => (x - m) ** 2))); };
+const cache = {};
+const SEM = i => 5000 + i * 101;
+const serie = (est, dif = "experimentado", esc = "normal") => cache[est + dif + esc] ||= Array.from({ length: N }, (_, i) => jugarCarrera(M, K, D, C, { estrategia: est, dificultad: dif, semilla: SEM(i), escenario: esc }));
+const fin = l => l.map(c => c.final ? c.final.global : 0);
+
+// ---------- Datos y calendario ----------
+prueba("CAR-D01", "Datos de carrera válidos: acciones, 78 acontecimientos, proyectos, fichas, escenarios, logros y cinco temporadas generadas", () => {
+  const err = K.validarCarrera(D, copia(C)); ok(!err.length, err.slice(0, 5).join("; "));
+  ok(C.eventos_carrera.length + D.eventos.length >= 120, `solo ${C.eventos_carrera.length + D.eventos.length} acontecimientos`);
+  const cats = new Set(C.eventos_carrera.map(e => e.cat)); for (const k of ["organizacion", "patrimonio", "voluntariado", "bandas", "formacion", "meteorologia", "comunicacion", "grupo-joven", "documental", "archivo", "hermandad", "logistica", "institucional", "aniversario"]) ok(cats.has(k), `sin acontecimientos de ${k}`);
+  const clases = new Set(C.eventos_carrera.map(e => e.clase)); for (const k of ["inmediato", "condicionado", "temporada", "equipos", "encadenado", "diferido", "oportunidad", "aniversario"]) ok(clases.has(k), `sin acontecimientos ${k}`);
+});
+prueba("CAR-D02", "La validación detecta datos de carrera rotos", () => {
+  const casos = [c => { c.eventos_carrera[0].opciones = c.eventos_carrera[0].opciones.slice(0, 1); }, c => { c.eventos_carrera[1].opciones[0].efectos.push({ t: "magia" }); }, c => { c.proyectos[0].fases[0].decision = "no-existe"; },
+    c => { c.acciones_carrera[0].coste.fondo = "banco"; }, c => { c.eventos_carrera[2].condiciones.push({ t: "patrimonio", id: "inventada" }); }, c => { c.eventos_carrera[3].titulo.gl = "<b>x</b>"; }, c => { c.proyectos[1].depto = "nadie"; }, c => { c.calendario.turnos.pop(); }];
+  casos.forEach((f, i) => { const c = copia(C); f(c); ok(K.validarCarrera(D, c).length > 0, `el caso ${i + 1} pasa la validación`); });
+});
+prueba("CAR-D03", "Calendario: Pascua y Jueves Santo correctos 2027–2031, 12 semanas que acaban el Miércoles Santo, Ceniza en la semana 6", () => {
+  const esperado = { 2027: "2027-03-25", 2028: "2028-04-13", 2029: "2029-03-29", 2030: "2030-04-18", 2031: "2031-04-10" };
+  for (const [y, js] of Object.entries(esperado)) {
+    const L = CAL.liturgicas(+y); ok(L.jueves === js, `${y}: Jueves Santo ${L.jueves}`);
+    const t = CAL.temporadaDe(D, C, +y); ok(t.semanas.length === 12 && t.semanas[11].fin === CAL.sumar(js, -1), `${y}: semanas`);
+    ok(t.semanas[5].eventos.includes("ceniza"), `${y}: Ceniza fuera de la semana 6`);
+    ok(t.semanas.flatMap(s => s.hitos).every(h => ["confirmado", "liturgico", "tradicion", "juego"].includes(h.tipo)), `${y}: hito sin tipo`);
+  }
+  ok(CAL.resolver(2027, "sab1-11") === "2027-11-06" && CAL.resolver(2027, "pascua+7") === "2027-04-04", "fechas relativas (Réquiem, Divina Misericordia)");
+});
+prueba("CAR-D04", "Contenido respetuoso: sin euros, sin daños a las imágenes, restauraciones solo con profesionales, personajes por su función", () => {
+  const todo = JSON.stringify(C);
+  ok(!/€|euros?\b|IBAN|bizum|apuesta|micropago|caja de recompensa/i.test(todo), "economía real o apuestas");
+  for (const ev of C.eventos_carrera) for (const l of ["es", "gl"]) {
+    const t = [ev.titulo, ev.texto, ...ev.opciones.flatMap(o => [o.texto, o.resultado])].map(x => x[l]).join(" ");
+    if (/Titulares|imágenes|imaxes|Ecce-Homo|Clemencia/.test(t) && /restaur|daño|dano|deterior|roto|grieta|fend/i.test(t)) ok(/no atribuye|profesional|simulad|taller|especial/i.test(t), `${ev.id} (${l}): posible daño atribuido a las imágenes`);
+    if (/restaur/i.test(t)) ok(/profesional|especial|taller|autoriz|digital/i.test(t), `${ev.id} (${l}): restauración sin profesionales`);
+  }
+  ok(C.fichas.filter(f => f.especial).every(f => f.desgaste == null), "una imagen tiene desgaste simulado");
+  ok(!/\b(don|doña)\s+[A-ZÁÉÍÓÚ]/.test(JSON.stringify(C.eventos_carrera)), "un acontecimiento nombra a una persona con tratamiento");
+  for (const l of ["es", "gl"]) ok(/ficti/i.test(C.remitentes_nota[l]) && /ficti/i.test(C.economia.aviso[l]) && /simulad/i.test(C.fichas_nota[l]) && /non? son/i.test(C.logros_nota[l]), `${l}: faltan avisos de ficción`);
+});
+
+// ---------- Motor ----------
+prueba("CAR-M01", "Determinista: misma semilla y mismas decisiones, misma carrera completa", () => {
+  const a = jugarCarrera(M, K, D, C, { semilla: 77 }), b = jugarCarrera(M, K, D, C, { semilla: 77 });
+  ok(JSON.stringify(a) === JSON.stringify(b), "dos carreras con la misma semilla difieren");
+});
+prueba("CAR-M02", "Una carrera completa recorre 2027–2031: plan, Cuaresma, Jueves Santo, seis turnos mensuales, balance, aniversario y memoria", () => {
+  const c = serie("equilibrada")[0];
+  ok(c.etapa === "fin" && c.final && c.aniversario, "no termina");
+  ok(c.resultados.length === 5 && c.anuales.length === 4 && c.stats.length === 4, "faltan temporadas o balances");
+  ok(c.reloj >= 80 && c.reloj <= 100, `turnos: ${c.reloj} (no debe hacer falta cientos)`);
+  ok(K.memoria(D, C, c).global === c.final.global, "la memoria no se recalcula igual");
+});
+prueba("CAR-M03", "El estado no se modifica (inmutabilidad) en acciones, respuestas, proyectos y turnos", () => {
+  let c = jugarCarrera(M, K, D, C, { semilla: 9, hasta: x => x.etapa === "post" && x.turno === 1 });
+  const antes = JSON.stringify(c);
+  const a = K.accionesCarrera(D, C, c).find(x => !x.motivo); K.hacerCarrera(D, C, c, a.id, a.objetivo);
+  const m = c.bandeja.find(x => x.tipo === "decision" && !["resuelto", "caducado"].includes(x.estado)); if (m) { try { K.responder(D, C, c, m.n, 0); } catch (e) { /* fondos */ } }
+  K.terminarTurno(D, C, c);
+  ok(JSON.stringify(c) === antes, "una función ha cambiado la partida que recibe");
+});
+prueba("CAR-M04", "Las decisiones tienen consecuencias entre temporadas: cansancio, conservación y formación pasan al año siguiente", () => {
+  const base = jugarCarrera(M, K, D, C, { semilla: 31, hasta: x => x.anio === 2027 && x.etapa === "post" && x.turno === 1 });
+  // Mismo punto de partida; dos caminos: cuidar la formación de una cuadrilla o agotarla
+  const cuidar = copia(base), agotar = copia(base);
+  cuidar.equipos["llevadores-ecce"].formacion = 80; cuidar.equipos["llevadores-ecce"].fatiga = 5;
+  agotar.equipos["llevadores-ecce"].formacion = 5; agotar.equipos["llevadores-ecce"].fatiga = 90;
+  cuidar.patrimonio["trono-ecce"].cond = 90; agotar.patrimonio["trono-ecce"].cond = 20;
+  const sigue = c => { let x = c; let g = 0; while (!(x.anio === 2028 && x.etapa === "semanas") && g++ < 200) x = x.etapa === "post" ? K.terminarTurno(D, C, x) : x.etapa === "balance" ? K.continuar(D, C, x) : K.planificar(D, C, x, { reparto: C.economia.reparto_inicial, secundarios: [], proyectos: [] }); return x; };
+  const a = sigue(cuidar), b = sigue(agotar);
+  ok(a.temporada.equipos["llevadores-ecce"].preparacion > b.temporada.equipos["llevadores-ecce"].preparacion + 8, "la formación no da ventaja la Cuaresma siguiente");
+  ok(a.temporada.equipos["llevadores-ecce"].carga < b.temporada.equipos["llevadores-ecce"].carga, "el cansancio no pasa al año siguiente");
+  ok(b.temporada.patrimonio["trono-ecce"].estado === "necesita" && a.temporada.patrimonio["trono-ecce"].estado !== "necesita", "el estado del patrimonio no pasa a la Cuaresma");
+});
+prueba("CAR-M05", "Rendimientos decrecientes, límites anuales, acciones incompatibles y fondos: no se puede mejorar sin fin repitiendo", () => {
+  let c = jugarCarrera(M, K, D, C, { semilla: 12, hasta: x => x.etapa === "post" && x.turno === 1 });
+  c.acciones = 4; c.equipos.montaje.fatiga = 30;
+  const f0 = c.equipos.montaje.formacion; c = K.hacerCarrera(D, C, c, "formacion", "montaje"); const s1 = c.equipos.montaje.formacion - f0;
+  ok(K.impedimentoCarrera(D, C, c, C.acciones_carrera.find(a => a.id === "formacion"), "montaje") === "este-turno", "se repite la misma acción en el mismo turno");
+  ok(K.impedimentoCarrera(D, C, c, C.acciones_carrera.find(a => a.id === "descanso"), "montaje") === "incompatible", "descanso y formación del mismo equipo en el mismo turno");
+  c = K.terminarTurno(D, C, c); while (c.bandeja.some(m => m.tipo === "decision" && !["resuelto", "caducado"].includes(m.estado) && false)); c.acciones = 4; c.economia.fondos.formacion = 50;
+  const f1 = c.equipos.montaje.formacion; c = K.hacerCarrera(D, C, c, "formacion", "montaje"); const s2 = c.equipos.montaje.formacion - f1;
+  ok(s2 < s1, `la segunda formación seguida rinde igual (${s1} → ${s2})`);
+  c.economia.fondos.funcionamiento = 1; ok(K.impedimentoCarrera(D, C, c, C.acciones_carrera.find(a => a.id === "actividad-hermandad"), null) === "sin-fondos", "se gasta lo que no hay");
+  const r = C.acciones_carrera.find(a => a.id === "recaudar"); c.usos["recaudar:null#" + c.anio] = 2; ok(K.impedimentoCarrera(D, C, c, r, null) === "limite", "sin límite anual de recaudaciones");
+});
+prueba("CAR-M06", "Proyectos: fases con coste, decisión al empezar, dependencias, delegación (máx. 2), fecha límite y beneficios al terminar", () => {
+  let c = jugarCarrera(M, K, D, C, { semilla: 3, hasta: x => x.etapa === "post" && x.turno === 0 && x.anio === 2027 });
+  ok(K.puedeIniciar(D, C, c, "tronos") === "pronto" || K.puedeIniciar(D, C, c, "tronos") === "requisito" || c.proyectos.tronos, "un proyecto se inicia antes de tiempo o sin su requisito");
+  if (!c.proyectos.inventario) { c.economia.fondos.proyectos = 30; c = K.iniciarProyecto(D, C, c, "inventario"); }
+  ok(c.bandeja.some(m => m.ev === "inv-sistema") || c.vistos.includes("inv-sistema"), "no se abre la decisión de la primera fase");
+  ok(K.puedeIniciar(D, C, c, "inventario") === "iniciado", "se puede iniciar dos veces");
+  const libres = Object.keys(c.proyectos).filter(id => c.proyectos[id].estado !== "hecho");
+  for (const id of libres) c = K.delegar(D, C, c, id, false);
+  c.economia.fondos.proyectos = 60;
+  for (const id of ["entrevistas", "fotografias"]) if (!c.proyectos[id] && K.puedeIniciar(D, C, c, id) == null) c = K.iniciarProyecto(D, C, c, id);
+  const ids = Object.keys(c.proyectos).filter(id => c.proyectos[id].estado === "activo");
+  c = K.delegar(D, C, c, ids[0], true); c = K.delegar(D, C, c, ids[1], true);
+  let err = ""; try { K.delegar(D, C, c, ids[2], true); } catch (e) { err = e.message; } ok(err === "limite-delegados", "se pueden delegar más de dos proyectos");
+  let x = c; for (let i = 0; i < 30 && x.proyectos.inventario.estado !== "hecho"; i++) { x = copia(x); x.acciones = 4; x.usosTurno = {}; x.reloj++; x = K.trabajarProyecto(D, C, x, "inventario"); x.economia.fondos.proyectos = 60; }
+  ok(x.proyectos.inventario.estado === "hecho" && x.banderas.inventario, "trabajar en un proyecto no lo termina o no da sus beneficios");
+  ok(x.historial.filter(h => h.tipo === "fase" && h.p === "inventario").length === 3, "no pasa por sus tres fases");
+});
+prueba("CAR-M07", "Bandeja: plazos, consecuencias de no responder, cadenas que vuelven semanas después y mensajes por función", () => {
+  let c = jugarCarrera(M, K, D, C, { semilla: 21, hasta: x => x.etapa === "post" && x.turno === 0 });
+  const m = c.bandeja.find(x => x.tipo === "decision" && !["resuelto", "caducado"].includes(x.estado));
+  ok(m, "no hay decisiones en la bandeja al empezar los turnos mensuales");
+  ok(m.prioridad && m.depto && C.remitentes[m.depto] && typeof m.vence === "number", "mensaje sin prioridad, remitente o plazo");
+  let x = c; for (let i = 0; i < 8 && x.etapa === "post"; i++) x = K.terminarTurno(D, C, x);
+  const mm = x.bandeja.find(y => y.n === m.n); ok(mm.estado === "caducado" && mm.op === C.eventos_carrera.find(e => e.id === m.ev).sin_respuesta, "sin respuesta no se aplica su consecuencia");
+  // Cadena: aceptar la donación sin estudiarla trae otro acontecimiento dos turnos después
+  let y = copia(c); y.bandeja.push({ n: 9999, tipo: "decision", anio: y.anio, reloj: y.reloj, estado: "nuevo", ev: "donacion-pieza", vence: y.reloj + 2, prioridad: "media", depto: "secretaria", cat: "patrimonio" });
+  y = K.responder(D, C, y, 9999, 1); y = K.terminarTurno(D, C, y); y = K.terminarTurno(D, C, y);
+  ok(y.bandeja.some(z => z.ev === "pieza-sin-documentar"), "la cadena de acontecimientos no continúa");
+});
+prueba("CAR-M08", "Documental: avanza por sus cinco etapas, guarda material en el archivo y su música exige autorización", () => {
+  const c = serie("documental")[0], d = K.documental(C, c);
+  ok(d.avance >= 60, `el documental avanza poco con la estrategia documental (${d.avance} %)`);
+  ok(c.archivo.entrevistas >= 4 && c.archivo.audiovisual >= 3, "el documental no deja entrevistas ni grabaciones");
+  const def = C.proyectos.find(p => p.id === "doc-2031"); ok(def.fases.find(f => f.id === "estreno").requiere.some(r => r.id === "musica-sin-licencia"), "el estreno no depende de la música autorizada");
+  ok(C.proyectos.find(p => p.id === "doc-2027").fases.some(f => /Bello Lagüela/.test(f.nombre.es)), "falta el primer hito previsto (entrevista a José Bello Lagüela)");
+});
+prueba("CAR-M09", "Aniversario de 2031: los actos dependen de lo preparado y la capacidad de voluntarios limita el programa", () => {
+  const c = serie("equilibrada")[1], r = serie("cortoplazo")[1];
+  ok(c.aniversario.actos.length > r.aniversario.actos.length, "preparar proyectos no da más actos que no prepararlos");
+  ok(c.aniversario.calidad > r.aniversario.calidad, "el aniversario preparado no sale mejor");
+  const base = copia(c); base.etapa = "aniversario"; base.final = null;
+  let err = ""; try { K.celebrarAniversario(D, C, base, ["no-existe"]); } catch (e) { err = e.message; } ok(err === "actos no válidos", "acepta actos que no existen");
+});
+prueba("CAR-M10", "Asistente: detecta equipos agotados, piezas en mal estado y proyectos parados, y explica la causa", () => {
+  let c = jugarCarrera(M, K, D, C, { dificultad: "principiante", semilla: 4, hasta: x => x.etapa === "post" && x.turno === 1 });
+  c.equipos.montaje.fatiga = 80; c.patrimonio.mantos.cond = 20;
+  const a = K.asistente(D, C, c);
+  ok(a.some(x => x.clave === "fatiga" && x.eq === "montaje" && x.accion), "no avisa del equipo agotado (con acción en principiante)");
+  ok(a.some(x => x.clave === "conservar" && x.id === "mantos"), "no avisa de la pieza en mal estado");
+  c.dificultad = "mayor"; ok(K.asistente(D, C, c).every(x => x.nivel === "critico" && !x.accion), "en Hermano Mayor interviene demasiado");
+  for (const l of ["es", "gl"]) for (const k of ["agotado", "tarea", "recorrido", "lluvia", "fatiga", "revision-especial", "conservar", "revisar", "sin-proyectos", "documental", "proyecto-fondos", "proyecto-bloqueado", "proyecto-retraso", "aniversario"]) ok(TX[l].asistente && TX[l].asistente[k], `${l}: falta el texto del asistente «${k}»`);
+});
+
+// ---------- Guardado ----------
+prueba("CAR-G01", "Exportar e importar a mitad de carrera continúa igual (también el azar); la partida terminada recalcula su memoria", () => {
+  const c = jugarCarrera(M, K, D, C, { semilla: 41, hasta: x => x.anio === 2028 && x.etapa === "post" && x.turno === 2 });
+  const r = K.importar(D, C, K.exportar(c)); ok(!r.migrada, "se marca como migrada");
+  ok(JSON.stringify(K.terminarTurno(D, C, r.carrera)) === JSON.stringify(K.terminarTurno(D, C, c)), "la partida importada no sigue igual");
+  const f = serie("equilibrada")[2]; const g = K.importar(D, C, K.exportar(f)).carrera; ok(g.final.global === f.final.global, "la memoria no se recalcula igual");
+});
+prueba("CAR-G02", "Importación estricta: rechaza claves extra, valores fuera de rango, ids inventados, código y tamaños excesivos", () => {
+  const c = jugarCarrera(M, K, D, C, { semilla: 8, hasta: x => x.anio === 2027 && x.etapa === "post" && x.turno === 3 });
+  const bueno = JSON.parse(K.exportar(c)), p = bueno.carrera;
+  const malos = [
+    { ...bueno, extra: 1 }, { ...bueno, version: 3 }, { ...bueno, carrera: { ...p, anio: 2040 } }, { ...bueno, carrera: { ...p, economia: { ...p.economia, fondos: { ...p.economia.fondos, reserva: 1e9 } } } },
+    { ...bueno, carrera: { ...p, proyectos: { ...p.proyectos, "hackeo": { estado: "hecho" } } } }, { ...bueno, carrera: { ...p, bandeja: [{ n: 1, tipo: "decision", estado: "nuevo", ev: "<img src=x onerror=alert(1)>" }] } },
+    { ...bueno, carrera: { ...p, historial: [{ tipo: "<script>", r: 1 }] } }, { ...bueno, carrera: { ...p, logros: ["inventado"] } },
+    { ...bueno, carrera: { ...p, pendTemporada: [{ t: "ejecutar", v: "fetch('x')" }] } }, { ...bueno, carrera: { ...p, equipos: { ...p.equipos, montaje: { ...p.equipos.montaje, fatiga: 500 } } } }, { ...bueno, carrera: { ...p, relleno: "x" } }
+  ];
+  const textos = malos.map(m => JSON.stringify(m)).concat([K.exportar(c).replace('"banderas":{', '"banderas":{"__proto__":true,'), K.exportar(c).replace('"usos":{', '"usos":{"a b":1,')]);
+  textos.forEach((t, i) => { let falla = false; try { K.importar(D, C, t); } catch (e) { falla = true; } ok(falla, `acepta el archivo malo nº ${i + 1}`); });
+  let falla = false; try { K.importar(D, C, JSON.stringify({ ...bueno, relleno: "x".repeat(700001) })); } catch (e) { falla = true; } ok(falla, "acepta un archivo enorme");
+  ok(({}).admin === undefined && !Object.prototype.hasOwnProperty.call(Object.prototype, "true"), "contaminación de prototipos");
+});
+prueba("CAR-G03", "Migración: una partida de la versión 1.0 (en curso o terminada) se abre como temporada independiente sin perder nada", () => {
+  const v1curso = (() => { let e = M.nuevaPartida(D, { dificultad: "experimentado", semilla: 5 }); while (e.pendientes.length) e = M.resolverEvento(D, e, 0); return M.terminarSemana(D, e); })();
+  const r = K.importar(D, C, M.exportar(v1curso)); ok(r.migrada && r.carrera.modo === "temporada" && r.carrera.etapa === "semanas", "no migra una partida en curso");
+  ok(JSON.stringify(r.carrera.temporada) === JSON.stringify(v1curso), "la temporada migrada no es idéntica");
+  const v1fin = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/partida-v1-terminada.json"), "utf8"));
+  const f = K.importar(D, C, JSON.stringify(v1fin)); ok(f.carrera.etapa === "informe" && f.carrera.resultados.length === 1, "no migra una partida terminada");
+});
+
+// ---------- Equilibrio (carreras completas) ----------
+prueba("CAR-B01", "Planificar importa: la carrera equilibrada supera a la aleatoria en ≥ 15 puntos, con poca dispersión", () => {
+  const e = fin(serie("equilibrada")), a = fin(serie("aleatoria"));
+  ok(media(e) - media(a) >= 15, `equilibrada ${media(e).toFixed(1)} vs aleatoria ${media(a).toFixed(1)}`);
+  ok(desv(e) <= 6, `dispersión de la equilibrada: ${desv(e).toFixed(1)}`);
+});
+prueba("CAR-B02", "Sin estrategias dominantes: un solo aspecto, repetir, acaparar o explotar quedan ≥ 8 puntos por debajo; los planes viables pueden empatar (±1,5), nunca dominar", () => {
+  const e = media(fin(serie("equilibrada")));
+  // Las que intentan aprovecharse del motor quedan claramente por debajo; las centradas en un área pueden ser viables, pero no mejores
+  for (const s of ["recursos", "repetitiva", "cortoplazo", "explotar"]) { const v = media(fin(serie(s))); ok(v <= e - 8, `«${s}» da ${v.toFixed(1)} (equilibrada ${e.toFixed(1)})`); }
+  for (const s of ["patrimonio", "equipos"]) { const v = media(fin(serie(s))); ok(v <= e - 8, `«${s}» da ${v.toFixed(1)} (equilibrada ${e.toFixed(1)})`); }
+  // Documental, largo plazo y Grupo Joven también preparan cada Semana Santa: son planes viables y pueden empatar, nunca dominar
+  for (const s of ["grupojoven", "documental", "largoplazo"]) { const v = media(fin(serie(s))); ok(v <= e + 1.5, `«${s}» da ${v.toFixed(1)}: domina a la equilibrada (${e.toFixed(1)})`); }
+});
+prueba("CAR-B03", "Varias estrategias son viables: al menos tres distintas terminan la carrera con «buena» (≥ 58) de media", () => {
+  const viables = ESTRATEGIAS.filter(s => s !== "imprudente" && media(fin(serie(s))) >= 58);
+  ok(viables.length >= 3, `solo son viables: ${viables.join(", ")}`);
+});
+prueba("CAR-B04", "La seguridad prevalece: salir siempre, aunque haya riesgo grave, nunca supera a decidir con prudencia y limita la memoria", () => {
+  const i = serie("imprudente"), e = serie("equilibrada");
+  ok(media(fin(i)) < media(fin(e)), "la imprudencia no penaliza");
+  ok(i.filter(c => c.resultados.some(r => r.imprudente)).every(c => c.final.global <= 60 && c.final.prudencia), "una carrera con salida imprudente supera 60 o no lo recoge la memoria");
+  ok(e.flatMap(c => c.resultados).filter(r => r.responsable).every(r => r.global >= 58), "una suspensión responsable se valora como derrota");
+});
+prueba("CAR-B05", "Progresión razonable: hermandad sin crecimiento desbocado, recursos sin infinitos, patrimonio que se desgasta si no se cuida", () => {
+  for (const c of serie("equilibrada")) { const s = c.stats; ok(s[s.length - 1].hermanos / s[0].hermanos < 1.25, `la hermandad crece demasiado (${s[0].hermanos} → ${s[s.length - 1].hermanos})`); ok(c.economia.historial.every(h => h.presupuesto < 220), "presupuesto desbocado"); }
+  for (const c of serie("recursos")) ok(c.economia.historial[c.economia.historial.length - 1].presupuesto < 220 && c.economia.fondos.reserva <= 0.3 * c.economia.presupuesto + 1, "acaparar recursos no tiene límite");
+  for (const c of serie("cortoplazo")) ok(c.stats[c.stats.length - 1].patrimonio < serie("patrimonio")[0].stats[3].patrimonio, "el patrimonio no se desgasta sin conservación");
+});
+prueba("CAR-B06", "Una hermandad pequeña y bien organizada puede superar a una grande mal gestionada", () => {
+  const grande = copia(serie("aleatoria")[0]); const peque = copia(serie("equilibrada")[0]);
+  ok(peque.hermandad.hermanos < grande.hermandad.hermanos + 400 && peque.final.global > grande.final.global, "el tamaño pesa más que la gestión");
+  const k = copia(peque); k.hermandad.hermanos = 300; ok(K.memoria(D, C, k).global === peque.final.global, "el número de hermanos entra en la nota final");
+});
+prueba("CAR-B07", "Azar moderado y carrera viable en las tres dificultades y en todos los escenarios (sin bloqueos)", () => {
+  for (const dif of ["principiante", "experimentado", "mayor"]) { const l = serie("equilibrada", dif); ok(l.every(c => c.etapa === "fin"), `${dif}: una carrera no termina`); ok(Math.max(...fin(l)) - Math.min(...fin(l)) <= 22, `${dif}: el azar decide demasiado`); }
+  const m = ["principiante", "experimentado", "mayor"].map(d => media(fin(serie("equilibrada", d)))); ok(m[0] >= m[1] - 1 && m[1] >= m[2] - 1, `dificultades desordenadas: ${m.map(x => x.toFixed(1))}`);
+  for (const esc of C.escenarios.map(e => e.id)) { const c = jugarCarrera(M, K, D, C, { semilla: 7, escenario: esc }); ok(c.etapa === "fin", `escenario ${esc}: no termina`); }
+});
+
+if (process.argv.includes("--informe")) {
+  console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
+  for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }
+  for (const dif of ["principiante", "mayor"]) { const f = fin(serie("equilibrada", dif)); console.log(`  equilibrada (${dif}) ${media(f).toFixed(1)} ± ${desv(f).toFixed(1)}`); }
+}
+console.log(`\n${fallos ? "✘" : "✔"} ${total - fallos} correctas · ${fallos} fallos`);
+process.exit(fallos ? 1 : 0);

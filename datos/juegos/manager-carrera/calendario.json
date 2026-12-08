@@ -1,0 +1,61 @@
+{
+  "_ayuda": "Calendario del modo carrera. Tipos de hito: liturgico (calculado: Pascua y lo que depende de ella), tradicion (actividad documentada en años anteriores con su patrón; fecha prevista), confirmado (dato oficial o histórico) y juego (fecha simulada). Fechas relativas: pascua±n, jueves±n, MM-DD, sab1-MM (primer sábado del mes), vie1-MM. En los textos, {clave} se sustituye por la fecha resuelta.",
+  "calendario": {
+    "anios": [2027, 2028, 2029, 2030, 2031],
+    "fundacion": "2006-04-22",
+    "aniversario": "2031-04-22",
+    "salida": "23:45",
+    "semanas": [
+      { "titulo": { "es": "Organización inicial", "gl": "Organización inicial" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Arranca la preparación: reparto de tareas y primeras reuniones.", "gl": "Arrinca a preparación: reparto de tarefas e primeiras reunións." } }] },
+      { "titulo": { "es": "Captación de voluntarios", "gl": "Captación de voluntarios" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Se abren las listas de llevadores, penitentes y mantillas.", "gl": "Ábrense as listas de portadores, penitentes e mantillas." } }] },
+      { "titulo": { "es": "Planificación", "gl": "Planificación" } },
+      { "titulo": { "es": "Planificación de la Cuaresma", "gl": "Planificación da Coresma" } },
+      { "titulo": { "es": "Montaje de la Capilla Procesional", "gl": "Montaxe da Capela Procesional" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Primeras jornadas de montaje de la Capilla Procesional.", "gl": "Primeiras xornadas de montaxe da Capela Procesional." } }] },
+      { "titulo": { "es": "Preparativos", "gl": "Preparativos" } },
+      { "titulo": { "es": "Preparativos de Cuaresma", "gl": "Preparativos de Coresma" } },
+      { "titulo": { "es": "Revisión del patrimonio", "gl": "Revisión do patrimonio" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Último plazo recomendado para revisar el patrimonio y confirmar las bandas.", "gl": "Último prazo recomendado para revisar o patrimonio e confirmar as bandas." } }] },
+      { "titulo": { "es": "Montaje de tronos", "gl": "Montaxe de tronos" } },
+      { "titulo": { "es": "Túnicas y enseres", "gl": "Túnicas e enxoval" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Reparto de túnicas y preparación de enseres.", "gl": "Reparto de túnicas e preparación do enxoval." } }] },
+      { "titulo": { "es": "Coordinación con las bandas", "gl": "Coordinación coas bandas" } },
+      { "titulo": { "es": "Semana Santa: montaje final y reunión final", "gl": "Semana Santa: montaxe final e reunión final" }, "hitos": [{ "tipo": "juego", "texto": { "es": "Lunes, Martes y Miércoles Santo: últimos preparativos y reunión final de organización.", "gl": "Luns, Martes e Mércores Santo: últimos preparativos e reunión final de organización." } }] }
+    ],
+    "especiales": {
+      "ceniza": { "titulo": { "es": "Miércoles de Ceniza", "gl": "Mércores de Cinza" }, "texto": { "es": "Miércoles de Ceniza ({ceniza}): empieza la Cuaresma y los ensayos de llevadores.", "gl": "Mércores de Cinza ({ceniza}): comeza a Coresma e os ensaios de portadores." } },
+      "tres-gracias": { "titulo": { "es": "Tres Gracias", "gl": "Tres Grazas" }, "texto": { "es": "Tres Gracias, devoción al Santísimo Ecce-Homo: primer viernes de marzo ({vie1-03}), como en años anteriores; fecha prevista.", "gl": "Tres Grazas, devoción ao Santísimo Ecce-Homo: primeiro venres de marzo ({vie1-03}), como en anos anteriores; data prevista." } },
+      "ramos": { "texto": { "es": "Domingo de Ramos ({ramos}).", "gl": "Domingo de Ramos ({ramos})." } },
+      "asamblea": { "texto": { "es": "Asamblea General ordinaria (fecha del juego; la real la convoca la Cofradía).", "gl": "Asemblea Xeral ordinaria (data do xogo; a real convócaa a Confraría)." } }
+    },
+    "procesion": [
+      { "tipo": "liturgico", "texto": { "es": "Jueves Santo de {anio}: {jueves}.", "gl": "Xoves Santo de {anio}: {jueves}." } },
+      { "tipo": "juego", "texto": { "es": "Salida prevista a las 23:45 desde la Capilla, como en 2026 y 2027 (hora del juego hasta que la Cofradía la confirme). Duración aproximada de tres horas y media.", "gl": "Saída prevista ás 23:45 desde a Capela, como en 2026 e 2027 (hora do xogo ata que a Confraría a confirme). Duración aproximada de tres horas e media." } }
+    ],
+    "epilogo": [
+      { "tipo": "juego", "texto": { "es": "Tras la procesión: recogida de enseres y desmontaje de los tronos.", "gl": "Despois da procesión: recollida do enxoval e desmontaxe dos tronos." } },
+      { "tipo": "liturgico", "texto": { "es": "Domingo de la Divina Misericordia: {pascua+7}.", "gl": "Domingo da Divina Misericordia: {pascua+7}." } }
+    ],
+    "plan": [
+      { "tipo": "juego", "texto": { "es": "Enero: Asamblea General y planificación del año (en 2026 la Asamblea fue el 24 de enero; en el juego, fecha simulada).", "gl": "Xaneiro: Asemblea Xeral e planificación do ano (en 2026 a Asemblea foi o 24 de xaneiro; no xogo, data simulada)." } },
+      { "tipo": "juego", "texto": { "es": "Presentación de proyectos, organización de equipos y reparto de los recursos del año (unidades ficticias).", "gl": "Presentación de proxectos, organización de equipos e reparto dos recursos do ano (unidades ficticias)." } }
+    ],
+    "turnos": [
+      { "id": "abril", "desde": "jueves+1", "hasta": "04-30", "nombre": { "es": "Recogida y balance de la campaña", "gl": "Recollida e balance da campaña" },
+        "hitos": [
+          { "tipo": "juego", "texto": { "es": "Recogida de enseres, desmontaje de los tronos y evaluación de la Semana Santa.", "gl": "Recollida do enxoval, desmontaxe dos tronos e avaliación da Semana Santa." } },
+          { "tipo": "liturgico", "fecha": "pascua+7", "texto": { "es": "Domingo de la Divina Misericordia ({pascua+7}).", "gl": "Domingo da Divina Misericordia ({pascua+7})." } }
+        ] },
+      { "id": "mayo-junio", "desde": "05-01", "hasta": "06-30", "nombre": { "es": "Mayo y junio: conservación y formación", "gl": "Maio e xuño: conservación e formación" },
+        "hitos": [{ "tipo": "juego", "texto": { "es": "Buen momento para la conservación preventiva, la formación y los proyectos del año.", "gl": "Bo momento para a conservación preventiva, a formación e os proxectos do ano." } }] },
+      { "id": "julio-agosto", "desde": "07-01", "hasta": "08-31", "nombre": { "es": "Julio y agosto: investigación y proyectos", "gl": "Xullo e agosto: investigación e proxectos" },
+        "hitos": [{ "tipo": "juego", "texto": { "es": "Verano: menos voluntarios disponibles, buen momento para el archivo y la investigación.", "gl": "Verán: menos voluntarios dispoñibles, bo momento para o arquivo e a investigación." } }] },
+      { "id": "septiembre", "desde": "09-01", "hasta": "09-30", "nombre": { "es": "Septiembre: Novena del Santísimo Ecce-Homo", "gl": "Setembro: Novena do Santísimo Ecce-Homo" },
+        "hitos": [{ "tipo": "tradicion", "fecha": "09-06", "texto": { "es": "Novena al Santísimo Ecce-Homo, del 6 al 14 de septiembre como en 2023–2026 (fecha prevista).", "gl": "Novena ao Santísimo Ecce-Homo, do 6 ao 14 de setembro como en 2023–2026 (data prevista)." } }] },
+      { "id": "octubre-noviembre", "desde": "10-01", "hasta": "11-30", "nombre": { "es": "Octubre y noviembre: mantenimiento y archivo", "gl": "Outubro e novembro: mantemento e arquivo" },
+        "hitos": [
+          { "tipo": "confirmado", "fecha": "10-18", "texto": { "es": "18 de octubre: aniversario de la erección canónica de la Cofradía (2023).", "gl": "18 de outubro: aniversario da erección canónica da Confraría (2023)." } },
+          { "tipo": "tradicion", "fecha": "sab1-11", "texto": { "es": "Eucaristía de Réquiem por los cofrades y devotos difuntos: primer sábado de noviembre ({sab1-11}), como en 2023–2026 (fecha prevista).", "gl": "Eucaristía de Réquiem polos confrades e devotos defuntos: primeiro sábado de novembro ({sab1-11}), como en 2023–2026 (data prevista)." } }
+        ] },
+      { "id": "diciembre", "desde": "12-01", "hasta": "12-31", "nombre": { "es": "Diciembre: balance anual", "gl": "Decembro: balance anual" },
+        "hitos": [{ "tipo": "juego", "texto": { "es": "Balance del año, evaluación de objetivos y planificación de la siguiente temporada.", "gl": "Balance do ano, avaliación de obxectivos e planificación da seguinte tempada." } }] }
+    ]
+  }
+}

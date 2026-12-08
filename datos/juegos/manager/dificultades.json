@@ -62,12 +62,12 @@
   {
    "id": "mayor",
    "nombre": {
-    "es": "Cofrade Mayor",
-    "gl": "Cofrade Maior"
+    "es": "Hermano Mayor",
+    "gl": "Irmán Maior"
    },
    "desc": {
-    "es": "Tres acciones, recursos escasos, más imprevistos y el patrimonio con más incidencias. Para planificar con cabeza.",
-    "gl": "Tres accións, recursos escasos, máis imprevistos e o patrimonio con máis incidencias. Para planificar con cabeza."
+    "es": "Tres acciones, recursos escasos, más imprevistos y el patrimonio con más incidencias. Para planificar con cabeza. (En los Estatutos, el cargo se llama «Cofrade Mayor».)",
+    "gl": "Tres accións, recursos escasos, máis imprevistos e o patrimonio con máis incidencias. Para planificar con cabeza. (Nos Estatutos, o cargo chámase «Cofrade Maior».)"
    },
    "acciones": 3,
    "recursos": 45,

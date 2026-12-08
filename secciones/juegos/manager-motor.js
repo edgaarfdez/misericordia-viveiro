@@ -61,7 +61,7 @@
     if (err.length) return err;
     const T = d.temporada;
     if (!T || !Array.isArray(T.semanas) || T.semanas.length < 8) err.push("temporada: faltan semanas");
-    else T.semanas.forEach((s, i) => { if (s.n !== i + 1) err.push(`temporada: semana ${i + 1} mal numerada`); bi(s.titulo, `semana ${s.n}`, 120); (s.hitos || []).forEach((h, k) => { bi(h.texto, `semana ${s.n} hito ${k}`, 300); if (!["confirmado", "liturgico", "juego"].includes(h.tipo)) err.push(`semana ${s.n}: tipo de hito no válido`); }); });
+    else T.semanas.forEach((s, i) => { if (s.n !== i + 1) err.push(`temporada: semana ${i + 1} mal numerada`); bi(s.titulo, `semana ${s.n}`, 120); (s.hitos || []).forEach((h, k) => { bi(h.texto, `semana ${s.n} hito ${k}`, 300); if (!["confirmado", "liturgico", "tradicion", "juego"].includes(h.tipo)) err.push(`semana ${s.n}: tipo de hito no válido`); }); });
     // Efectos y condiciones: solo operaciones conocidas sobre ids que existen
     const okRef = (col, id) => id === "*" || id === "llevadores" && col === "equipos" || (ids[col] && ids[col].has(id));
     function efectos(lista, donde) {
@@ -370,6 +370,7 @@
       s.penal = lim(s.penal - 8, 0, 80);
       if (q.llevadores && e.semana >= 6 && s.ensayoSemana !== e.semana) s.preparacion = lim(s.preparacion - 2.5, 0, 100);
       if (s.carga >= 85) { s.preparacion = lim(s.preparacion - 3, 0, 100); s.penal = lim(s.penal + 8, 0, 80); }
+      if (s.carga >= 75) s.sobrecarga = (s.sobrecarga || 0) + 1;   // semanas de sobrecarga: el modo carrera las convierte en fatiga
       s.disponibilidad = disponibilidad(s);
     }
     // Grupo Joven: proyectos que terminan esta semana
@@ -382,7 +383,8 @@
     // Lo que no se cuida se pierde: la comunicación y la coordinación bajan un poco cada semana
     e.ind.comunicacion = lim(e.ind.comunicacion - 1.5, 0, 100); e.ind.coordinacion = lim(e.ind.coordinacion - 1.5, 0, 100);
     // Recursos: aportaciones simuladas de la semana (unidades ficticias)
-    e.recursos += dif.ingreso; e.ingresado += dif.ingreso; e.historialRecursos.push(e.recursos);
+    const ingreso = e.ingreso != null ? e.ingreso : dif.ingreso;   // el modo carrera reparte su presupuesto anual y fija aquí un ingreso menor
+    e.recursos += ingreso; e.ingresado += ingreso; e.historialRecursos.push(e.recursos);
     // Tiempo: la tendencia meteorológica se mueve poco a poco
     e.clima.tendencia = r1(lim(e.clima.tendencia + (azar(e) * 2 - 1) * 0.22, -1, 1));
     // Plazos de las tareas: aviso la semana en que vencen sin hacer
@@ -500,7 +502,7 @@
     const cielo = cieloPara(e, p);
     // ¿Cambiará el tiempo durante la procesión? (más probable con previsión inestable)
     const cambio = azar(e) < p * 0.5 ? entre(e, 2, 5) : null;
-    return { fase: 0, p: Math.round(p * 100), cielo, cieloInicial: cielo, cambio, esperas: 0, retraso: 0, salida: null, pasos: { ecce: true, clemencia: true }, notas: [], respuestas: [], seguridad: 0, conservacion: 0, organizacion: 0, tramo: 0, incidencias: [], decisiones: [] };
+    return { fase: 0, p: Math.round(p * 100), cielo, cieloInicial: cielo, cambio, viento: vientoDe(e), esperas: 0, retraso: 0, salida: null, pasos: { ecce: true, clemencia: true }, notas: [], respuestas: [], seguridad: 0, conservacion: 0, organizacion: 0, tramo: 0, incidencias: [], decisiones: [] };
   }
   // Informe de la fase actual: comprobaciones y opciones (ids de opción con sus textos en la interfaz)
   function prepararFase(d, e) {
@@ -543,7 +545,7 @@
           if (cand.length && azar(e) < (dific(d, e).incidencias || 0.6)) { inc = cand[entre(e, 0, cand.length - 1)]; j.incActual = inc.id; j.incidencias.push(inc.id); }
           else j.tramoResuelto = true;
         }
-        return { fase: f, tramo: t.id, incidencia: inc ? inc.id : null, opciones: inc ? inc.opciones.map((o, k) => "inc-" + k) : ["avanzar"] };
+        return { fase: f, tramo: t.id, incidencia: inc ? inc.id : null, retraso: j.retraso + (j.retrasoRuta || 0), opciones: inc ? inc.opciones.map((o, k) => "inc-" + k) : ["avanzar", "pausado", j.retraso + (j.retrasoRuta || 0) >= 20 ? "acelerar" : null].filter(Boolean) };
       }
       case "regreso": return { fase: f, llegada: horaLlegada(d, e), opciones: ["continuar"] };
       case "evaluacion": return { fase: f, opciones: [] };
@@ -551,7 +553,22 @@
   }
   // Para la interfaz: prepara la fase (asistencia de llevadores, incidencia del tramo…) sobre una copia y devuelve el estado y el informe
   function faseJueves(d, e0) { const e = copia(e0); const info = prepararFase(d, e); return { estado: e, info }; }
-  function riesgoActual(e) { const j = e.jueves; return lim(riesgoCielo(j.cielo) * 0.75 + (j.p / 100) * 0.25 + (j.cambio != null ? 0.08 : 0), 0, 1); }
+  // Viento simulado del Jueves Santo: sale de la semilla (no gasta azar del estado, para no alterar las partidas)
+  function vientoDe(e) { const h = semillaDe(e.semilla + ":viento:" + e.temporada); return 6 + (h % 34) + (h % 7 === 0 ? 22 : 0) + Math.round((e.clima.tendencia + e.clima.empujon) * 8); }
+  const riesgoViento = v => v >= 50 ? 0.12 : v >= 38 ? 0.05 : 0;
+  function riesgoActual(e) { const j = e.jueves; return lim(riesgoCielo(j.cielo) * 0.75 + (j.p / 100) * 0.25 + (j.cambio != null ? 0.08 : 0) + riesgoViento(j.viento || 0), 0, 1); }
+  // Previsión de los últimos días (Domingo de Ramos a Jueves Santo): cada día con su probabilidad, su margen y el viento,
+  // más precisa cuanto más cerca. Determinista: no gasta azar del estado.
+  function previsionDias(d, e) {
+    const falta = d.temporada.semanas.length + 1 - e.semana;
+    if (falta > 2) return null;
+    const dif = dific(d, e), base = lim(dif.lluvia + (e.clima.tendencia + e.clima.empujon) * 0.3, 0.03, 0.9);
+    return [4, 3, 2, 1, 0].map(k => {
+      const h = semillaDe(e.semilla + ":" + e.semana + ":" + k), ruido = ((h % 1000) / 1000 - 0.5) * (0.12 + k * 0.05) * (falta + 1) / 2;
+      const p = lim(base + ruido, 0.02, 0.95), margen = Math.min(0.35, 0.06 + k * 0.05 + falta * 0.06);
+      return { k, p: Math.round(p * 100), min: Math.round(lim(p - margen, 0, 1) * 100), max: Math.round(lim(p + margen, 0, 1) * 100), viento: k === 0 ? vientoDe(e) : 8 + (h % 30) };
+    });
+  }
   function horaLlegada(d, e) {
     const j = e.jueves, [h, m] = d.temporada.salida.split(":").map(Number);
     const dur = j.corto ? Math.round(d.temporada.duracion_min * 0.35) : j.regresoAnticipado ? Math.round(d.temporada.duracion_min * (j.tramoRegreso + 1) / d.tramos.length) : d.temporada.duracion_min + (j.retrasoRuta || 0);
@@ -624,6 +641,10 @@
           for (const [k, v] of Object.entries(o.jueves || {})) j[k] = (j[k] || 0) + v;
           r(o.respuesta); j.incActual = null; j.tramoResuelto = true; nota("inc", { id: inc.id, k: +op.slice(4) }); return e;
         }
+        // Ritmo del tramo: pausado (relevos con calma, más seguro, más tarde) o acelerar (recuperar horario, menos seguro)
+        if (op === "pausado") { j.retrasoRuta = (j.retrasoRuta || 0) + 6; j.ritmo = (j.ritmo || 0) + 1; if (j.ritmo <= 4) j.seguridad += 1; }
+        if (op === "acelerar") { j.retrasoRuta = (j.retrasoRuta || 0) - 8; j.seguridad -= 2; j.acelerado = (j.acelerado || 0) + 1; }
+        if (op !== "avanzar") nota(op);
         // Avanzar al tramo siguiente (en el recorrido corto: puente, travesía y regreso)
         j.tramo++; j.tramoResuelto = false;
         if (j.corto && d.tramos[j.tramo] && !["salida", "puente", "marina", "regreso"].includes(d.tramos[j.tramo].id)) { while (d.tramos[j.tramo] && d.tramos[j.tramo].id !== "regreso") j.tramo++; }
@@ -691,10 +712,10 @@
     if (!d.dificultades.some(f => f.id === x.dificultad)) mal("dificultad desconocida");
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); num(x.semana, 1, d.temporada.semanas.length, "semana");
     if (!["semana", "jueves", "fin"].includes(x.fase)) mal("fase");
-    num(x.acciones, 0, 12, "acciones"); num(x.recursos, -500, 5000, "recursos"); num(x.gastado, 0, 100000, "gastado"); num(x.ingresado, 0, 100000, "ingresado"); num(x.extraAcciones, -5, 5, "extraAcciones");
+    num(x.acciones, 0, 12, "acciones"); if (x.ingreso != null) num(x.ingreso, 0, 20, "ingreso"); num(x.recursos, -500, 5000, "recursos"); num(x.gastado, 0, 100000, "gastado"); num(x.ingresado, 0, 100000, "ingresado"); num(x.extraAcciones, -5, 5, "extraAcciones");
     const claves = (o, lista, n) => { if (!obj(o)) mal(n); const k = Object.keys(o).sort().join(); if (k !== [...lista].sort().join()) mal(`${n}: claves inesperadas`); };
     claves(x.equipos, d.equipos.map(q => q.id), "equipos");
-    for (const [id, q] of Object.entries(x.equipos)) { if (!obj(q)) mal("equipo"); for (const [k, v] of Object.entries(q)) { if (!["miembros", "preparacion", "experiencia", "carga", "disponibilidad", "penal", "ensayos", "ensayoSemana", "descansoSemana"].includes(k)) mal(`equipo ${id}: campo ${k}`); num(v, 0, k === "miembros" ? 400 : 100, `${id}.${k}`); } }
+    for (const [id, q] of Object.entries(x.equipos)) { if (!obj(q)) mal("equipo"); for (const [k, v] of Object.entries(q)) { if (!["miembros", "preparacion", "experiencia", "carga", "disponibilidad", "penal", "ensayos", "ensayoSemana", "descansoSemana", "sobrecarga"].includes(k)) mal(`equipo ${id}: campo ${k}`); num(v, 0, k === "miembros" ? 400 : 100, `${id}.${k}`); } }
     claves(x.patrimonio, d.patrimonio.map(p => p.id), "patrimonio");
     for (const p of Object.values(x.patrimonio)) { if (!["pendiente", "necesita", "preparacion", "revisado", "listo"].includes(p.estado) || !["bien", "necesita"].includes(p.oculto)) mal("estado de patrimonio"); num(p.progreso, 0, 100, "progreso"); if (Object.keys(p).some(k => !["estado", "oculto", "progreso"].includes(k))) mal("patrimonio: campo inesperado"); }
     claves(x.bandas, d.bandas.map(b => b.id), "bandas");
@@ -716,7 +737,7 @@
     if (!Array.isArray(x.registro) || x.registro.length > 400 || x.registro.some(r => !obj(r) || typeof r.tipo !== "string" || !/^[a-z-]{2,20}$/.test(r.tipo) || JSON.stringify(r).length > 400)) mal("registro");
     if (x.fase !== "semana" && !obj(x.jueves)) mal("jueves");
     if (x.jueves != null) { if (!obj(x.jueves)) mal("jueves"); num(x.jueves.fase, 0, FASES.length - 1, "fase del jueves"); if (!CIELOS.some(c => c[0] === x.jueves.cielo)) mal("cielo"); if (JSON.stringify(x.jueves).length > 20000) mal("jueves demasiado grande"); }
-    const permitidas = ["v", "temporada", "dificultad", "semilla", "rng", "semana", "fase", "acciones", "recursos", "historialRecursos", "gastado", "ingresado", "equipos", "patrimonio", "bandas", "tramos", "ind", "banderas", "usos", "usosSemana", "extraAcciones", "pendientes", "programados", "vistos", "registro", "clima", "gj", "cortejo", "respuestas", "tareasHechas", "jueves", "informe"];
+    const permitidas = ["v", "temporada", "dificultad", "semilla", "rng", "semana", "fase", "acciones", "recursos", "historialRecursos", "gastado", "ingresado", "equipos", "patrimonio", "bandas", "tramos", "ind", "banderas", "usos", "usosSemana", "extraAcciones", "pendientes", "programados", "vistos", "registro", "clima", "gj", "cortejo", "respuestas", "tareasHechas", "jueves", "informe", "ingreso"];
     if (Object.keys(x).some(k => !permitidas.includes(k))) mal("campos inesperados en la partida");
     return true;
   }
@@ -737,6 +758,10 @@
   global.CofradiaManager = Object.freeze({
     VERSION, FASES, validarDatos, nuevaPartida, accionesDisponibles, hacerAccion, impedimento, rendimiento, terminarSemana, resolverEvento,
     moverCortejo, cortejoCorrecto, cortejoAciertos, preparacionCortejo, grupoJoven, aplazarPropuesta, tareas, resumen, prevision, consejos,
-    disponibilidad, faseJueves, decidirJueves, riesgoActual, horaLlegada, evaluar, validarPartida, exportar, importar, semillaDe, estadoValor
+    disponibilidad, faseJueves, decidirJueves, riesgoActual, horaLlegada, evaluar, validarPartida, exportar, importar, semillaDe, estadoValor,
+    previsionDias, riesgoViento,
+    // Para el modo carrera (manager-carrera.js): aplicar efectos de los datos a una copia y usar el azar del estado
+    aplicarEfectos: (d, e0, lista) => { const e = copia(e0); aplicar(d, e, lista, 1); return e; },
+    azarEstado: e => azar(e)
   });
 })(typeof window !== "undefined" ? window : globalThis);

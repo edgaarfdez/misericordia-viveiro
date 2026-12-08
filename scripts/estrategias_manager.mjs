@@ -46,27 +46,32 @@ export function jugar(M, d, op) {
   let guard = 0;
   while (e.fase === "jueves" && guard++ < 100) {
     const { estado, info } = M.faseJueves(d, e); e = estado;
-    let op = info.opciones[0];
-    if (estrategia === "aleatoria") op = elegir(info.opciones);
-    else if (info.fase === "decision") {
-      const rg = info.riesgo;
-      if (estrategia === "imprudente") op = "salir";
-      else if (rg >= 45) op = "suspender";
-      else if (rg >= 25 && info.opciones.includes("esperar")) op = "esperar";
-      else if (rg >= 30 && info.opciones.includes("recorrido-corto")) op = "recorrido-corto";
-      else op = rg >= 40 ? "suspender" : "salir";
-    } else if (info.fase === "procesion" && info.incidencia) {
-      const inc = d.jueves.incidencias.find(x => x.id === info.incidencia);
-      op = "inc-" + inc.opciones.map((o, k) => [o.respuesta, k]).sort((a, b) => b[0] - a[0])[0][1];
-    } else if (info.fase === "procesion" && info.lluvia) op = info.opciones.includes("fundas") ? "fundas" : "regresar";
-    else if (info.fase === "meteo") op = info.p >= 30 ? "avisar" : "mantener";
-    else if (info.fase === "llevadores") op = info.opciones.includes("reserva") ? "reserva" : info.opciones[0];
-    else if (info.fase === "patrimonio") op = info.opciones.includes("urgente") ? "urgente" : info.opciones[0];
-    else if (info.fase === "bandas") op = info.opciones.includes("reunion-rapida") ? "reunion-rapida" : "confirmar";
-    else if (info.fase === "seguridad") op = info.opciones.includes("refuerzo") ? "refuerzo" : "confirmar";
+    const op = opcionJueves(d, info, estrategia, elegir);
     e = M.decidirJueves(d, e, op);
   }
   return e;
+}
+// Política del Jueves Santo de cada estrategia (la usan también las estrategias de carrera)
+export function opcionJueves(d, info, estrategia, elegir) {
+  let op = info.opciones[0];
+  if (estrategia === "aleatoria") op = elegir(info.opciones);
+  else if (info.fase === "decision") {
+    const rg = info.riesgo;
+    if (estrategia === "imprudente") op = "salir";
+    else if (rg >= 45) op = "suspender";
+    else if (rg >= 25 && info.opciones.includes("esperar")) op = "esperar";
+    else if (rg >= 30 && info.opciones.includes("recorrido-corto")) op = "recorrido-corto";
+    else op = rg >= 40 ? "suspender" : "salir";
+  } else if (info.fase === "procesion" && info.incidencia) {
+    const inc = d.jueves.incidencias.find(x => x.id === info.incidencia);
+    op = "inc-" + inc.opciones.map((o, k) => [o.respuesta, k]).sort((a, b) => b[0] - a[0])[0][1];
+  } else if (info.fase === "procesion" && info.lluvia) op = info.opciones.includes("fundas") ? "fundas" : "regresar";
+  else if (info.fase === "meteo") op = info.p >= 30 ? "avisar" : "mantener";
+  else if (info.fase === "llevadores") op = info.opciones.includes("reserva") ? "reserva" : info.opciones[0];
+  else if (info.fase === "patrimonio") op = info.opciones.includes("urgente") ? "urgente" : info.opciones[0];
+  else if (info.fase === "bandas") op = info.opciones.includes("reunion-rapida") ? "reunion-rapida" : "confirmar";
+  else if (info.fase === "seguridad") op = info.opciones.includes("refuerzo") ? "refuerzo" : "confirmar";
+  return op;
 }
 export function ordenarCortejo(M, d, e) {
   const ref = d.cortejo.map(c => c.id);
@@ -77,7 +82,7 @@ export function ordenarCortejo(M, d, e) {
   return e;
 }
 // Prioridades de un jugador que planifica (no conoce el azar ni el tiempo del Jueves Santo)
-function prioridad(M, d, e, disp) {
+export function prioridad(M, d, e, disp) {
   const s = e.semana, ll = d.equipos.filter(q => q.llevadores);
   const meta = Math.min(85, 20 + Math.max(0, s - 5) * 10);          // preparación que conviene llevar cada semana
   const puntos = a => {

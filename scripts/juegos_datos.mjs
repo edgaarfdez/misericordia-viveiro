@@ -28,6 +28,22 @@ export function datosManager(base) {
   return d;
 }
 
+// Datos del modo carrera: datos/juegos/manager-carrera/*.json (se publican aparte, en carrera.json, y solo se descargan
+// al empezar o continuar una carrera)
+export function datosCarrera(base) {
+  const dir = join(base, "datos/juegos/manager-carrera");
+  const c = { version: 2 };
+  for (const f of readdirSync(dir).filter(f => f.endsWith(".json")).sort()) {
+    const x = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    for (const [k, v] of Object.entries(x)) if (k !== "_ayuda") {
+      if (k in c) throw new Error(`datos/juegos/manager-carrera/${f}: la clave «${k}» ya está en otro archivo`);
+      c[k] = v;
+    }
+  }
+  return c;
+}
+export const ARCHIVOS_MANAGER = ["manager-motor.js", "manager-calendario.js", "manager-carrera.js"];
+
 export function validarManager(base) {
   const { CofradiaManager: M } = cargarMotor(base);
   const d = datosManager(base);

@@ -1,0 +1,1039 @@
+{
+ "_ayuda": "Configuración del modo carrera: economía (unidades ficticias), hermandad (evolución simulada desde una referencia real), fichas de patrimonio (historia documentada + estado simulado), escenarios, objetivos, logros y remitentes ficticios por función.",
+ "economia": {
+  "base": {
+   "principiante": 125,
+   "experimentado": 100,
+   "mayor": 82
+  },
+  "por_cien_hermanos": 5,
+  "por_comunicacion": 0.1,
+  "ingreso_turno": {
+   "principiante": 3,
+   "experimentado": 2,
+   "mayor": 2
+  },
+  "gastos_fijos": 0.12,
+  "reserva_max": 0.3,
+  "fondos": [
+   "funcionamiento",
+   "conservacion",
+   "formacion",
+   "proyectos",
+   "reserva"
+  ],
+  "reparto_inicial": {
+   "funcionamiento": 50,
+   "conservacion": 15,
+   "formacion": 10,
+   "proyectos": 15,
+   "reserva": 10
+  },
+  "minimo_funcionamiento": 30,
+  "perdida_reasignar": 0.2,
+  "aviso": {
+   "es": "Unidades ficticias del juego. No son las cuentas de la Cofradía ni cifras de donaciones, cuotas o patrimonio.",
+   "gl": "Unidades ficticias do xogo. Non son as contas da Confraría nin cifras de doazóns, cotas ou patrimonio."
+  }
+ },
+ "hermandad": {
+  "hermanos": 600,
+  "voluntarios": 40,
+  "acogida": 40,
+  "referencia": {
+   "es": "Referencia real: la Cofradía superaba los 600 hermanos en marzo de 2026, según su blog. Desde ahí, la evolución del juego es simulada.",
+   "gl": "Referencia real: a Confraría superaba os 600 irmáns en marzo de 2026, segundo o seu blog. Desde aí, a evolución do xogo é simulada."
+  },
+  "grupo_joven_inicial": 17,
+  "grupo_joven_ref": {
+   "es": "El Grupo Joven se creó en 2026 con 17 integrantes (información de la Cofradía). Su evolución posterior es simulada.",
+   "gl": "O Grupo Xove creouse en 2026 con 17 integrantes (información da Confraría). A súa evolución posterior é simulada."
+  }
+ },
+ "acciones_turno": {
+  "principiante": 5,
+  "experimentado": 4,
+  "mayor": 4
+ },
+ "fichas": [
+  {
+   "id": "trono-ecce",
+   "desgaste": 8,
+   "revision": 2,
+   "foto": "galeria/ecce-homo-noche.jpg",
+   "historia": {
+    "es": "Paso de cedro dorado y policromado, obra de José Sanjuan (1962). Perteneció a la hermandad de Jesús Nazareno de Alcalá de Guadaíra. Llegó en febrero de 2016 y es propiedad de la Cofradía desde 2020. En 2016 se sustituyeron las trabajaderas por varales, con armazón interior metálico y nueva peana; en 2021 se restauró el dorado.",
+    "gl": "Paso de cedro dourado e policromado, obra de José Sanjuan (1962). Pertenceu á irmandade de Xesús Nazareno de Alcalá de Guadaíra. Chegou en febreiro de 2016 e é propiedade da Confraría desde 2020. En 2016 substituíronse as traballadeiras por varais, con armazón interior metálico e nova peaña; en 2021 restaurouse o dourado."
+   },
+   "procedencia": {
+    "es": "Alcalá de Guadaíra (Sevilla)",
+    "gl": "Alcalá de Guadaíra (Sevilla)"
+   }
+  },
+  {
+   "id": "trono-clemencia",
+   "desgaste": 8,
+   "revision": 2,
+   "foto": "galeria/clemencia-paso.jpg",
+   "historia": {
+    "es": "Llegó en julio de 2010 desde una cofradía de la provincia de Córdoba, con candelabros de cola, candeleros y ánforas. Por documentar: taller y fecha de factura.",
+    "gl": "Chegou en xullo de 2010 desde unha confraría da provincia de Córdoba, con candelabros de cola, candeeiros e ánforas. Por documentar: obradoiro e data de factura."
+   },
+   "procedencia": {
+    "es": "Provincia de Córdoba",
+    "gl": "Provincia de Córdoba"
+   }
+  },
+  {
+   "id": "candelabros",
+   "desgaste": 10,
+   "revision": 1,
+   "historia": {
+    "es": "Candelabros de cola, candeleros y cera de los pasos; parte llegó con el trono de la Clemencia en 2010.",
+    "gl": "Candelabros de cola, candeeiros e cera dos pasos; parte chegou co trono da Clemencia en 2010."
+   },
+   "procedencia": {
+    "es": "Varias",
+    "gl": "Varias"
+   }
+  },
+  {
+   "id": "orfebreria",
+   "desgaste": 6,
+   "revision": 2,
+   "historia": {
+    "es": "Piezas de plata y metal de los pasos. Ficha completa por documentar.",
+    "gl": "Pezas de prata e metal dos pasos. Ficha completa por documentar."
+   },
+   "procedencia": {
+    "es": "Por documentar",
+    "gl": "Por documentar"
+   }
+  },
+  {
+   "id": "mantos",
+   "desgaste": 8,
+   "revision": 1,
+   "historia": {
+    "es": "Mantos y prendas de Nuestra Señora de la Clemencia, al cuidado de las camareras.",
+    "gl": "Mantos e roupas de Nosa Señora da Clemencia, ao coidado das camareiras."
+   },
+   "procedencia": {
+    "es": "Por documentar",
+    "gl": "Por documentar"
+   }
+  },
+  {
+   "id": "enseres",
+   "desgaste": 8,
+   "revision": 1,
+   "historia": {
+    "es": "Estandarte y faroles. El primer estandarte es de 2007; el actual se bendijo en 2014 y lleva el escudo y el nombre de la Cofradía, con predominio del rojo sangre (regla 17 del Reglamento).",
+    "gl": "Estandarte e farois. O primeiro estandarte é de 2007; o actual bendiciuse en 2014 e leva o escudo e o nome da Confraría, con predominio do vermello sangue (regra 17 do Regulamento)."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "cruz-guia",
+   "desgaste": 5,
+   "revision": 2,
+   "foto": "galeria/cruz-de-guia.jpg",
+   "historia": {
+    "es": "Abre el cortejo. Ficha completa por documentar.",
+    "gl": "Abre o cortexo. Ficha completa por documentar."
+   },
+   "procedencia": {
+    "es": "Por documentar",
+    "gl": "Por documentar"
+   }
+  },
+  {
+   "id": "hachones",
+   "desgaste": 11,
+   "revision": 1,
+   "foto": "galeria/hachon.jpg",
+   "historia": {
+    "es": "Hachones que llevan los penitentes.",
+    "gl": "Hachóns que levan os penitentes."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "tunicas",
+   "desgaste": 13,
+   "revision": 1,
+   "historia": {
+    "es": "Hábitos que proporciona la Cofradía a los participantes.",
+    "gl": "Hábitos que proporciona a Confraría aos participantes."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "material",
+   "desgaste": 13,
+   "revision": 1,
+   "historia": {
+    "es": "Equipamiento de montaje: varales, herramientas, fundas de protección y material de los tronos.",
+    "gl": "Equipamento de montaxe: varais, ferramentas, fundas de protección e material dos tronos."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "conservacion",
+   "nombre": {
+    "es": "Material de conservación",
+    "gl": "Material de conservación"
+   },
+   "desc": {
+    "es": "Fundas, embalajes, cajas y productos de limpieza indicados por los especialistas.",
+    "gl": "Fundas, embalaxes, caixas e produtos de limpeza indicados polos especialistas."
+   },
+   "icono": "carpeta",
+   "equipo": "montaje",
+   "desgaste": 14,
+   "revision": 1,
+   "historia": {
+    "es": "Ficha creada para el juego: el inventario real está por hacer.",
+    "gl": "Ficha creada para o xogo: o inventario real está por facer."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "archivo",
+   "nombre": {
+    "es": "Archivo documental",
+    "gl": "Arquivo documental"
+   },
+   "desc": {
+    "es": "Documentos, circulares, fotografías y grabaciones de la Cofradía desde 2006.",
+    "gl": "Documentos, circulares, fotografías e gravacións da Confraría desde 2006."
+   },
+   "icono": "carpeta",
+   "equipo": "organizacion",
+   "desgaste": 10,
+   "revision": 2,
+   "historia": {
+    "es": "La web reúne un archivo histórico con las noticias y fotografías publicadas desde 2006. El fondo físico está por inventariar.",
+    "gl": "A web reúne un arquivo histórico coas noticias e fotografías publicadas desde 2006. O fondo físico está por inventariar."
+   },
+   "procedencia": {
+    "es": "Cofradía",
+    "gl": "Confraría"
+   }
+  },
+  {
+   "id": "imagenes",
+   "especial": true,
+   "revision": 2,
+   "foto": "galeria/ecce-homo-frente.jpg",
+   "historia": {
+    "es": "Santísimo Ecce-Homo: talla anónima del siglo XVII, de madera policromada al óleo. Nuestra Señora de la Clemencia: talla de Francisco Gijón, con nueva policromía y cuerpo de Francisco Ramón Martín García; donada el 15 de septiembre de 2009.",
+    "gl": "Santísimo Ecce-Homo: talla anónima do século XVII, de madeira policromada ao óleo. Nosa Señora da Clemencia: talla de Francisco Gijón, con nova policromía e corpo de Francisco Ramón Martín García; doada o 15 de setembro de 2009."
+   },
+   "procedencia": {
+    "es": "Estatutos (2023)",
+    "gl": "Estatutos (2023)"
+   }
+  },
+  {
+   "id": "escultoricos",
+   "especial": true,
+   "nombre": {
+    "es": "Elementos escultóricos de los pasos",
+    "gl": "Elementos escultóricos dos pasos"
+   },
+   "desc": {
+    "es": "Imágenes y tallas que acompañan a los Titulares en los pasos.",
+    "gl": "Imaxes e tallas que acompañan aos Titulares nos pasos."
+   },
+   "icono": "estrella",
+   "equipo": "montaje",
+   "revision": 2,
+   "historia": {
+    "es": "Incluye las imágenes de San Juan y María Magdalena, donadas en 2025 y bendecidas el 22 de febrero, que procesionan con la Clemencia. El resto de elementos está por documentar.",
+    "gl": "Inclúe as imaxes de San Xoán e María Madanela, doadas en 2025 e bendicidas o 22 de febreiro, que procesionan coa Clemencia. O resto de elementos está por documentar."
+   },
+   "procedencia": {
+    "es": "Donación (2025)",
+    "gl": "Doazón (2025)"
+   }
+  }
+ ],
+ "fichas_nota": {
+  "es": "Estados de conservación, revisiones y necesidades simulados por el juego: no describen el estado real de ninguna pieza.",
+  "gl": "Estados de conservación, revisións e necesidades simulados polo xogo: non describen o estado real de ningunha peza."
+ },
+ "especiales_nota": {
+  "es": "En los Sagrados Titulares y las demás imágenes el juego no simula ningún deterioro: solo programa revisiones de conservación por profesionales, con las autorizaciones que correspondan.",
+  "gl": "Nos Sagrados Titulares e nas demais imaxes o xogo non simula ningún deterioro: só programa revisións de conservación por profesionais, coas autorizacións que correspondan."
+ },
+ "escenarios": [
+  {
+   "id": "normal",
+   "nombre": {
+    "es": "Carrera clásica",
+    "gl": "Carreira clásica"
+   },
+   "desc": {
+    "es": "Empiezas en 2027 con la Cofradía tal y como la conoce el juego.",
+    "gl": "Comezas en 2027 coa Confraría tal e como a coñece o xogo."
+   },
+   "efectos": []
+  },
+  {
+   "id": "recursos-limitados",
+   "nombre": {
+    "es": "Recursos limitados",
+    "gl": "Recursos limitados"
+   },
+   "desc": {
+    "es": "Cada año hay un 20 % menos de recursos para repartir. Hay que priorizar.",
+    "gl": "Cada ano hai un 20 % menos de recursos para repartir. Hai que priorizar."
+   },
+   "mods": {
+    "presupuesto": 0.8
+   },
+   "efectos": []
+  },
+  {
+   "id": "renovacion",
+   "nombre": {
+    "es": "Renovación generacional",
+    "gl": "Renovación xeracional"
+   },
+   "desc": {
+    "es": "Las cuadrillas llegan con menos personas y mucho cansancio acumulado; el relevo depende del Grupo Joven.",
+    "gl": "As cuadrillas chegan con menos persoas e moito cansazo acumulado; o relevo depende do Grupo Xove."
+   },
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "llevadores",
+     "campo": "miembros",
+     "v": -6
+    },
+    {
+     "t": "equipo",
+     "id": "llevadores",
+     "campo": "fatiga",
+     "v": 35
+    },
+    {
+     "t": "gj",
+     "campo": "relevo",
+     "v": 10
+    }
+   ]
+  },
+  {
+   "id": "patrimonio",
+   "nombre": {
+    "es": "Patrimonio prioritario",
+    "gl": "Patrimonio prioritario"
+   },
+   "desc": {
+    "es": "El estado simulado del patrimonio es delicado: la conservación preventiva es urgente.",
+    "gl": "O estado simulado do patrimonio é delicado: a conservación preventiva é urxente."
+   },
+   "efectos": [
+    {
+     "t": "patrimonio",
+     "id": "*",
+     "v": -22
+    }
+   ]
+  },
+  {
+   "id": "meteorologia",
+   "nombre": {
+    "es": "Primaveras inestables",
+    "gl": "Primaveras inestables"
+   },
+   "desc": {
+    "es": "Más probabilidad de lluvia simulada cada Jueves Santo: los planes de lluvia y la prudencia importan más.",
+    "gl": "Máis probabilidade de choiva simulada cada Xoves Santo: os plans de choiva e a prudencia importan máis."
+   },
+   "mods": {
+    "lluvia": 0.1
+   },
+   "efectos": []
+  },
+  {
+   "id": "archivo",
+   "nombre": {
+    "es": "Rescate del archivo",
+    "gl": "Rescate do arquivo"
+   },
+   "desc": {
+    "es": "El archivo está disperso y deteriorado (simulado): el documental depende de recuperarlo.",
+    "gl": "O arquivo está disperso e deteriorado (simulado): o documental depende de recuperalo."
+   },
+   "efectos": [
+    {
+     "t": "patrimonio",
+     "id": "archivo",
+     "v": -30
+    },
+    {
+     "t": "archivo",
+     "campo": "fotos",
+     "v": -20
+    }
+   ]
+  }
+ ],
+ "objetivos_principales": [
+  {
+   "id": "procesion",
+   "nombre": {
+    "es": "Preparación responsable de la procesión",
+    "gl": "Preparación responsable da procesión"
+   },
+   "desc": {
+    "es": "Llegar bien preparados al Jueves Santo y decidir con prudencia (valoración de la jornada ≥ 58, sin salir con riesgo grave).",
+    "gl": "Chegar ben preparados ao Xoves Santo e decidir con prudencia (valoración da xornada ≥ 58, sen saír con risco grave)."
+   }
+  },
+  {
+   "id": "patrimonio",
+   "nombre": {
+    "es": "Conservación patrimonial",
+    "gl": "Conservación patrimonial"
+   },
+   "desc": {
+    "es": "Estado medio simulado ≥ 60 y ninguna pieza por debajo de 35 al cerrar el año.",
+    "gl": "Estado medio simulado ≥ 60 e ningunha peza por debaixo de 35 ao pechar o ano."
+   }
+  },
+  {
+   "id": "equipos",
+   "nombre": {
+    "es": "Equipos sostenibles",
+    "gl": "Equipos sostibles"
+   },
+   "desc": {
+    "es": "Ningún equipo con fatiga organizativa por encima de 70 al cerrar el año.",
+    "gl": "Ningún equipo con fatiga organizativa por riba de 70 ao pechar o ano."
+   }
+  },
+  {
+   "id": "recursos",
+   "nombre": {
+    "es": "Recursos bien gestionados",
+    "gl": "Recursos ben xestionados"
+   },
+   "desc": {
+    "es": "Ningún fondo en negativo y una reserva entre el 5 % y el 30 % del presupuesto.",
+    "gl": "Ningún fondo en negativo e unha reserva entre o 5 % e o 30 % do orzamento."
+   }
+  },
+  {
+   "id": "proyectos",
+   "nombre": {
+    "es": "Proyectos al día",
+    "gl": "Proxectos ao día"
+   },
+   "desc": {
+    "es": "Los proyectos con fecha límite este año, terminados a tiempo.",
+    "gl": "Os proxectos con data límite este ano, rematados a tempo."
+   }
+  }
+ ],
+ "objetivos_secundarios": [
+  {
+   "id": "documentos",
+   "nombre": {
+    "es": "Recuperación de documentos",
+    "gl": "Recuperación de documentos"
+   },
+   "desc": {
+    "es": "Recuperar al menos 8 documentos para el archivo este año.",
+    "gl": "Recuperar polo menos 8 documentos para o arquivo este ano."
+   },
+   "regla": {
+    "t": "archivo",
+    "campo": "documentos",
+    "v": 8
+   }
+  },
+  {
+   "id": "formacion",
+   "nombre": {
+    "es": "Formación",
+    "gl": "Formación"
+   },
+   "desc": {
+    "es": "Al menos tres actividades de formación en el año.",
+    "gl": "Polo menos tres actividades de formación no ano."
+   },
+   "regla": {
+    "t": "usos",
+    "id": "formacion",
+    "v": 3
+   }
+  },
+  {
+   "id": "cultura",
+   "nombre": {
+    "es": "Actividades culturales y de hermandad",
+    "gl": "Actividades culturais e de irmandade"
+   },
+   "desc": {
+    "es": "Al menos dos actividades de hermandad o culturales.",
+    "gl": "Polo menos dúas actividades de irmandade ou culturais."
+   },
+   "regla": {
+    "t": "usos",
+    "id": "actividad-hermandad",
+    "v": 2
+   }
+  },
+  {
+   "id": "comunicacion",
+   "nombre": {
+    "es": "Mejora de la comunicación",
+    "gl": "Mellora da comunicación"
+   },
+   "desc": {
+    "es": "Cerrar el año con la comunicación en 60 o más.",
+    "gl": "Pechar o ano coa comunicación en 60 ou máis."
+   },
+   "regla": {
+    "t": "ind",
+    "id": "comunicacion",
+    "v": 60
+   }
+  },
+  {
+   "id": "digitalizacion",
+   "nombre": {
+    "es": "Digitalización",
+    "gl": "Dixitalización"
+   },
+   "desc": {
+    "es": "Subir al menos 12 puntos la parte digitalizada del archivo.",
+    "gl": "Subir polo menos 12 puntos a parte dixitalizada do arquivo."
+   },
+   "regla": {
+    "t": "archivo",
+    "campo": "digitalizado",
+    "v": 12
+   }
+  },
+  {
+   "id": "grupo-joven",
+   "nombre": {
+    "es": "Participación del Grupo Joven",
+    "gl": "Participación do Grupo Xove"
+   },
+   "desc": {
+    "es": "El Grupo Joven completa dos propuestas o una fase de proyecto.",
+    "gl": "O Grupo Xove completa dúas propostas ou unha fase de proxecto."
+   },
+   "regla": {
+    "t": "gj-logros",
+    "v": 2
+   }
+  },
+  {
+   "id": "colaboraciones",
+   "nombre": {
+    "es": "Colaboraciones",
+    "gl": "Colaboracións"
+   },
+   "desc": {
+    "es": "Aceptar al menos una colaboración institucional o cultural.",
+    "gl": "Aceptar polo menos unha colaboración institucional ou cultural."
+   },
+   "regla": {
+    "t": "bandera-anio",
+    "id": "colaboracion",
+    "v": 1
+   }
+  }
+ ],
+ "logros": [
+  {
+   "id": "primera",
+   "icono": "check",
+   "nombre": {
+    "es": "Primera temporada",
+    "gl": "Primeira tempada"
+   },
+   "desc": {
+    "es": "Completa una temporada.",
+    "gl": "Completa unha tempada."
+   },
+   "regla": {
+    "t": "temporadas",
+    "v": 1
+   }
+  },
+  {
+   "id": "cinco",
+   "icono": "calendario",
+   "nombre": {
+    "es": "Cinco años de gestión",
+    "gl": "Cinco anos de xestión"
+   },
+   "desc": {
+    "es": "Llega al aniversario de 2031.",
+    "gl": "Chega ao aniversario de 2031."
+   },
+   "regla": {
+    "t": "final"
+   }
+  },
+  {
+   "id": "responsable",
+   "icono": "escudo",
+   "nombre": {
+    "es": "Decisión responsable",
+    "gl": "Decisión responsable"
+   },
+   "desc": {
+    "es": "Suspende o acorta la procesión cuando el riesgo lo aconseja.",
+    "gl": "Suspende ou acurta a procesión cando o risco o aconsella."
+   },
+   "regla": {
+    "t": "responsable"
+   }
+  },
+  {
+   "id": "patrimonio",
+   "icono": "trono",
+   "nombre": {
+    "es": "Patrimonio protegido",
+    "gl": "Patrimonio protexido"
+   },
+   "desc": {
+    "es": "Cierra un año con todo el patrimonio simulado por encima de 60.",
+    "gl": "Pecha un ano con todo o patrimonio simulado por riba de 60."
+   },
+   "regla": {
+    "t": "patrimonio-min",
+    "v": 60
+   }
+  },
+  {
+   "id": "archivo",
+   "icono": "carpeta",
+   "nombre": {
+    "es": "Archivo recuperado",
+    "gl": "Arquivo recuperado"
+   },
+   "desc": {
+    "es": "Reúne 40 documentos y 120 fotografías en el archivo.",
+    "gl": "Reúne 40 documentos e 120 fotografías no arquivo."
+   },
+   "regla": {
+    "t": "archivo-total",
+    "documentos": 40,
+    "fotos": 120
+   }
+  },
+  {
+   "id": "coordinados",
+   "icono": "personas",
+   "nombre": {
+    "es": "Equipos bien coordinados",
+    "gl": "Equipos ben coordinados"
+   },
+   "desc": {
+    "es": "Todos los equipos con coordinación de 60 o más.",
+    "gl": "Todos os equipos con coordinación de 60 ou máis."
+   },
+   "regla": {
+    "t": "equipos-coord",
+    "v": 60
+   }
+  },
+  {
+   "id": "relevo",
+   "icono": "estrella",
+   "nombre": {
+    "es": "Relevo generacional",
+    "gl": "Relevo xeracional"
+   },
+   "desc": {
+    "es": "El relevo del Grupo Joven llega a 70.",
+    "gl": "O relevo do Grupo Xove chega a 70."
+   },
+   "regla": {
+    "t": "gj",
+    "campo": "relevo",
+    "v": 70
+   }
+  },
+  {
+   "id": "ejemplar",
+   "icono": "rombo",
+   "nombre": {
+    "es": "Planificación ejemplar",
+    "gl": "Planificación exemplar"
+   },
+   "desc": {
+    "es": "Una temporada valorada como ejemplar.",
+    "gl": "Unha tempada valorada como exemplar."
+   },
+   "regla": {
+    "t": "nivel",
+    "v": "ejemplar"
+   }
+  },
+  {
+   "id": "sostenible",
+   "icono": "manos",
+   "nombre": {
+    "es": "Gestión sostenible",
+    "gl": "Xestión sostible"
+   },
+   "desc": {
+    "es": "Cierra dos años seguidos sin equipos agotados ni fondos en negativo.",
+    "gl": "Pecha dous anos seguidos sen equipos esgotados nin fondos en negativo."
+   },
+   "regla": {
+    "t": "sostenible",
+    "v": 2
+   }
+  },
+  {
+   "id": "proyecto",
+   "icono": "check",
+   "nombre": {
+    "es": "Proyecto histórico completado",
+    "gl": "Proxecto histórico completado"
+   },
+   "desc": {
+    "es": "Termina la digitalización del archivo o el inventario patrimonial.",
+    "gl": "Remata a dixitalización do arquivo ou o inventario patrimonial."
+   },
+   "regla": {
+    "t": "proyecto-alguno",
+    "ids": [
+     "digitalizacion",
+     "inventario"
+    ]
+   }
+  },
+  {
+   "id": "documental",
+   "icono": "foto",
+   "nombre": {
+    "es": "Documental completado",
+    "gl": "Documental completado"
+   },
+   "desc": {
+    "es": "Termina las cinco etapas del documental.",
+    "gl": "Remata as cinco etapas do documental."
+   },
+   "regla": {
+    "t": "documental"
+   }
+  },
+  {
+   "id": "aniversario",
+   "icono": "corona",
+   "nombre": {
+    "es": "Aniversario preparado",
+    "gl": "Aniversario preparado"
+   },
+   "desc": {
+    "es": "Celebra el 25.º aniversario con un programa bien preparado.",
+    "gl": "Celebra o 25.º aniversario cun programa ben preparado."
+   },
+   "regla": {
+    "t": "aniversario",
+    "v": 70
+   }
+  }
+ ],
+ "logros_nota": {
+  "es": "Los logros son del juego: no son reconocimientos de la Cofradía.",
+  "gl": "Os logros son do xogo: non son recoñecementos da Confraría."
+ },
+ "remitentes": {
+  "secretaria": {
+   "es": "Secretaría",
+   "gl": "Secretaría"
+  },
+  "tesoreria": {
+   "es": "Tesorería (simulada)",
+   "gl": "Tesouraría (simulada)"
+  },
+  "patrimonio": {
+   "es": "Responsable de patrimonio",
+   "gl": "Responsable de patrimonio"
+  },
+  "montaje": {
+   "es": "Jefe de montaje",
+   "gl": "Xefe de montaxe"
+  },
+  "capataces": {
+   "es": "Capataces de las cuadrillas",
+   "gl": "Capataces das cuadrillas"
+  },
+  "organizacion": {
+   "es": "Coordinación de la procesión",
+   "gl": "Coordinación da procesión"
+  },
+  "comunicacion": {
+   "es": "Responsable de comunicación",
+   "gl": "Responsable de comunicación"
+  },
+  "gj": {
+   "es": "Coordinación del Grupo Joven",
+   "gl": "Coordinación do Grupo Xove"
+  },
+  "archivo": {
+   "es": "Responsable del archivo",
+   "gl": "Responsable do arquivo"
+  },
+  "documental": {
+   "es": "Equipo del documental",
+   "gl": "Equipo do documental"
+  },
+  "bandas": {
+   "es": "Enlace con las bandas",
+   "gl": "Enlace coas bandas"
+  },
+  "camareras": {
+   "es": "Camareras de la Virgen",
+   "gl": "Camareiras da Virxe"
+  },
+  "formacion": {
+   "es": "Responsable de formación",
+   "gl": "Responsable de formación"
+  },
+  "meteo": {
+   "es": "Avisos meteorológicos (simulados)",
+   "gl": "Avisos meteorolóxicos (simulados)"
+  },
+  "aniversario": {
+   "es": "Comisión del aniversario",
+   "gl": "Comisión do aniversario"
+  },
+  "asistente": {
+   "es": "Asistente de gestión",
+   "gl": "Asistente de xestión"
+  }
+ },
+ "remitentes_nota": {
+  "es": "Personajes ficticios identificados por su función: no representan a ninguna persona real.",
+  "gl": "Personaxes ficticios identificados pola súa función: non representan a ningunha persoa real."
+ },
+ "actos_aniversario": [
+  {
+   "id": "acto",
+   "nombre": {
+    "es": "Acto conmemorativo del 25.º aniversario",
+    "gl": "Acto conmemorativo do 25.º aniversario"
+   },
+   "desc": {
+    "es": "El acto central del 22 de abril de 2031 (propuesta ficticia).",
+    "gl": "O acto central do 22 de abril de 2031 (proposta ficticia)."
+   },
+   "coste": 4,
+   "voluntarios": 8,
+   "valor": 14,
+   "requiere": []
+  },
+  {
+   "id": "estreno",
+   "nombre": {
+    "es": "Estreno del documental",
+    "gl": "Estrea do documental"
+   },
+   "desc": {
+    "es": "El documental de los cinco años, terminado.",
+    "gl": "O documental dos cinco anos, rematado."
+   },
+   "coste": 6,
+   "voluntarios": 6,
+   "valor": 22,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "documental-terminado"
+    }
+   ]
+  },
+  {
+   "id": "exposicion",
+   "nombre": {
+    "es": "Exposición histórica",
+    "gl": "Exposición histórica"
+   },
+   "desc": {
+    "es": "Piezas, documentos y fotografías de 25 años.",
+    "gl": "Pezas, documentos e fotografías de 25 anos."
+   },
+   "coste": 4,
+   "voluntarios": 8,
+   "valor": 16,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "exposicion"
+    }
+   ]
+  },
+  {
+   "id": "libro",
+   "nombre": {
+    "es": "Presentación del libro conmemorativo",
+    "gl": "Presentación do libro conmemorativo"
+   },
+   "desc": {
+    "es": "La historia escrita de la Cofradía.",
+    "gl": "A historia escrita da Confraría."
+   },
+   "coste": 3,
+   "voluntarios": 3,
+   "valor": 14,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "libro"
+    }
+   ]
+  },
+  {
+   "id": "archivo",
+   "nombre": {
+    "es": "Presentación del archivo digitalizado",
+    "gl": "Presentación do arquivo dixitalizado"
+   },
+   "desc": {
+    "es": "El archivo histórico, ordenado y consultable.",
+    "gl": "O arquivo histórico, ordenado e consultable."
+   },
+   "coste": 2,
+   "voluntarios": 3,
+   "valor": 10,
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "digitalizacion",
+     "estado": "hecho"
+    }
+   ]
+  },
+  {
+   "id": "concierto",
+   "nombre": {
+    "es": "Concierto conmemorativo",
+    "gl": "Concerto conmemorativo"
+   },
+   "desc": {
+    "es": "Con las bandas, si se preparó con tiempo (el juego no reproduce música).",
+    "gl": "Coas bandas, se se preparou con tempo (o xogo non reproduce música)."
+   },
+   "coste": 6,
+   "voluntarios": 6,
+   "valor": 12,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "concierto-previsto"
+    }
+   ]
+  },
+  {
+   "id": "hermandad",
+   "nombre": {
+    "es": "Encuentro de hermandad",
+    "gl": "Encontro de irmandade"
+   },
+   "desc": {
+    "es": "Una jornada de convivencia para todos los hermanos.",
+    "gl": "Unha xornada de convivencia para todos os irmáns."
+   },
+   "coste": 5,
+   "voluntarios": 8,
+   "valor": 10,
+   "requiere": []
+  },
+  {
+   "id": "fundadores",
+   "nombre": {
+    "es": "Encuentro con quienes fundaron la Cofradía",
+    "gl": "Encontro con quen fundou a Confraría"
+   },
+   "desc": {
+    "es": "Con invitación por escrito, respetando la decisión de cada cual.",
+    "gl": "Con invitación por escrito, respectando a decisión de cada quen."
+   },
+   "coste": 2,
+   "voluntarios": 3,
+   "valor": 10,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "encuentro-fundadores"
+    }
+   ]
+  },
+  {
+   "id": "homenajes",
+   "nombre": {
+    "es": "Reconocimiento a entidades colaboradoras",
+    "gl": "Recoñecemento a entidades colaboradoras"
+   },
+   "desc": {
+    "es": "Un momento de agradecimiento (propuesta ficticia).",
+    "gl": "Un momento de agradecemento (proposta ficticia)."
+   },
+   "coste": 2,
+   "voluntarios": 2,
+   "valor": 6,
+   "requiere": [
+    {
+     "t": "bandera",
+     "id": "homenajes"
+    }
+   ]
+  },
+  {
+   "id": "jovenes",
+   "nombre": {
+    "es": "Actividades del Grupo Joven",
+    "gl": "Actividades do Grupo Xove"
+   },
+   "desc": {
+    "es": "El relevo generacional, protagonista.",
+    "gl": "O relevo xeracional, protagonista."
+   },
+   "coste": 3,
+   "voluntarios": 6,
+   "valor": 10,
+   "requiere": [
+    {
+     "t": "gj",
+     "campo": "relevo",
+     "op": ">=",
+     "v": 40
+    }
+   ]
+  }
+ ],
+ "actos_nota": {
+  "es": "Los actos del aniversario son propuestas del juego: no son la programación oficial de la Cofradía.",
+  "gl": "Os actos do aniversario son propostas do xogo: non son a programación oficial da Confraría."
+ }
+}

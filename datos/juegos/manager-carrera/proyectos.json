@@ -1,0 +1,1604 @@
+{
+ "_ayuda": "Proyectos a medio y largo plazo. Cada fase: trabajo (unidades), coste (fondo de proyectos, al empezarla), equipo que la hace, decisión al empezarla (evento de eventos-carrera.json con «fase_de»), efectos al terminarla y requisitos. desde/limite: año y turno.",
+ "proyectos": [
+  {
+   "id": "inventario",
+   "nombre": {
+    "es": "Inventario patrimonial",
+    "gl": "Inventario patrimonial"
+   },
+   "desc": {
+    "es": "Fichas de cada pieza con su fotografía, historia documentada y necesidades de conservación.",
+    "gl": "Fichas de cada peza coa súa fotografía, historia documentada e necesidades de conservación."
+   },
+   "depto": "montaje",
+   "icono": "carpeta",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2028,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "fichas",
+     "nombre": {
+      "es": "Fichas de las piezas",
+      "gl": "Fichas das pezas"
+     },
+     "trabajo": 60,
+     "coste": 5,
+     "decision": "inv-sistema"
+    },
+    {
+     "id": "fotografia",
+     "nombre": {
+      "es": "Fotografías",
+      "gl": "Fotografías"
+     },
+     "trabajo": 45,
+     "coste": 3,
+     "equipo": "grupo-joven"
+    },
+    {
+     "id": "revision",
+     "nombre": {
+      "es": "Revisión y cierre",
+      "gl": "Revisión e peche"
+     },
+     "trabajo": 45,
+     "coste": 2
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "inventario"
+    },
+    {
+     "t": "patrimonio",
+     "id": "*",
+     "v": 4
+    },
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Lo inventariado se desgasta menos (las revisiones detectan antes los problemas) y sirve al documental y a la exposición.",
+    "gl": "O inventariado desgástase menos (as revisións detectan antes os problemas) e serve ao documental e á exposición."
+   },
+   "riesgos_txt": {
+    "es": "Exige horas del equipo de montaje en los meses de conservación.",
+    "gl": "Esixe horas do equipo de montaxe nos meses de conservación."
+   },
+   "prioridad": 2,
+   "retraso": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": -3
+    }
+   ],
+   "retraso_txt": {
+    "es": "Sin inventario a tiempo, la documentación de los tronos se retrasa.",
+    "gl": "Sen inventario a tempo, a documentación dos tronos atrásase."
+   }
+  },
+  {
+   "id": "digitalizacion",
+   "nombre": {
+    "es": "Digitalización del archivo histórico",
+    "gl": "Dixitalización do arquivo histórico"
+   },
+   "desc": {
+    "es": "Ordenar, escanear y catalogar los documentos y fotografías de la Cofradía.",
+    "gl": "Ordenar, escanear e catalogar os documentos e fotografías da Confraría."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "fondos",
+     "nombre": {
+      "es": "Inventario de fondos",
+      "gl": "Inventario de fondos"
+     },
+     "trabajo": 45,
+     "coste": 3,
+     "equipo": "organizacion"
+    },
+    {
+     "id": "escaneado",
+     "nombre": {
+      "es": "Escaneado",
+      "gl": "Escaneado"
+     },
+     "trabajo": 85,
+     "coste": 7,
+     "decision": "dig-metodo",
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "digitalizado",
+       "v": 25
+      }
+     ]
+    },
+    {
+     "id": "catalogacion",
+     "nombre": {
+      "es": "Catalogación",
+      "gl": "Catalogación"
+     },
+     "trabajo": 60,
+     "coste": 3,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "digitalizado",
+       "v": 15
+      },
+      {
+       "t": "bandera",
+       "id": "archivo-ordenado"
+      }
+     ]
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 8
+    },
+    {
+     "t": "patrimonio",
+     "id": "archivo",
+     "v": 12
+    }
+   ],
+   "beneficios_txt": {
+    "es": "El archivo queda protegido y consultable: lo necesitan el documental, el libro y la exposición.",
+    "gl": "O arquivo queda protexido e consultable: necesítano o documental, o libro e a exposición."
+   },
+   "riesgos_txt": {
+    "es": "El Grupo Joven puede saturarse si coincide con otros proyectos.",
+    "gl": "O Grupo Xove pode saturarse se coincide con outros proxectos."
+   },
+   "prioridad": 2,
+   "retraso": [
+    {
+     "t": "patrimonio",
+     "id": "archivo",
+     "v": -6
+    }
+   ],
+   "retraso_txt": {
+    "es": "Los documentos sin digitalizar siguen deteriorándose (simulado).",
+    "gl": "Os documentos sen dixitalizar seguen deteriorándose (simulado)."
+   }
+  },
+  {
+   "id": "formacion-llevadores",
+   "nombre": {
+    "es": "Escuela de llevadores",
+    "gl": "Escola de portadores"
+   },
+   "desc": {
+    "es": "Formación de nuevos llevadores: técnica, seguridad y relevos.",
+    "gl": "Formación de novos portadores: técnica, seguridade e relevos."
+   },
+   "depto": "organizacion",
+   "icono": "trono",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "monitores",
+     "nombre": {
+      "es": "Monitores",
+      "gl": "Monitores"
+     },
+     "trabajo": 40,
+     "coste": 2,
+     "decision": "form-monitores"
+    },
+    {
+     "id": "sesiones",
+     "nombre": {
+      "es": "Sesiones prácticas",
+      "gl": "Sesións prácticas"
+     },
+     "trabajo": 65,
+     "coste": 5,
+     "equipo": "llevadores-ecce"
+    },
+    {
+     "id": "evaluacion",
+     "nombre": {
+      "es": "Evaluación",
+      "gl": "Avaliación"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "equipo": "llevadores-clemencia"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "equipo",
+     "id": "llevadores",
+     "campo": "formacion",
+     "v": 20
+    },
+    {
+     "t": "equipo",
+     "id": "llevadores",
+     "campo": "experiencia",
+     "v": 6
+    },
+    {
+     "t": "bandera",
+     "id": "escuela-llevadores"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Cada Cuaresma, las cuadrillas empiezan mejor preparadas y la captación rinde más.",
+    "gl": "Cada Coresma, as cuadrillas comezan mellor preparadas e a captación rende máis."
+   },
+   "riesgos_txt": {
+    "es": "Cansa a las cuadrillas: mejor fuera de la Cuaresma.",
+    "gl": "Cansa ás cuadrillas: mellor fóra da Coresma."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "comunicacion",
+   "nombre": {
+    "es": "Plan de comunicación",
+    "gl": "Plan de comunicación"
+   },
+   "desc": {
+    "es": "Diagnóstico, calendario de publicaciones y canales para llegar a todos los hermanos.",
+    "gl": "Diagnóstico, calendario de publicacións e canles para chegar a todos os irmáns."
+   },
+   "depto": "comunicacion",
+   "icono": "megafono",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "diagnostico",
+     "nombre": {
+      "es": "Diagnóstico",
+      "gl": "Diagnóstico"
+     },
+     "trabajo": 30,
+     "coste": 1
+    },
+    {
+     "id": "plan",
+     "nombre": {
+      "es": "Plan y calendario",
+      "gl": "Plan e calendario"
+     },
+     "trabajo": 40,
+     "coste": 2
+    },
+    {
+     "id": "lanzamiento",
+     "nombre": {
+      "es": "Puesta en marcha",
+      "gl": "Posta en marcha"
+     },
+     "trabajo": 45,
+     "coste": 4
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "comunicacion",
+     "v": 12
+    },
+    {
+     "t": "bandera",
+     "id": "plan-comunicacion"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "La comunicación se mantiene mejor de un año a otro y la hermandad crece con más facilidad.",
+    "gl": "A comunicación mantense mellor dun ano a outro e a irmandade medra con máis facilidade."
+   },
+   "riesgos_txt": {
+    "es": "El equipo de comunicación es pequeño.",
+    "gl": "O equipo de comunicación é pequeno."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "acogida",
+   "nombre": {
+    "es": "Programa de acogida",
+    "gl": "Programa de acollida"
+   },
+   "desc": {
+    "es": "Guía para nuevos hermanos y padrinos que los acompañen el primer año.",
+    "gl": "Guía para novos irmáns e padriños que os acompañen o primeiro ano."
+   },
+   "depto": "organizacion",
+   "icono": "manos",
+   "desde": {
+    "anio": 2028
+   },
+   "limite": {
+    "anio": 2030,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "guia",
+     "nombre": {
+      "es": "Guía de bienvenida",
+      "gl": "Guía de benvida"
+     },
+     "trabajo": 40,
+     "coste": 2,
+     "equipo": "comunicacion"
+    },
+    {
+     "id": "padrinos",
+     "nombre": {
+      "es": "Red de padrinos",
+      "gl": "Rede de padriños"
+     },
+     "trabajo": 50,
+     "coste": 2
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "hermandad",
+     "campo": "acogida",
+     "v": 15
+    },
+    {
+     "t": "bandera",
+     "id": "programa-acogida"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Quien llega se queda: más voluntarios cada año.",
+    "gl": "Quen chega queda: máis voluntarios cada ano."
+   },
+   "riesgos_txt": {
+    "es": "Necesita constancia de la organización.",
+    "gl": "Precisa constancia da organización."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "almacenamiento",
+   "nombre": {
+    "es": "Mejora del almacenamiento",
+    "gl": "Mellora do almacenamento"
+   },
+   "desc": {
+    "es": "Mejores condiciones para guardar tronos, enseres, túnicas y mantos (simulado).",
+    "gl": "Mellores condicións para gardar tronos, enxoval, túnicas e mantos (simulado)."
+   },
+   "depto": "montaje",
+   "icono": "llave",
+   "desde": {
+    "anio": 2028
+   },
+   "limite": {
+    "anio": 2030,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "estudio",
+     "nombre": {
+      "es": "Estudio de necesidades",
+      "gl": "Estudo de necesidades"
+     },
+     "trabajo": 30,
+     "coste": 3,
+     "decision": "alm-opcion"
+    },
+    {
+     "id": "obras",
+     "nombre": {
+      "es": "Mejoras",
+      "gl": "Melloras"
+     },
+     "trabajo": 75,
+     "coste": 14
+    },
+    {
+     "id": "traslado",
+     "nombre": {
+      "es": "Traslado y orden",
+      "gl": "Traslado e orde"
+     },
+     "trabajo": 45,
+     "coste": 3
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "almacen-mejorado"
+    },
+    {
+     "t": "patrimonio",
+     "id": "*",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "El patrimonio se desgasta mucho menos cada año.",
+    "gl": "O patrimonio desgástase moito menos cada ano."
+   },
+   "riesgos_txt": {
+    "es": "Es la inversión más cara: compite con todo lo demás.",
+    "gl": "É o investimento máis caro: compite con todo o demais."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "seguridad",
+   "nombre": {
+    "es": "Plan de seguridad procesional",
+    "gl": "Plan de seguridade procesional"
+   },
+   "desc": {
+    "es": "Análisis del recorrido, protocolo de emergencias (simulado) y simulacro con la organización.",
+    "gl": "Análise do percorrido, protocolo de emerxencias (simulado) e simulacro coa organización."
+   },
+   "depto": "organizacion",
+   "icono": "escudo",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "analisis",
+     "nombre": {
+      "es": "Análisis del recorrido",
+      "gl": "Análise do percorrido"
+     },
+     "trabajo": 35,
+     "coste": 1
+    },
+    {
+     "id": "protocolo",
+     "nombre": {
+      "es": "Protocolo",
+      "gl": "Protocolo"
+     },
+     "trabajo": 40,
+     "coste": 2
+    },
+    {
+     "id": "simulacro",
+     "nombre": {
+      "es": "Simulacro",
+      "gl": "Simulacro"
+     },
+     "trabajo": 35,
+     "coste": 2,
+     "equipo": "llevadores-ecce"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "seguridad",
+     "v": 12
+    },
+    {
+     "t": "bandera",
+     "id": "plan-seguridad-pro"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Cada Jueves Santo empieza con el recorrido corto autorizado y más seguridad.",
+    "gl": "Cada Xoves Santo comeza co percorrido curto autorizado e máis seguridade."
+   },
+   "riesgos_txt": {
+    "es": "Pide tiempo a la organización, que también lleva la Cuaresma.",
+    "gl": "Pide tempo á organización, que tamén leva a Coresma."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "fotografias",
+   "nombre": {
+    "es": "Recuperación de fotografías antiguas",
+    "gl": "Recuperación de fotografías antigas"
+   },
+   "desc": {
+    "es": "Llamamiento a las familias, recogida y restauración digital de fotos de la Cofradía.",
+    "gl": "Chamamento ás familias, recollida e restauración dixital de fotos da Confraría."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "llamamiento",
+     "nombre": {
+      "es": "Llamamiento",
+      "gl": "Chamamento"
+     },
+     "trabajo": 25,
+     "coste": 1,
+     "equipo": "comunicacion"
+    },
+    {
+     "id": "recogida",
+     "nombre": {
+      "es": "Recogida",
+      "gl": "Recollida"
+     },
+     "trabajo": 55,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "fotos",
+       "v": 30
+      }
+     ]
+    },
+    {
+     "id": "restauracion",
+     "nombre": {
+      "es": "Restauración digital",
+      "gl": "Restauración dixital"
+     },
+     "trabajo": 45,
+     "coste": 4,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "fotos",
+       "v": 30
+      },
+      {
+       "t": "archivo",
+       "campo": "digitalizado",
+       "v": 5
+      }
+     ]
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "fotos-recuperadas"
+    },
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 6
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Material para el documental, la exposición y el libro.",
+    "gl": "Material para o documental, a exposición e o libro."
+   },
+   "riesgos_txt": {
+    "es": "Hay que pedir autorización a las familias para usar las fotos.",
+    "gl": "Hai que pedir autorización ás familias para usar as fotos."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "entrevistas",
+   "nombre": {
+    "es": "Organización de entrevistas",
+    "gl": "Organización de entrevistas"
+   },
+   "desc": {
+    "es": "Protocolo, autorizaciones por escrito y calendario de entrevistas para el documental.",
+    "gl": "Protocolo, autorizacións por escrito e calendario de entrevistas para o documental."
+   },
+   "depto": "grupo-joven",
+   "icono": "personas",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2027,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "protocolo",
+     "nombre": {
+      "es": "Protocolo y autorizaciones",
+      "gl": "Protocolo e autorizacións"
+     },
+     "trabajo": 25,
+     "coste": 1,
+     "equipo": "organizacion"
+    },
+    {
+     "id": "calendario",
+     "nombre": {
+      "es": "Calendario de grabaciones",
+      "gl": "Calendario de gravacións"
+     },
+     "trabajo": 25,
+     "coste": 0
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "protocolo-entrevistas"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Las entrevistas del documental salen mejor y sin problemas de derechos.",
+    "gl": "As entrevistas do documental saen mellor e sen problemas de dereitos."
+   },
+   "riesgos_txt": {
+    "es": "Si falta, las entrevistas pierden calidad.",
+    "gl": "Se falta, as entrevistas perden calidade."
+   },
+   "prioridad": 2
+  },
+  {
+   "id": "tronos",
+   "nombre": {
+    "es": "Documentación de los tronos",
+    "gl": "Documentación dos tronos"
+   },
+   "desc": {
+    "es": "Investigar y documentar la historia de los dos tronos a partir del inventario.",
+    "gl": "Investigar e documentar a historia dos dous tronos a partir do inventario."
+   },
+   "depto": "grupo-joven",
+   "icono": "trono",
+   "desde": {
+    "anio": 2028
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "octubre-noviembre"
+   },
+   "fases": [
+    {
+     "id": "investigacion",
+     "nombre": {
+      "es": "Investigación",
+      "gl": "Investigación"
+     },
+     "trabajo": 45,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "documentos",
+       "v": 4
+      }
+     ]
+    },
+    {
+     "id": "fichas",
+     "nombre": {
+      "es": "Fichas históricas",
+      "gl": "Fichas históricas"
+     },
+     "trabajo": 40,
+     "coste": 1
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "historia-tronos"
+    },
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Imprescindible para el capítulo del documental sobre los tronos.",
+    "gl": "Imprescindible para o capítulo do documental sobre os tronos."
+   },
+   "riesgos_txt": {
+    "es": "Necesita las fichas del inventario.",
+    "gl": "Precisa as fichas do inventario."
+   },
+   "prioridad": 3,
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "inventario",
+     "fase": 1
+    }
+   ]
+  },
+  {
+   "id": "exposicion",
+   "nombre": {
+    "es": "Exposición histórica",
+    "gl": "Exposición histórica"
+   },
+   "desc": {
+    "es": "Una exposición con piezas, documentos y fotografías para el aniversario (propuesta ficticia).",
+    "gl": "Unha exposición con pezas, documentos e fotografías para o aniversario (proposta ficticia)."
+   },
+   "depto": "organizacion",
+   "icono": "tablon",
+   "desde": {
+    "anio": 2029
+   },
+   "limite": {
+    "anio": 2031,
+    "turno": "abril"
+   },
+   "fases": [
+    {
+     "id": "guion",
+     "nombre": {
+      "es": "Guion de la exposición",
+      "gl": "Guión da exposición"
+     },
+     "trabajo": 40,
+     "coste": 2,
+     "equipo": "grupo-joven"
+    },
+    {
+     "id": "piezas",
+     "nombre": {
+      "es": "Selección de piezas",
+      "gl": "Selección de pezas"
+     },
+     "trabajo": 45,
+     "coste": 3,
+     "decision": "expo-espacio"
+    },
+    {
+     "id": "montaje",
+     "nombre": {
+      "es": "Montaje",
+      "gl": "Montaxe"
+     },
+     "trabajo": 55,
+     "coste": 8,
+     "equipo": "montaje"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "exposicion"
+    },
+    {
+     "t": "ind",
+     "id": "comunicacion",
+     "v": 8
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Uno de los actos posibles del aniversario.",
+    "gl": "Un dos actos posibles do aniversario."
+   },
+   "riesgos_txt": {
+    "es": "Depende del archivo digitalizado o de las fotos recuperadas.",
+    "gl": "Depende do arquivo dixitalizado ou das fotos recuperadas."
+   },
+   "prioridad": 2,
+   "requiere": [
+    {
+     "t": "alguno",
+     "de": [
+      {
+       "t": "proyecto",
+       "id": "digitalizacion",
+       "fase": 2
+      },
+      {
+       "t": "proyecto",
+       "id": "fotografias",
+       "estado": "hecho"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libro",
+   "nombre": {
+    "es": "Libro conmemorativo",
+    "gl": "Libro conmemorativo"
+   },
+   "desc": {
+    "es": "Un libro con la historia de los 25 años, sus documentos y fotografías (propuesta ficticia).",
+    "gl": "Un libro coa historia dos 25 anos, os seus documentos e fotografías (proposta ficticia)."
+   },
+   "depto": "comunicacion",
+   "icono": "tablon",
+   "desde": {
+    "anio": 2029
+   },
+   "limite": {
+    "anio": 2031,
+    "turno": "abril"
+   },
+   "fases": [
+    {
+     "id": "textos",
+     "nombre": {
+      "es": "Textos",
+      "gl": "Textos"
+     },
+     "trabajo": 65,
+     "coste": 2,
+     "equipo": "organizacion"
+    },
+    {
+     "id": "imagenes",
+     "nombre": {
+      "es": "Selección de imágenes",
+      "gl": "Selección de imaxes"
+     },
+     "trabajo": 35,
+     "coste": 1,
+     "equipo": "grupo-joven"
+    },
+    {
+     "id": "edicion",
+     "nombre": {
+      "es": "Edición",
+      "gl": "Edición"
+     },
+     "trabajo": 45,
+     "coste": 9,
+     "decision": "libro-edicion"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "libro"
+    },
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 10
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Otro de los actos posibles del aniversario.",
+    "gl": "Outro dos actos posibles do aniversario."
+   },
+   "riesgos_txt": {
+    "es": "Necesita el archivo: sin documentos no hay libro.",
+    "gl": "Precisa o arquivo: sen documentos non hai libro."
+   },
+   "prioridad": 2,
+   "requiere": [
+    {
+     "t": "alguno",
+     "de": [
+      {
+       "t": "proyecto",
+       "id": "digitalizacion",
+       "estado": "hecho"
+      },
+      {
+       "t": "proyecto",
+       "id": "fotografias",
+       "estado": "hecho"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aniversario",
+   "nombre": {
+    "es": "Programa del 25.º aniversario",
+    "gl": "Programa do 25.º aniversario"
+   },
+   "desc": {
+    "es": "Comisión, programa de actos, logística y difusión del aniversario del 22 de abril de 2031.",
+    "gl": "Comisión, programa de actos, loxística e difusión do aniversario do 22 de abril de 2031."
+   },
+   "depto": "organizacion",
+   "icono": "corona",
+   "desde": {
+    "anio": 2030
+   },
+   "limite": {
+    "anio": 2031,
+    "turno": "abril"
+   },
+   "fases": [
+    {
+     "id": "comision",
+     "nombre": {
+      "es": "Comisión del aniversario",
+      "gl": "Comisión do aniversario"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "decision": "aniv-comision"
+    },
+    {
+     "id": "programa",
+     "nombre": {
+      "es": "Programa de actos",
+      "gl": "Programa de actos"
+     },
+     "trabajo": 45,
+     "coste": 3
+    },
+    {
+     "id": "logistica",
+     "nombre": {
+      "es": "Logística",
+      "gl": "Loxística"
+     },
+     "trabajo": 55,
+     "coste": 6,
+     "equipo": "montaje"
+    },
+    {
+     "id": "difusion",
+     "nombre": {
+      "es": "Difusión",
+      "gl": "Difusión"
+     },
+     "trabajo": 35,
+     "coste": 3,
+     "equipo": "comunicacion"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "programa-aniversario"
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Sin programa no hay aniversario a la altura: de él depende el gran final.",
+    "gl": "Sen programa non hai aniversario á altura: del depende o gran final."
+   },
+   "riesgos_txt": {
+    "es": "Coincide con la Cuaresma de 2031: hay que empezar en 2030.",
+    "gl": "Coincide coa Coresma de 2031: hai que comezar en 2030."
+   },
+   "prioridad": 3,
+   "campana": "aniversario"
+  },
+  {
+   "id": "doc-2027",
+   "nombre": {
+    "es": "Documental I · 2027: equipo y primeras entrevistas",
+    "gl": "Documental I · 2027: equipo e primeiras entrevistas"
+   },
+   "desc": {
+    "es": "Organizar el equipo, grabar las primeras entrevistas, recuperar documentos y crear el archivo audiovisual. Las entrevistas del juego son simuladas: no se inventan declaraciones.",
+    "gl": "Organizar o equipo, gravar as primeiras entrevistas, recuperar documentos e crear o arquivo audiovisual. As entrevistas do xogo son simuladas: non se inventan declaracións."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2027
+   },
+   "limite": {
+    "anio": 2027,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "equipo",
+     "nombre": {
+      "es": "Organización del equipo",
+      "gl": "Organización do equipo"
+     },
+     "trabajo": 20,
+     "coste": 2,
+     "decision": "doc-equipo"
+    },
+    {
+     "id": "bello",
+     "nombre": {
+      "es": "Entrevista a José Bello Lagüela (primer hito previsto)",
+      "gl": "Entrevista a José Bello Lagüela (primeiro fito previsto)"
+     },
+     "trabajo": 20,
+     "coste": 1,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "entrevistas",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "id": "fundadores",
+     "nombre": {
+      "es": "Entrevistas a los fundadores",
+      "gl": "Entrevistas aos fundadores"
+     },
+     "trabajo": 30,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "entrevistas",
+       "v": 3
+      }
+     ]
+    },
+    {
+     "id": "documentos",
+     "nombre": {
+      "es": "Recuperación de documentos",
+      "gl": "Recuperación de documentos"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "equipo": "organizacion",
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "documentos",
+       "v": 6
+      }
+     ]
+    },
+    {
+     "id": "audiovisual",
+     "nombre": {
+      "es": "Archivo audiovisual",
+      "gl": "Arquivo audiovisual"
+     },
+     "trabajo": 20,
+     "coste": 2,
+     "decision": "doc-copias",
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "audiovisual",
+       "v": 4
+      }
+     ]
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Primera etapa del documental del 25.º aniversario.",
+    "gl": "Primeira etapa do documental do 25.º aniversario."
+   },
+   "riesgos_txt": {
+    "es": "Las entrevistas necesitan protocolo y autorizaciones por escrito.",
+    "gl": "As entrevistas precisan protocolo e autorizacións por escrito."
+   },
+   "prioridad": 3,
+   "retraso": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": -2
+    }
+   ],
+   "retraso_txt": {
+    "es": "El documental acumula retraso.",
+    "gl": "O documental acumula atraso."
+   },
+   "campana": "documental"
+  },
+  {
+   "id": "doc-2028",
+   "nombre": {
+    "es": "Documental II · 2028: investigación histórica",
+    "gl": "Documental II · 2028: investigación histórica"
+   },
+   "desc": {
+    "es": "Investigación, entrevistas a hermanos veteranos, tradiciones marineras, fotos y vídeos, y los primeros años.",
+    "gl": "Investigación, entrevistas a irmáns veteranos, tradicións mariñeiras, fotos e vídeos, e os primeiros anos."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2028
+   },
+   "limite": {
+    "anio": 2028,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "investigacion",
+     "nombre": {
+      "es": "Investigación histórica",
+      "gl": "Investigación histórica"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "equipo": "organizacion"
+    },
+    {
+     "id": "veteranos",
+     "nombre": {
+      "es": "Entrevistas a hermanos veteranos",
+      "gl": "Entrevistas a irmáns veteranos"
+     },
+     "trabajo": 30,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "entrevistas",
+       "v": 4
+      }
+     ]
+    },
+    {
+     "id": "marineras",
+     "nombre": {
+      "es": "Tradiciones marineras",
+      "gl": "Tradicións mariñeiras"
+     },
+     "trabajo": 30,
+     "coste": 2,
+     "decision": "doc-marineras"
+    },
+    {
+     "id": "fotos",
+     "nombre": {
+      "es": "Recuperación de fotografías y vídeos",
+      "gl": "Recuperación de fotografías e vídeos"
+     },
+     "trabajo": 30,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "fotos",
+       "v": 15
+      },
+      {
+       "t": "archivo",
+       "campo": "audiovisual",
+       "v": 2
+      }
+     ]
+    },
+    {
+     "id": "primeros",
+     "nombre": {
+      "es": "Documentación de los primeros años",
+      "gl": "Documentación dos primeiros anos"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "documentos",
+       "v": 5
+      }
+     ]
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Segunda etapa del documental.",
+    "gl": "Segunda etapa do documental."
+   },
+   "riesgos_txt": {
+    "es": "Mucho trabajo de investigación.",
+    "gl": "Moito traballo de investigación."
+   },
+   "prioridad": 3,
+   "retraso": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": -2
+    }
+   ],
+   "retraso_txt": {
+    "es": "El documental acumula retraso.",
+    "gl": "O documental acumula atraso."
+   },
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "doc-2027",
+     "fase": 4
+    }
+   ],
+   "campana": "documental"
+  },
+  {
+   "id": "doc-2029",
+   "nombre": {
+    "es": "Documental III · 2029: patrimonio y guion",
+    "gl": "Documental III · 2029: patrimonio e guión"
+   },
+   "desc": {
+    "es": "Investigación patrimonial, historia de los tronos, posible viaje a Andalucía, entrevistas a artesanos y guion.",
+    "gl": "Investigación patrimonial, historia dos tronos, posible viaxe a Andalucía, entrevistas a artesáns e guión."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2029
+   },
+   "limite": {
+    "anio": 2029,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "patrimonial",
+     "nombre": {
+      "es": "Investigación patrimonial",
+      "gl": "Investigación patrimonial"
+     },
+     "trabajo": 30,
+     "coste": 1
+    },
+    {
+     "id": "tronos",
+     "nombre": {
+      "es": "Historia de los tronos",
+      "gl": "Historia dos tronos"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "requiere": [
+      {
+       "t": "bandera",
+       "id": "historia-tronos"
+      }
+     ]
+    },
+    {
+     "id": "viaje",
+     "nombre": {
+      "es": "Viaje documental a Andalucía (posible)",
+      "gl": "Viaxe documental a Andalucía (posible)"
+     },
+     "trabajo": 20,
+     "coste": 2,
+     "decision": "doc-viaje"
+    },
+    {
+     "id": "artesanos",
+     "nombre": {
+      "es": "Entrevistas a artesanos",
+      "gl": "Entrevistas a artesáns"
+     },
+     "trabajo": 30,
+     "coste": 2,
+     "efectos": [
+      {
+       "t": "archivo",
+       "campo": "entrevistas",
+       "v": 2
+      }
+     ]
+    },
+    {
+     "id": "guion",
+     "nombre": {
+      "es": "Guion",
+      "gl": "Guión"
+     },
+     "trabajo": 35,
+     "coste": 1
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Tercera etapa del documental.",
+    "gl": "Terceira etapa do documental."
+   },
+   "riesgos_txt": {
+    "es": "La historia de los tronos necesita el proyecto de documentación de los tronos.",
+    "gl": "A historia dos tronos precisa o proxecto de documentación dos tronos."
+   },
+   "prioridad": 3,
+   "retraso": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": -2
+    }
+   ],
+   "retraso_txt": {
+    "es": "El documental acumula retraso.",
+    "gl": "O documental acumula atraso."
+   },
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "doc-2028",
+     "fase": 4
+    }
+   ],
+   "campana": "documental"
+  },
+  {
+   "id": "doc-2030",
+   "nombre": {
+    "es": "Documental IV · 2030: montaje",
+    "gl": "Documental IV · 2030: montaxe"
+   },
+   "desc": {
+    "es": "Selección de testimonios, montaje, revisión histórica, comprobación de derechos y preparación narrativa.",
+    "gl": "Selección de testemuños, montaxe, revisión histórica, comprobación de dereitos e preparación narrativa."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2030
+   },
+   "limite": {
+    "anio": 2030,
+    "turno": "diciembre"
+   },
+   "fases": [
+    {
+     "id": "seleccion",
+     "nombre": {
+      "es": "Selección de testimonios",
+      "gl": "Selección de testemuños"
+     },
+     "trabajo": 30,
+     "coste": 1
+    },
+    {
+     "id": "montaje",
+     "nombre": {
+      "es": "Montaje",
+      "gl": "Montaxe"
+     },
+     "trabajo": 50,
+     "coste": 6
+    },
+    {
+     "id": "revision",
+     "nombre": {
+      "es": "Revisión histórica",
+      "gl": "Revisión histórica"
+     },
+     "trabajo": 30,
+     "coste": 1,
+     "equipo": "organizacion",
+     "decision": "doc-revision"
+    },
+    {
+     "id": "derechos",
+     "nombre": {
+      "es": "Comprobación de derechos",
+      "gl": "Comprobación de dereitos"
+     },
+     "trabajo": 25,
+     "coste": 2,
+     "equipo": "organizacion",
+     "decision": "doc-derechos"
+    },
+    {
+     "id": "narrativa",
+     "nombre": {
+      "es": "Preparación narrativa",
+      "gl": "Preparación narrativa"
+     },
+     "trabajo": 30,
+     "coste": 1
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 5
+    }
+   ],
+   "beneficios_txt": {
+    "es": "Cuarta etapa del documental.",
+    "gl": "Cuarta etapa do documental."
+   },
+   "riesgos_txt": {
+    "es": "El montaje es la fase más larga.",
+    "gl": "A montaxe é a fase máis longa."
+   },
+   "prioridad": 3,
+   "retraso": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": -2
+    }
+   ],
+   "retraso_txt": {
+    "es": "El estreno corre peligro.",
+    "gl": "A estrea corre perigo."
+   },
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "doc-2029",
+     "fase": 4
+    }
+   ],
+   "campana": "documental"
+  },
+  {
+   "id": "doc-2031",
+   "nombre": {
+    "es": "Documental V · 2031: posproducción y estreno",
+    "gl": "Documental V · 2031: posprodución e estrea"
+   },
+   "desc": {
+    "es": "Posproducción, subtítulos, música autorizada, preparación del estreno y entrega del archivo institucional.",
+    "gl": "Posprodución, subtítulos, música autorizada, preparación da estrea e entrega do arquivo institucional."
+   },
+   "depto": "grupo-joven",
+   "icono": "foto",
+   "desde": {
+    "anio": 2030,
+    "turno": "octubre-noviembre"
+   },
+   "limite": {
+    "anio": 2031,
+    "turno": "abril"
+   },
+   "fases": [
+    {
+     "id": "posproduccion",
+     "nombre": {
+      "es": "Posproducción",
+      "gl": "Posprodución"
+     },
+     "trabajo": 40,
+     "coste": 5
+    },
+    {
+     "id": "subtitulos",
+     "nombre": {
+      "es": "Subtítulos en castellano y gallego",
+      "gl": "Subtítulos en castelán e galego"
+     },
+     "trabajo": 20,
+     "coste": 1
+    },
+    {
+     "id": "musica",
+     "nombre": {
+      "es": "Música autorizada",
+      "gl": "Música autorizada"
+     },
+     "trabajo": 20,
+     "coste": 3,
+     "decision": "doc-musica"
+    },
+    {
+     "id": "estreno",
+     "nombre": {
+      "es": "Preparación del estreno",
+      "gl": "Preparación da estrea"
+     },
+     "trabajo": 30,
+     "coste": 3,
+     "decision": "doc-estreno",
+     "requiere": [
+      {
+       "t": "bandera",
+       "id": "musica-sin-licencia",
+       "valor": false
+      }
+     ]
+    },
+    {
+     "id": "entrega",
+     "nombre": {
+      "es": "Entrega del archivo institucional",
+      "gl": "Entrega do arquivo institucional"
+     },
+     "trabajo": 15,
+     "coste": 0,
+     "equipo": "organizacion"
+    }
+   ],
+   "beneficios": [
+    {
+     "t": "bandera",
+     "id": "documental-terminado"
+    },
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 8
+    }
+   ],
+   "beneficios_txt": {
+    "es": "El documental llega al aniversario.",
+    "gl": "O documental chega ao aniversario."
+   },
+   "riesgos_txt": {
+    "es": "Coincide con la Cuaresma de 2031: conviene empezar en otoño de 2030.",
+    "gl": "Coincide coa Coresma de 2031: convén comezar no outono de 2030."
+   },
+   "prioridad": 3,
+   "requiere": [
+    {
+     "t": "proyecto",
+     "id": "doc-2030",
+     "fase": 4
+    }
+   ],
+   "campana": "documental"
+  }
+ ],
+ "documental_nota": {
+  "es": "Las entrevistas, rodajes y actuaciones del documental en el juego son simulados: no se inventan declaraciones, opiniones ni circunstancias personales de nadie.",
+  "gl": "As entrevistas, rodaxes e actuacións do documental no xogo son simulados: non se inventan declaracións, opinións nin circunstancias persoais de ninguén."
+ }
+}
