@@ -244,6 +244,26 @@ prueba("CAR-B07", "Azar moderado y carrera viable en las tres dificultades y en 
   for (const esc of C.escenarios.map(e => e.id)) { const c = jugarCarrera(M, K, D, C, { semilla: 7, escenario: esc }); ok(c.etapa === "fin", `escenario ${esc}: no termina`); }
 });
 
+prueba("CAR-B08", "Ningún proyecto es imposible: la campaña documental completa (cinco etapas, estreno en 2031) se puede terminar dedicándose a ella, y cada proyecto cabe con margen en su plazo", () => {
+  const docs = serie("documental"), hechos = docs.filter(c => c.proyectos["doc-2031"] && c.proyectos["doc-2031"].estado === "hecho").length;
+  ok(hechos >= Math.ceil(docs.length / 2), `la estrategia documental solo termina el documental en ${hechos}/${docs.length} carreras (pack 24: antes, en 0 de 432)`);
+  // Cada proyecto cabe en su ventana con margen: trabajo total ≤ la mitad de lo que daría dedicarle todas las acciones
+  // (producción media 0,8; rendimientos decrecientes 1·0,8·0,6·0,45; semanas de Cuaresma al 70 %) más lo delegado.
+  const TURNOS = ["abril", "mayo-junio", "julio-agosto", "septiembre", "octubre-noviembre", "diciembre"];
+  const porTurno = 24 * 0.8 * (1 + .8 + .6 + .45) + 22 * 0.55 * 0.8, porSemana = 24 * 0.8 * 0.7 * (1 + .8 + .6) + 22 * 0.3 * 0.8;
+  for (const p of C.proyectos) {
+    const desde = p.desde || { anio: 2027 }, hasta = p.limite;
+    let cap = 0;
+    for (let y = desde.anio; y <= hasta.anio; y++) {
+      const ini = y === desde.anio && desde.turno ? TURNOS.indexOf(desde.turno) : -1, fin = y === hasta.anio && hasta.turno ? TURNOS.indexOf(hasta.turno) : 5;
+      if (ini < 0) cap += 12 * porSemana;                                  // la Cuaresma de ese año
+      cap += Math.max(0, fin - Math.max(0, ini) + 1) * porTurno;
+    }
+    const trabajo = p.fases.reduce((a, f) => a + Math.max(10, f.trabajo * (p.campana === "documental" ? 0.8 : 1)), 0);
+    ok(trabajo <= cap / 2, `${p.id}: ${Math.round(trabajo)} de trabajo para una capacidad máxima de ${Math.round(cap)} en su plazo`);
+  }
+});
+
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }

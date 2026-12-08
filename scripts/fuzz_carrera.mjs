@@ -27,7 +27,7 @@ function revisar(c, quien) {
   for (const [id, q] of Object.entries(c.equipos)) for (const k of ["experiencia", "formacion", "coordinacion", "fatiga"]) if (q[k] < 0 || q[k] > 100) anota("equipo fuera de rango", `${caso}: ${id}.${k}=${q[k]}`);
   for (const [id, p] of Object.entries(c.patrimonio)) if (p.cond != null && (p.cond < 0 || p.cond > 100)) anota("patrimonio fuera de rango", `${caso}: ${id}=${p.cond}`);
   if (c.hermandad.hermanos <= 0 || c.hermandad.voluntarios < 0) anota("hermandad imposible", `${caso}: ${c.hermandad.hermanos}/${c.hermandad.voluntarios}`);
-  if (llamadas % 97 === 0) { const t = K0.exportar(c), b = K0.importar(D, C, t); if (JSON.stringify(b) !== JSON.stringify(c)) anota("exportar/importar cambia el estado", `${caso} tras ${quien}`); }
+  if (llamadas % 97 === 0) { const t = K0.exportar(c), b = K0.importar(D, C, t).carrera; if (JSON.stringify(b) !== JSON.stringify(c)) anota("exportar/importar cambia el estado", `${caso} tras ${quien}`); }
 }
 // K envuelto: cada función que devuelve un estado se revisa
 // (el motor está congelado con Object.freeze: se envuelve en un objeto nuevo, no con Proxy)

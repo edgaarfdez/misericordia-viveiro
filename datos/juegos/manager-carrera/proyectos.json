@@ -1504,7 +1504,7 @@
    "icono": "foto",
    "desde": {
     "anio": 2030,
-    "turno": "octubre-noviembre"
+    "turno": "septiembre"
    },
    "limite": {
     "anio": 2031,
@@ -1517,7 +1517,7 @@
       "es": "Posproducción",
       "gl": "Posprodución"
      },
-     "trabajo": 40,
+     "trabajo": 26,
      "coste": 5
     },
     {
@@ -1526,7 +1526,7 @@
       "es": "Subtítulos en castellano y gallego",
       "gl": "Subtítulos en castelán e galego"
      },
-     "trabajo": 20,
+     "trabajo": 12,
      "coste": 1
     },
     {
@@ -1535,7 +1535,7 @@
       "es": "Música autorizada",
       "gl": "Música autorizada"
      },
-     "trabajo": 20,
+     "trabajo": 14,
      "coste": 3,
      "decision": "doc-musica"
     },
@@ -1545,7 +1545,7 @@
       "es": "Preparación del estreno",
       "gl": "Preparación da estrea"
      },
-     "trabajo": 30,
+     "trabajo": 18,
      "coste": 3,
      "decision": "doc-estreno",
      "requiere": [
@@ -1562,7 +1562,7 @@
       "es": "Entrega del archivo institucional",
       "gl": "Entrega do arquivo institucional"
      },
-     "trabajo": 15,
+     "trabajo": 8,
      "coste": 0,
      "equipo": "organizacion"
     }
@@ -1591,7 +1591,7 @@
     {
      "t": "proyecto",
      "id": "doc-2030",
-     "fase": 4
+     "fase": 3
     }
    ],
    "campana": "documental"
