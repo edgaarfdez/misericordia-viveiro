@@ -98,7 +98,7 @@
       horas: { meteo: "09:00", llevadores: "11:00", patrimonio: "13:00", bandas: "17:00", cortejo: "22:00", seguridad: "22:30", decision: "23:30", procesion: "23:45", regreso: "03:00", evaluacion: "04:00" },
       horasTxt: { meteo: "Preparativos y previsión", llevadores: "Revisión de cuadrillas", patrimonio: "Montaje y enseres", bandas: "Coordinación con las bandas", cortejo: "Llegada de participantes y cortejo", seguridad: "Reunión final de seguridad", decision: "Decisión de salida", procesion: "Procesión", regreso: "Regreso y desmontaje", evaluacion: "Evaluación" },
       salaControl: "Sala de control procesional", progresoProc: "Recorrido", horaEstimada: "Llegada estimada", coordEstado: "Coordinación", seguridadEstado: "Seguridad", vientoJ: v => `Viento: ${v} km/h${v >= 50 ? " (fuerte)" : v >= 38 ? " (moderado)" : ""}`,
-      opJ2: { pausado: ["Ritmo pausado en este tramo", "Relevos con calma: más seguro, algo más tarde."], acelerar: ["Recuperar horario", "Menos tiempo en el tramo: un poco menos seguro."] },
+      sinPasos: "Ningún trono está en condiciones de salir: aunque elijas salir, la procesión quedará suspendida (y contará como una suspensión evitable).", opJ2: { pausado: ["Ritmo pausado en este tramo", "Relevos con calma: más seguro, algo más tarde."], acelerar: ["Recuperar horario", "Menos tiempo en el tramo: un poco menos seguro."] },
       cortejoMapa: "Representación esquemática del cortejo (siluetas genéricas, no las imágenes)",
       // Historial
       hist: {
@@ -221,7 +221,7 @@
       horas: { meteo: "09:00", llevadores: "11:00", patrimonio: "13:00", bandas: "17:00", cortejo: "22:00", seguridad: "22:30", decision: "23:30", procesion: "23:45", regreso: "03:00", evaluacion: "04:00" },
       horasTxt: { meteo: "Preparativos e previsión", llevadores: "Revisión de cuadrillas", patrimonio: "Montaxe e enxoval", bandas: "Coordinación coas bandas", cortejo: "Chegada de participantes e cortexo", seguridad: "Reunión final de seguridade", decision: "Decisión de saída", procesion: "Procesión", regreso: "Regreso e desmontaxe", evaluacion: "Avaliación" },
       salaControl: "Sala de control procesional", progresoProc: "Percorrido", horaEstimada: "Chegada estimada", coordEstado: "Coordinación", seguridadEstado: "Seguridade", vientoJ: v => `Vento: ${v} km/h${v >= 50 ? " (forte)" : v >= 38 ? " (moderado)" : ""}`,
-      opJ2: { pausado: ["Ritmo pausado neste tramo", "Relevos con calma: máis seguro, algo máis tarde."], acelerar: ["Recuperar horario", "Menos tempo no tramo: un pouco menos seguro."] },
+      sinPasos: "Ningún trono está en condiciones de saír: aínda que escollas saír, a procesión quedará suspendida (e contará como unha suspensión evitable).", opJ2: { pausado: ["Ritmo pausado neste tramo", "Relevos con calma: máis seguro, algo máis tarde."], acelerar: ["Recuperar horario", "Menos tempo no tramo: un pouco menos seguro."] },
       cortejoMapa: "Representación esquemática do cortexo (siluetas xenéricas, non as imaxes)",
       hist: {
         inicio: "Comeza a carreira.", plan: x => `Plan do ano aprobado (${x} u. repartidas).`, temporada: () => "Comeza a Coresma.", jueves: (g, s) => `Xoves Santo: valoración ${g}${s ? " (procesión suspendida)" : ""}.`, turno: x => `Quenda: ${x}.`,
