@@ -124,11 +124,8 @@ for ruta, h in paginas.items():
         marco["gl" if gl else "es"] = {"a": reescribe(h[ini:fin], ruta), "z": reescribe(h[h.index("</main>") + 7:h.rindex("</body>")], ruta)}
         marco["gl" if gl else "es"]["a"] = re.sub(r'(<a class="saltar")', r"\1", marco["gl" if gl else "es"]["a"])
 
-# museo.js adaptado: filtros solo en memoria (la vista previa no toca la dirección)
+# museo.js ya no tiene comportamiento propio
 js = (RAIZ / "secciones/museo.js").read_text(encoding="utf-8")
-a = js.index("// El selector de idioma"); b = js.index("const contar")
-js = js[:a] + "const direccion = () => {};\n" + js[b:]
-js = js.replace("new URLSearchParams(location.search)", 'new URLSearchParams("")'); assert "location.pathname" not in js
 
 PAGINA = r"""<!DOCTYPE html>
 <html lang="es" data-lang="es">
