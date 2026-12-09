@@ -10,7 +10,7 @@
   const esObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
   const ENT = n => Number.isSafeInteger(n), copia = x => JSON.parse(JSON.stringify(x));
   const RE_ID = /^[a-z][a-z0-9_-]{1,39}$/, RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
-  const CATEGORIAS = Object.freeze(["vestimenta", "orfebreria", "enseres", "mejoras_tronos", "instalaciones", "mobiliario", "museo", "merchandising", "grandes_proyectos"]);
+  const CATEGORIAS = Object.freeze(["vestimenta", "orfebreria", "enseres", "mejoras_tronos", "instalaciones", "mobiliario", "museo", "merchandising", "grandes_proyectos", "archivo", "documental", "logistica", "seguridad", "textil", "patrimonio", "formacion", "comunicacion", "hermandad"]);   // las nueve últimas: grupos del catálogo EUR de 72 adquisiciones
   const CONFIG_REFERENCIA = Object.freeze({ estado: "referencia_no_aprobada", ofertaMinBps: 500, ofertaMaxBps: 1500, reventaMinBps: 4000, reventaMaxBps: 7000, cotizacionDias: 7 });
   const CAMPOS_ARTICULO = ["id", "name", "description", "category", "price_cents", "recurring_cents", "requirements", "actions", "weeks", "capacity", "effects", "unique", "resalable", "asset_id", "status"];
   const MENSAJES = Object.freeze({

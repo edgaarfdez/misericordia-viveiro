@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     prueba("V3D-14", "Carlos V completo en la interfaz: Ecce-Homo, Clemencia, puente y capilla; reanudación exacta de subfase", t14)
     def t15():
         pg = abrir(b); nueva(pg, "normal"); ok(ev(pg, "careerId").startswith("carrera-dev") and pg.evaluate("window.__v3.modo") == "normal", "carrera normal")
-        ir(pg, "tienda"); tx = pg.inner_text("main"); ok("Pendiente de datos" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in pg.inner_text("main").replace("Para probar compras con artículos FIXTURE", ""), "tienda normal sin artículos FIXTURE")
+        ir(pg, "tienda"); tx = pg.inner_text("main"); ok("(72)" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in tx, "tienda normal con el catálogo EUR de 72 y sin FIXTURE")
         ir(pg, "instalaciones"); ok(pg.query_selector("#btn-obra") is None and "Pendiente de datos" in pg.inner_text("main"), "sin obras FIXTURE en carrera normal")
         pg.click("#nav-inicio"); pg.click("#herr summary"); ok(pg.query_selector("#btn-decision") is None, "sin decisión FIXTURE en carrera normal")
         pg.click("button:has-text('Portada')"); pg.click("#btn-nueva"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo'}).ok"), "respaldo al sustituir la carrera normal")
@@ -135,6 +135,18 @@ with sync_playwright() as pw:
                 r = pg.evaluate("axe.run().then(r=>r.violations.map(v=>v.id+':'+v.nodes[0].target.join(' ')))"); total += ["%s/%s: %s" % (d, tema, x) for x in r]
         ok(not total, "violaciones axe: " + " | ".join(total[:5]))
     prueba("V3D-17", "axe-core (Chromium): portada y carrera normal (tienda, instalaciones, agenda con Carlos V en maniobra, patrimonio, economía), claro/oscuro", t17)
+    def t18():
+        pg = abrir(b); nueva(pg, "normal"); ir(pg, "tienda"); caja = ev(pg, "libro.fondos.caja"); ac = ev(pg, "acciones.disponibles")
+        pg.select_option("#sel-grupo", "archivo"); ok("(8)" in pg.inner_text("main"), "filtro por categoría")
+        pg.click("#art-x-a005 summary"); ok(pg.query_selector("#btn-comprar-x-a005") is None and "requisito" in pg.inner_text("#art-x-a005"), "x-a005 bloqueado con causa explícita")
+        pg.click("#art-x-a001 summary"); pg.click("#btn-comprar-x-a001"); ok("199,00" in pg.inner_text("dialog") and "5,97" in pg.inner_text("dialog"), "el diálogo muestra coste y mantenimiento antes de confirmar"); pg.locator("dialog button:has-text('Confirmar')").click()
+        ok(ev(pg, "libro.fondos.caja") == caja - 19900 and ev(pg, "acciones.disponibles") == ac - 1, "coste y acción"); ok("Encargado" in pg.inner_text("#art-x-a001"), "estado encargado"); ok(pg.query_selector("#btn-comprar-x-a001") is None, "sin segundo botón de compra")
+        for i in range(4): pg.click("#cab-avanzar-semana")
+        ok(pg.evaluate("window.__v3.estado.inventario.some(x=>x.articuloId==='x-a001')"), "entrega al vencer el plazo"); ok("Recibido" in pg.inner_text("#art-x-a001"), "estado recibido")
+        pg.click("#art-x-a005 summary"); ok(pg.query_selector("#btn-comprar-x-a005") is not None, "x-a005 desbloqueado")
+        pg.click("#nav-cofradia"); ok("Memoria: +2 / 12" in pg.inner_text("main"), "mejora visible")
+        rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar"); ir(pg, "tienda"); ok(ev(pg, "revision") == rev and pg.evaluate("window.__v3.estado.inventario.some(x=>x.articuloId==='x-a001')"), "guardar/cargar conserva la compra")
+    prueba("V3D-18", "tienda normal: filtro, ficha, bloqueo por requisito, encargo, entrega por avance, estado y guardado", t18)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")

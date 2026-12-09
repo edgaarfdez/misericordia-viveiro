@@ -51,6 +51,7 @@
 
   let modo = "normal";   // "normal" = carrera sin datos de prueba; "pruebas" = datos FIXTURE (ranura propia)
   const RANURA = () => (modo === "pruebas" ? "pruebas" : "carrera");
+  const aplicarModo = () => { CTX.catalogo = modo === "pruebas" ? F.catalogo : window.CATALOGO_V3_EUR; };
   // ---- Guardado y órdenes ----
   const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: RANURA(), reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
   function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
@@ -67,15 +68,15 @@
   const paso = (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: op("ini"), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTX); if (!r.ok) throw new Error(tipo + ": " + r.codigo); return r.estado; };
 
   function nuevaCarrera(m) {
-    modo = m === "pruebas" ? "pruebas" : "normal";
+    modo = m === "pruebas" ? "pruebas" : "normal"; aplicarModo();
     const previo = GU.cargar({ ranura: RANURA() });
     if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: modo === "pruebas" ? "respaldo-pruebas" : "respaldo", reemplazar: true }); }
-    let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: modo === "pruebas" ? F.catalogo.version : "v3-sin-catalogo", fondos: { caja: 1000000 } }));
+    let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: modo === "pruebas" ? F.catalogo.version : window.CATALOGO_V3_EUR.version, fondos: { caja: 1000000 } }));
     const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
     for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-agenda", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
     estado = e; GU.guardar(e, { ranura: RANURA(), reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
   }
-  function continuar(m) { modo = m === "pruebas" ? "pruebas" : "normal"; const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
+  function continuar(m) { modo = m === "pruebas" ? "pruebas" : "normal"; aplicarModo(); const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
 
   // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
   function confirmar(titulo, lineas, alOk, opener) {
@@ -113,6 +114,7 @@
   function pCofradia() {
     const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });
     return [tarjeta("Datos", h("div", { class: "datos" }, dato(t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), dato(t("confianza"), c.confianza === null ? t("desconocido") : String(c.confianza)), dato(t("ejercicio"), String(c.ejercicio)))),
+      Object.keys(mejoras()).length ? tarjeta(L("Mejoras de preparación (adquisiciones recibidas)", "Melloras de preparación (adquisicións recibidas)"), h("ul", { id: "lista-mejoras" }, Object.entries(mejoras()).map(([k, v]) => h("li", null, IND()[k] + ": +" + v + " / 12"))), h("p", { class: "vacio" }, L("Informativo: todavía no alimentan la reputación hasta definir los indicadores base de V3.", "Informativo: aínda non alimentan a reputación ata definir os indicadores base de V3."))) : null,
       tarjeta(t("cuota"), h("p", null, c.cuota.ultimoCobrado === c.ejercicio ? L("La cuota del ejercicio " + c.ejercicio + " ya se cobró al inicio del ejercicio (una sola vez; no se vuelve a cobrar al cerrar el año).", "A cota do exercicio " + c.ejercicio + " cobrouse ao inicio do exercicio (unha soa vez; non se volve cobrar ao pechar o ano).") : L("Cuota del ejercicio " + c.ejercicio + " aún sin cobrar.", "Cota do exercicio " + c.ejercicio + " aínda sen cobrar.")), h("div", { class: "datos" }, dato(t("vigente"), eur(c.cuota.vigente)), dato(t("proxima"), eur(c.cuota.proxima)), dato(t("efectiva"), String(c.cuota.efectivaDesde))),
         h("label", { for: "in-cuota" }, t("cuotaEuros")), inp, btn(t("cambiarCuota"), ev => { const cents = Math.round(Number(inp.value) * 100); confirmar(t("cambiarCuota"), [t("cuota") + ": " + eur(cents), "Sin cobro nuevo: el cambio rige en el siguiente ejercicio.", t("costeAcc") + ": 0"], () => ejecutar("Cambiar cuota", ordenar("cambiar-cuota", { cuota: cents })), ev.currentTarget); }, { id: "btn-cuota" }))];
   }
@@ -142,8 +144,38 @@
       modo !== "pruebas" ? tarjeta(L("Contratar obras", "Contratar obras"), vacio(L("Pendiente de datos: el catálogo original de obras e instalaciones no está definido, así que no se ofrece ninguna obra en la carrera normal. Para probar el flujo usa el modo de pruebas (Portada).", "Pendente de datos: o catálogo orixinal de obras e instalacións non está definido, así que non se ofrece ningunha obra na carreira normal. Para probar o fluxo usa o modo de probas (Portada)."))) : tarjetaFx(L("Obras de prueba", "Obras de proba"), btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
       tarjeta(t("encargos"), en.length ? h("ul", null, en.map(x => h("li", null, (x.articuloId || x.id) + " · " + (x.estado || "") + " · " + (x.fechaEntrega || "")))) : vacio(t("sinEncargos")))];
   }
+  // ---- Tienda de la carrera normal: catálogo EUR previo (72 adquisiciones), con filtros, ficha bajo demanda y bloqueos explícitos ----
+  let filtroGrupo = "todos", soloAdq = false;
+  const IND = () => ({ memoria: L("Memoria", "Memoria"), coordinacion: L("Coordinación", "Coordinación"), seguridad: L("Seguridad", "Seguridade"), comunicacion: L("Comunicación", "Comunicación"), convivencia: L("Convivencia", "Convivencia") });
+  function mejoras() {   // beneficios de adquisiciones ENTREGADAS, tope +12 por indicador (paquete EUR); solo informativo
+    const cat = CTX.catalogo.articulos, acu = {}; for (const b of estado.inventario) { const a = cat.find(x => x.id === b.articuloId); if (a) for (const e of a.effects || []) acu[e.indicador] = (acu[e.indicador] || 0) + e.valor; }
+    return Object.fromEntries(Object.entries(acu).map(([k, v]) => [k, Math.min(12, v)]));
+  }
+  function estadoArticulo(a) {
+    const Tn = ManagerTienda, T = estado.tienda || {}, recibido = estado.inventario.some(b => b.articuloId === a.id), ped = Object.values(T.pedidos || {}).find(p => p.articuloId === a.id && p.estado === "pendiente");
+    if (recibido) return { clave: "recibido", txt: L("Recibido", "Recibido") }; if (ped) return { clave: "encargado", txt: L("Encargado · entrega " + (ped.entrega || ped.fechaEntrega || ""), "Encargado · entrega " + (ped.entrega || ped.fechaEntrega || "")), ped };
+    const bl = Tn.ficha(estado, a, CTX).bloqueos; if (bl.length) return { clave: "bloqueado", txt: L("Bloqueado", "Bloqueado"), bl }; return { clave: "disponible", txt: L("Disponible", "Dispoñible"), bl: [] };
+  }
+  function tiendaNormal() {
+    const Tn = ManagerTienda, K = CTX.catalogo, G = K.grupos, nombre = id => { const a = K.articulos.find(x => x.id === id); return a ? a.name[aj.idioma] : id; };
+    const reqTxt = r => !r || r.ninguno ? L("Sin requisitos", "Sen requisitos") : r.activo ? L("Requiere haber recibido: ", "Require ter recibido: ") + nombre(r.activo) : (r.all || []).map(x => nombre(x.activo)).join(", ");
+    const filas = K.articulos.filter(a => (filtroGrupo === "todos" || a.category === filtroGrupo) && (!soloAdq || estadoArticulo(a).clave === "disponible"));
+    const sel = h("select", { id: "sel-grupo", onchange: ev => { filtroGrupo = ev.target.value; pintar(); document.getElementById("sel-grupo").focus(); } }, h("option", { value: "todos" }, L("Todas las categorías", "Todas as categorías")), Object.entries(G).map(([k, v]) => h("option", { value: k, selected: k === filtroGrupo }, v[aj.idioma])));
+    const chk = h("input", { type: "checkbox", id: "chk-adq", checked: soloAdq, onchange: ev => { soloAdq = ev.target.checked; pintar(); document.getElementById("chk-adq").focus(); } });
+    const ped = Object.values((estado.tienda || {}).pedidos || {}).filter(p => p.estado === "pendiente");
+    const ficha = a => { const st = estadoArticulo(a), nom = a.name[aj.idioma], ef = (a.effects || []).map(e => "+" + e.valor + " " + IND()[e.indicador]).join(", ");
+      const comprar = st.clave === "disponible" ? btn(t("comprar"), ev => confirmar(t("comprar") + ": " + nom, [t("coste") + ": " + eur(a.price_cents), L("Mantenimiento anual: ", "Mantemento anual: ") + eur(a.recurring_cents), t("costeAcc") + ": " + a.actions, t("plazo") + ": " + a.weeks + " " + t("semanasU"), t("resultado") + ": " + L("encargo pendiente de entrega; el pago se hace ahora", "encargo pendente de entrega; o pago faise agora")],
+        () => ejecutar("Encargar", o => { const id = "cot-" + o.slice(-10), r = orq.ordenar(estado, cmd(o + "a", "cotizar-articulo", { id, articuloId: a.id })); if (!r.ok) return r; return orq.ordenar(r.estado, { operationId: o + "b", careerId: estado.careerId, revisionEsperada: r.estado.revision, tipo: "confirmar-compra", carga: { cotizacionId: id, conceptoEs: "Encargo: " + a.name.es, conceptoGl: "Encargo: " + a.name.gl } }); }), ev.currentTarget), { id: "btn-comprar-" + a.id }) : null;
+      return h("details", { class: "art", id: "art-" + a.id }, h("summary", null, h("strong", null, nom), " · " + eur(a.price_cents) + " · ", h("span", { class: "etq", "data-estado": st.clave }, st.txt)),
+        h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(a.price_cents)), dato(L("Mantenimiento anual", "Mantemento anual"), eur(a.recurring_cents)), dato(t("plazo"), a.weeks + " " + t("semanasU")), dato(t("costeAcc"), String(a.actions)), dato(L("Utilidad", "Utilidade"), ef || L("sin efecto", "sen efecto"))),
+        h("p", null, reqTxt(a.requirements)), st.bl && st.bl.length ? h("p", { class: "aviso-b" }, st.bl.map(b => b.codigo === "requisito_no_cumplido" ? L("Falta cumplir un requisito.", "Falta cumprir un requisito.") : Tn.mensaje(b.codigo, aj.idioma)).join(" ")) : null, comprar); };
+    return [tarjeta(t("tienda"), h("p", { class: "vacio" }, L("Catálogo previo de " + K.articulos.length + " adquisiciones en euros (paquete EUR, revisión " + K.version + "). No son las 100 originales ni cuentas reales de la Cofradía. Los efectos (+N) son mejoras de preparación; tope +12 por indicador.", "Catálogo previo de " + K.articulos.length + " adquisicións en euros (paquete EUR, revisión " + K.version + "). Non son as 100 orixinais nin contas reais da Confraría. Os efectos (+N) son melloras de preparación; tope +12 por indicador.")),
+        h("div", { class: "fila" }, h("label", { for: "sel-grupo" }, L("Categoría", "Categoría")), sel, h("label", { for: "chk-adq" }, chk, " " + L("Solo las que puedo encargar ahora", "Só as que podo encargar agora")))),
+      tarjeta(L("Pedidos en curso", "Pedidos en curso"), ped.length ? h("ul", { id: "lista-pedidos" }, ped.map(p => h("li", null, nombre(p.articuloId) + " · " + L("entrega ", "entrega ") + (p.entrega || p.fechaEntrega || "")))) : vacio(L("Sin pedidos pendientes.", "Sen pedidos pendentes."))),
+      tarjeta(L("Catálogo", "Catálogo") + " (" + filas.length + ")", filas.length ? h("div", { id: "lista-catalogo" }, filas.map(ficha)) : vacio(L("Ningún artículo cumple el filtro.", "Ningún artigo cumpre o filtro.")))];
+  }
   function pTienda() {
-    if (modo !== "pruebas") return [tarjeta(t("tienda"), vacio(L("Pendiente de datos: el catálogo original (100 adquisiciones) aún no está definido, por eso no hay compras disponibles en la carrera normal. No se inventan artículos ni precios.", "Pendente de datos: o catálogo orixinal (100 adquisicións) aínda non está definido, por iso non hai compras dispoñibles na carreira normal. Non se inventan artigos nin prezos.")), vacio(L("Para probar compras con artículos FIXTURE, abre el modo de pruebas desde la Portada.", "Para probar compras con artigos FIXTURE, abre o modo de probas desde a Portada.")))];
+    if (modo !== "pruebas") return tiendaNormal();
     const Tn = ManagerTienda, a = F.catalogo.articulos[0], f = Tn.ficha(estado, a, CTX), nom = a.name[aj.idioma], bl = f.bloqueos;
     return [tarjetaFx("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
       h("article", { class: "art" }, h("h3", null, nom), h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(f.precio)), dato(t("plazo"), f.plazoSemanas + " " + t("semanasU")), dato(t("costeAcc"), String(f.acciones))),

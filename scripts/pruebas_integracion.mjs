@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
+const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
 const X = c0.ManagerContratos, P = c0.ManagerProcesion, O = c0.ManagerOrquestador, GU = c0.ManagerGuardado, REG = P.REGISTRO;
 const REC = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8"));
 const copia = x => JSON.parse(JSON.stringify(x));
@@ -192,6 +192,7 @@ prueba("INT-15", "guardar/cargar conserva RNG, deuda, inventario y contratos; re
 
 const PREV = { prevision: { superavitPrevisto: 300000, ahorrosNetos: 0 } }, CTXP = Object.assign({}, CTX, PREV);
 const pasoC = (e, tipo, carga, c) => { const r = X.ejecutar(e, { operationId: OPS(), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, c || CTXP); ok(r.ok, `${tipo}: ${r.codigo} ${r.mensaje}`); return r.estado; };
+const pasoCErr = (e, tipo, carga, c) => X.ejecutar(e, { operationId: OPS(), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, c || CTXP);
 const PRESTAMO = { id: "prestamo-sala", destino: "instalacion", precio: 1000000, aportacionPropia: 300000, anios: 5, tipoBps: 500, conceptoEs: "Préstamo", conceptoGl: "Préstamo" };
 prueba("INT-16", "préstamo nuevo: firma, primer vencimiento a un año, calendario fechado, principal e intereses separados y pagos anuales sin repetir", () => {
   const { orq } = entorno(7, null, CTXP); let e = pasoC(nuevaCarrera(), "contratar-prestamo", PRESTAMO); const l0 = e.economia.prestamos["prestamo-sala"];
@@ -252,6 +253,24 @@ prueba("INT-21", "partidas antiguas: préstamo sin firma ni calendario fechado n
   const caja = t2.estado.libro.fondos.caja; let t3 = t2; for (let i = 0; i < 6 && !t3.estado.calendario.reloj.cierres["2027"]; i++) t3 = orq2.avanzar(t3.estado, { opId: "viejo-av-1000" + i, semanas: 1 }); const c = orq2.cerrarAnio(t3.estado, { opId: "viejo-cierre-01" });
   ok(c.faltantes.some(f => f.id === "cuota_ejercicio_sin_cobrar") && c.incidencias.some(i => i.codigo === "cuota_ejercicio_sin_cobrar") && c.estado.cofrades.ejercicio === t3.estado.cofrades.ejercicio, "cuota sin cobrar: incidencia y cierre bloqueado");
   ok(!c.estado.libro.movimientos.some(m => m.categoria === "cuotas" && m.fecha > "2027-12-01"), "sin cobro retroactivo al cerrar");
+});
+
+prueba("INT-22", "catálogo EUR real (72 adquisiciones): todas ofertables, requisitos encadenados, encargo con coste/acción/plazo, entrega por avance, mantenimiento conocido una vez y sin doble clic", () => {
+  const T = c0.ManagerTienda, CAT = c0.CATALOGO_V3_EUR, CX = Object.assign({}, CTXP, { catalogo: CAT });
+  ok(CAT.articulos.length === 72 && new Set(CAT.articulos.map(a => a.id)).size === 72 && CAT.articulos.every(a => T.ofertable(a).ok && T.CATEGORIAS.includes(a.category)), "72 ofertables, ids únicos y categorías válidas: " + CAT.articulos.filter(a => !T.ofertable(a).ok).map(a => a.id));
+  ok(CAT.articulos.every(a => Number.isSafeInteger(a.price_cents) && a.price_cents > 0 && Number.isSafeInteger(a.recurring_cents)) && CAT.articulos.find(a => a.id === "x-a046").price_cents === 480000, "céntimos enteros (p. ej. faroles 4.800 €)");
+  const { orq } = entorno(7, null, CX); let e = nuevaCarrera(); const caja0 = e.libro.fondos.caja, acc0 = e.acciones.disponibles;
+  const blq = T.ficha(e, CAT.articulos.find(a => a.id === "x-a005"), CX).bloqueos; ok(blq.some(b => b.codigo === "requisito_no_cumplido"), "x-a005 bloqueado hasta recibir x-a001");
+  e = pasoC(e, "cotizar-articulo", { id: "cot-esc", articuloId: "x-a001" }, CX); const cmdC = { operationId: "compra-esc-0001", careerId: e.careerId, revisionEsperada: e.revision, tipo: "confirmar-compra", carga: Object.assign({ cotizacionId: "cot-esc" }, CB) };
+  const r1 = orq.ordenar(e, cmdC); ok(r1.ok, "encargar: " + r1.codigo); const r2 = orq.ordenar(r1.estado, cmdC); ok(r2.repetida && r2.estado.libro.fondos.caja === caja0 - 19900, "doble clic: un solo cobro");
+  ok(r1.estado.libro.fondos.caja === caja0 - 19900 && r1.estado.acciones.disponibles === acc0 - 1 && !r1.estado.inventario.some(x => x.articuloId === "x-a001"), "coste y acción al encargar; aún no utilizable");
+  const av = orq.avanzar(r1.estado, { opId: "ent-esc-av-001", semanas: 5 }); ok(av.ok && av.estado.inventario.some(x => x.articuloId === "x-a001"), "entregado tras el plazo (4 semanas): " + (av.codigo || ""));
+  ok(T.ficha(av.estado, CAT.articulos.find(a => a.id === "x-a005"), CX).bloqueos.length === 0, "x-a005 desbloqueado");
+  const dup = pasoCErr(av.estado, "cotizar-articulo", { id: "cot-esc2", articuloId: "x-a001" }, CX); ok(!dup.ok && /ya_adquirido|articulo/.test(dup.codigo), "único: no se repite la compra (" + dup.codigo + ")");
+  let f = av.estado; for (let i = 0; i < 5 && !f.calendario.reloj.cierres["2027"]; i++) f = orq.avanzar(f, { opId: "ent-esc-av-10" + i, semanas: i ? 1 : 44 }).estado;
+  const c = orq.cerrarAnio(f, { opId: "esc-cierre-0001" }); ok(c.ok, "cierre " + (c.codigo || "")); const d = c.estado.instalaciones.devengos["2027"], l = d.lineas.find(x => /x-a001/.test(JSON.stringify(x)));
+  ok(l && l.importe === 597, "mantenimiento conocido del artículo: 5,97 € una vez: " + JSON.stringify(d.lineas));
+  ok(c.estado.libro.movimientos.filter(m => m.categoria === "mantenimiento").length === 1, "un solo gasto de mantenimiento"); const c2 = orq.cerrarAnio(c.estado, { opId: "esc-cierre-0001" }); ok(c2.repetida, "cierre repetido sin efectos");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
