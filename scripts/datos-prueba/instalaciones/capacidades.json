@@ -1,0 +1,74 @@
+[
+  {
+    "id": "inicial",
+    "capacity_units": 40,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": null,
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  },
+  {
+    "id": "acondicionado",
+    "capacity_units": 65,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": "REF_casa-reformada",
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  },
+  {
+    "id": "local",
+    "capacity_units": 100,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": "REF_local",
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  },
+  {
+    "id": "almacen",
+    "capacity_units": 180,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": "REF_almacen",
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  },
+  {
+    "id": "ampliado",
+    "capacity_units": 260,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": "REF_ampliacion",
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  },
+  {
+    "id": "gran-almacen",
+    "capacity_units": 400,
+    "unit": "unidad_abstracta",
+    "status": "referencia",
+    "source": "ENCARGO §48",
+    "historical_reserved_included": true,
+    "price_ref": "REF_gran-almacen",
+    "maintenance_cents": null,
+    "weeks": null,
+    "public_purchase_enabled": false
+  }
+]
