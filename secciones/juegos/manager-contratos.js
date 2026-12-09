@@ -101,12 +101,13 @@
     reputaciones: { propietario: "evaluacion", solicitan: ["cierre", "decisiones"], emite: "desglose 0–100" },
     eventos: { propietario: "despachador", solicitan: ["calendario", "hechos"], emite: "decisión y consecuencias persistidas" },
     procesion: { propietario: "procesional", solicitan: ["calendario", "ui"], emite: "subfase/posiciones/balance único" },
+    economia: { propietario: "economia", solicitan: ["tienda", "eventos", "prestamos", "proyectos", "ui"], emite: "sobres, fondos finalistas, compromisos y préstamos; el saldo sigue siendo del libro" },
     activo: { propietario: "motor-legado", solicitan: ["ui"], emite: "estado del motor 2.0 hasta que cada parte tenga dueño" },
     // Persistencia y notificación no son porciones del estado: la UI no escribe saldo, fecha ni XP en ningún caso.
     persistencia: { propietario: "guardado", solicitan: ["motor tras commit"], emite: "última revisión válida y copia" },
     notificacion: { propietario: "presentacion", solicitan: ["hechos firmados"], emite: "mensaje accesible sin mutar estado" }
   });
-  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "activo"];
+  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "activo"];
   const propietarioDe = porcion => PROPIETARIOS[porcion] ? PROPIETARIOS[porcion].propietario : null;
 
   // ---------- Envoltorio del estado persistido ----------
@@ -114,7 +115,8 @@
   const RE_FONDO = /^[a-z][a-z0-9-]{1,39}$/;
   const RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
   const CAMPOS = ["juego", "schemaVersion", "unidad", "catalogoVersion", "careerId", "revision", "createdAt", "calendario", "rng", "libro", "operaciones",
-    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "activo", "migraciones", "checksum"];
+    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "activo", "migraciones", "checksum"];
+  const OPCIONALES = ["economia"];   // estados guardados antes de CMV3-03 no la tienen: se leen como «sin sobres, fondos ni compromisos»
   const LIM_MOVIMIENTOS = 200000, LIM_OPERACIONES = 200000;
 
   function estadoNuevo(op) {
@@ -126,18 +128,24 @@
       juego: "cofradia-manager", schemaVersion: ESQUEMA, unidad: UNIDAD, catalogoVersion: String(op.catalogoVersion || "sin-catalogo"), careerId: op.careerId,
       revision: 0, createdAt: op.createdAt || op.gameDate, calendario: { gameDate: op.gameDate }, rng: op.rng || rngNuevo(op.semilla == null ? 0 : op.semilla),
       libro: { apertura: copia(fondos), fondos, movimientos: [] }, operaciones: {},
-      acciones: {}, encargos: [], inventario: [], instalaciones: {}, progresion: {}, reputaciones: {}, eventos: {}, procesion: {},
+      acciones: {}, encargos: [], inventario: [], instalaciones: {}, progresion: {}, reputaciones: {}, eventos: {}, procesion: {}, economia: {},
       activo: op.activo ? copia(op.activo) : {}, migraciones: []
     });
   }
 
+  // Metadatos opcionales de un movimiento (los fija el libro, no el manejador): texto acotado y fecha de juego
+  const META_TEXTO = { categoria: 40, ambito: 20, proyecto: 60, conceptoEs: 80, conceptoGl: 80 };
+  function metaMovimientoValida(m) {
+    for (const [k, n] of Object.entries(META_TEXTO)) if (m[k] !== undefined && (typeof m[k] !== "string" || m[k].length > n)) return false;
+    return m.fecha === undefined || (typeof m.fecha === "string" && RE_FECHA.test(m.fecha));
+  }
   // Validación estructural y de invariantes. Devuelve la lista de problemas (vacía = válido); no lanza.
   function validarEstado(e) {
     const err = [];
     const mal = m => { err.push(m); return false; };
     if (!esObj(e)) return ["no es un estado"];
     for (const k of Object.keys(e)) { if (!CAMPOS.includes(k)) mal("campo desconocido: " + k); if (PROHIBIDAS.includes(k)) mal("clave prohibida"); }
-    for (const k of CAMPOS) if (!(k in e)) mal("falta " + k);
+    for (const k of CAMPOS) if (!(k in e) && !OPCIONALES.includes(k)) mal("falta " + k);
     if (err.length) return err;
     if (e.juego !== "cofradia-manager") mal("juego");
     if (e.schemaVersion !== ESQUEMA) mal("schemaVersion");
@@ -158,7 +166,7 @@
       const suma = {}; for (const k of ids) { if (!RE_FONDO.test(k)) mal("libro: fondo no válido"); suma[k] = Number.isSafeInteger(L.apertura[k]) ? L.apertura[k] : NaN; if (!Number.isSafeInteger(L.fondos[k]) || !Number.isSafeInteger(L.apertura[k])) mal("libro: importe no entero en " + k); }
       const vistos = new Set();
       for (const m of L.movimientos) {
-        if (!esObj(m) || !Number.isSafeInteger(m.importe) || !Object.prototype.hasOwnProperty.call(suma, m.fondo) || typeof m.id !== "string" || vistos.has(m.id) || typeof m.operationId !== "string" || m.operationId.length > 80) { mal("libro: movimiento no válido"); break; }
+        if (!esObj(m) || !Number.isSafeInteger(m.importe) || !Object.prototype.hasOwnProperty.call(suma, m.fondo) || typeof m.id !== "string" || vistos.has(m.id) || typeof m.operationId !== "string" || m.operationId.length > 80 || !metaMovimientoValida(m)) { mal("libro: movimiento no válido"); break; }
         vistos.add(m.id); suma[m.fondo] += m.importe;
       }
       for (const k of ids) if (suma[k] !== L.fondos[k]) mal("libro: el saldo de " + k + " no cuadra con sus movimientos");
@@ -167,6 +175,9 @@
     else for (const [id, o] of Object.entries(e.operaciones)) if (!RE_ID.test(id) || !esObj(o) || typeof o.huella !== "string" || !Number.isSafeInteger(o.revision)) { mal("operaciones: marcador no válido"); break; }
     for (const k of ["encargos", "inventario", "migraciones"]) if (!Array.isArray(e[k])) mal(k);
     for (const k of ["acciones", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "activo"]) if (!esObj(e[k])) mal(k);
+    if ("economia" in e && !esObj(e.economia)) mal("economia");
+    // Invariantes económicos (clasificación del libro, conciliación, fondos y préstamos) si el módulo está cargado
+    else if (esObj(e.economia) && global.ManagerEconomia && typeof global.ManagerEconomia.problemas === "function") for (const m of global.ManagerEconomia.problemas(e)) mal("economía: " + m);
     if (typeof e.checksum !== "string" || e.checksum !== checksum(e)) mal("checksum de integridad");
     return err;
   }
@@ -228,8 +239,8 @@
     const cambios = sal.cambios || {}, movs = sal.movimientos || [], efectos = sal.efectos || [];
     for (const p of Object.keys(cambios)) {
       if (p === "libro") return rechazo(estado, "saldo_solo_por_movimientos", "el saldo solo cambia mediante movimientos");
-      if (!PORCIONES.includes(p) || !(def.escribe || []).includes(p) || propietarioDe(p) !== def.propietario)
-        return rechazo(estado, "propietario_incorrecto", "«" + def.propietario + "» no puede escribir «" + p + "»");
+      if (!PORCIONES.includes(p) || !(def.escribe || []).includes(p) || ![].concat(def.propietario).includes(propietarioDe(p)))
+        return rechazo(estado, "propietario_incorrecto", "«" + [].concat(def.propietario).join("+") + "» no puede escribir «" + p + "»");
       borrador[p] = copia(cambios[p]);
     }
     if (!Array.isArray(movs) || !Array.isArray(efectos)) return rechazo(estado, "manejador_invalido", "movimientos o efectos no válidos");
@@ -237,10 +248,16 @@
       const m = movs[i];
       if (!esObj(m) || !Number.isSafeInteger(m.importe) || typeof m.fondo !== "string" || !Object.prototype.hasOwnProperty.call(borrador.libro.fondos, m.fondo)) return rechazo(estado, "movimiento_invalido", "movimiento no válido (céntimos enteros y fondo existente)");
       try { borrador.libro.fondos[m.fondo] = sumar(borrador.libro.fondos[m.fondo], m.importe); } catch (e) { return rechazo(estado, "movimiento_invalido", e.message); }
-      borrador.libro.movimientos.push({ id: comando.operationId + "#" + i, operationId: comando.operationId, fondo: m.fondo, importe: m.importe, concepto: String(m.concepto || "").slice(0, 80), revision: estado.revision + 1 });
+      const fila = { id: comando.operationId + "#" + i, operationId: comando.operationId, fondo: m.fondo, importe: m.importe, concepto: String(m.concepto || m.conceptoEs || "").slice(0, 80), revision: estado.revision + 1 };
+      if (m.ambito !== undefined || m.categoria !== undefined) {   // movimiento clasificado: fecha de juego y metadatos acotados
+        for (const k of Object.keys(META_TEXTO)) if (m[k] !== undefined) fila[k] = m[k];
+        fila.fecha = estado.calendario.gameDate;
+        if (!metaMovimientoValida(fila)) return rechazo(estado, "movimiento_invalido", "metadatos del movimiento no válidos");
+      }
+      borrador.libro.movimientos.push(fila);
     }
     if (!def.permiteNegativo) for (const m of movs) if (m.importe < 0 && borrador.libro.fondos[m.fondo] < 0) return rechazo(estado, "fondos_insuficientes", "no hay saldo suficiente en " + m.fondo);
-    if (borrador.calendario.gameDate !== estado.calendario.gameDate && def.propietario !== "calendario") return rechazo(estado, "propietario_incorrecto", "solo el calendario cambia la fecha");
+    if (borrador.calendario.gameDate !== estado.calendario.gameDate && ![].concat(def.propietario).includes("calendario")) return rechazo(estado, "propietario_incorrecto", "solo el calendario cambia la fecha");
     borrador.revision = estado.revision + 1;
     const resultado = sal.resultado === undefined ? null : sal.resultado;
     if (JSON.stringify(resultado).length > 2000) return rechazo(estado, "manejador_invalido", "resultado demasiado grande");

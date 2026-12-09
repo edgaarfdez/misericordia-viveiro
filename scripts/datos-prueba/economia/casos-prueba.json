@@ -1,0 +1,50 @@
+[
+  {
+    "id": "T03-01",
+    "case": "Conciliación",
+    "initial": "Caja1000000 y préstamo100000",
+    "operation": "Desembolsar y amortizar20000",
+    "expected": "Caja1080000,deuda80000;resultado ordinario0",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "03_MOTOR_ECONOMICO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T03-02",
+    "case": "Presupuesto",
+    "initial": "Caja1000000",
+    "operation": "Reasignar200000entre sobres",
+    "expected": "Caja1000000;ingresos/gastos0",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "03_MOTOR_ECONOMICO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T03-03",
+    "case": "Pedido",
+    "initial": "Caja1000000;5acciones",
+    "operation": "Adelantar30%de400000",
+    "expected": "Caja880000;compromiso280000;libre600000;acciones3",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "03_MOTOR_ECONOMICO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T03-04",
+    "case": "Stock",
+    "initial": "Diezvelas recibidas y pagadas",
+    "operation": "Demanda15",
+    "expected": "Vendermáximo10;stock0;no segundo pago delcoste",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "03_MOTOR_ECONOMICO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]
