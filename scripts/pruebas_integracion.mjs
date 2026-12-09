@@ -5,10 +5,10 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
+import { cargarMotor, ARCHIVOS_MANAGER , datosManager, datosCarrera } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-eventos-eur.js", "manager-hitos-eur.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
+const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-eventos-eur.js", "manager-hitos-eur.js", "manager-migracion.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
 const X = c0.ManagerContratos, P = c0.ManagerProcesion, O = c0.ManagerOrquestador, GU = c0.ManagerGuardado, REG = P.REGISTRO;
 const REC = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8"));
 const copia = x => JSON.parse(JSON.stringify(x));
@@ -384,6 +384,23 @@ prueba("INT-28", "D8 hitos adaptados: sin rareza/premio/XP, una vez por carrera,
   const r = X.ejecutar(e3, { operationId: "hit-reg-0001", careerId: e3.careerId, revisionEsperada: e3.revision, tipo: "registrar-hitos", carga: {} }, REG, ctx); ok(r.ok && r.estado.progresion.hitos["x-l08"], "se registra"); const xp0 = (r.estado.progresion.xp || 0); ok(xp0 === 0, "sin XP");
   const r2 = X.ejecutar(r.estado, { operationId: "hit-reg-0002", careerId: e3.careerId, revisionEsperada: r.estado.revision, tipo: "registrar-hitos", carga: {} }, REG, ctx); ok(!r2.ok && r2.codigo === "sin_hitos_nuevos", "no se registra dos veces");
   const rst = r.estado; rst.eventos.indicadores.memoria = 0; ok(PR.estadoHitos(rst, ctx).find(h => h.id === "x-l08").logrado === true, "un hito logrado persiste aunque la métrica baje");
+});
+const construirOpts = () => ({ X, catalogoVersion: "fixture-int", recorrido: REC, secciones: [{ id: "cruz", tipo: "cruz-guia", largo: 0, cabeza: 600 }, { id: "hachones", tipo: "hachones", largo: 80, cabeza: 500 }, { id: "cofrades", tipo: "cofrades", largo: 100, cabeza: 380 }, { id: "ecce-homo", tipo: "ecce-homo", largo: 40, cabeza: 250 }, { id: "clemencia", tipo: "clemencia", largo: 40, cabeza: 170 }, { id: "banda", tipo: "banda", largo: 60, cabeza: 60 }], limites: { separacionMin: 10, separacionMax: 150, avanceMax: 100 },
+  paso: (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: "mig-" + tipo, careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTXP); if (!r.ok) throw new Error(tipo + ": " + r.codigo); return r.estado; } });
+prueba("INT-29", "Migración 2.0 → carrera V3: conserva el original, política explícita, carrera nueva jugable, sin sobrescribir, repetible", () => {
+  const MG = c0.ManagerMigracion, orig = readFileSync(join(BASE, "scripts/datos-prueba/carrera-2029-post.json"), "utf8"), alm = almacen(), gu = GU.crear({ almacen: alm, ahora: () => 1, D: datosManager(BASE), C: datosCarrera(BASE) });
+  const sin = gu.importar(orig, { ranura: "mig-origen" }); ok(!sin.ok && sin.bloqueada && sin.codigo === "politica_requerida" && sin.preservado, "sin política explícita: bloqueada y preservada");
+  const r = gu.importar(orig, { politica: MG.POLITICA, ranura: "mig-origen" }); ok(r.ok && r.convertida, "importa: " + JSON.stringify(r).slice(0, 120));
+  const mig = gu.cargar({ ranura: "mig-origen" }).estado, antes = JSON.stringify(mig);
+  const dev = construirOpts(); const m = MG.construir(mig, dev); ok(m.ok, "construye: " + JSON.stringify(m).slice(0, 160)); const e = m.estado;
+  const c = JSON.parse(orig).carrera, sumaU = Object.values(c.economia.fondos).reduce((a, b) => a + b, 0);
+  ok(m.resumen.hermanos === c.hermandad.hermanos && e.cofrades.total === c.hermandad.hermanos, "hermanos trasladados: " + e.cofrades.total);
+  ok(m.resumen.cajaCentimos === sumaU * 10000, "dinero = suma de fondos × 100 € por unidad: " + m.resumen.cajaCentimos); ok(e.calendario.gameDate === "2030-02-01" && e.calendario.reloj, "carrera nueva en febrero de 2030 con reloj: " + e.calendario.gameDate);
+  ok(e.migraciones[0].id === "legado-a-carrera-v3" && e.migraciones[0].politica.centimosPorUnidad === 10000 && e.activo && e.activo.anio === 2029, "nota de migración y estado 2.0 conservado");
+  ok(JSON.stringify(gu.cargar({ ranura: "mig-origen" }).estado) === antes && alm.getItem("misericordia-manager-v2") === null, "el estado migrado y el almacén 2.0 no se tocan");
+  const { orq } = entorno(51, null, Object.assign({}, CTXP)); const a = orq.avanzar(e, { opId: "mig-av-0001", semanas: 6 }); ok(a.ok && a.estado.calendario.gameDate > e.calendario.gameDate, "la carrera migrada avanza: " + a.estado.calendario.gameDate);
+  const m2 = MG.construir(mig, dev); ok(m2.ok && m2.estado.careerId === e.careerId && m2.estado.checksum === e.checksum, "repetir da la misma carrera (determinista)");
+  ok(!MG.viable({}).ok && !MG.construir({ migraciones: [] }, dev).ok, "origen no migrable rechazado");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);

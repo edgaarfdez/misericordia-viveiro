@@ -78,6 +78,42 @@
   }
   function continuar(m) { modo = m === "pruebas" && !PUB ? "pruebas" : "normal"; aplicarModo(); const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
 
+  // ---- Migración de partidas del Manager 2.0 (D: política 100 € por unidad; el original nunca se toca) ----
+  const mg = { res: [], msg: "", datos: null };
+  const datosV2 = () => (mg.datos ? Promise.resolve(mg.datos) : fetch(PUB ? "datos/v2.json" : "../datos-prueba/datos-v2.json").then(r => r.json()).then(j => (mg.datos = j)));
+  const guMig = () => ManagerGuardado.crear({ almacen: alm, D: mg.datos.D, C: mg.datos.C });
+  function resumirRes(r, g) {
+    const base = { ok: !!r.ok, origen: r.origen || "texto", ranura: r.ranura || null, repetida: !!r.repetida, mensaje: r.mensaje || r.codigo || "", preservado: r.preservado };
+    if (r.ok && r.ranura) { const c = g.cargar({ ranura: r.ranura, reparar: false }); if (c.ok && c.estado && c.estado.activo) { base.anio = c.estado.activo.anio; base.hermanos = c.estado.activo.hermandad && c.estado.activo.hermandad.hermanos; } }
+    return base;
+  }
+  function buscarV2(texto) {
+    datosV2().then(() => { const g = guMig(), pol = ManagerMigracion.POLITICA; const rs = texto ? [g.importar(texto, { politica: pol })] : g.importarLegado({ politica: pol });
+      mg.res = rs.map(r => resumirRes(r, g)); mg.msg = mg.res.length ? "" : L("No hay partidas del Manager 2.0 en este navegador.", "Non hai partidas do Manager 2.0 neste navegador."); pintar(); })
+      .catch(() => { mg.msg = L("No se pudieron cargar los catálogos del motor 2.0.", "Non se puideron cargar os catálogos do motor 2.0."); pintar(); });
+  }
+  function crearDesdeV2(r, opener) {
+    const g = guMig(), c = g.cargar({ ranura: r.ranura, reparar: false }); if (!c.ok || !c.estado) { mg.msg = L("La partida migrada ya no está disponible.", "A partida migrada xa non está dispoñible."); pintar(); return; }
+    confirmar(L("Crear carrera V3 desde la partida 2.0", "Crear carreira V3 desde a partida 2.0"), [
+      L("Se crea una carrera V3 NUEVA. La partida 2.0 y su copia migrada no se modifican.", "Créase unha carreira V3 NOVA. A partida 2.0 e a súa copia migrada non se modifican."),
+      L("Se trasladan: hermanos (", "Trasládanse: irmáns (") + r.hermanos + L("), semilla, año y dinero total de los fondos a 100 € por unidad.", "), semente, ano e diñeiro total dos fondos a 100 € por unidade."),
+      L("No se trasladan: indicadores, patrimonio, historial, logros ni bandeja (siguen guardados dentro de la carrera, solo para consulta).", "Non se trasladan: indicadores, patrimonio, historial, logros nin bandexa (seguen gardados dentro da carreira, só para consulta)."),
+      L("Cuota inicial (20 €) y confianza (60) son valores de simulación, no datos de tu partida.", "Cota inicial (20 €) e confianza (60) son valores de simulación, non datos da túa partida."),
+      L("Si ya tienes una carrera normal, se guarda antes una copia de respaldo.", "Se xa tes unha carreira normal, gárdase antes unha copia de respaldo.")], () => {
+        try { modo = "normal"; aplicarModo(); const previo = GU.cargar({ ranura: "carrera" }); if (previo.ok && previo.estado) GU.guardar(previo.estado, { ranura: "respaldo", reemplazar: true });
+          const rs = ManagerMigracion.construir(c.estado, { X, catalogoVersion: window.CATALOGO_V3_EUR.version, recorrido, secciones: window.CONTENIDO_V3.procesion.secciones, limites: window.CONTENIDO_V3.procesion.limites, paso });
+          if (!rs.ok) { mg.msg = rs.codigo; pintar(); return; } estado = rs.estado; GU.guardar(estado, { ranura: "carrera", reemplazar: true }); anuncio = t("guardado"); vista = "juego"; destino = "inicio"; pintar();
+        } catch (e) { mg.msg = String(e.message); pintar(); } }, opener);
+  }
+  function pMigrar() {
+    const ta = h("textarea", { id: "mig-texto", rows: 5, "aria-label": L("Partida 2.0 exportada (texto)", "Partida 2.0 exportada (texto)") });
+    return h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, L("Importar partidas del Manager 2.0", "Importar partidas do Manager 2.0")),
+      h("p", null, L("Busca las partidas guardadas por el Manager 2.0 en este navegador. Se conserva siempre el original y se convierte con una política explícita: 1 unidad del motor 2.0 = 100 €.", "Busca as partidas gardadas polo Manager 2.0 neste navegador. Consérvase sempre o orixinal e convértese cunha política explícita: 1 unidade do motor 2.0 = 100 €.")),
+      btn(L("Buscar partidas 2.0", "Buscar partidas 2.0"), () => buscarV2(null), { id: "btn-buscar-v2" }), h("h2", null, L("O pega una partida exportada", "Ou pega unha partida exportada")), ta, btn(L("Importar texto", "Importar texto"), () => buscarV2(ta.value), { id: "btn-importar-v2" }),
+      mg.msg ? h("p", { id: "mig-msg", role: "status" }, mg.msg) : null,
+      h("ul", { id: "mig-lista" }, mg.res.map((r, i) => h("li", { "data-mig": String(i) }, r.ok ? [L("Partida 2.0", "Partida 2.0") + " (" + r.origen + ") · " + (r.anio || "?") + " · " + (r.hermanos || "?") + " " + L("hermanos", "irmáns") + (r.repetida ? " · " + L("ya importada", "xa importada") : "") + " ", btn(L("Crear carrera V3", "Crear carreira V3"), ev => crearDesdeV2(r, ev && ev.currentTarget), { class: "mig-crear" })] : L("No importada: ", "Non importada: ") + r.mensaje + (r.preservado ? " · " + L("el original se ha conservado", "o orixinal conservouse") : "")))),
+      btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" }));
+  }
   // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
   function confirmar(titulo, lineas, alOk, opener) {
     const d = h("dialog", { "aria-labelledby": "dlg-t", class: "dlg" });
@@ -300,7 +336,7 @@
   function portada() {
     const hay = m => { const r = GU.cargar({ ranura: m === "pruebas" ? "pruebas" : "carrera" }); return !!(r.ok && r.estado); };
     return h("main", { id: "principal", class: "portada", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("titulo")), h("p", { class: "lema" }, "Hermandad de la Misericordia · Viveiro"),
-      h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera("normal"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), () => continuar("normal"), { id: "btn-continuar", disabled: !hay("normal") }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay("normal") ? h("p", { class: "vacio" }, t("sinGuardado")) : null,
+      h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera("normal"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), () => continuar("normal"), { id: "btn-continuar", disabled: !hay("normal") }), btn(L("Importar partida 2.0", "Importar partida 2.0"), () => { vista = "migrar"; pintar(); }, { id: "btn-migrar" }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay("normal") ? h("p", { class: "vacio" }, t("sinGuardado")) : null,
       PUB ? null : h("section", { class: "card fixture", "aria-labelledby": "h-pruebas" }, h("h2", { id: "h-pruebas" }, L("Modo de pruebas", "Modo de probas")), h("p", { class: "etq" }, L("Carrera aparte con artículos y obras FIXTURE para probar compras y obras. No son datos reales ni catálogo definitivo; no se mezcla con la carrera normal.", "Carreira á parte con artigos e obras FIXTURE para probar compras e obras. Non son datos reais nin catálogo definitivo; non se mestura coa carreira normal.")),
         h("div", { class: "col" }, btn(L("Nueva carrera de pruebas", "Nova carreira de probas"), () => { try { nuevaCarrera("pruebas"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-pruebas", disabled: !recorrido }), btn(L("Continuar pruebas", "Continuar probas"), () => continuar("pruebas"), { id: "btn-continuar-pruebas", disabled: !hay("pruebas") }))));
   }
@@ -308,6 +344,7 @@
     const app = document.getElementById("app"), foco = document.activeElement && document.activeElement.id; app.replaceChildren();
     app.append(h("aside", { class: "aviso", "aria-label": "Aviso" }, t(PUB ? "avisoPub" : "aviso")));
     if (vista === "portada") app.append(portada());
+    else if (vista === "migrar") app.append(pMigrar());
     else if (vista === "ayuda") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ayuda")), h("p", null, t("ayudaTxt")), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
     else if (vista === "ajustes") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ajustes")), ajustesUI(), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
     else { app.append(cabecera(), h("div", { class: "marco" }, nav(), h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t(destino)), PANELES[destino](), destino === "inicio" ? [ajustesUI(), herramientas()] : null))); }

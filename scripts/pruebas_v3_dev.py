@@ -178,6 +178,24 @@ with sync_playwright() as pw:
         pg.click("#nav-inicio"); ok(pg.query_selector("li.evento[data-evento='%s']" % id) is None, "no vuelve a aparecer")
         ir(pg, "trayectoria"); tx = pg.inner_text("#hitos"); ok("Hitos de la carrera" in tx and "0/29" in tx.replace(" ", "") or "/29" in tx, "tarjeta de hitos: " + tx[:80]); ok("no son los logros originales" in tx and "undefined" not in tx, "avisa de que no son los logros originales")
     prueba("V3D-21", "acontecimiento adaptado: aparece al avanzar, avisa de su procedencia, se decide una vez con su coste", t21)
+    def t22():
+        pg = abrir(b); orig = open(os.path.join(RAIZ, "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read()
+        pg.evaluate("(t) => localStorage.setItem('misericordia-manager-v2', JSON.stringify({ranuras:[{texto:t},null,null],auto:false}))", orig); antes = pg.evaluate("localStorage.getItem('misericordia-manager-v2')")
+        pg.click("#btn-migrar"); pg.click("#btn-buscar-v2"); pg.wait_for_selector("#mig-lista li .mig-crear"); tx = pg.inner_text("#mig-lista"); ok("2029" in tx and "633" in tx, "lista la partida con año y hermanos: " + tx)
+        pg.click(".mig-crear"); d = pg.inner_text("dialog"); ok("100 €" in d and "NUEVA" in d and "no se modifican" in d, "el diálogo explica qué se traslada y qué no: " + d[:200]); pg.locator("dialog button:has-text('Confirmar')").click()
+        pg.wait_for_selector("#cab-avanzar-semana"); ok(ev(pg, "cofrades.total") == 633 and ev(pg, "calendario.gameDate") == "2030-02-01" and ev(pg, "migraciones[0].id") == "legado-a-carrera-v3", "carrera V3 creada con 633 hermanos, 2030-02-01 y nota de migración")
+        ok(pg.evaluate("localStorage.getItem('misericordia-manager-v2')") == antes, "el guardado 2.0 queda intacto")
+        for i in range(4): pg.click("#cab-avanzar-semana")
+        ok(ev(pg, "calendario.gameDate") > "2030-02-01", "la carrera migrada avanza")
+        for d_ in ["economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"]:
+            pg.click("#nav-" + d_); t_ = pg.inner_text("body"); ok("undefined" not in t_ and "[object" not in t_, d_)
+        pg.goto(URL); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-migrar"); pg.click("#btn-buscar-v2"); pg.wait_for_selector("#mig-lista li"); ok("ya importada" in pg.inner_text("#mig-lista"), "reimportar no duplica: " + pg.inner_text("#mig-lista"))
+        pg.click("#btn-volver"); pg.fill("#mig-texto", "") if pg.query_selector("#mig-texto") else None
+    prueba("V3D-22", "migración desde el almacén del Manager 2.0: lista, explica, crea carrera V3 aparte, conserva el original y no duplica", t22)
+    def t23():
+        pg = abrir(b); pg.click("#btn-migrar"); pg.fill("#mig-texto", "esto no es una partida"); pg.click("#btn-importar-v2"); pg.wait_for_selector("#mig-lista li"); tx = pg.inner_text("#mig-lista"); ok("No importada" in tx and pg.query_selector(".mig-crear") is None, "texto inválido: bloqueado sin crear nada: " + tx)
+        pg.click("#btn-volver"); ok(pg.is_disabled("#btn-continuar"), "no se ha creado ninguna carrera")
+    prueba("V3D-23", "migración: un texto que no es partida se bloquea sin efectos", t23)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")

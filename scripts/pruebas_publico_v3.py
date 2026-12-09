@@ -39,5 +39,13 @@ with sync_playwright() as pw:
     def t4():
         ok(not ext, "sin peticiones externas: " + str(ext[:3])); ok(not [e for e in errs if "favicon" not in e], "sin errores de consola: " + str(errs[:3]))
     prueba("PUB-04", "sin red externa ni errores de consola", t4)
+    def t5():
+        orig = open(os.path.join(os.path.dirname(RAIZ), "..", "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read(); pg2 = ctx.new_page(); pg2.goto(URL); pg2.wait_for_selector("body[data-listo]")
+        pg2.evaluate("(t) => { localStorage.removeItem('misericordia-manager-v3:carrera:actual'); localStorage.setItem('misericordia-manager-v2', JSON.stringify({ranuras:[{texto:t},null,null],auto:false})); }", orig)
+        pg2.click("#btn-migrar"); pg2.click("#btn-buscar-v2"); pg2.wait_for_selector("#mig-lista .mig-crear"); ok("633" in pg2.inner_text("#mig-lista"), "partida 2.0 detectada en la compilación pública")
+        pg2.click(".mig-crear"); pg2.locator("dialog button:has-text('Confirmar')").click(); pg2.wait_for_selector("#cab-avanzar-semana"); ok("633" in pg2.inner_text("#cab-cofrades"), "carrera V3 con los 633 hermanos")
+        for i in range(3): pg2.click("#cab-avanzar-semana")
+        ok("FIXTURE" not in pg2.inner_text("body"), "sin textos de prueba")
+    prueba("PUB-05", "migración desde el almacén 2.0 en la compilación pública", t5)
     b.close()
 srv.shutdown(); f = [i for i, o in res if not o]; print(f"\n{len(res)-len(f)}/{len(res)} pruebas de compilación pública correctas"); sys.exit(1 if f else 0)
