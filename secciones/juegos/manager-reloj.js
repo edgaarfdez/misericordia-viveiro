@@ -71,6 +71,7 @@
           const aqui = colaIni.filter(x => x.fecha === dia);
           if (aqui.length) { parada = { fecha: dia, tipo: aqui[0].tipo, id: aqui[0].id, total: aqui.length }; break; }
         }
+        if (cierres.includes(2031) && b.calendario.agenda && b.calendario.agenda.documental && !b.calendario.agenda.documental.archivado) { b.calendario.agenda.documental.archivado = true; b.calendario.agenda.documental.fechaArchivo = "2032-01-01"; }   // el proyecto documental termina al pasar 2031
         b.calendario.gameDate = dia;
         const resto = colaIni.filter(x => x.fecha > dia), vencidos = colaIni.filter(x => x.fecha <= dia).length;
         return { cambios: { calendario: b.calendario, acciones: b.acciones }, resultado: { desde: hoy, hasta: dia, solicitado: meta, parado: parada, repuestas, cierres, vencidos, cola: resto.slice(0, MAX_COLA), colaTotal: resto.length } }; } }

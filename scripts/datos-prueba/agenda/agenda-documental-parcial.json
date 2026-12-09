@@ -1,0 +1,40 @@
+{
+  "status": "parcial_no_programa_completo",
+  "reference_year": 2026,
+  "future_schedule_confirmed": false,
+  "entries": [
+    {
+      "id": "HIST_2026_dolores",
+      "name": {
+        "es": "Salida de la Virgen de los Dolores",
+        "gl": "Saída da Virxe dos Dolores"
+      },
+      "date": "2026-03-27",
+      "local_time": "21:00",
+      "timezone": "Europe/Madrid",
+      "place": "Iglesia de San Francisco",
+      "organizer": "Venerable Orden Tercera Franciscana",
+      "route_ref": "itinerario1_programa2026",
+      "image_ref": null,
+      "source": "https://www.semanasantaviveiro.com/pdf/2026/librodeactos/librodemano26.pdf#page=2",
+      "confirmation": "historico_2026_no_2027"
+    },
+    {
+      "id": "HIST_2026_desenclavo",
+      "name": {
+        "es": "Acto del Descendimiento",
+        "gl": "Acto do Descendemento"
+      },
+      "date": "2026-04-03",
+      "local_time": "18:30",
+      "timezone": "Europe/Madrid",
+      "place": "Atrio de Santa María",
+      "organizer": "Cofradía del Santísimo Rosario",
+      "route_ref": null,
+      "image_ref": null,
+      "source": "https://www.semanasantaviveiro.com/pdf/2026/librodeactos/librodemano26.pdf#page=14",
+      "confirmation": "historico_2026_no_2027"
+    }
+  ],
+  "missing": "Programa completo con fuentes de todos los días,horarios,salidas,organizadores,itinerarios eimágenes;encargoWORK07."
+}
