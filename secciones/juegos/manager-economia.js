@@ -39,6 +39,7 @@
     fondo_finalista_insuficiente: { es: "El fondo finalista no alcanza.", gl: "O fondo finalista non chega." },
     identificador_invalido: { es: "Identificador no válido.", gl: "Identificador non válido." },
     ya_existe: { es: "Ya existe un elemento con ese identificador.", gl: "Xa existe un elemento con ese identificador." },
+    existencias_insuficientes: { es: "No hay existencias suficientes.", gl: "Non hai existencias suficientes." },
     no_existe: { es: "No existe el elemento indicado.", gl: "Non existe o elemento indicado." },
     sobre_insuficiente: { es: "El sobre de origen no tiene saldo de previsión suficiente.", gl: "O sobre de orixe non ten saldo de previsión suficiente." },
     fondos_iguales: { es: "El origen y el destino son el mismo.", gl: "A orixe e o destino son o mesmo." },
@@ -51,7 +52,7 @@
   const no = codigo => ({ codigo, mensaje: mensaje(codigo, "es") });
 
   // ---------- Porción economia ----------
-  const vacia = () => ({ v: 1, sobres: {}, finalistas: {}, compromisos: {}, prestamos: {}, obligaciones: {} });
+  const vacia = () => ({ v: 1, sobres: {}, finalistas: {}, compromisos: {}, prestamos: {}, obligaciones: {}, existencias: {} });
   const eco = e => Object.assign(vacia(), e.economia);
   const ENT = Number.isSafeInteger;
   const suma = a => a.reduce((s, v) => s + v, 0);
@@ -89,6 +90,19 @@
       if (m.ambito === "transferencia") netoTransf[m.operationId] = (netoTransf[m.operationId] || 0) + m.importe;
     }
     for (const [op, n] of Object.entries(netoTransf)) if (n !== 0) mal("las transferencias de " + op + " no suman cero");
+    // Existencias: stock = inicial + recibidas − vendidas − consumidas ≥ 0; el coste se conserva; ventas y pagos del libro coinciden con los contadores
+    if (!esObj(E.existencias) || Object.keys(E.existencias).length > LIM_ELEMENTOS) mal("existencias no válido");
+    else for (const [id, x] of Object.entries(E.existencias)) {
+      const campos = ["inicial", "costeInicial", "recibidas", "vendidas", "consumidas", "costeStock", "pagadoTotal", "ingresosBrutos", "costeVentas", "costeConsumos"];
+      if (!RE_ID.test(id) || !esObj(x) || !campos.every(k => ENT(x[k]) && x[k] >= 0)) { mal("existencias " + id); continue; }
+      const stock = x.inicial + x.recibidas - x.vendidas - x.consumidas;
+      if (stock < 0) mal("existencias " + id + ": stock negativo");
+      if (x.costeInicial + x.pagadoTotal !== x.costeStock + x.costeVentas + x.costeConsumos) mal("existencias " + id + ": el coste no se conserva");
+      if (stock === 0 && x.costeStock !== 0) mal("existencias " + id + ": coste sin unidades");
+      const pag = -suma(L.movimientos.filter(m => m.proyecto === "stock:" + id && m.categoria === "merchandising-coste").map(m => m.importe)), ing = suma(L.movimientos.filter(m => m.proyecto === "stock:" + id && m.categoria === "merchandising").map(m => m.importe));
+      if (pag !== x.pagadoTotal) mal("existencias " + id + ": los pagos del libro no coinciden con lo comprado");
+      if (ing !== x.ingresosBrutos) mal("existencias " + id + ": los cobros del libro no coinciden con lo vendido");
+    }
     // Conciliación: la tesorería es la apertura más los movimientos; la deuda del libro coincide con la de los préstamos
     const aper = suma(Object.values(L.apertura)), tes = suma(Object.values(L.fondos)), movs = suma(L.movimientos.map(m => m.importe));
     if (tes !== aper + movs) mal("tesorería ≠ apertura + movimientos");
@@ -123,6 +137,8 @@
       ingresosOrdinarios: ing(), gastosOrdinarios: gas(), intereses: gas("intereses"), resultadoOrdinario: ing() - gas(),
       inversiones: -suma(M.filter(m => m.ambito === "inversion").map(m => m.importe)), principalRecibido, principalAmortizado, deuda,
       recompensas: suma(M.filter(m => m.ambito === "recompensa").map(m => m.importe)),
+      valorExistencias: suma(Object.values(E.existencias).map(x => x.costeStock)),
+      margenMerchandising: { ingresoBruto: suma(Object.values(E.existencias).map(x => x.ingresosBrutos)), costeVentas: suma(Object.values(E.existencias).map(x => x.costeVentas)), margen: suma(Object.values(E.existencias).map(x => x.ingresosBrutos - x.costeVentas)) },
       sobresAsignados: suma(Object.values(E.sobres)), obligacionesTotales: suma(Object.values(E.obligaciones).map(o => o.importe)), obligacionesDevengadas: suma(Object.values(E.obligaciones).map(o => o.importe - o.principal)), movimientosSinClasificar: sinClasificar.length, importeSinClasificar: suma(sinClasificar.map(m => m.importe)),
       completo: sinClasificar.length === 0, patrimonioNeto: null, motivoPatrimonioNeto: "falta el valor simulado de los activos, las obligaciones devengadas y el criterio de valoración"
     };

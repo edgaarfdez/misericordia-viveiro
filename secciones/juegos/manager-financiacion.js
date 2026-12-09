@@ -201,7 +201,7 @@
         const Eco = E(), D = Eco.eco(b), p = b.encargos.find(x => x.id === c.id), movs = [];
         delete D.compromisos[c.id];
         if (p.restante > 0) movs.push(Object.assign({ fondo: Eco.fondoDe(c), importe: -p.restante }, Eco.meta({ ambito: "inversion", categoria: "liquidacion-encargo", proyecto: c.id, conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl })));
-        return { cambios: { economia: D, encargos: b.encargos.map(x => x.id === c.id ? Object.assign({}, x, { estado: "recibido", restante: 0, recibido: true }) : x), inventario: b.inventario.concat([{ id: "bien-" + c.id, origen: "pedido:" + c.id }]) }, movimientos: movs, resultado: { pagado: p.restante } };
+        return { cambios: { economia: D, encargos: b.encargos.map(x => x.id === c.id ? Object.assign({}, x, { estado: "recibido", restante: 0, recibido: true }) : x), inventario: b.inventario.concat([{ id: "bien-" + c.id, origen: "pedido:" + c.id, costePagado: p.precio }]) }, movimientos: movs, resultado: { pagado: p.restante } };
       } },
     "cancelar-pedido": { propietario: ["economia", "tienda"], escribe: ["economia", "encargos"],
       validar: (e, c) => {
