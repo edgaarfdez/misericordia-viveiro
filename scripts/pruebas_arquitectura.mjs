@@ -11,8 +11,8 @@ import { fileURLToPath } from "node:url";
 import { cargarMotor, datosManager, datosCarrera, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ctx = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js"]);
-const M = ctx.CofradiaManager, K = ctx.ManagerCarrera, X = ctx.ManagerContratos, G = ctx.ManagerGuardado || {};
+const ctx = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-guardado.js"]);
+const M = ctx.CofradiaManager, K = ctx.ManagerCarrera, X = ctx.ManagerContratos, G = ctx.ManagerGuardado;
 const D = datosManager(BASE), C = datosCarrera(BASE);
 const copia = x => JSON.parse(JSON.stringify(x));
 const fixture = f => readFileSync(join(BASE, "scripts/datos-prueba", f), "utf8");
@@ -189,7 +189,221 @@ prueba("ARQ-A11", "Tubería con funciones reales del motor 2.0 (no monetarias): 
 });
 
 // ============================== B · GUARDADOS ==============================
-/*B*/
+function Almacen() {
+  const m = new Map(), a = { m, regla: null, getItem: k => (m.has(k) ? m.get(k) : null), removeItem: k => { m.delete(k); },
+    setItem(k, v) {
+      const r = a.regla ? a.regla(k, v) : null;
+      if (r === "cuota") { const e = new Error("quota"); e.name = "QuotaExceededError"; throw e; }
+      if (r === "crash") throw new Error("crash");
+      if (r === "parcial") { m.set(k, v.slice(0, v.length >> 1)); throw new Error("crash a mitad"); }
+      if (r === "silencio") { m.set(k, v.slice(0, v.length >> 1)); return; }
+      m.set(k, v);
+    }, copia() { return JSON.stringify([...m.entries()]); } };
+  return a;
+}
+const G0 = () => ctx.ManagerGuardado;
+const nuevo = (alm, extra) => G0().crear(Object.assign({ almacen: alm || Almacen(), D, C, ahora: () => "2026-12-09" }, extra));
+const POL = { id: "propuesta-100-eur-por-unidad", centimosPorUnidad: 10000 };
+const CARRERA = fixture("carrera-2029-post.json"), V1 = fixture("partida-v1-en-curso.json");
+const estadoA = (n = 0, id = "carrera-prueba-01") => { let e = X.estadoNuevo({ careerId: id, gameDate: "2027-01-04", semilla: 5000, catalogoVersion: "prueba", fondos: { funcionamiento: 100000, reserva: 50000 } });
+  for (let i = 0; i < n; i++) { const r = X.ejecutar(e, Object.assign(cmd(e, "pagar-banda", { importe: 100, id: "b" + i }), {}), REG); ok(r.ok, "preparación"); e = r.estado; } return e; };
+const hayPrefijo = (alm, p) => [...alm.m.keys()].filter(k => k.startsWith(p));
+
+prueba("ARQ-B01", "Guardar y cargar: ida y vuelta exacta, 'anterior' guarda la versión previa, sin restos en tmp", () => {
+  const g = nuevo(), e0 = estadoA(0), e1 = estadoA(1), e2 = estadoA(2);
+  ok(g.cargar().vacio === true, "ranura vacía");
+  for (const e of [e0, e1, e2]) ok(g.guardar(e).ok, "guardar rev " + e.revision);
+  const c = g.cargar(); ok(c.ok && c.origen === "actual" && !c.recuperada && JSON.stringify(c.estado) === JSON.stringify(e2), "ida y vuelta");
+  const alm = Almacen(), h = nuevo(alm); h.guardar(e0); h.guardar(e1);
+  ok(JSON.parse(alm.getItem("misericordia-manager-v3:1:anterior")).revision === 0 && alm.getItem("misericordia-manager-v3:1:tmp") === null, "anterior y tmp");
+  ok(h.guardar(e1).sinCambios === true, "guardar lo mismo no cambia nada");
+  ok(h.guardar(e0, { ranura: "BAD!" }).codigo === "ranura_invalida", "ranura inválida");
+});
+
+prueba("ARQ-B02", "Fallos al escribir (cuota, parcial, silencioso, caída): el guardado válido anterior sobrevive intacto y sin tmp", () => {
+  for (const [paso, re, tipo] of [["tmp", /:tmp$/, "cuota"], ["anterior", /:anterior$/, "cuota"], ["actual", /:actual$/, "cuota"], ["actual", /:actual$/, "parcial"], ["actual", /:actual$/, "silencio"], ["tmp", /:tmp$/, "silencio"], ["actual", /:actual$/, "crash"]]) {
+    const alm = Almacen(), g = nuevo(alm), e0 = estadoA(1), e1 = estadoA(2); g.guardar(estadoA(0)); g.guardar(e0);
+    const antes = alm.getItem("misericordia-manager-v3:1:actual");
+    let n = 0; alm.regla = k => (re.test(k) && n++ === 0 ? tipo : null);   // un único fallo, como un corte real
+    const r = g.guardar(e1); alm.regla = null;
+    ok(!r.ok && ["cuota", "escritura_fallida", "lectura_distinta"].includes(r.codigo), `${paso}/${tipo}: debía fallar (${r.codigo})`);
+    ok(alm.getItem("misericordia-manager-v3:1:actual") === antes, `${paso}/${tipo}: el actual cambió`);
+    ok(alm.getItem("misericordia-manager-v3:1:tmp") === null, `${paso}/${tipo}: resto en tmp`);
+    const c = g.cargar(); ok(c.ok && c.estado.revision === 1 && !c.recuperada, `${paso}/${tipo}: carga`);
+    ok(g.guardar(e1).ok && g.cargar().estado.revision === 2, `${paso}/${tipo}: se puede reintentar`);
+    // fallo persistente: ni siquiera se puede restaurar el actual → 'anterior' (escrito antes) permite recuperar la última revisión válida
+    if (paso === "actual") { const a2 = Almacen(), h = nuevo(a2); h.guardar(estadoA(0)); h.guardar(e0); a2.regla = k => (re.test(k) ? tipo : null); h.guardar(e1); a2.regla = null;
+      const c2 = h.cargar(); ok(c2.ok && c2.estado.revision === 1, `${tipo} persistente: no se recupera la revisión 1`); }
+  }
+});
+
+prueba("ARQ-B03", "Corrupción del actual (truncado, JSON roto, checksum, saldo manipulado): recupera 'anterior', conserva el dañado idéntico y repara", () => {
+  const e1 = estadoA(1), e2 = estadoA(2);
+  const manip = x => { const y = copia(x); y.libro.fondos.funcionamiento += 1; return JSON.stringify(y); };           // saldo cambiado con checksum viejo
+  const manipSellado = x => { const y = copia(x); y.libro.fondos.funcionamiento += 1; return JSON.stringify(X.sellar(y)); }; // checksum rehecho: lo atrapa el libro
+  const casos = { truncado: t => t.slice(0, t.length >> 1), roto: t => "{" + t.slice(5), vacio: () => "", checksum: t => t.replace(/"revision":2/, '"revision":3'), saldo: t => manip(JSON.parse(t)), saldoSellado: t => manipSellado(JSON.parse(t)), basura: () => "\u0000\u0001 no json" };
+  for (const [n, f] of Object.entries(casos)) {
+    const alm = Almacen(), g = nuevo(alm); g.guardar(e1); g.guardar(e2);
+    const sano = alm.getItem("misericordia-manager-v3:1:actual"), malo = f(sano); alm.m.set("misericordia-manager-v3:1:actual", malo);
+    const c = g.cargar(); ok(c.ok && c.recuperada && c.origen === "anterior" && c.estado.revision === 1 && c.avisos.includes("actual_danado") && c.avisos.includes("actual_reparado"), n + ": " + JSON.stringify(c.avisos));
+    ok(g.danados().length === 1 && g.danados()[0].texto === malo, n + ": el dañado no se conservó idéntico");
+    const c2 = g.cargar(); ok(c2.origen === "actual" && !c2.recuperada && c2.estado.revision === 1, n + ": reparado");
+    ok(g.guardar(e2).ok && g.cargar().estado.revision === 2, n + ": se puede seguir");
+  }
+});
+
+prueba("ARQ-B04", "Caída entre pasos: primer guardado interrumpido tras tmp se recupera; con actual válido, el tmp huérfano no se impone", () => {
+  const alm = Almacen(), g = nuevo(alm), e0 = estadoA(0);
+  alm.regla = k => (/:actual$/.test(k) ? "crash" : null); ok(!g.guardar(e0).ok, "caída"); alm.regla = null;
+  ok(alm.getItem("misericordia-manager-v3:1:tmp") === null, "se limpia el tmp al fallar");  // el guardar limpia; simulamos un corte real dejando el tmp a mano:
+  alm.m.set("misericordia-manager-v3:1:tmp", JSON.stringify(e0));
+  const c = nuevo(alm).cargar(); ok(c.ok && c.recuperada && c.origen === "tmp" && c.estado.revision === 0, "recupera tmp");
+  const alm2 = Almacen(), g2 = nuevo(alm2); g2.guardar(estadoA(1)); alm2.m.set("misericordia-manager-v3:1:tmp", JSON.stringify(estadoA(2)));
+  const c2 = g2.cargar(); ok(c2.origen === "actual" && c2.estado.revision === 1 && !c2.recuperada, "el tmp no pisa un actual válido");
+});
+
+prueba("ARQ-B05", "Si nada es válido no se borra nada ni se inventa un estado: error explícito y textos intactos", () => {
+  const alm = Almacen(), g = nuevo(alm); g.guardar(estadoA(1)); g.guardar(estadoA(2));
+  for (const t of ["actual", "anterior"]) alm.m.set("misericordia-manager-v3:1:" + t, "{dañado " + t);
+  const foto = alm.copia(), c = g.cargar();
+  ok(!c.ok && c.codigo === "sin_guardado_valido", "error");
+  const despues = JSON.parse(alm.copia()).filter(([k]) => !/danados/.test(k)); const antes = JSON.parse(foto).filter(([k]) => !/danados/.test(k));
+  igual(despues, antes, "se tocaron claves"); ok(g.danados().some(d => d.texto === "{dañado actual"), "dañado conservado");
+});
+
+prueba("ARQ-B06", "Un dañado no se sobrescribe si no se puede conservar antes (cuota): se rechaza el guardado y el original sigue ahí", () => {
+  const alm = Almacen(), g = nuevo(alm); g.guardar(estadoA(0)); g.guardar(estadoA(1)); alm.m.set("misericordia-manager-v3:1:actual", "dañado-que-importa");
+  alm.regla = k => (/danados/.test(k) ? "cuota" : null);
+  const r = g.guardar(estadoA(2)); ok(!r.ok && r.codigo === "no_se_pudo_conservar_danado", "rechazo: " + r.codigo);
+  ok(alm.getItem("misericordia-manager-v3:1:actual") === "dañado-que-importa", "el original sigue");
+  const c = g.cargar(); ok(c.ok && c.estado.revision === 0 && c.avisos.includes("danado_no_conservado") && !c.avisos.includes("actual_reparado"), "recupera sin reparar: " + JSON.stringify(c.avisos));
+  ok(alm.getItem("misericordia-manager-v3:1:actual") === "dañado-que-importa", "sigue sin tocarse");
+});
+
+prueba("ARQ-B07", "Dos pestañas: la que va por detrás no pisa a la que va por delante, y una bifurcación se rechaza", () => {
+  const alm = Almacen(), A = nuevo(alm), B = nuevo(alm), e0 = estadoA(0); A.guardar(e0);
+  const rA = X.ejecutar(e0, cmd(e0, "pagar-banda", { importe: 1000 }), REG).estado, rB = X.ejecutar(e0, cmd(e0, "cobrar-premio", { importe: 500 }), REG).estado;
+  ok(A.guardar(rA).ok, "A guarda"); const r = B.guardar(rB); ok(!r.ok && r.codigo === "revision_obsoleta" && r.revisionActual === 1, "B recibe un conflicto: " + r.codigo);
+  ok(B.cargar().estado.libro.fondos.reserva === 50000, "no se aplicó el premio de B");
+  ok(B.guardar(estadoA(0, "otra-carrera-99")).codigo === "ranura_ocupada", "otra carrera en la misma ranura");
+  ok(B.guardar(estadoA(0, "otra-carrera-99"), { reemplazar: true, ranura: "2" }).ok, "ranura distinta libre");
+  const rep = B.guardar(estadoA(0, "otra-carrera-99"), { reemplazar: true }); ok(rep.ok && JSON.parse(alm.getItem("misericordia-manager-v3:1:anterior")).careerId === "carrera-prueba-01", "reemplazar conserva la anterior en 'anterior'");
+});
+
+prueba("ARQ-B08", "Identificación de versión y unidad antes de convertir", () => {
+  const id = t => G0().identificar(t).tipo;
+  ok(id(CARRERA) === "legado-carrera" && id(V1) === "legado-temporada" && id("no es json") === "no_json" && id("[1]") === "desconocido" && id("{}") === "desconocido", "legado");
+  ok(id(JSON.stringify({ juego: "cofradia-manager", version: 9, carrera: {} })) === "desconocido", "versión futura");
+  ok(id(JSON.stringify({ format: "cm-expansion-eur", version: 2, base: JSON.parse(CARRERA), extension: {} })) === "expansion-eur" && id(JSON.stringify({ format: "cm-expansion-eur", version: 3, base: {}, extension: {} })) === "desconocido", "expansión");
+  ok(id(JSON.stringify(estadoA(0))) === "v3" && G0().identificar(JSON.stringify(estadoA(0))).unidad === "centimos-eur", "v3");
+  const p = G0().politicaValida; ok(p(POL) && !p(null) && !p({}) && !p({ id: "ab", centimosPorUnidad: 100 }) && !p({ id: "politica-ok", centimosPorUnidad: 0 }) && !p({ id: "politica-ok", centimosPorUnidad: 1.5 }) && !p({ id: "politica-ok", centimosPorUnidad: 1e9 }) && !p(Object.assign({}, POL, { otra: 1 })), "política");
+});
+
+prueba("ARQ-B09", "Migrar carrera v2 con política explícita: fondos exactos en céntimos, compras/pagos/contratos intactos, original y claves legadas sin tocar", () => {
+  const alm = Almacen(); alm.m.set("misericordia-manager-v2", JSON.stringify({ ranuras: [{ guardada: "2026-12-01", modo: "carrera", anio: 2029, etapa: "post", texto: CARRERA }, null, null], auto: false })); alm.m.set("misericordia-manager-v1", V1);
+  const legadoAntes = alm.getItem("misericordia-manager-v2") + "|" + alm.getItem("misericordia-manager-v1");
+  const g = nuevo(alm), r = g.importar(CARRERA, { politica: POL }); ok(r.ok && r.convertida && r.tipo === "legado-carrera", "importación: " + JSON.stringify(r).slice(0, 200));
+  const e = g.cargar({ ranura: r.ranura }).estado, orig = JSON.parse(CARRERA).carrera;
+  igual(e.libro.fondos, { funcionamiento: 300000, conservacion: 210000, formacion: 140000, proyectos: 210000, reserva: 390000 }, "30 u × 10000 cts");
+  ok(e.unidad === "centimos-eur" && X.validarEstado(e).length === 0 && e.revision === 0 && e.careerId === r.careerId, "envoltorio");
+  igual(e.activo, K.importar(D, C, CARRERA).carrera, "el estado legado se conserva completo");
+  for (const k of ["patrimonio", "historial", "bandeja", "economia", "proyectos"]) if (orig[k] !== undefined) igual(e.activo[k], orig[k], "porción " + k);
+  igual(e.rng, { algoritmo: "mulberry32", version: 1, semilla: orig.semilla, estado: orig.rng }, "RNG");
+  const m = e.migraciones[0]; ok(m.unidadOrigen === "unidades-ficticias" && m.politica.centimosPorUnidad === 10000 && m.fondosAutoridad === "libro" && m.huellaOrigen === r.huella, "registro de migración");
+  ok(alm.getItem("misericordia-manager-v3:copia:" + r.huella) === CARRERA && r.copiaLegado, "copia del original");
+  ok(alm.getItem("misericordia-manager-v2") + "|" + alm.getItem("misericordia-manager-v1") === legadoAntes, "claves legadas intactas");
+  ok(Object.values(e.libro.fondos).every(Number.isSafeInteger), "enteros");
+});
+
+prueba("ARQ-B10", "Migrar temporada v1 en curso: el saldo de funcionamiento sale de temporada.recursos", () => {
+  const g = nuevo(), r = g.importar(V1, { politica: { id: "politica-prueba-1", centimosPorUnidad: 100 } }); ok(r.ok && r.tipo === "legado-temporada", JSON.stringify(r).slice(0, 160));
+  const e = g.cargar({ ranura: r.ranura }).estado, c = K.importar(D, C, V1).carrera;
+  ok(c.temporada && ["semanas", "jueves"].includes(c.etapa), "el fixture debe estar en curso");
+  ok(e.libro.fondos.funcionamiento === Math.round(c.temporada.recursos * 100) && e.migraciones[0].funcionamientoDeTemporada === true, "funcionamiento = recursos de la temporada");
+  ok(e.calendario.gameDate === "2027-01-01" && e.activo.modo === "temporada", "fecha y modo");
+});
+
+prueba("ARQ-B11", "Sin política o con política inválida: no se convierte, el original queda en 'pendientes' y solo esa importación se bloquea; luego se puede reintentar", () => {
+  const alm = Almacen(), g = nuevo(alm);
+  for (const [pol, cod] of [[undefined, "politica_requerida"], [{ id: "p", centimosPorUnidad: 1 }, "politica_invalida"], [{ id: "politica-ok", centimosPorUnidad: 0 }, "politica_invalida"], [{ id: "politica-ok", centimosPorUnidad: 1.5 }, "politica_invalida"]]) {
+    const r = g.importar(CARRERA, pol === undefined ? {} : { politica: pol }); ok(!r.ok && r.bloqueada && r.codigo === cod && r.preservado, cod + ": " + JSON.stringify(r).slice(0, 120));
+  }
+  ok(hayPrefijo(alm, "misericordia-manager-v3:i").length === 0 && g.pendientes().length === 1 && g.pendientes()[0].texto === CARRERA, "nada guardado y original preservado (sin duplicados)");
+  ok(g.registro().importaciones[G0().huella(CARRERA)].estado === "bloqueada", "registro: bloqueada");
+  const otra = g.importar(V1, { politica: POL }); ok(otra.ok, "otra partida no bloqueada");
+  const luego = g.importar(CARRERA, { politica: POL }); ok(luego.ok && luego.convertida, "con política sí");
+  for (const t of ["", "no json", JSON.stringify({ juego: "otro" }), JSON.stringify({ juego: "cofradia-manager", version: 9, carrera: {} })]) { const r = g.importar(t, { politica: POL }); ok(!r.ok && r.bloqueada, "bloqueo de " + t.slice(0, 12)); }
+});
+
+prueba("ARQ-B12", "Importación repetida: no reconvierte, no reinicia, ni con otra política, ni con registro borrado o corrupto; un estado en céntimos no se multiplica", () => {
+  const alm = Almacen(), g = nuevo(alm), r1 = g.importar(CARRERA, { politica: POL }); ok(r1.ok && r1.convertida, "primera");
+  // se juega: un pago real después de importar
+  const e = g.cargar({ ranura: r1.ranura }).estado, p = X.ejecutar(e, cmd(e, "pagar-banda", { importe: 12345 }), REG); ok(p.ok && g.guardar(p.estado, { ranura: r1.ranura }).ok, "pago");
+  const saldo = p.estado.libro.fondos.funcionamiento, foto = alm.getItem("misericordia-manager-v3:" + r1.ranura + ":actual");
+  for (const [desc, prep, o] of [["mismo", () => {}, { politica: POL }], ["otra política", () => {}, { politica: { id: "otra-politica-50", centimosPorUnidad: 5000 } }], ["registro borrado", () => alm.m.delete("misericordia-manager-v3:registro"), { politica: POL }], ["registro corrupto", () => alm.m.set("misericordia-manager-v3:registro", "{rotísimo"), { politica: POL }], ["sin política", () => {}, {}]]) {
+    prep(); const r = g.importar(CARRERA, o); ok(r.ok && r.repetida && r.careerId === r1.careerId, desc + ": " + JSON.stringify(r).slice(0, 140));
+    ok(alm.getItem("misericordia-manager-v3:" + r1.ranura + ":actual") === foto, desc + ": el guardado cambió");
+  }
+  ok(g.cargar({ ranura: r1.ranura }).estado.libro.fondos.funcionamiento === saldo, "saldo intacto");
+  // un estado ya en céntimos exportado e importado con política: se rechaza, no se multiplica
+  const exp = JSON.stringify(p.estado), m = g.importar(exp, { politica: POL, ranura: "copia1" }); ok(!m.ok && m.codigo === "ya_en_centimos", "no se multiplica");
+  const v3 = g.importar(exp, { ranura: "copia1" }); ok(v3.ok && v3.convertida === false && g.cargar({ ranura: "copia1" }).estado.libro.fondos.funcionamiento === saldo, "v3 se importa tal cual");
+  const sello = JSON.parse(exp); sello.libro.fondos.reserva += 1; const t = g.importar(JSON.stringify(sello), { ranura: "copia2" }); ok(!t.ok && t.codigo === "estado_invalido", "v3 manipulado se bloquea");
+  const u = JSON.parse(exp); u.unidad = "euros"; const q = g.importar(JSON.stringify(u), { ranura: "copia3" }); ok(!q.ok && q.codigo === "unidad_incierta", "unidad incierta");
+});
+
+prueba("ARQ-B13", "Paquete EUR (cm-expansion-eur v2): base convertida con política, extensión conservada sin convertir; sin política se bloquea", () => {
+  const ext = { equipos: [{ id: "x", precioEur: 12.5 }], nota: "no tocar" };
+  const sobre = JSON.stringify({ format: "cm-expansion-eur", version: 2, base: JSON.parse(CARRERA), extension: ext });
+  const g = nuevo(), b = g.importar(sobre, {}); ok(!b.ok && b.codigo === "politica_requerida", "sin política");
+  const r = g.importar(sobre, { politica: POL }); ok(r.ok && r.tipo === "expansion-eur", "con política");
+  const e = g.cargar({ ranura: r.ranura }).estado; igual(e.migraciones[0].extensionEur, { conservada: true, convertida: false, contenido: ext }, "extensión"); ok(e.libro.fondos.funcionamiento === 300000, "base convertida");
+  const mal = g.importar(JSON.stringify({ format: "cm-expansion-eur", version: 2, base: { juego: "cofradia-manager", version: 2, carrera: { x: 1 } }, extension: {} }), { politica: POL }); ok(!mal.ok && mal.codigo === "conversion_incierta", "base inválida: " + mal.codigo);
+});
+
+prueba("ARQ-B14", "Conversión no exacta o inválida → migración incierta: original preservado y bloqueo solo de esa importación", () => {
+  const x = JSON.parse(CARRERA); x.carrera.economia.fondos.funcionamiento = 30.123456; const t = JSON.stringify(x);
+  const g = nuevo(), r = g.importar(t, { politica: { id: "politica-prueba-1", centimosPorUnidad: 100 } });
+  ok(!r.ok && r.bloqueada && r.codigo === "conversion_incierta" && r.preservado, "decimal inexacto: " + JSON.stringify(r).slice(0, 160));
+  ok(g.pendientes().some(p => p.texto === t) && g.cargar({ ranura: G0().ranuraDe(G0().huella(t)) }).vacio, "original preservado, nada importado");
+  ok(g.importar(CARRERA, { politica: POL }).ok, "las demás importaciones siguen");
+});
+
+prueba("ARQ-B15", "Importar las ranuras del motor 2.0 desde el almacén: independientes, sin modificar las claves legadas", () => {
+  const alm = Almacen(), c2 = fixture("carrera-2031-aniversario.json");
+  alm.m.set("misericordia-manager-v2", JSON.stringify({ ranuras: [{ guardada: "2026-12-01", modo: "carrera", anio: 2029, etapa: "post", texto: CARRERA }, { guardada: "2026-12-01", modo: "carrera", anio: 2031, etapa: "aniversario", texto: "{roto" }, { guardada: "2026-12-02", modo: "carrera", anio: 2031, etapa: "aniversario", texto: c2 }], auto: false }));
+  alm.m.set("misericordia-manager-v1", V1);
+  const antes = alm.copia(), g = nuevo(alm), res = g.importarLegado({ politica: POL });
+  igual(res.map(r => [r.origen, !!r.ok]), [["v2:0", true], ["v2:1", false], ["v2:2", true], ["v1", true]], "resultados independientes");
+  ok(res[1].bloqueada && res[1].preservado, "la rota queda preservada");
+  const sin = JSON.parse(alm.copia()).filter(([k]) => /misericordia-manager-v[12]$/.test(k)); igual(sin, JSON.parse(antes).filter(([k]) => /misericordia-manager-v[12]$/.test(k)), "claves legadas modificadas");
+  const otra = g.importarLegado({ politica: POL }); ok(otra.filter(r => r.ok).every(r => r.repetida), "repetir no reconvierte");
+  ok(nuevo(Almacen()).importarLegado({}).length === 0, "almacén vacío");
+});
+
+prueba("ARQ-B16", "Ausencia de doble cobro: doble clic, recarga, fallo de guardado con reintento y reimportación dan un solo cargo", () => {
+  const alm = Almacen(), g = nuevo(alm), r = g.importar(CARRERA, { politica: POL }); let e = g.cargar({ ranura: r.ranura }).estado; const inicial = e.libro.fondos.funcionamiento;
+  const io = { guardar: est => g.guardar(est, { ranura: r.ranura }), notificar: () => {} }, c = cmd(e, "pagar-banda", { importe: 50000, id: "banda-misericordia" });
+  const a = X.ejecutarYGuardar(e, c, REG, io); ok(a.ok, "cobro"); e = a.estado;
+  const b = X.ejecutarYGuardar(e, c, REG, io); ok(b.ok && b.repetida, "doble clic");
+  const recargado = nuevo(alm).cargar({ ranura: r.ranura }).estado, d = X.ejecutarYGuardar(recargado, c, REG, io); ok(d.ok && d.repetida, "tras recargar");
+  g.importar(CARRERA, { politica: POL });
+  ok(nuevo(alm).cargar({ ranura: r.ranura }).estado.libro.fondos.funcionamiento === inicial - 50000, "un solo cargo");
+  // el guardado falla: no se promueve ni se notifica; el reintento con el mismo operationId cobra una sola vez
+  const c2 = cmd(e, "pagar-banda", { importe: 7000, id: "otra" }); alm.regla = k => (/:actual$/.test(k) ? "cuota" : null);
+  const f = X.ejecutarYGuardar(e, c2, REG, io); alm.regla = null; ok(!f.ok && f.codigo === "no_guardado" && f.estado === e, "fallo de guardado");
+  ok(nuevo(alm).cargar({ ranura: r.ranura }).estado.libro.fondos.funcionamiento === inicial - 50000, "disco sin cambios");
+  const f2 = X.ejecutarYGuardar(e, c2, REG, io); ok(f2.ok && f2.estado.libro.fondos.funcionamiento === inicial - 57000 && f2.estado.libro.movimientos.filter(m => m.operationId === c2.operationId).length === 1, "reintento: un cargo");
+  ok(nuevo(alm).cargar({ ranura: r.ranura }).estado.libro.fondos.funcionamiento === inicial - 57000, "persistido una vez");
+});
+
+prueba("ARQ-B17", "Páginas y motor 2.0 intactos: el módulo no define ni toca claves del motor 2.0 y no hay referencias en páginas ni en juegos.json", () => {
+  const juegos = readFileSync(join(BASE, "datos/juegos/juegos.json"), "utf8");
+  ok(!/manager-guardado|manager-contratos/.test(juegos), "juegos.json no los carga");
+  const src = readFileSync(join(BASE, "secciones/juegos/manager-guardado.js"), "utf8");
+  ok(!/setItem\(\s*LEGADO|removeItem\(\s*LEGADO|poner\(\s*LEGADO|quitar\(\s*LEGADO/.test(src), "no escribe en claves legadas");
+});
+
 
 console.log(`\n${total - fallos} correctas · ${fallos} fallos`);
 process.exit(fallos ? 1 : 0);
