@@ -8,7 +8,11 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.pa
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.ThreadingTCPServer.daemon_threads = True
-srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"http://127.0.0.1:{P}/"
+srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ))
+# Como GitHub Pages: HTTPS (la CSP lleva upgrade-insecure-requests y WebKit también lo aplica a 127.0.0.1). Certificado local temporal.
+import ssl, subprocess, tempfile
+_d = tempfile.mkdtemp(); subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", _d + "/k.pem", "-out", _d + "/c.pem", "-days", "1", "-subj", "/CN=127.0.0.1"], check=True, capture_output=True)
+_cx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); _cx.load_cert_chain(_d + "/c.pem", _d + "/k.pem"); srv.socket = _cx.wrap_socket(srv.socket, server_side=True); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"https://127.0.0.1:{P}/"
 res = []
 # Errores de consola propios: los que vienen de este sitio. Los de terceros (el vídeo de YouTube de la portada, fuera del Manager) no cuentan;
 # las páginas del Manager no cargan nada de fuera (CSP connect-src/img-src 'self'), así que ahí no se descarta nada.
@@ -21,7 +25,7 @@ def prueba(i, d, f):
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
-    nav = getattr(pw, NAVEGADOR).launch(); print("Navegador:", NAVEGADOR, nav.version)
+    nav = getattr(pw, NAVEGADOR).launch(); _nc = nav.new_context; nav.new_context = lambda **k: _nc(**dict({"ignore_https_errors": True}, **k)); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
         c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
     def t1():

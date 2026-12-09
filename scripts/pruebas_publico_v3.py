@@ -9,17 +9,21 @@ RUTA = os.environ.get("RUTA", "juegos/manager/" if SITIO else "index.html")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.ThreadingTCPServer.daemon_threads = True
-srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); PORT = srv.server_address[1]
-threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{PORT}/{RUTA}"; res = []
+srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ))
+# Como GitHub Pages: HTTPS (la CSP lleva upgrade-insecure-requests y WebKit también lo aplica a 127.0.0.1). Certificado local temporal.
+import ssl, subprocess, tempfile
+_d = tempfile.mkdtemp(); subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", _d + "/k.pem", "-out", _d + "/c.pem", "-days", "1", "-subj", "/CN=127.0.0.1"], check=True, capture_output=True)
+_cx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); _cx.load_cert_chain(_d + "/c.pem", _d + "/k.pem"); srv.socket = _cx.wrap_socket(srv.socket, server_side=True); PORT = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"https://127.0.0.1:{PORT}/{RUTA}"; res = []
 def prueba(i, d, f):
     try: f(); res.append((i, True)); print(f"✔ {i}  {d}")
     except Exception as e: res.append((i, False)); print(f"✘ {i}  {d}\n    {str(e)[:400]}")
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
-    b = getattr(pw, os.environ.get("NAVEGADOR", "chromium")).launch(); ctx = b.new_context(viewport={"width": 1280, "height": 800}); pg = ctx.new_page(); errs = []; ext = []
+    b = getattr(pw, os.environ.get("NAVEGADOR", "chromium")).launch(); _nc = b.new_context; b.new_context = lambda **k: _nc(**dict({"ignore_https_errors": True}, **k)); ctx = b.new_context(viewport={"width": 1280, "height": 800}); pg = ctx.new_page(); errs = []; ext = []
     pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.on("response", lambda r: print("   404:", r.url) if r.status == 404 else None); pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"http://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
+    pg.on("response", lambda r: print("   404:", r.url) if r.status == 404 else None); pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"https://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
     pg.goto(URL); pg.wait_for_selector("body[data-listo]")
     def t1():
         tx = pg.inner_text("body"); ok(pg.query_selector("#btn-pruebas") is None and "FIXTURE" not in tx and "pruebas" not in tx.lower(), "sin modo de pruebas en la portada: " + tx[:200])
