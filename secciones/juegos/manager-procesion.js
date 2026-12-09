@@ -64,6 +64,9 @@
     orden_arco: { es: "Antes debe cruzar el paso que va delante.", gl: "Antes debe cruzar o paso que vai diante." },
     maniobra_en_curso: { es: "Hay un paso a mitad de la maniobra de Carlos V.", gl: "Hai un paso a metade da manobra de Carlos V." },
     pasos_pendientes: { es: "Un paso no ha terminado su maniobra: no se puede iniciar el retorno.", gl: "Un paso non rematou a súa manobra: non se pode iniciar o retorno." },
+    balance_ya_registrado: { es: "El balance de la procesión ya está registrado.", gl: "O balance da procesión xa está rexistrado." },
+    balance_no_disponible: { es: "El balance solo se cierra con la procesión terminada o suspendida.", gl: "O balance só se pecha coa procesión rematada ou suspendida." },
+    sin_cambio: { es: "No hay ningún cambio que aplicar.", gl: "Non hai ningún cambio que aplicar." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
   });
   const no = (c, extra) => ({ codigo: c, mensaje: (MENSAJES[c] || E().MENSAJES[c] || MENSAJES.carga_invalida).es + (extra ? " (" + extra + ")" : "") });
@@ -77,7 +80,7 @@
   function crearGrafo(rec) {
     if (!esObj(rec) || !Array.isArray(rec.tramos) || rec.tramos.length !== ORDEN_ARISTAS.length) return null; const aristas = []; let acum = 0;
     for (let i = 0; i < rec.tramos.length; i++) { const t = rec.tramos[i], m = ARISTAS[t && t.id]; if (!m || m.id !== ORDEN_ARISTAS[i] || !Array.isArray(t.puntos) || !t.puntos.length || !t.puntos.every(p => Array.isArray(p) && p.length === 2 && ENT(p[0]) && ENT(p[1]))) return null;
-      const long = Math.round(largoPol(t.puntos)); aristas.push({ id: m.id, ref: m.ref, es: String(t.es || ""), gl: String(t.gl || ""), puntos: copia(t.puntos), longitud: long, inicio: acum, hito: Array.isArray(t.hito) ? copia(t.hito) : null }); acum += long; }
+      const long = Math.round(largoPol(t.puntos)); aristas.push({ id: m.id, ref: m.ref, es: String(t.es || ""), gl: String(t.gl || ""), puntos: copia(t.puntos), longitud: long, inicio: acum, hito: Array.isArray(t.hito) ? copia(t.hito) : null, foto: typeof t.foto === "string" ? t.foto : null }); acum += long; }
     for (let i = 1; i < aristas.length; i++) { const a = aristas[i - 1].puntos, b = aristas[i].puntos; if (a[a.length - 1][0] !== b[0][0] || a[a.length - 1][1] !== b[0][1]) return null; }
     return { aristas, longitud: acum, unidad: "plano", gps: false };
   }
@@ -110,7 +113,7 @@
         if (!RE_FECHA.test(c.jornada || "") || !esObj(c.inicio) || !relojOk(c.inicio) || (c.inicio.fecha !== c.jornada && c.inicio.fecha !== sumarDias(c.jornada, 1))) return no("jornada_invalida"); if (!Array.isArray(c.secciones) || !c.secciones.length || c.secciones.length > 40) return no("secciones_invalidas");
         const ids = new Set(); for (const s of c.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) return no("secciones_invalidas"); ids.add(s.id); } const f = revisar(c.secciones, g.longitud, c.limites, false); return f ? no(f) : null; },
       calcular: (b, c) => { b.procesion = { v: 1, estado: "listo", jornada: c.jornada, inicio: copia(c.inicio), reloj: copia(c.inicio), grafo: crearGrafo(c.recorrido), limites: copia(c.limites), ordenVerificado: c.ordenVerificado === true, discrepancias: copia(DISCREPANCIAS),
-        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, meteo: { pronostico: null, decision: null, aplazamientos: 0 }, incidencias: [], incidenciaAbierta: null, chequeos: {}, pasos: {}, arco: { ocupadoPor: null }, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
+        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, meteo: { pronostico: null, decision: null, aplazamientos: 0 }, incidencias: [], incidenciaAbierta: null, chequeos: {}, pasos: {}, arco: { ocupadoPor: null }, presentacion: { movimientoReducido: false, cinematica: false, efectos: false }, balance: null, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
     avanzar: { propietario: "procesional", escribe: ["procesion"],   // `todos` = misma distancia para todo el cortejo; `avances` = distancias por sección
       validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!["en-marcha", "retorno"].includes(P.estado)) return no("transicion_invalida", P.estado); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia"); if (!esObj(c) || ((c.todos === undefined) === (c.avances === undefined))) return no("avance_invalido");
         const mov = {}; if (c.todos !== undefined) { if (!ENT(c.todos) || c.todos < 1) return no("avance_invalido"); for (const s of P.secciones) mov[s.id] = c.todos; } else { if (!esObj(c.avances) || !Object.keys(c.avances).length) return no("avance_invalido"); for (const [k, v] of Object.entries(c.avances)) { if (!P.secciones.some(s => s.id === k)) return no("seccion_inexistente"); if (!ENT(v) || v < 0) return no("avance_invalido"); mov[k] = v; } }
@@ -194,16 +197,45 @@
       calcular: (b, c) => { const P = pr(b), st = P.pasos[c.paso]; st.progreso = c.progreso; if (c.progreso === 100 && st.idx === SUBFASES[c.paso].length - 1) { st.completado = true; if (P.arco.ocupadoPor === c.paso) P.arco.ocupadoPor = null; }
         return { cambios: { procesion: P }, resultado: { paso: c.paso, subfase: SUBFASES[c.paso][st.idx], progreso: st.progreso, completado: st.completado } }; } }
   });
-  /*@@D*/
+  // ---------- D · Presentación, recursos, balance único y reanudación ----------
+  // Preferencias de presentación: no tocan el estado lógico. Cinemática opcional y saltable; efectos básicos desactivados por defecto; no hay música.
+  const PREF = ["movimientoReducido", "cinematica", "efectos"];
+  Object.assign(COMANDOS, {
+    "ajustar-presentacion": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { if (!hay(e)) return no("procesion_no_iniciada"); if (!esObj(c) || !Object.keys(c).length || !Object.keys(c).every(k => PREF.includes(k) && typeof c[k] === "boolean")) return no("carga_invalida"); return Object.keys(c).every(k => pr(e).presentacion[k] === c[k]) ? no("sin_cambio") : null; },
+      calcular: (b, c) => { Object.assign(pr(b).presentacion, c); return { cambios: { procesion: pr(b) }, resultado: copia(pr(b).presentacion) }; } },
+    // Balance final: UNA sola operación, solo con la procesión terminada; no recompensa velocidad ni riesgo y no mueve dinero (los gastos ya se registraron al resolver incidencias)
+    "cerrar-balance": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { if (!hay(e)) return no("procesion_no_iniciada"); const P = pr(e); if (P.balance) return no("balance_ya_registrado"); if (!TERMINALES.includes(P.estado)) return no("balance_no_disponible"); return esObj(c) && ENT(c.preparacion) && c.preparacion >= 0 && c.preparacion <= 100 ? null : no("carga_invalida"); },
+      calcular: (b, c) => { const P = pr(b), inc = P.incidencias, ini = P.inicio, fin = P.reloj, dias = (Date.parse(fin.fecha + "T00:00:00Z") - Date.parse(ini.fecha + "T00:00:00Z")) / 86400000;
+        P.balance = { estadoFinal: P.estado, preparacion: c.preparacion, decision: P.meteo.decision ? copia(P.meteo.decision) : null, aplazamientos: P.meteo.aplazamientos, incidencias: { total: inc.length, resueltas: inc.filter(i => i.estado === "resuelta").length, costeCents: inc.reduce((a, i) => a + i.costeCents, 0) },
+          carlosV: Object.fromEntries(PASOS.filter(t => pasoSec(P, t) >= 0).map(t => [t, pasoEst(P, t).completado ? "completado" : pasoEst(P, t).idx >= 0 ? "incompleto" : "no_realizado"])), duracionMinutos: dias * 1440 + fin.minuto - ini.minuto, jornada: P.jornada, recompensaPorVelocidad: 0, recompensaPorRiesgo: 0,
+          premiable: P.estado === "finalizado" ? !P.meteo.decision || P.meteo.decision.premiable === true : false };
+        return { cambios: { procesion: P }, resultado: copia(P.balance) }; } }
+  });
+  const T_TIPO = { es: { "cruz-guia": "la cruz guía", hachones: "los hachones", cofrades: "los cofrades", infantiles: "la sección infantil", "ecce-homo": "el Ecce-Homo", clemencia: "la Clemencia", banda: "la banda" }, gl: { "cruz-guia": "a cruz guía", hachones: "os hachóns", cofrades: "os confrades", infantiles: "a sección infantil", "ecce-homo": "o Ecce-Homo", clemencia: "a Clemencia", banda: "a banda" } };
+  const T_EST = { es: { listo: "lista", "en-marcha": "en marcha", pausa: "en pausa", maniobra: "en maniobra", retorno: "de regreso", suspendido: "suspendida", finalizado: "finalizada" }, gl: { listo: "lista", "en-marcha": "en marcha", pausa: "en pausa", maniobra: "en manobra", retorno: "de regreso", suspendido: "suspendida", finalizado: "finalizada" } };
+  // Mapa accesible: la misma información que el plano, como texto (lector de pantalla), sin depender del renderer ni del zoom
+  function descripcionAccesible(e, idioma) { if (!hay(e)) return []; const l = idioma === "gl" ? "gl" : "es", P = pr(e), out = [(l === "gl" ? "Procesión " : "Procesión ") + T_EST[l][P.estado] + "."];
+    for (const s of posiciones(e)) { const a = P.grafo.aristas.find(x => x.id === s.arista); out.push(T_TIPO[l][s.tipo].charAt(0).toUpperCase() + T_TIPO[l][s.tipo].slice(1) + (l === "gl" ? " está en " : " está en ") + a[l] + " (" + (l === "gl" ? "tramo " : "tramo ") + a.ref + "), " + s.cabeza + (l === "gl" ? " unidades da saída." : " unidades de la salida.")); }
+    if (P.incidenciaAbierta) out.push(l === "gl" ? "Hai unha incidencia aberta que hai que recoñecer e resolver." : "Hay una incidencia abierta que hay que reconocer y resolver."); return out; }
+  // Recursos: nada de miniaturas ni escudos sin autorización; alternativa neutral etiquetada; las fotos solo si la ubicación está verificada (aquí no lo está)
+  function recursos(e) { if (!hay(e)) return null; const P = pr(e); return { iconos: TIPOS.map(t => ({ tipo: t, icono: "neutral-" + t, neutral: true, autorizado: false, ocultaPosicion: false })), miniaturas: { cristo: { estado: "pendiente_autorizacion", neutral: true }, virgen: { estado: "pendiente_autorizacion", neutral: true } }, escudosBandas: { estado: "pendiente_autorizacion", neutral: true },
+    fotos: P.grafo.aristas.filter(a => a.foto).map(a => ({ arista: a.id, foto: a.foto, ubicacionVerificada: false, usable: false })), musica: false, efectos: P.presentacion.efectos, cinematica: { activa: P.presentacion.cinematica, saltable: true } }; }
+  const capas = e => { if (!hay(e)) return null; const P = pr(e); return { publico: { acompana: P.estado === "retorno" && P.secciones[0].cabeza >= P.grafo.aristas.find(a => a.id === "puente-vuelta").inicio }, luces: { capa: true }, bloqueaControles: false }; };
+  // Animación: con movimiento reducido son pasos estáticos con el MISMO estado lógico
+  const animacion = (e, paso) => { if (!hay(e) || !SUBFASES[paso]) return null; const st = pasoEst(pr(e), paso); return { paso, subfase: st.idx >= 0 ? SUBFASES[paso][st.idx] : null, progreso: st.progreso, modo: pr(e).presentacion.movimientoReducido ? "estatica" : "animada" }; };
+  const EXTENSION_CONTROL_DIRECTO = Object.freeze({ estado: "no_implementado", entrada: ["teclado", "raton", "tactil"], futuro: ["levantas con barra espaciadora", "movimiento", "giros", "roles"], nota: "Contrato de extensión: el control directo debe producir los mismos comandos validados por el motor; no hay modo 3D obligatorio." });
   // ---------- Lectura pura ----------
   const balance = e => (hay(e) && pr(e).balance ? copia(pr(e).balance) : null);
   function problemas(e) {
     if (!hay(e)) return []; const P = pr(e), err = []; if (!ESTADOS.includes(P.estado)) err.push("estado"); if (P.incidenciaAbierta !== null && !(incDe(P, P.incidenciaAbierta) && ["abierta", "reconocida", "resuelta"].includes(incDe(P, P.incidenciaAbierta).estado))) err.push("incidencia abierta"); if (P.incidencias.filter(i => i.estado !== "resuelta").length > 1) err.push("varias incidencias abiertas"); if (P.meteo.decision && !P.meteo.pronostico) err.push("decisión sin pronóstico");
     let ocupa = null; for (const [t, st] of Object.entries(P.pasos)) { const L = SUBFASES[t]; if (!L || !ENT(st.idx) || st.idx < -1 || st.idx >= L.length || !ENT(st.progreso) || st.progreso < 0 || st.progreso > 100 || (st.completado && !(st.idx === L.length - 1 && st.progreso === 100))) err.push("paso " + t); else if (L[st.idx] === "cruce-arco") { if (ocupa) err.push("arco con dos pasos"); ocupa = t; } } if ((P.arco.ocupadoPor || null) !== ocupa) err.push("arco inconsistente");
-    const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito })) : [] });
+    const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito, foto: a.foto })) : [] });
     if (!g || g.longitud !== P.grafo.longitud || g.aristas.some((a, i) => a.longitud !== P.grafo.aristas[i].longitud || a.inicio !== P.grafo.aristas[i].inicio)) return ["grafo"]; if (!limOk(P.limites)) err.push("límites"); if (!relojOk(P.reloj) || !relojOk(P.inicio) || P.reloj.fecha < P.inicio.fecha || (P.reloj.fecha === P.inicio.fecha && P.reloj.minuto < P.inicio.minuto)) err.push("reloj");
     const ids = new Set(); for (const s of P.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) err.push("sección " + s.id); ids.add(s.id); } if (!err.length) { const f = revisar(P.secciones, g.longitud, P.limites, false); if (f) err.push("secciones: " + f); }
+    if (!esObj(P.presentacion) || PREF.some(k => typeof P.presentacion[k] !== "boolean")) err.push("presentación"); if (P.balance && (P.balance.estadoFinal !== P.estado || P.balance.recompensaPorVelocidad !== 0 || P.balance.recompensaPorRiesgo !== 0)) err.push("balance");
     if (P.estado === "finalizado" && P.secciones[0].cabeza < g.longitud) err.push("finalizada sin llegar"); if (P.balance && !TERMINALES.includes(P.estado)) err.push("balance sin terminar"); return err; }
   const REGISTRO = Object.freeze(Object.assign({}, (global.ManagerReputacion || global.ManagerPlano || global.ManagerInstalaciones || {}).REGISTRO || {}, COMANDOS));
-  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, METEO_REFERENCIA, probIncidencia, SUBFASES, PASOS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
+  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, METEO_REFERENCIA, probIncidencia, SUBFASES, PASOS, EXTENSION_CONTROL_DIRECTO, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, descripcionAccesible, recursos, capas, animacion, problemas });
 })(typeof window !== "undefined" ? window : globalThis);
