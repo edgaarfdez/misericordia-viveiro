@@ -1,0 +1,278 @@
+{
+ "anio": 2010,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 23,
+ "no_publicadas": 1,
+ "fichas": [
+  {
+   "id": "2010-12-feliz-navidad",
+   "f": "2010-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-12-cancelada-la-charla-de-formacion",
+   "f": "2010-12-17",
+   "t": "Cancelada la Charla de Formación Cofrade de Adviento",
+   "r": "Se cancela la charla de formación de Adviento.",
+   "c": [
+    "actividades",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/12/cancelada-la-charla-de-formacion.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-11-bienvenido-benedicto-xvi",
+   "f": "2010-11-05",
+   "t": "Bienvenido Benedicto XVI",
+   "r": "Bienvenida a Benedicto XVI en su visita a España.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/11/bienvenido-benedicto-xvi.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-10-iv-cena-de-hermandad",
+   "f": "2010-10-30",
+   "t": "IV Cena de Hermandad",
+   "r": "IV Cena de Hermandad del 27 de noviembre.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/10/iv-cena-de-hermandad.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-10-solemne-funcion-de-animas-por-los",
+   "f": "2010-10-23",
+   "t": "Solemne Función de Ánimas por los fieles difuntos de la Cofradía",
+   "r": "Función de ánimas del 29 de octubre.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/10/solemne-funcion-de-animas-por-los.html",
+   "to": "Solemne Funcion de Ánimas por los fieles difuntos de la Cofradía.",
+   "fo": 1
+  },
+  {
+   "id": "2010-09-jugamos-el-32480-para-el-sorteo-de",
+   "f": "2010-09-16",
+   "t": "Jugamos el 32.480 para el sorteo de navidad",
+   "r": "Número de la lotería de Navidad de 2010.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/09/jugamos-el-32480-para-el-sorteo-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-09-un-ano-de-la-llegada-de-nuestra-senora",
+   "f": "2010-09-15",
+   "t": "Un año de la llegada de Nuestra Señora de la Clemencia",
+   "r": "Primer aniversario de la llegada de la Virgen de la Clemencia.",
+   "c": [
+    "clemencia",
+    "aniversarios"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/09/un-ano-de-la-llegada-de-nuestra-senora.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-09-fiesta-de-la-exaltacion-de-la-santa",
+   "f": "2010-09-14",
+   "t": "Fiesta de la Exaltación de la Santa Cruz",
+   "r": "Eucaristía de la Exaltación de la Santa Cruz en San Francisco.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/09/fiesta-de-la-exaltacion-de-la-santa.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-07-el-trono-de-nuestra-senora-de-la",
+   "f": "2010-07-14",
+   "t": "El Trono de Nuestra Señora de la Clemencia, procedente de una cofradía de Córdoba, ya está en Viveiro",
+   "r": "Llega a Viveiro el trono de la Clemencia, procedente de una cofradía de Córdoba.",
+   "c": [
+    "clemencia",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/07/el-trono-de-nuestra-senora-de-la.html",
+   "rg": "Chega a Viveiro o trono da Clemencia, procedente dunha confraría de Córdoba.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2010-07-vigilia-de-las-espigas-de-la-adoracion",
+   "f": "2010-07-08",
+   "t": "Vigilia de las Espigas de la Adoración Nocturna en la Capilla de la Misericordia",
+   "r": "Vigilia de las Espigas de la Adoración Nocturna en la Capilla.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/07/vigilia-de-las-espigas-de-la-adoracion.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-04-iii-romeria-de-hermandad-en-san-roque",
+   "f": "2010-04-28",
+   "t": "III Romería de Hermandad en San Roque",
+   "r": "III Romería de Hermandad al monte San Roque el 15 de mayo.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/04/iii-romeria-de-hermandad-en-san-roque.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-04-blog-post",
+   "f": "2010-04-14",
+   "t": "Fotografías de la Procesión Extraordinaria de Traslado de Nuestra Señora María Santísima de la Clemencia",
+   "r": "Fotografías de la procesión extraordinaria de traslado de la Virgen de la Clemencia.",
+   "c": [
+    "clemencia",
+    "procesiones",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/04/blog-post.html",
+   "rg": "Fotografías da procesión extraordinaria de traslado da Virxe da Clemencia.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2010-04-actividades-de-la-cofardia-para-el-ii_07",
+   "f": "2010-04-07",
+   "t": "Actividades de la Cofradía para el II Domingo de Pascua. Asamblea General Ordinaria de 2010",
+   "r": "Actividades del II Domingo de Pascua y Asamblea General Ordinaria de 2010.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/04/actividades-de-la-cofardia-para-el-ii_07.html",
+   "to": "Actividades de la Cofardía para el II Domingo de Pascua. Asamblea General Ordinaria de 2010."
+  },
+  {
+   "id": "2010-03-el-sr-obispo-se-reune-con-las-cofradias",
+   "f": "2010-03-07",
+   "t": "El Sr. Obispo se reúne con las Cofradías de Semana Santa en su Visita Pastoral",
+   "r": "Encuentro del obispo con las juntas de las cofradías en su visita pastoral.",
+   "c": [
+    "semana-santa",
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/03/el-sr-obispo-se-reune-con-las-cofradias.html",
+   "to": "El Sr. Obispo se reune con las Cofradías de Semana Santa en su Visita Pastoral.",
+   "fo": 1
+  },
+  {
+   "id": "2010-03-dia-de-las-tres-gracias",
+   "f": "2010-03-03",
+   "t": "Día de las \"tres gracias\"",
+   "r": "Invitación a visitar al Eccehomo el 5 de marzo, día de las Tres Gracias.",
+   "c": [
+    "ecce-homo",
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/03/dia-de-las-tres-gracias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2010-03-nuestra-senora-de-la-clemencia-en-su",
+   "f": "2010-03-01",
+   "t": "Nuestra Señora de la Clemencia en su Bendición",
+   "r": "Imágenes de la Virgen de la Clemencia en su bendición.",
+   "c": [
+    "clemencia",
+    "cultos",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/03/nuestra-senora-de-la-clemencia-en-su.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-02-solemne-bendicion-y-consagracion-de",
+   "f": "2010-02-22",
+   "t": "Solemne Bendición y Consagración de Nuestra Señora de la Clemencia",
+   "r": "Convocatoria a la bendición de la nueva imagen en la iglesia de las Concepcionistas.",
+   "c": [
+    "clemencia",
+    "cultos",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/02/solemne-bendicion-y-consagracion-de.html",
+   "rg": "Convocatoria á bendición da nova imaxe na igrexa das Concepcionistas.",
+   "a": 1,
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2010-02-pospuesta-la-charla-del-padre-castro",
+   "f": "2010-02-22",
+   "t": "Pospuesta la charla del Padre Castro Miramontes",
+   "r": "Se aplaza la charla del padre Castro Miramontes por la bendición de la imagen.",
+   "c": [
+    "cultos",
+    "patrimonio",
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/02/pospuesta-la-charla-del-padre-castro.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-01-un-regalo-para-todos-vosotros",
+   "f": "2010-01-31",
+   "t": "Un regalo para todos vosotros",
+   "r": "Muestra el rostro restaurado de la Virgen e invita a su procesión de traslado.",
+   "c": [
+    "procesiones",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/01/un-regalo-para-todos-vosotros.html",
+   "rg": "Mostra o rostro restaurado da Virxe e convida á súa procesión de traslado.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2010-01-recogda-de-fotografias",
+   "f": "2010-01-28",
+   "t": "Recogida de fotografías",
+   "r": "Recogida de fotografías en el local social los días 30 de enero y 6 de febrero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/01/recogda-de-fotografias.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-01-car",
+   "f": "2010-01-26",
+   "t": "El Cronista Oficial de Viveiro, Pregonero de nuestra Semana Mayor de Pasión",
+   "r": "El cronista oficial de Viveiro será el pregonero de la Semana Santa de 2010.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/01/car.html",
+   "fo": 1
+  },
+  {
+   "id": "2010-01-7-7-gana-la-cofradia-en-la-tanda-de",
+   "f": "2010-01-06",
+   "t": "7-7: gana la Cofradía en la tanda de penaltis",
+   "r": "Crónica del partido de confraternización resuelto en los penaltis.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2010/01/7-7-gana-la-cofradia-en-la-tanda-de.html",
+   "fo": 1
+  }
+ ]
+}

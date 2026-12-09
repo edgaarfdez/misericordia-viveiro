@@ -1,0 +1,33 @@
+{
+ "anio": 2026,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 2,
+ "no_publicadas": 0,
+ "fichas": [
+  {
+   "id": "2026-02-acompanamiento-musical-para-semana-santa",
+   "f": "2026-02-08",
+   "t": "Acompañamiento musical para Semana Santa",
+   "r": "Anuncia las bandas que acompañarán la procesión de Semana Santa, con la de gaitas abriendo la comitiva.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2026/02/acompanamiento-musical-para-semana-santa.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2026-01-programacion-anual-comenzamos-el-sabado",
+   "f": "2026-01-10",
+   "t": "Programación Anual, comenzamos el sábado 24/01 con la Asamblea General",
+   "r": "Convocatoria a la asamblea general ordinaria para aprobar actas, memoria anual y estado de cuentas.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2026/01/programacion-anual-comenzamos-el-sabado.html",
+   "a": 1
+  }
+ ]
+}

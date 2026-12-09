@@ -1,0 +1,161 @@
+{
+ "anio": 2017,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 15,
+ "no_publicadas": 2,
+ "fichas": [
+  {
+   "id": "2017-12-feliz-navidad",
+   "f": "2017-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-11-aun-no-tienes-nuestra-loteria",
+   "f": "2017-11-07",
+   "t": "¿Aún no tienes nuestra Lotería?",
+   "r": "Promoción de la lotería de Navidad de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/11/aun-no-tienes-nuestra-loteria.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-11-funcion-de-animas-por-nuestros-hermanos",
+   "f": "2017-11-01",
+   "t": "Función de Ánimas por nuestros hermanos difuntos",
+   "r": "Función anual de ánimas por los cofrades difuntos, con rosario previo.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/11/funcion-de-animas-por-nuestros-hermanos.html"
+  },
+  {
+   "id": "2017-09-coronacion-canonica-de-la-virgen-de",
+   "f": "2017-09-15",
+   "t": "Coronación Canónica de la Virgen de Valdeflores",
+   "r": "Entrada sobre la coronación canónica de la Virgen de Valdeflores.",
+   "c": [
+    "patrimonio",
+    "orfebreria",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/09/coronacion-canonica-de-la-virgen-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-09-nuestra-participacion-en-el-triduo",
+   "f": "2017-09-13",
+   "t": "Nuestra participación en el Triduo a Nuestra Señora de Valdeflores",
+   "r": "La hermandad participa en el primer día del triduo a la Virgen de Valdeflores.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/09/nuestra-participacion-en-el-triduo.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-09-triduo-al-santisimo-eccehomo-de-la",
+   "f": "2017-09-09",
+   "t": "Triduo al Santísimo Eccehomo de la Misericordia",
+   "r": "Anuncio del triduo al Santísimo Eccehomo de la Misericordia.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/09/triduo-al-santisimo-eccehomo-de-la.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-05-romeria-de-hermandad-el-sabado-20",
+   "f": "2017-05-10",
+   "t": "Romería de Hermandad el Sábado 20",
+   "r": "Aviso de la romería de hermandad del sábado 20.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/05/romeria-de-hermandad-el-sabado-20.html",
+   "to": "Romería de Hermandad el Sabado 20.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2017-03-comienza-el-programa-adral-2017",
+   "f": "2017-03-10",
+   "t": "Comienza el Programa Adral 2017",
+   "r": "Inicio del Programa Adral 2017.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/03/comienza-el-programa-adral-2017.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2017-03-dia-de-las-tres-gracias-en-unas-horas",
+   "f": "2017-03-02",
+   "t": "Día de las Tres Gracias. En unas horas...",
+   "r": "Aviso breve de la víspera del día de las Tres Gracias.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/03/dia-de-las-tres-gracias-en-unas-horas.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2017-02-cerradas-las-bandas-para-nuestra",
+   "f": "2017-02-16",
+   "t": "Cerradas las bandas para nuestra Procesión de 2017",
+   "r": "Confirma las bandas que acompañarán la procesión de 2017, encabezadas por la banda propia de la cofradía.",
+   "c": [
+    "procesiones",
+    "musica",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/02/cerradas-las-bandas-para-nuestra.html",
+   "fo": 1
+  },
+  {
+   "id": "2017-02-el-vivariense-d-perfecto-parapar",
+   "f": "2017-02-02",
+   "t": "El vivariense D. Perfecto Parapar Trasancos, Pregonero de nuestra Semana Santa 2017",
+   "r": "Presenta a Perfecto Parapar como pregonero de la Semana Santa 2017.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/02/el-vivariense-d-perfecto-parapar.html",
+   "to": "El vivariense D. Perfecto Parapar Trasancos, Pregonero de nuestra SemanaSanta 2017.",
+   "fo": 1
+  },
+  {
+   "id": "2017-01-programacion-anual-de-nuestra-cofradia",
+   "f": "2017-01-23",
+   "t": "Programación anual de nuestra Cofradía",
+   "r": "Programación anual, que comienza con la Asamblea General del 4 de febrero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/01/programacion-anual-de-nuestra-cofradia.html",
+   "a": 1
+  },
+  {
+   "id": "2017-01-cartel-de-la-semana-santa-2017",
+   "f": "2017-01-18",
+   "t": "Cartel de la Semana Santa 2017",
+   "r": "Cartel oficial de la Semana Santa 2017.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2017/01/cartel-de-la-semana-santa-2017.html",
+   "fo": 1
+  }
+ ]
+}

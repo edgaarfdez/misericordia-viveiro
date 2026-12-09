@@ -88,6 +88,10 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | CON-01 | Ningún dato sin confirmar se presenta como hecho: hora, recorrido, bandas y cuota llevan su aviso mientras no estén confirmados | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-01 | Registro de verificación (verificacion.json): entradas completas, sin datos personales, y ninguna bandera «confirmada» de sitio.json sin su entrada confirmada con fuente | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-02 | Datos oficiales al día: ninguna revisión vencida, ninguna previsión caducada y ningún dato publicado sin respaldo | aviso | sin navegador | veracidad (docs/verificacion-datos.md) |
+| ARC-01 | Archivo histórico (datos/archivo/): fichas únicas, fecha original válida y en su año, orden cronológico, enlace a la entrada original, categorías válidas y solo los campos autorizados | bloqueante | sin navegador | fidelidad documental · derechos |
+| ARC-02 | Archivo histórico en la web: una página por año y por idioma, cada ficha con su fecha original, su enlace original y su ancla; navegación entre años e índice completo | bloqueante | sin navegador | fidelidad documental · WCAG 2.4.5 |
+| ARC-03 | Las noticias antiguas no aparecen como recientes: ni en la portada ni en la lista de noticias actuales, ni dentro de los datos que llevan todas las páginas | bloqueante | sin navegador | veracidad |
+| ARC-04 | Importador del archivo: limpia HTML peligroso, normaliza direcciones, rechaza fechas malas, no duplica al repetir la importación y nunca escribe dentro del repositorio | bloqueante | sin navegador | seguridad · idempotencia |
 | REN-01 | La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada | bloqueante | sin navegador |  |
 | REN-02 | Presupuestos de peso: HTML de cada página, fuentes, foto de portada en móvil, variantes de fotos y paquete completo | bloqueante | sin navegador |  |
 | PKG-01 | El paquete que se publica lleva el Evangelio del repositorio y su huella en version.json | bloqueante | sin navegador |  |
@@ -121,6 +125,8 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | A11Y-02 | axe-core con el menú móvil abierto y con el visor de fotos abierto (los diálogos también cumplen) | bloqueante | Chromium · Firefox · Webkit | WCAG 2.2 A y AA |
 | A11Y-03 | Buenas prácticas de axe (no son WCAG): avisos para revisar | aviso | Chromium | axe best-practice |
 | A11Y-04 | Contraste del texto sobre fotos, degradados y vídeo (lo que axe no puede medir): se mide píxel a píxel el fondo real | bloqueante | Chromium | WCAG 1.4.3 · 1.4.11 |
+| ARC-05 | Buscador del archivo: encuentra por título, persona, año y categoría sin distinguir tildes ni mayúsculas, en castellano y gallego, y lleva a la ficha | bloqueante | Chromium · Firefox · Webkit |  |
+| ARC-06 | Cada año del archivo: filtros por categoría, fichas con fecha original, navegación entre años y regreso a Noticias sin errores; sin JavaScript se lee todo | bloqueante | Chromium · Firefox · Webkit | mejora progresiva |
 | TEC-01 | Navegación completa con teclado en escritorio: todo control visible se alcanza, sin trampas, foco visible y nunca tapado por el menú fijo | bloqueante | Chromium · Firefox | WCAG 2.1.1 · 2.1.2 · 2.4.3 · 2.4.7 · 2.4.11 |
 | TEC-02 | Navegación completa con teclado en móvil (320 y 390 px), con el contenido desplazándose bajo el menú fijo | bloqueante | Chromium | WCAG 2.1.1 · 2.4.7 · 2.4.11 |
 | TEC-03 | «Saltar al contenido» es lo primero, se ve al recibir el foco y lleva al contenido principal | bloqueante | Chromium · Firefox · Webkit | WCAG 2.4.1 · 2.4.7 |

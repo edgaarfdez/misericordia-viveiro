@@ -1,0 +1,305 @@
+{
+ "anio": 2018,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 25,
+ "no_publicadas": 0,
+ "fichas": [
+  {
+   "id": "2018-12-feliz-navidad",
+   "f": "2018-12-23",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-12-ultima-misa-del-ano-de-la-cofradia",
+   "f": "2018-12-14",
+   "t": "Última misa del año de la Cofradía",
+   "r": "Última misa mensual de 2018 en la Capilla, en acción de gracias.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/12/ultima-misa-del-ano-de-la-cofradia.html"
+  },
+  {
+   "id": "2018-11-inundaciones-en-viveiro",
+   "f": "2018-11-19",
+   "t": "Inundaciones en Viveiro",
+   "r": "Un temporal causa daños en Viveiro; la cofradía colabora en la limpieza de la capilla.",
+   "c": [
+    "obra-social"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/11/inundaciones-en-viveiro.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-11-manana-tercer-sabado-misa-de-la-cofradia",
+   "f": "2018-11-16",
+   "t": "Mañana, tercer sábado, misa de la Cofradía",
+   "r": "Misa mensual en la Capilla por las intenciones de los cofrades.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/11/manana-tercer-sabado-misa-de-la-cofradia.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-11-funcion-de-animas-por-nuestros-difuntos",
+   "f": "2018-11-03",
+   "t": "Función de Ánimas por nuestros difuntos",
+   "r": "Función de ánimas en memoria de los difuntos de la cofradía.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/11/funcion-de-animas-por-nuestros-difuntos.html",
+   "to": "Funcion de Animas por nuestros difuntos.",
+   "fo": 1
+  },
+  {
+   "id": "2018-10-loteria-de-navidad",
+   "f": "2018-10-26",
+   "t": "Lotería de navidad",
+   "r": "Anuncio de la lotería de Navidad, con cartel.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/10/loteria-de-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-10-tercer-sabado-de-mes-eucaristia-de-la",
+   "f": "2018-10-19",
+   "t": "Tercer sábado de mes, Eucaristía de la Cofradía",
+   "r": "Eucaristía mensual en la Capilla, precedida del Santo Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/10/tercer-sabado-de-mes-eucaristia-de-la.html",
+   "to": "Tercer sabado de mes, Eucaristia de la Cofradia.",
+   "fo": 1
+  },
+  {
+   "id": "2018-09-hoy-tercer-sabado-de-mes-misa-mensual",
+   "f": "2018-09-15",
+   "t": "Hoy, tercer sábado de mes, misa mensual",
+   "r": "Misa mensual del tercer sábado por las intenciones de los cofrades.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/09/hoy-tercer-sabado-de-mes-misa-mensual.html",
+   "to": "Hoy, tercer sabado de mes, misa mensual.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-09-novena-al-glorioso-eccehomo-de-la",
+   "f": "2018-09-04",
+   "t": "Novena al Glorioso Eccehomo de la Misericordia",
+   "r": "Anuncio de la novena al Eccehomo de la Misericordia.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/09/novena-al-glorioso-eccehomo-de-la.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-06-manana-tercer-sabado-de-mes-misa-de-los",
+   "f": "2018-06-15",
+   "t": "Mañana, tercer sábado de mes, misa de los cofrades",
+   "r": "Eucaristía mensual del tercer sábado por las intenciones de los cofrades.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/06/manana-tercer-sabado-de-mes-misa-de-los.html",
+   "to": "Mañana, tercer sabado de mes, misa de los cofrades.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-06-nuestro-capellan-normbrado-canonigo-de",
+   "f": "2018-06-04",
+   "t": "Nuestro Capellán nombrado Canónigo de la S. I. Catedral",
+   "r": "Felicitación al capellán D. Xosé Román Escourido por su nombramiento como canónigo de la catedral.",
+   "c": [
+    "hermandad",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/06/nuestro-capellan-normbrado-canonigo-de.html",
+   "to": "Nuestro Capellàn normbrado Canònigo de la S. I. Catedral.",
+   "fo": 1
+  },
+  {
+   "id": "2018-05-hoy-tercer-sabado-de-mes-misa-de-la",
+   "f": "2018-05-19",
+   "t": "Hoy, tercer sábado de mes, misa de la Cofradía",
+   "r": "Eucaristía mensual de la cofradía a las 19:00 en la capilla.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/05/hoy-tercer-sabado-de-mes-misa-de-la.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-04-cartel-de-la-romeria-de-hermandad",
+   "f": "2018-04-30",
+   "t": "Cartel de la Romería de Hermandad",
+   "r": "Cartel de la romería de hermandad.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/04/cartel-de-la-romeria-de-hermandad.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-04-misa-mensual-por-las-intenciones-de-los",
+   "f": "2018-04-20",
+   "t": "Misa mensual por las intenciones de los cofrades asistentes",
+   "r": "Misa mensual por los cofrades, precedida del rezo del rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/04/misa-mensual-por-las-intenciones-de-los.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-03-suapendida-la-procesion-de-la",
+   "f": "2018-03-29",
+   "t": "Suspendida la Procesión de la Misericordia",
+   "r": "La junta de gobierno suspende por unanimidad la procesión por la lluvia.",
+   "c": [
+    "procesiones",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/03/suapendida-la-procesion-de-la.html",
+   "rg": "A Xunta de Goberno suspende por unanimidade a procesión pola chuvia.",
+   "d": 1
+  },
+  {
+   "id": "2018-03-ensayos-de-llevadores",
+   "f": "2018-03-13",
+   "t": "Ensayos de llevadores",
+   "r": "Calendario de ensayos de los llevadores de los dos pasos antes de Semana Santa.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/03/ensayos-de-llevadores.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-02-manana-dia-de-las-tres-gracias",
+   "f": "2018-03-01",
+   "t": "Mañana, día de las \"Tres Gracias\"",
+   "r": "Aviso de la jornada de las Tres Gracias.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/manana-dia-de-las-tres-gracias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-02-hoy-comienza-el-programa-adral",
+   "f": "2018-02-28",
+   "t": "Hoy comienza el Programa Adral",
+   "r": "Inicio del Programa Adral, con cartel.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/hoy-comienza-el-programa-adral.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-02-cartel-de-la-semana-santa-2018",
+   "f": "2018-02-24",
+   "t": "Cartel de la Semana Santa 2018",
+   "r": "Publicación del cartel oficial de la Semana Santa de 2018.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/cartel-de-la-semana-santa-2018.html",
+   "fo": 1
+  },
+  {
+   "id": "2018-02-confirmado-el-acompanamiento-musical",
+   "f": "2018-02-19",
+   "t": "Confirmado el acompañamiento musical para nuestra procesión",
+   "r": "Confirma que acompañarán la procesión las mismas bandas que el año anterior.",
+   "c": [
+    "procesiones",
+    "musica",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/confirmado-el-acompanamiento-musical.html"
+  },
+  {
+   "id": "2018-02-hoy-misa-mensual-por-las-intensiones-de",
+   "f": "2018-02-17",
+   "t": "Hoy, Misa mensual por las intenciones de los cofrades",
+   "r": "Misa mensual de los cofrades a las 19:00, tras el rezo del rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/hoy-misa-mensual-por-las-intensiones-de.html",
+   "to": "Hoy, Misa mensual por las intensiones de los cofrades.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-02-comienza-la-cuaresma-40-dias",
+   "f": "2018-02-14",
+   "t": "Comienza la cuaresma. 40 días",
+   "r": "Anuncio del inicio de la Cuaresma.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/comienza-la-cuaresma-40-dias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2018-02-hoy-asamblea-general-ordinaria",
+   "f": "2018-02-03",
+   "t": "Hoy, Asamblea General Ordinaria",
+   "r": "Asamblea general ordinaria en la casa hermandad, con su orden del día.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/02/hoy-asamblea-general-ordinaria.html",
+   "a": 1
+  },
+  {
+   "id": "2018-01-el-abogado-d-luis-de-carlos-beltran",
+   "f": "2018-01-27",
+   "t": "El abogado D. Luís de Carlos Beltrán, Pregonero de nuestra Semana Santa 2018",
+   "r": "Nombramiento de D. Luis de Carlos Beltrán como pregonero de la Semana Santa 2018.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/01/el-abogado-d-luis-de-carlos-beltran.html",
+   "to": "El abogado D. Luís de Carlos Beltran, Pregonero de nuestra Semana Santa 2018.",
+   "fo": 1
+  },
+  {
+   "id": "2018-01-programacion-anual-de-actividades",
+   "f": "2018-01-16",
+   "t": "Programación Anual de Actividades",
+   "r": "Calendario anual con misas mensuales y la asamblea general de febrero.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2018/01/programacion-anual-de-actividades.html",
+   "a": 1
+  }
+ ]
+}

@@ -33,7 +33,8 @@ CON_HUELLAS = {"script-src", "style-src"}
 # Dominios externos revisados a los que enlaza la web (un dominio nuevo debe revisarse y añadirse aquí)
 DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "www.google.com", "edgaarfdez.github.io",
                    "schema.org", "www.youtube.com", "www.youtube-nocookie.com", "policies.google.com", "www.vaticannews.va",
-                   "github.com", "creativecommons.org"}
+                   "github.com", "creativecommons.org",
+                   "misericordiaviveiro.blogspot.com"}  # fuente original del archivo histórico
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
 EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2"}
 

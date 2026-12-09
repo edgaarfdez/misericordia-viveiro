@@ -20,6 +20,12 @@ const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
 const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
+// Archivo histórico (datos/archivo/AAAA.json, generados por scripts/archivo/publicar_archivo.py): fichas
+// documentales del blog antiguo. No van dentro de DATOS (no pesan en el resto de páginas): cada año es su página.
+const DIR_ARC = join(BASE, "datos/archivo");
+const ARC_IND = existsSync(join(DIR_ARC, "indice.json")) ? JSON.parse(readFileSync(join(DIR_ARC, "indice.json"), "utf8")) : null;
+const ARC = ARC_IND ? Object.keys(ARC_IND.anios).sort().map(a => JSON.parse(readFileSync(join(DIR_ARC, a + ".json"), "utf8"))) : [];
+if (NOTICIAS.some(n => n.id === "archivo")) throw new Error("datos/noticias.json: el id «archivo» está reservado para el archivo histórico");
 const esc0 = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa }))
@@ -76,6 +82,12 @@ const PAGINAS = [
     ruta: `noticias/${n.id}/`, vista: "noticia", noticia: n, titulo: n.es.t, desc: n.es.r, gl: { titulo: n.gl.t, desc: n.gl.r },
     og: n.img && existsSync(join(BASE, "img/og", n.img.replace(/\.\w+$/, ".jpg"))) ? n.img.replace(/\.\w+$/, "") : "noticias"
   })),
+  ...(ARC.length ? [{ ruta: "noticias/archivo/", vista: "archivo", archivo: null, og: "noticias",
+    titulo: "Archivo histórico de noticias", desc: `Más de ${Math.floor(ARC_IND.total_fichas / 100) * 100} publicaciones de la Cofradía de la Misericordia de Viveiro desde ${ARC[0].anio}: buscador, años, categorías y acontecimientos destacados.`,
+    gl: { titulo: "Arquivo histórico de novas", desc: `Máis de ${Math.floor(ARC_IND.total_fichas / 100) * 100} publicacións da Confraría da Misericordia de Viveiro desde ${ARC[0].anio}: buscador, anos, categorías e acontecementos destacados.` } }] : []),
+  ...ARC.map(A => ({ ruta: `noticias/archivo/${A.anio}/`, vista: "archivo", archivo: A, og: "noticias",
+    titulo: `Archivo histórico · ${A.anio}`, desc: `${A.fichas.length} publicaciones de la Cofradía de la Misericordia de Viveiro en ${A.anio}, con su fecha original, un resumen y el enlace a la entrada original.`,
+    gl: { titulo: `Arquivo histórico · ${A.anio}`, desc: `${A.fichas.length} publicacións da Confraría da Misericordia de Viveiro en ${A.anio}, coa súa data orixinal, un resumo e a ligazón á entrada orixinal.` } })),
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
@@ -103,12 +115,13 @@ function cabeza(p, url, l) {
   const titulo = p.vista === "inicio" ? nombre : `${t.titulo} · ${nombre}`;
   const imagen = `${SITIO}img/og/${p.og}.jpg`;
   const alt = Object.fromEntries(IDIOMAS.map(x => [x, SITIO + PRE[x] + p.ruta]));
-  const pagina = { "@type": p.noticia ? "NewsArticle" : "WebPage", "@id": url + "#pagina", url, name: titulo, description: t.desc, inLanguage: l, isPartOf: { "@id": SITIO + "#web" }, image: imagen };
+  const pagina = { "@type": p.noticia ? "NewsArticle" : p.vista === "archivo" ? "CollectionPage" : "WebPage", "@id": url + "#pagina", url, name: titulo, description: t.desc, inLanguage: l, isPartOf: { "@id": SITIO + "#web" }, image: imagen };
   if (p.noticia) Object.assign(pagina, { headline: t.titulo, datePublished: p.noticia.fecha, dateModified: p.noticia.actualizado || p.noticia.fecha, author: { "@id": SITIO + "#cofradia" }, publisher: { "@id": SITIO + "#cofradia" } });
   if (p.vista !== "inicio" && !p.noindex) {
     const migas = [{ n: MIGAS[l].inicio, u: base }];
-    if (p.noticia) migas.push({ n: MIGAS[l].noticias, u: base + "noticias/" });
-    migas.push({ n: p.noticia ? t.titulo : MIGAS[l][p.vista], u: url });
+    if (p.noticia || p.vista === "archivo") migas.push({ n: MIGAS[l].noticias, u: base + "noticias/" });
+    if (p.archivo) migas.push({ n: l === "gl" ? "Arquivo histórico" : "Archivo histórico", u: base + "noticias/archivo/" });
+    migas.push({ n: p.noticia || p.vista === "archivo" ? t.titulo : MIGAS[l][p.vista], u: url });
     pagina.breadcrumb = { "@type": "BreadcrumbList", itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.n, item: m.u })) };
   }
   const grafo = { "@context": "https://schema.org", "@graph": [ORGANIZACION, { "@type": "WebSite", "@id": SITIO + "#web", url: SITIO, name: NOMBRE, alternateName: NOMBRES.gl, inLanguage: ["es", "gl"], publisher: { "@id": SITIO + "#cofradia" } }, pagina, ...(p.vista === "procesion" && SITIO_D.procesion.confirmada ? [EVENTO(l)] : [])] };
@@ -158,12 +171,86 @@ function estaticos(l = "es") {
   const diaGL = (() => { const [dd, , mm, , yy] = new Intl.DateTimeFormat("es", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).map(x => x.value); return `${dd} de ${["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"][mm - 1]} de ${yy}`; })();
   const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
   return {
-    portadaNoticias: portada, todasNoticias: todas, galeriaGrid: galeria,
+    portadaNoticias: portada, todasNoticias: todas, galeriaGrid: galeria, archivoResumen: archivoResumen(l),
     fechaCorta: l === "gl" ? `Xoves Santo, ${diaGL} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}` : `Jueves Santo, ${dia} · ${hora}${SITIO_D.procesion.confirmada ? "" : " (hora prevista)"}`,
     horaTxt: hora + " h",
     diaES: `Jueves Santo, ${dia}`, diaGL: `Xoves Santo, ${diaGL}`
   };
 }
+// ---------- Archivo histórico (HTML estático: se ve y se navega sin JavaScript)
+const CAT = k => (ARC_IND.categorias[k] || [k, k]);
+const ARC_TXT = {
+  es: { arc: "Archivo histórico", ver: "Ver la entrada original", orig: "Archivo histórico de la Cofradía. Publicación original del", tor: "Título original", sint: "La entrada original no tenía título; se toma de su dirección.",
+    anuncio: "Anuncio previo: la entrada anunciaba el acto; por sí sola no confirma que llegara a celebrarse.", fotos: "el original incluye fotografías",
+    enlace: "Enlace a esta ficha", gen: "Archivo general", todas: "Todas", filtrar: "Filtrar por categoría", destacados: "Acontecimientos destacados" },
+  gl: { arc: "Arquivo histórico", ver: "Ver a entrada orixinal", orig: "Arquivo histórico da Confraría. Publicación orixinal do", tor: "Título orixinal", sint: "A entrada orixinal non tiña título; tómase do seu enderezo.",
+    anuncio: "Anuncio previo: a entrada anunciaba o acto; por si soa non confirma que chegase a celebrarse.", fotos: "o orixinal inclúe fotografías",
+    enlace: "Ligazón a esta ficha", gen: "Arquivo xeral", todas: "Todas", filtrar: "Filtrar por categoría", destacados: "Acontecementos destacados" }
+};
+const MES_TIT = { es: MESES.map(capital), gl: MESES_GL.map(capital) };
+function ficha(x, l, conAnio = false) {
+  const T = ARC_TXT[l], k = l === "gl" ? 1 : 0, es = l === "es" ? "" : ' lang="es"';
+  const resumen = l === "gl" && x.rg ? `<p>${esc(x.rg)}</p>` : `<p${es}>${esc(x.r)}</p>${l === "gl" ? '<p class="nt">Resumo dispoñible só en castelán (tradución pendente).</p>' : ""}`;
+  const tor = "to" in x ? `<p class="tor">${x.to ? `${T.tor}: <span lang="es">«${esc(x.to)}»</span>` : T.sint}</p>` : "";
+  return `<article class="ficha" id="${esc(x.id)}" data-c="${esc(x.c.join(" "))}"><time class="etq" datetime="${esc(x.f)}">${fechaLarga(x.f, l)}</time>`
+    + `<h3 lang="es">${conAnio ? `<a href="noticias/archivo/${x.f.slice(0, 4)}/#${esc(x.id)}">${esc(x.t)}</a>` : esc(x.t)}</h3>${tor}${resumen}`
+    + (x.a ? `<p class="anuncio">${T.anuncio}</p>` : "")
+    + `<ul class="cats">${x.c.map(c => `<li>${esc(CAT(c)[k])}</li>`).join("")}</ul>`
+    + `<p class="orig">${T.orig} ${fechaLarga(x.f, l)} · <a href="${esc(x.u)}" rel="noopener">${T.ver}</a>${x.fo ? ` (${T.fotos})` : ""} · <a href="noticias/archivo/${x.f.slice(0, 4)}/#${esc(x.id)}" class="perma">${T.enlace}</a></p></article>`;
+}
+function archivoAnio(A, l) {
+  const T = ARC_TXT[l], k = l === "gl" ? 1 : 0, gl = l === "gl";
+  const i = ARC.indexOf(A), ant = ARC[i - 1], sig = ARC[i + 1];
+  const lista = [...A.fichas].sort((a, b) => a.f.localeCompare(b.f) || a.id.localeCompare(b.id));
+  const cats = [...new Set(lista.flatMap(x => x.c))].sort((a, b) => CAT(a)[k].localeCompare(CAT(b)[k], l));
+  const meses = [...new Set(lista.map(x => x.f.slice(5, 7)))];
+  const dest = lista.filter(x => x.d);
+  const nav = `<nav class="arc-nav" aria-label="${gl ? "Anos do arquivo" : "Años del archivo"}">${ant ? `<a class="btn" href="noticias/archivo/${ant.anio}/" rel="prev">‹ ${ant.anio}</a>` : "<span></span>"}<a class="btn" href="noticias/archivo/">${T.gen}</a>${sig ? `<a class="btn" href="noticias/archivo/${sig.anio}/" rel="next">${sig.anio} ›</a>` : "<span></span>"}</nav>`;
+  return {
+    titulo: `${T.arc} · ${A.anio}`,
+    entradilla: `<p class="arc-cuenta">${gl ? `${lista.length} ${lista.length === 1 ? "publicación" : "publicacións"} da Confraría en ${A.anio}` : `${lista.length} ${lista.length === 1 ? "publicación" : "publicaciones"} de la Cofradía en ${A.anio}`}${A.no_publicadas ? (gl ? ` · ${A.no_publicadas} máis ${A.no_publicadas === 1 ? "pendente" : "pendentes"} de revisión` : ` · ${A.no_publicadas} más ${A.no_publicadas === 1 ? "pendiente" : "pendientes"} de revisión`) : ""}</p>`,
+    cuerpo: nav
+      + (dest.length ? `<h2 class="anio">${T.destacados}</h2><ul class="arc-dest">${dest.map(x => `<li><a href="noticias/archivo/${A.anio}/#${esc(x.id)}"><time datetime="${x.f}">${fechaLarga(x.f, l)}</time> · <span lang="es">${esc(x.t)}</span></a></li>`).join("")}</ul>` : "")
+      + `<div class="chips arc-filtro solo-js" role="group" aria-label="${T.filtrar}"><button type="button" data-cat="" aria-pressed="true">${T.todas} (${lista.length})</button>${cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(CAT(c)[k])} (${lista.filter(x => x.c.includes(c)).length})</button>`).join("")}</div><p class="arc-res solo-js" role="status"></p>`
+      + meses.map(m => `<section class="arc-mes" aria-labelledby="m${A.anio}-${m}"><h2 class="anio" id="m${A.anio}-${m}">${MES_TIT[l][+m - 1]} ${A.anio}</h2>${lista.filter(x => x.f.slice(5, 7) === m).map(x => ficha(x, l)).join("")}</section>`).join("")
+      + nav + arcNota(l)
+  };
+}
+const arcNota = l => l === "gl"
+  ? `<p class="nota arc-fuente">Fonte: <a href="https://misericordiaviveiro.blogspot.com/" rel="noopener">blog histórico da Confraría</a> (2009–2026). Cada ficha conserva a data e o título orixinais e enlaza coa entrada completa; o resumo é propio. Os textos e as fotografías do blog non se reproducen mentres a Xunta de Goberno non autorice a súa reprodución.</p>`
+  : `<p class="nota arc-fuente">Fuente: <a href="https://misericordiaviveiro.blogspot.com/" rel="noopener">blog histórico de la Cofradía</a> (2009–2026). Cada ficha conserva la fecha y el título originales y enlaza con la entrada completa; el resumen es propio. Los textos y las fotografías del blog no se reproducen mientras la Junta de Gobierno no autorice su reproducción.</p>`;
+function archivoIndice(l) {
+  const T = ARC_TXT[l], k = l === "gl" ? 1 : 0, gl = l === "gl";
+  const todas = ARC.flatMap(A => A.fichas), dest = todas.filter(x => x.d).sort((a, b) => a.f.localeCompare(b.f));
+  const cats = Object.keys(ARC_IND.categorias).map(c => [c, todas.filter(x => x.c.includes(c)).length]).filter(([, n]) => n);
+  return {
+    titulo: gl ? "Arquivo histórico de novas" : "Archivo histórico de noticias",
+    entradilla: `<p class="arc-cuenta">${gl ? `${todas.length} publicacións desde ${ARC[0].anio} ata ${ARC.at(-1).anio}` : `${todas.length} publicaciones desde ${ARC[0].anio} hasta ${ARC.at(-1).anio}`}</p>`,
+    cuerpo: `<p class="arc-intro">${gl ? "A memoria da Confraría desde as primeiras publicacións do seu blog: anuncios, crónicas, cultos, procesións e patrimonio, coa data orixinal de cada unha." : "La memoria de la Cofradía desde las primeras publicaciones de su blog: anuncios, crónicas, cultos, procesiones y patrimonio, con la fecha original de cada una."}</p>`
+      + `<div class="arc-buscador solo-js" role="search"><label for="arcQ">${gl ? "Buscar no arquivo" : "Buscar en el archivo"}</label><div class="arc-campos"><input id="arcQ" type="search" autocomplete="off" spellcheck="false" placeholder="${gl ? "Título, persoa, acto, ano…" : "Título, persona, acto, año…"}">`
+      + `<select id="arcCat" aria-label="${gl ? "Categoría" : "Categoría"}"><option value="">${gl ? "Todas as categorías" : "Todas las categorías"}</option>${cats.map(([c, n]) => `<option value="${esc(c)}">${esc(CAT(c)[k])} (${n})</option>`).join("")}</select>`
+      + `<select id="arcAnio" aria-label="${gl ? "Ano" : "Año"}"><option value="">${gl ? "Todos os anos" : "Todos los años"}</option>${[...ARC].reverse().map(A => `<option>${A.anio}</option>`).join("")}</select></div>`
+      + `<p class="arc-res" id="arcRes" role="status"></p><ol class="arc-lista" id="arcLista"></ol><button type="button" class="btn" id="arcMas" hidden>${gl ? "Ver máis resultados" : "Ver más resultados"}</button></div>`
+      + `<p class="nota sin-js">${gl ? "O buscador necesita JavaScript. Podes consultar todo o arquivo por anos:" : "El buscador necesita JavaScript. Puedes consultar todo el archivo por años:"}</p>`
+      + `<h2 class="anio">${gl ? "Por anos" : "Por años"}</h2><ul class="arc-anios">${[...ARC].reverse().map(A => `<li><a href="noticias/archivo/${A.anio}/"><b>${A.anio}</b>${A.fichas.length} ${gl ? (A.fichas.length === 1 ? "publicación" : "publicacións") : (A.fichas.length === 1 ? "publicación" : "publicaciones")}</a></li>`).join("")}</ul>`
+      + `<h2 class="anio">${T.destacados}</h2><p class="nota">${gl ? "Momentos clave para entender a historia da Confraría, en orde cronolóxica." : "Momentos clave para entender la historia de la Cofradía, en orden cronológico."}</p><div class="arc-destacadas">${dest.map(x => ficha(x, l, true)).join("")}</div>`
+      + `<h2 class="anio">${gl ? "Categorías" : "Categorías"}</h2><ul class="cats arc-cats">${cats.map(([c, n]) => `<li>${esc(CAT(c)[k])} · ${n}</li>`).join("")}</ul>`
+      + arcNota(l)
+  };
+}
+function archivoResumen(l) {
+  if (!ARC.length) return "";
+  const gl = l === "gl";
+  return `<section class="arc-resumen" aria-labelledby="arcResTit"><h2 class="anio" id="arcResTit">${gl ? "Arquivo histórico" : "Archivo histórico"} (${ARC[0].anio}–${ARC.at(-1).anio})</h2>`
+    + `<p>${gl ? `${ARC_IND.total_fichas} publicacións do antigo blog da Confraría, ordenadas por anos e coa súa data orixinal, con buscador e acontecementos destacados.` : `${ARC_IND.total_fichas} publicaciones del antiguo blog de la Cofradía, ordenadas por años y con su fecha original, con buscador y acontecimientos destacados.`}</p>`
+    + `<ul class="arc-anios arc-anios-mini">${[...ARC].reverse().map(A => `<li><a href="noticias/archivo/${A.anio}/"><b>${A.anio}</b>${A.fichas.length}</a></li>`).join("")}</ul>`
+    + `<a class="btn" href="noticias/archivo/">${gl ? "Entrar no arquivo histórico ›" : "Entrar en el archivo histórico ›"}</a></section>`;
+}
+// Índice del buscador: un archivo pequeño que solo se descarga al usar el buscador
+function indiceBusqueda() {
+  return { v: 1, c: ARC_IND.categorias, e: ARC.flatMap(A => A.fichas.map(x => [x.id, x.f, x.t, x.to || "", x.r, x.rg || "", x.c, x.d ? 1 : 0])) };
+}
+
 // Plano del recorrido (SVG propio, sin mapas de terceros): se ve aunque no haya JavaScript
 function plano(l = "es") {
   const T = Object.fromEntries(RECORRIDO.tramos.map(t => [t.id, t]));
@@ -236,10 +323,17 @@ function pagina(p, l = "es") {
   h = h.replace('<html lang="es" data-lang="es">', `<html lang="${l}" data-lang="${l}"${pref ? ` data-raiz="${pref}"` : ""}${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""}${alt}>`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
-  h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
+  h = h.replace(/<!--(portadaNoticias|todasNoticias|archivoResumen|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
+  // Archivo histórico: contenido solo en sus páginas
+  {
+    const A = p.vista === "archivo" ? (p.archivo ? archivoAnio(p.archivo, l) : archivoIndice(l)) : { titulo: "", entradilla: "", cuerpo: "" };
+    const miga = p.archivo ? `<a href="noticias/archivo/">${ARC_TXT[l].arc}</a> › ${p.archivo.anio}` : (l === "gl" ? "Arquivo histórico" : "Archivo histórico");
+    h = h.replace("<!--archivoMiga-->", p.vista === "archivo" ? miga : "").replace("<!--archivoTitulo-->", esc(A.titulo)).replace("<!--archivoEntradilla-->", A.entradilla).replace("<!--archivoCuerpo-->", A.cuerpo);
+  }
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
-  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada };
+  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, archivo: p.vista === "archivo" };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
+  h = h.replace(/\/\*si:(\w+)\*\/([\s\S]*?)\/\*\/si:\1\*\//g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });
   // Sección visible en esta página
   if (p.vista !== "inicio") {
@@ -335,8 +429,13 @@ for (const p of PAGINAS) for (const l of p.ruta === "404.html" ? ["es"] : IDIOMA
 for (const l of IDIOMAS) {
   const dir = join(BASE, PRE[l], "noticias");
   for (const d of readdirSync(dir, { withFileTypes: true }))
-    if (d.isDirectory() && !NOTICIAS.some(x => x.id === d.name)) rmSync(join(dir, d.name), { recursive: true });
+    if (d.isDirectory() && d.name !== "archivo" && !NOTICIAS.some(x => x.id === d.name)) rmSync(join(dir, d.name), { recursive: true });
+  const arc = join(dir, "archivo");
+  if (existsSync(arc)) for (const d of readdirSync(arc, { withFileTypes: true }))
+    if (d.isDirectory() && !ARC.some(A => String(A.anio) === d.name)) rmSync(join(arc, d.name), { recursive: true });
 }
+if (ARC.length) writeFileSync(join(BASE, "noticias/archivo/buscar.json"), JSON.stringify(indiceBusqueda()));
+else rmSync(join(BASE, "noticias/archivo"), { recursive: true, force: true });
 
 // Mapa de la web para buscadores: cada dirección con sus equivalentes en el otro idioma (hreflang)
 const urls = PAGINAS.filter(p => !p.noindex).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));

@@ -1,0 +1,312 @@
+{
+ "anio": 2016,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 25,
+ "no_publicadas": 0,
+ "fichas": [
+  {
+   "id": "2016-12-feliz-navidad",
+   "f": "2016-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-11-hoy-funcion-de-animas-por-los-difuntos",
+   "f": "2016-11-04",
+   "t": "Hoy, Función de Ánimas por los difuntos de la Cofradía",
+   "r": "Función de ánimas en la capilla por los cofrades difuntos.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/11/hoy-funcion-de-animas-por-los-difuntos.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-10-el-santisimo-eccehomo-presidira-la",
+   "f": "2016-10-16",
+   "t": "El Santísimo Eccehomo presidirá la clausura del Año de la Misericordia",
+   "r": "Cartel de los actos de clausura del Año de la Misericordia, presididos por el Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/10/el-santisimo-eccehomo-presidira-la.html",
+   "to": "El Santisimo Eccehomo presidirá la clausura del Año de la Misericordia.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-10-el-74727-es-nuestro-numero-para-navidad",
+   "f": "2016-10-01",
+   "t": "El 74.727 es nuestro número para navidad",
+   "r": "Número de la lotería de Navidad de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/10/el-74727-es-nuestro-numero-para-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-09-nuevo-delegado-episcopal-de-cofradias",
+   "f": "2016-09-27",
+   "t": "Nuevo Delegado Episcopal de Cofradías Penitenciales",
+   "r": "Saluda al nuevo delegado diocesano de cofradías penitenciales y agradece la labor de su predecesor.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/09/nuevo-delegado-episcopal-de-cofradias.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-09-hoy-celebramos-la-exaltacion-de-la",
+   "f": "2016-09-14",
+   "t": "Hoy celebramos la Exaltación de la Santa Cruz",
+   "r": "Fiesta de la Exaltación de la Santa Cruz, que cierra la novena de la cofradía.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/09/hoy-celebramos-la-exaltacion-de-la.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-09-septenario-al-santisimo-eccehomo-de-la",
+   "f": "2016-09-05",
+   "t": "Septenario al Santísimo Eccehomo de la Misericordia",
+   "r": "Anuncia el septenario y corrige una errata del cartel sobre el día de la semana del 14 de septiembre.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/09/septenario-al-santisimo-eccehomo-de-la.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-05-el-18-de-junio-celebramos-nuestra",
+   "f": "2016-05-11",
+   "t": "El 18 de Junio celebramos nuestra romería",
+   "r": "Abre la inscripción para la romería del 18 de junio.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/05/el-18-de-junio-celebramos-nuestra.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-04-fotos-de-la-eucaristia-del-domingo-de",
+   "f": "2016-04-03",
+   "t": "Fotos de la Eucaristía del Domingo de la Divina Misericordia",
+   "r": "Fotografías de la misa de la Divina Misericordia, en la que se bendijo un cuadro.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/04/fotos-de-la-eucaristia-del-domingo-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-04-el-domingo-3-es-el-dia-de-la-divina",
+   "f": "2016-04-01",
+   "t": "El domingo 3 es el día de la Divina Misericordia",
+   "r": "Anuncia la misa de la Divina Misericordia con la bendición de un nuevo cuadro de Jesús de la Misericordia.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/04/el-domingo-3-es-el-dia-de-la-divina.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-03-presentacion-del-nueveo-trono",
+   "f": "2016-03-19",
+   "t": "Presentación del nuevo Trono Procesional del santísimo Eccehomo",
+   "r": "Crónica de la bendición del trono procesional que perteneció a una cofradía de Alcalá de Guadaíra, adaptado para su uso en Viveiro.",
+   "c": [
+    "ecce-homo",
+    "procesiones",
+    "cultos",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/03/presentacion-del-nueveo-trono.html",
+   "to": "Presentación del nueveo Trono Procesional del santísimo Eccehomo.",
+   "rg": "Crónica da bendición do trono procesional que pertenceu a unha confraría de Alcalá de Guadaíra, adaptado para o seu uso en Viveiro.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-03-ya-tenemos-nuevo-obispo",
+   "f": "2016-03-16",
+   "t": "Ya tenemos nuevo Obispo!",
+   "r": "Celebra el nombramiento de un nuevo obispo para la diócesis.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/03/ya-tenemos-nuevo-obispo.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-03-comienzan-los-ensayos-de-llevadores",
+   "f": "2016-03-10",
+   "t": "Comienzan los ensayos de llevadores",
+   "r": "Ensayos de llevadores los días 12, 19 y Jueves Santo, con listas abiertas.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/03/comienzan-los-ensayos-de-llevadores.html",
+   "a": 1
+  },
+  {
+   "id": "2016-03-este-viernes-dia-de-las-tres-gracias",
+   "f": "2016-03-02",
+   "t": "Este viernes, día de las Tres Gracias",
+   "r": "Aviso breve del día de las Tres Gracias.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/03/este-viernes-dia-de-las-tres-gracias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-02-el-nuevo-trono-ya-esta-en-viveiro_29",
+   "f": "2016-02-29",
+   "t": "El nuevo trono ya está en Viveiro",
+   "r": "Llega a Viveiro desde Sevilla el nuevo trono del Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/el-nuevo-trono-ya-esta-en-viveiro_29.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-02-empieza-el-programa-adral",
+   "f": "2016-02-27",
+   "t": "Empieza el programa Adral",
+   "r": "Inicio del programa Adral, con cartel.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/empieza-el-programa-adral.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-02-refrendada-la-adquisicion-del-nuevo",
+   "f": "2016-02-20",
+   "t": "Refrendada la adquisición del nuevo trono por la Asamblea General",
+   "r": "La Asamblea aprueba por unanimidad la compra de un nuevo trono para el Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/refrendada-la-adquisicion-del-nuevo.html",
+   "rg": "A Asemblea aproba por unanimidade a compra dun novo trono para o Ecce-Homo.",
+   "d": 1
+  },
+  {
+   "id": "2016-02-cartel-de-nuestra-semana-santa-2016",
+   "f": "2016-02-20",
+   "t": "Cartel de nuestra Semana Santa 2016",
+   "r": "Cartel oficial de la Semana Santa de 2016.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/cartel-de-nuestra-semana-santa-2016.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-02-la-banda-de-gaitas-de-ladrido",
+   "f": "2016-02-14",
+   "t": "La Banda de Gaitas de Ladrido (Ortigueira) abrirá el cortejo procesional de nuestra cofradía",
+   "r": "La banda de gaitas de Ladrido abrirá la procesión con marchas procesionales gallegas.",
+   "c": [
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/la-banda-de-gaitas-de-ladrido.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-02-comienza-la-cuaresma",
+   "f": "2016-02-10",
+   "t": "Comienza la Cuaresma",
+   "r": "Inicio de la Cuaresma el Miércoles de Ceniza.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/comienza-la-cuaresma.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2016-02-convocatoria-de-asamblea-general",
+   "f": "2016-02-05",
+   "t": "Convocatoria de Asamblea General Extraordinaria",
+   "r": "Convoca a los cofrades a una Asamblea General Extraordinaria.",
+   "c": [
+    "hermandad",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/02/convocatoria-de-asamblea-general.html",
+   "a": 1
+  },
+  {
+   "id": "2016-01-nuevo-dosel-para-los-actos-de-nuestra",
+   "f": "2016-01-29",
+   "t": "Nuevo dosel para los actos de nuestra Cofradía",
+   "r": "Diseño del dosel que se instalará en la capilla procesional.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/01/nuevo-dosel-para-los-actos-de-nuestra.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-01-el-vivariense-d-emilio-casariego-vales",
+   "f": "2016-01-19",
+   "t": "El vivariense D. Emilio Casariego Vales, pregonero de nuestra Semana Santa 2016",
+   "r": "Presenta a Emilio Casariego Vales como pregonero de la Semana Santa 2016.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/01/el-vivariense-d-emilio-casariego-vales.html",
+   "fo": 1
+  },
+  {
+   "id": "2016-01-programacion-anual-de-la-cofradia",
+   "f": "2016-01-08",
+   "t": "Programación Anual de la Cofradía",
+   "r": "Programación anual, con la Asamblea del 23 de enero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/01/programacion-anual-de-la-cofradia.html",
+   "a": 1
+  },
+  {
+   "id": "2016-01-asamblea-general-ordinaria",
+   "f": "2016-01-08",
+   "t": "Asamblea General Ordinaria",
+   "r": "Convoca la Asamblea Ordinaria del 23 de enero en la Casa Hermandad.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2016/01/asamblea-general-ordinaria.html",
+   "a": 1
+  }
+ ]
+}

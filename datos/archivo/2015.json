@@ -1,0 +1,442 @@
+{
+ "anio": 2015,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 37,
+ "no_publicadas": 1,
+ "fichas": [
+  {
+   "id": "2015-12-dios-ha-nacido-feliz-navidad",
+   "f": "2015-12-24",
+   "t": "Dios ha nacido. Feliz Navidad",
+   "r": "Felicitación navideña de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/12/dios-ha-nacido-feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-12-cerrado-el-acurdo-con-la-m-virgen-del",
+   "f": "2015-12-10",
+   "t": "Cerrado el acuerdo con la A. M. Virgen del Carmen de Ferrol",
+   "r": "Acuerdo con la Agrupación Musical Virgen del Carmen de Ferrol para acompañar la procesión.",
+   "c": [
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/12/cerrado-el-acurdo-con-la-m-virgen-del.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-12-ntra-sra-de-la-clemencia-pernoscta-en",
+   "f": "2015-12-07",
+   "t": "Ntra Sra. de la Clemencia pernocta en clausura",
+   "r": "Nuestra Señora de la Clemencia pernocta en el coro bajo del convento en la víspera de la Inmaculada.",
+   "c": [
+    "clemencia",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/12/ntra-sra-de-la-clemencia-pernoscta-en.html",
+   "to": "Ntra Sra. de la Clemencia pernoscta en clausura.",
+   "fo": 1
+  },
+  {
+   "id": "2015-12-la-reina-de-la-clemencia-se-encuentra",
+   "f": "2015-12-06",
+   "t": "La Reina de la Clemencia se encuentra entronizada para su Procesión Extraordinaria",
+   "r": "La Virgen de la Clemencia, entronizada en andas para su procesión extraordinaria del 7 de diciembre.",
+   "c": [
+    "clemencia",
+    "procesiones",
+    "tronos",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/12/la-reina-de-la-clemencia-se-encuentra.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-11-en-diciembre-ntra-sra-de-la-clemencia",
+   "f": "2015-11-29",
+   "t": "En Diciembre, Ntra. Sra de la Clemencia Saldrá en Procesión Extraordinaria",
+   "r": "Anuncia el traslado extraordinario de la Virgen de la Clemencia al convento el 7 de diciembre.",
+   "c": [
+    "clemencia",
+    "procesiones",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/11/en-diciembre-ntra-sra-de-la-clemencia.html",
+   "rg": "Anuncia o traslado extraordinario da Virxe da Clemencia ao convento o 7 de decembro.",
+   "a": 1,
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-11-proyeccion-solidaria-de-la-pelicula",
+   "f": "2015-11-08",
+   "t": "Proyección solidaria de la película sobre el Papa Francisco",
+   "r": "Proyección benéfica de una película sobre el Papa en Cines Viveiro para recaudar fondos con fines sociales.",
+   "c": [
+    "actividades",
+    "obra-social"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/11/proyeccion-solidaria-de-la-pelicula.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-11-funcion-de-animas-por-los-cofrades",
+   "f": "2015-11-03",
+   "t": "Función de ánimas por los cofrades difuntos y difuntos de los cofrades",
+   "r": "Función de ánimas el 6 de noviembre en la Capilla de la Misericordia por los cofrades difuntos.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/11/funcion-de-animas-por-los-cofrades.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-10-el-sabado-24-sera-la-toma-de-posesion",
+   "f": "2015-10-14",
+   "t": "El Sábado 24 será la toma de posesión de la Junta de Gobierno renovada",
+   "r": "Anuncia la toma de posesión de la Junta de Gobierno renovada para cuatro años.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/10/el-sabado-24-sera-la-toma-de-posesion.html",
+   "to": "El Sábado 24 sera la toma de posesión de la Junta de Gobierno renovada.",
+   "a": 1
+  },
+  {
+   "id": "2015-09-sin-candidaturas-para-las-elecciones",
+   "f": "2015-09-17",
+   "t": "Sin candidaturas para las elecciones del Sábado 26",
+   "r": "No se presentan candidaturas a las elecciones y continúa el Cofrade Mayor en funciones.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/09/sin-candidaturas-para-las-elecciones.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-09-festividad-de-la-santa-cruz",
+   "f": "2015-09-14",
+   "t": "Festividad de la Santa Cruz",
+   "r": "Cierre del septenario al Eccehomo y celebración conjunta con las cofradías de Semana Santa.",
+   "c": [
+    "ecce-homo",
+    "semana-santa",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/09/festividad-de-la-santa-cruz.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-09-presencia-de-nuestra-cofradia-en-la",
+   "f": "2015-09-13",
+   "t": "Presencia de nuestra Cofradía en la Ofrenda a la Patrona de la Diócesis",
+   "r": "La cofradía, representada por su Cofrade Mayor, acude a la ofrenda a Nuestra Señora de los Remedios.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/09/presencia-de-nuestra-cofradia-en-la.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-09-hoy-comienza-el-septenario-al-santisimo",
+   "f": "2015-09-08",
+   "t": "Hoy comienza el Septenario al Santísimo Eccehomo",
+   "r": "Comienzan los siete días de cultos en honor al Santísimo Eccehomo.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/09/hoy-comienza-el-septenario-al-santisimo.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-09-festividad-de-nuestra-senora-de",
+   "f": "2015-09-06",
+   "t": "Festividad de Nuestra Señora de Valdeflores",
+   "r": "Las cofradías de Semana Santa acompañan por tercer año la procesión de Valdeflores.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/09/festividad-de-nuestra-senora-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-08-convocadas-las-elecciones-cofrade-mayor",
+   "f": "2015-08-07",
+   "t": "Convocadas las elecciones a Cofrade Mayor",
+   "r": "Convoca la asamblea extraordinaria de elecciones del 26 de septiembre y sus normas.",
+   "c": [
+    "comunicados",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/08/convocadas-las-elecciones-cofrade-mayor.html",
+   "a": 1
+  },
+  {
+   "id": "2015-07-tenemos-ya-disponible-la-loteria-de",
+   "f": "2015-07-29",
+   "t": "Tenemos ya disponible la Lotería de Navidad",
+   "r": "Ya está a la venta la lotería de Navidad de la cofradía.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/07/tenemos-ya-disponible-la-loteria-de.html",
+   "to": "Tenemos ya disponible la Loteria de Navidad.",
+   "fo": 1
+  },
+  {
+   "id": "2015-06-d-antonio-rodriguez-basanta-nombrado",
+   "f": "2015-06-01",
+   "t": "D. Antonio Rodríguez Basanta, nombrado Administrador Diocesano de nuestro obispado",
+   "r": "Felicita a Antonio Rodríguez Basanta por su elección como administrador diocesano.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/06/d-antonio-rodriguez-basanta-nombrado.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-05-foto-de-familia-de-la-vii-romeria-de",
+   "f": "2015-05-23",
+   "t": "Foto de familia de la VII Romería de Hermandad",
+   "r": "Fotografía de grupo de la VII romería de hermandad en San Roque.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/05/foto-de-familia-de-la-vii-romeria-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-05-romeria-de-nuestra-cofradia",
+   "f": "2015-05-07",
+   "t": "Romería de nuestra Cofradía",
+   "r": "Aviso de la romería de la cofradía, con imágenes.",
+   "c": [
+    "patrimonio",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/05/romeria-de-nuestra-cofradia.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-05-nuestro-obispo-mons-sanchez-monge",
+   "f": "2015-05-06",
+   "t": "Nuestro obispo, Mons. Sánchez Monge, nombrado Obispo de Santander",
+   "r": "Buenos deseos al obispo Manuel Sánchez Monge por su nombramiento para Santander.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/05/nuestro-obispo-mons-sanchez-monge.html",
+   "to": "Nuestro obispo, Mons. Sanchez Monge, nombrado Obispo de Santander.",
+   "fo": 1
+  },
+  {
+   "id": "2015-04-nuestra-capilla-procesional-2015",
+   "f": "2015-04-24",
+   "t": "Nuestra Capilla Procesional 2015",
+   "r": "Muestra la carpa que albergó los pasos, levantada con trabajo voluntario.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/04/nuestra-capilla-procesional-2015.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-04-semana-santa-plena",
+   "f": "2015-04-10",
+   "t": "Semana Santa plena",
+   "r": "Balance positivo de la Semana Santa, con la procesión completa y gran acompañamiento.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/04/semana-santa-plena.html"
+  },
+  {
+   "id": "2015-03-manana-las-1330-horas-inauguramos-la",
+   "f": "2015-03-27",
+   "t": "Mañana a las 13:30 horas inauguramos la Capilla Procesional",
+   "r": "Anuncia la apertura de la Capilla Procesional en el patio del Pazo.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/manana-las-1330-horas-inauguramos-la.html",
+   "a": 1
+  },
+  {
+   "id": "2015-03-hoy-comenzamos-montar-la-capilla",
+   "f": "2015-03-20",
+   "t": "Hoy comenzamos a montar la Capilla Procesional",
+   "r": "Comienza el montaje de la carpa que acogerá los pasos en Semana Santa.",
+   "c": [
+    "semana-santa",
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/hoy-comenzamos-montar-la-capilla.html"
+  },
+  {
+   "id": "2015-03-folleto-de-mano-de-nuestra-semana-santa",
+   "f": "2015-03-13",
+   "t": "Folleto de mano de nuestra Semana Santa",
+   "r": "Indica dónde descargar el folleto de actos de la Semana Santa de Viveiro 2015.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/folleto-de-mano-de-nuestra-semana-santa.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-03-el-taller-de-costura-de-la-cofradia",
+   "f": "2015-03-11",
+   "t": "El taller de costura de la cofradía a pleno rendimiento",
+   "r": "El taller de costura prepara el telón de la carpa y varios hábitos.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/el-taller-de-costura-de-la-cofradia.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-03-manana-primer-viernes-de-marzo-las-tres",
+   "f": "2015-03-05",
+   "t": "Mañana, primer viernes de marzo, las Tres Gracias",
+   "r": "Anuncia las Tres Gracias del primer viernes de marzo.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/manana-primer-viernes-de-marzo-las-tres.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-03-manana-comienza-el-programa-adral",
+   "f": "2015-03-03",
+   "t": "Mañana comienza el Programa Adral",
+   "r": "Invita a los actos del Programa Adral.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/03/manana-comienza-el-programa-adral.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-02-cartel-de-la-semana-santa-2015",
+   "f": "2015-02-28",
+   "t": "Cartel de la Semana Santa 2015",
+   "r": "Cartel oficial de la Semana Santa de 2015.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/cartel-de-la-semana-santa-2015.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-02-firma-del-contrato-con-la-banda",
+   "f": "2015-02-25",
+   "t": "Firma del contrato con la Banda Municipal de Foz",
+   "r": "Firma del contrato para que la Banda Municipal de Foz acompañe el paso de la Clemencia.",
+   "c": [
+    "clemencia",
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/firma-del-contrato-con-la-banda.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-02-miercoles-de-ceniza-40-dias-de-domingo",
+   "f": "2015-02-18",
+   "t": "Miercoles de Ceniza. A 40 días de Domingo de Ramos",
+   "r": "Inicio de la Cuaresma de 2015.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/miercoles-de-ceniza-40-dias-de-domingo.html",
+   "fo": 1
+  },
+  {
+   "id": "2015-02-la-banda-municipal-de-foz-cerrara",
+   "f": "2015-02-15",
+   "t": "La Banda Municipal de Foz cerrará nuestra procesión de Semana Santa",
+   "r": "La Banda Municipal de Foz cerrará la procesión tras la baja de la banda local.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/la-banda-municipal-de-foz-cerrara.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-02-s-e-r-el-cardenal-antonio-m-rouco",
+   "f": "2015-02-13",
+   "t": "S. E. R. el Cardenal Antonio Mª Rouco Varela será el pregonero de 2015 de nuestra Semana Santa",
+   "r": "El cardenal Rouco Varela será el pregonero de la Semana Santa de 2015.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/s-e-r-el-cardenal-antonio-m-rouco.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-02-la-banda-de-veteranos-de-acotaga-abrira",
+   "f": "2015-02-07",
+   "t": "La Banda de Veteranos de ACOTAGA abrirá la Procesión de la Misericordia",
+   "r": "La banda de veteranos de ACOTAGA abrirá la procesión del Jueves Santo.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/02/la-banda-de-veteranos-de-acotaga-abrira.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2015-01-la-junta-de-gobierno-decide-reducir-el",
+   "f": "2015-01-25",
+   "t": "La Junta de Gobierno decide reducir el recorrido de la salida procesional de Jueves Santo",
+   "r": "La Junta acorta el recorrido de la procesión a propuesta de los participantes.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/01/la-junta-de-gobierno-decide-reducir-el.html"
+  },
+  {
+   "id": "2015-01-asamblea-general-ordinaria-de-2015",
+   "f": "2015-01-15",
+   "t": "Asamblea General Ordinaria de 2015",
+   "r": "Convoca la asamblea general ordinaria del 31 de enero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/01/asamblea-general-ordinaria-de-2015.html",
+   "a": 1
+  },
+  {
+   "id": "2015-01-programacion-anual-para-el-2015",
+   "f": "2015-01-14",
+   "t": "Programación anual para el 2015",
+   "r": "Programación anual y orden del día de la asamblea del 31 de enero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2015/01/programacion-anual-para-el-2015.html",
+   "a": 1
+  }
+ ]
+}

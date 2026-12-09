@@ -10,7 +10,7 @@ Todo lo externo se corta: YouTube se sustituye por un reproductor simulado (scri
 que registra lo que la web le pide (reproducir, pausar…). Así se prueban reproducción, pausa y recuperación sin
 red. Con --tras-publicar se prueba la web pública con su YouTube real (solo las pruebas marcadas para ello).
 """
-import json, math, os, re, sys, time
+import unicodedata, json, math, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -29,6 +29,10 @@ def leer(f): return json.loads((RAIZ / "datos" / f).read_text(encoding="utf-8"))
 SECCIONES = {"": "inicio", "la-cofradia/": "la-cofradia", "procesion/": "procesion", "noticias/": "noticias", "galeria/": "galeria",
              "hermandad/": "hermandad", "contacto/": "contacto", "aviso-legal/": "legal"}
 NOTICIAS = [n["id"] for n in leer("noticias.json")]
+# Archivo histórico: el índice y dos años (primero y uno intermedio) entran en todas las pruebas generales
+ARC_ANIOS = sorted(json.loads((RAIZ / "datos/archivo/indice.json").read_text(encoding="utf-8"))["anios"]) if (RAIZ / "datos/archivo/indice.json").exists() else []
+if ARC_ANIOS:
+    SECCIONES.update({"noticias/archivo/": "archivo", f"noticias/archivo/{ARC_ANIOS[0]}/": "archivo", "noticias/archivo/2013/": "archivo"})
 TODAS = [*SECCIONES, *[f"noticias/{n}/" for n in NOTICIAS]]
 TODAS += ["gl/" + r for r in TODAS]
 VISTA = "[...document.querySelectorAll('.vista')].filter(s=>!s.hidden).map(s=>s.dataset.vista).join()"
@@ -46,6 +50,9 @@ def esperar(p, expr, ms=6000):
         except Exception: pass
         p.wait_for_timeout(100)
     return False
+
+
+def normal(s): return unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode()
 
 
 class Nav:
@@ -517,6 +524,7 @@ def axe(p, contexto="document", tags=REGLAS):
                      inc: r.incomplete.map(v => ({id: v.id, nodos: v.nodes.map(x => x.target.join(' '))}))}))""", [contexto, tags])
 
 PAGINAS_AXE = ["", "la-cofradia/", "procesion/", "noticias/", f"noticias/{NOTICIAS[0]}/", "galeria/", "hermandad/", "contacto/", "aviso-legal/", "no-existe/", "gl/", "gl/procesion/", "gl/galeria/"]
+if ARC_ANIOS: PAGINAS_AXE += ["noticias/archivo/", "noticias/archivo/2013/", "gl/noticias/archivo/2010/"]
 
 ESQUEMAS = ("light", "dark")   # la web tiene modo claro y oscuro (light-dark()): cada uno con sus colores
 @nprueba("A11Y-01", "axe-core sin infracciones WCAG 2.2 A/AA en todas las secciones, en los dos idiomas, modo claro y oscuro, escritorio y móvil", grupo="Accesibilidad", norma="WCAG 2.2 A y AA (reglas automáticas)", tras_publicar=True)
@@ -623,6 +631,62 @@ def medir_contraste(p, d, vp):
     finally:
         p.evaluate("document.body.classList.remove('__sintexto')")
     return peor, peor_im
+
+
+# ============================================================ Archivo histórico
+@nprueba("ARC-05", "Buscador del archivo: encuentra por título, persona, año y categoría sin distinguir tildes ni mayúsculas, en castellano y gallego, y lleva a la ficha", grupo="Archivo histórico")
+def archivo_buscador(c, n):
+    if not ARC_ANIOS: return
+    for pre in ("", "gl/"):
+        p = n.nueva(ruta=pre + "noticias/archivo/")
+        q = p.locator("#arcQ")
+        c.debe(q.is_visible(), f"/{pre}noticias/archivo/: el buscador no se ve con JavaScript")
+        for texto, debe in (("JOSE BELLO", "Bello"), ("clemencia corona", "Corona"), ("eccehomo 2016", "2016")):
+            q.fill(texto); p.wait_for_timeout(450)
+            esperar(p, "document.querySelectorAll('#arcLista li').length > 0", 5000)
+            res = p.locator("#arcLista li").all_inner_texts()
+            c.debe(res and any(debe.lower() in normal(r).lower() or debe in r for r in res), f"/{pre}noticias/archivo/: «{texto}» no encuentra «{debe}» ({len(res)} resultados)")
+        q.fill("zzzz-no-existe"); p.wait_for_timeout(400)
+        c.debe(p.locator("#arcLista li").count() == 0 and re.search(r"\b0 resultados", p.locator("#arcRes").inner_text()), "una búsqueda sin resultados no lo dice")
+        q.fill(""); p.select_option("#arcCat", "tronos"); p.wait_for_timeout(300)
+        n_tronos = p.locator("#arcLista li").count()
+        c.debe(n_tronos > 0, "el filtro de categoría no devuelve nada")
+        p.select_option("#arcAnio", "2016"); p.wait_for_timeout(300)
+        fechas = p.locator("#arcLista li time").evaluate_all("l => l.map(t => t.getAttribute('datetime'))")
+        c.debe(fechas and all(f.startswith("2016") for f in fechas), f"el filtro de año mezcla años: {fechas[:4]}")
+        enlace = p.locator("#arcLista li a").first
+        destino = enlace.get_attribute("href")
+        enlace.click(); p.wait_for_load_state("load"); n.listo(p)
+        ancla = destino.split("#")[1]
+        c.debe(p.url.endswith(destino) and p.evaluate(VISTA) == "archivo" and p.locator(f'[id="{ancla}"]').is_visible(), f"el resultado no lleva a su ficha: {destino} → {p.url}")
+        n.cerrar()
+
+@nprueba("ARC-06", "Cada año del archivo: filtros por categoría, fichas con fecha original, navegación entre años y regreso a Noticias sin errores; sin JavaScript se lee todo", grupo="Archivo histórico", norma="mejora progresiva")
+def archivo_anio(c, n):
+    if not ARC_ANIOS: return
+    a = "2013" if "2013" in ARC_ANIOS else ARC_ANIOS[0]
+    p = n.nueva(ruta=f"noticias/archivo/{a}/")
+    total = p.locator("#archivo .ficha").count()
+    c.debe(total > 0, "año sin fichas")
+    chips = p.locator(".arc-filtro button")
+    chips.nth(1).click()
+    vis = p.locator("#archivo .ficha:not([hidden])").count()
+    c.debe(0 < vis < total and chips.nth(1).get_attribute("aria-pressed") == "true", f"el filtro no filtra ({vis} de {total})")
+    c.debe(p.locator("#archivo .arc-res").inner_text().strip(), "el filtro no anuncia cuántas quedan (role=status)")
+    chips.nth(0).click()
+    c.debe(p.locator("#archivo .ficha:not([hidden])").count() == total, "«Todas» no devuelve todas las fichas")
+    sig = p.locator('.arc-nav a[rel="next"]').first
+    if sig.count():
+        sig.click(); p.wait_for_load_state("load"); n.listo(p)
+        c.debe(p.evaluate(VISTA) == "archivo" and str(int(a) + 1) in p.locator("#archivo h1").inner_text(), "el enlace al año siguiente no funciona")
+    p.locator('#archivo .miga a[href$="noticias/"]').click(); p.wait_for_timeout(300)
+    c.debe(p.evaluate(VISTA) == "noticias" and p.locator(".arc-resumen").is_visible(), "desde el archivo no se vuelve a Noticias (o no se ve el acceso al archivo)")
+    p.go_back(); p.wait_for_timeout(300)
+    c.debe(p.evaluate(VISTA) == "archivo", "«Atrás» desde Noticias no vuelve al año del archivo")
+    sj = n.nueva(java_script_enabled=False).new_page(); n.ir(sj, f"gl/noticias/archivo/{a}/", esperar=False)
+    c.debe(sj.locator("#archivo .ficha").count() == total and sj.locator(".arc-filtro").is_hidden(), "sin JavaScript el año no se lee entero o enseña filtros que no funcionan")
+    n.ir(sj, "noticias/archivo/", esperar=False)
+    c.debe(sj.locator(".sin-js").first.is_visible() and sj.locator(".arc-buscador").is_hidden() and sj.locator("#archivo .arc-anios a").count() == len(ARC_ANIOS), "sin JavaScript el índice no ofrece los años o enseña un buscador inútil")
 
 
 # ============================================================ 5. Teclado y foco

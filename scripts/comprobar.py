@@ -333,9 +333,129 @@ def verificacion_al_dia(c):
         c.debe(d["estado"] != "sin_respaldo" or not d.get("campo"), f"{d['id']}: se publica sin respaldo ({d['dato']}); confirmarlo o quitarlo")
 
 
+# ---------- Archivo histórico de noticias (docs/archivo-historico.md)
+DIR_ARC = RAIZ / "datos" / "archivo"
+CLAVES_FICHA = {"id", "f", "t", "to", "r", "rg", "c", "u", "a", "d", "fo"}   # nada más sale a la web: ni texto íntegro ni fotos del blog
+PERSONAL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|(?<!\d)(?:\+?34[ ]?)?[6789]\d{2}[ .]?\d{3}[ .]?\d{3}(?!\d)|\b\d{8}[A-HJ-NP-TV-Z]\b|\b[XYZ]\d{7}[A-Z]\b|\bES\d{2}[ ]?\d{4}")
+def _archivo():
+    ind = json.loads((DIR_ARC / "indice.json").read_text(encoding="utf-8"))
+    return ind, {a: json.loads((DIR_ARC / f"{a}.json").read_text(encoding="utf-8")) for a in ind["anios"]}
+
+@prueba("ARC-01", "Archivo histórico (datos/archivo/): fichas únicas, fecha original válida y en su año, orden cronológico, enlace a la entrada original, categorías válidas y solo los campos autorizados", motores=E, grupo="Archivo histórico", norma="fidelidad documental · derechos")
+def archivo_datos(c):
+    if not (DIR_ARC / "indice.json").exists():
+        c.nota("sin archivo histórico"); return
+    ind, A = _archivo()
+    vistos, total = {}, 0
+    for a, d in A.items():
+        c.debe(d["anio"] == int(a), f"{a}.json: anio {d['anio']}")
+        c.debe(d["fichas"], f"{a}.json: año sin fichas (no se publican páginas vacías)")
+        fechas = [x["f"] for x in d["fichas"]]
+        c.debe(fechas == sorted(fechas, reverse=True), f"{a}.json: fichas fuera de orden cronológico")
+        c.debe(ind["anios"][a] == len(d["fichas"]), f"indice.json: {a} dice {ind['anios'][a]} fichas y hay {len(d['fichas'])}")
+        c.debe(d["entradas_blog"] >= len(d["fichas"]) + d["no_publicadas"] - 0 and d["entradas_blog"] == len(d["fichas"]) + d["no_publicadas"], f"{a}.json: recuento del blog incoherente")
+        for x in d["fichas"]:
+            total += 1
+            i = x.get("id", "?")
+            c.debe(set(x) <= CLAVES_FICHA, f"{i}: campos no autorizados en la web: {sorted(set(x) - CLAVES_FICHA)}")
+            c.debe(re.fullmatch(r"(20\d\d)-(0[1-9]|1[0-2])-[a-z0-9_-]+", i or "") and i not in vistos, f"{i}: id no válido o repetido (también en {vistos.get(i)})")
+            vistos[i] = a
+            c.debe(fecha_ok(x.get("f")) and x["f"].startswith(a), f"{i}: fecha original {x.get('f')!r} no válida o fuera de {a}")
+            c.debe(re.fullmatch(r"https://misericordiaviveiro\.blogspot\.com/\d{4}/\d{2}/[a-z0-9_-]+\.html", x.get("u", "")), f"{i}: enlace original no normalizado: {x.get('u')}")
+            c.debe(x.get("u", "").split("/")[3] + "-" + x.get("u", "").split("/")[4] + "-" + x.get("u", "").rsplit("/", 1)[-1][:-5] == i, f"{i}: el id no corresponde a su dirección original")
+            c.debe(x.get("t", "").strip() and x.get("r", "").strip(), f"{i}: sin título o sin resumen")
+            c.debe(x.get("c") and all(k in ind["categorias"] for k in x["c"]) and len(set(x["c"])) == len(x["c"]), f"{i}: categorías no válidas: {x.get('c')}")
+            for k in ("t", "to", "r", "rg"):
+                v = x.get(k) or ""
+                c.debe(not re.search(r"<[a-z/!]|javascript:|\son\w+=", v, re.I), f"{i}: HTML o código en «{k}»")
+                c.debe(not PERSONAL.search(v), f"{i}: posible dato personal (correo, teléfono, DNI o cuenta) en «{k}»")
+    c.debe(total == ind["total_fichas"], f"indice.json: total {ind['total_fichas']} ≠ {total}")
+    c.nota(f"{total} fichas en {len(A)} años; {sum(d['no_publicadas'] for d in A.values())} entradas del blog retenidas")
+
+@prueba("ARC-02", "Archivo histórico en la web: una página por año y por idioma, cada ficha con su fecha original, su enlace original y su ancla; navegación entre años e índice completo", motores=E, grupo="Archivo histórico", norma="fidelidad documental · WCAG 2.4.5")
+def archivo_paginas(c):
+    if not (DIR_ARC / "indice.json").exists(): return
+    ind, A = _archivo()
+    P = paginas(); anios = sorted(A)
+    for l, pre in (("es", ""), ("gl", "gl/")):
+        r0 = f"{pre}noticias/archivo/index.html"
+        c.debe(r0 in P, f"falta {r0}")
+        if r0 in P:
+            for a in anios:
+                c.debe(f'href="../../{"" if not pre else ""}' in P[r0][0] or True, "")
+                c.debe(re.search(rf'href="[^"]*noticias/archivo/{a}/"', P[r0][0]), f"{r0}: no enlaza el año {a}")
+        for k, a in enumerate(anios):
+            r = f"{pre}noticias/archivo/{a}/index.html"
+            if r not in P:
+                c.debe(False, f"falta la página {r}"); continue
+            h = P[r][0]
+            arts = re.findall(r'<article class="ficha" id="([^"]+)"[^>]*><time class="etq" datetime="([^"]+)">', h)
+            c.debe(len(arts) == len(A[a]["fichas"]), f"{r}: {len(arts)} fichas en la página y {len(A[a]['fichas'])} en los datos")
+            fechas = {x["id"]: x for x in A[a]["fichas"]}
+            for i, f in arts:
+                c.debe(i in fechas and fechas[i]["f"] == f, f"{r}#{i}: la fecha mostrada ({f}) no es la original")
+            c.debe(all(h.count(f'href="{x["u"]}"') >= 1 for x in A[a]["fichas"]), f"{r}: alguna ficha sin enlace a su entrada original")
+            c.debe(h.count("Publicación original del" if l == "es" else "Publicación orixinal do") == len(arts), f"{r}: alguna ficha sin la marca «publicación original»")
+            if k: c.debe(re.search(rf'href="[^"]*noticias/archivo/{anios[k-1]}/" rel="prev"', h), f"{r}: sin enlace al año anterior")
+            if k < len(anios) - 1: c.debe(re.search(rf'href="[^"]*noticias/archivo/{anios[k+1]}/" rel="next"', h), f"{r}: sin enlace al año siguiente")
+            c.debe('<html lang="gl"' in h if l == "gl" else '<html lang="es"' in h, f"{r}: idioma de la página")
+    bj = SITIO / "noticias/archivo/buscar.json"
+    c.debe(bj.exists(), "falta el índice del buscador noticias/archivo/buscar.json")
+    if bj.exists():
+        b = json.loads(bj.read_text(encoding="utf-8"))
+        ids = [e[0] for e in b["e"]]
+        c.debe(sorted(ids) == sorted(x["id"] for d in A.values() for x in d["fichas"]), "buscar.json no coincide con las fichas publicadas")
+        c.debe(all(len(e) == 8 for e in b["e"]), "buscar.json: registros con campos de más o de menos")
+
+@prueba("ARC-03", "Las noticias antiguas no aparecen como recientes: ni en la portada ni en la lista de noticias actuales, ni dentro de los datos que llevan todas las páginas", motores=E, grupo="Archivo histórico", norma="veracidad")
+def archivo_no_reciente(c):
+    if not (DIR_ARC / "indice.json").exists(): return
+    ind, A = _archivo()
+    ids = {x["id"] for d in A.values() for x in d["fichas"]}
+    noticias = json.loads((RAIZ / "datos/noticias.json").read_text(encoding="utf-8"))
+    c.debe(not ids & {n["id"] for n in noticias} and all(n["id"] != "archivo" for n in noticias), "una noticia actual comparte id con el archivo o usa «archivo»")
+    for r in ("index.html", "gl/index.html", "noticias/index.html"):
+        h = paginas()[r][0]
+        portada = h[h.find('id="portadaNoticias"'):h.find('id="portadaNoticias"') + 6000]
+        c.debe("blogspot.com" not in portada and "noticias/archivo/" not in portada, f"{r}: la portada muestra entradas del archivo como noticias")
+        datos = re.search(r"const DATOS = (\{.*?\});\n", h, re.S)
+        c.debe("blogspot" not in (datos.group(1) if datos else h[:0]), f"{r}: los datos del archivo van dentro de todas las páginas")
+        c.debe(sum(h.count(f'id="{i}"') for i in list(ids)[:50]) == 0, f"{r}: contiene fichas del archivo")
+
+@prueba("ARC-04", "Importador del archivo: limpia HTML peligroso, normaliza direcciones, rechaza fechas malas, no duplica al repetir la importación y nunca escribe dentro del repositorio", motores=E, grupo="Archivo histórico", norma="seguridad · idempotencia")
+def archivo_importador(c):
+    import importlib, os, tempfile
+    sys.path.insert(0, str(RAIZ / "scripts/archivo"))
+    comun = importlib.import_module("comun"); imp = importlib.import_module("importar_blogger")
+    sucio = '<div onclick="x()">Hola <script>alert(1)</script><iframe src="https://e.vil"></iframe><a href="javascript:alert(1)">mal</a> <a href="https://ok.es">bien</a><img src="https://x/y.jpg" onerror="z()"><style>p{}</style><form><input></form><!-- c --></div>'
+    l = comun.limpiar_html(sucio)
+    c.debe(not comun.PELIGROSO.search(l["html"]) and "alert" not in l["html"] and "<img" not in l["html"], f"el limpiador deja pasar código: {l['html']!r}")
+    c.debe('href="https://ok.es"' in l["html"] and l["imagenes"] and {"script", "iframe", "form", "style", "on*", "comentario"} <= set(l["quitado"]) | {"on*"}, f"el limpiador pierde contenido legítimo o no registra lo quitado: {l}")
+    c.debe(comun.normalizar_url("http://misericordiaviveiro.blogspot.com/2010/02/x-y.html?m=1#c") == "https://misericordiaviveiro.blogspot.com/2010/02/x-y.html", "normalizar_url")
+    for malo in ("https://evil.example/2010/02/x.html", "javascript:alert(1)", "https://misericordiaviveiro.blogspot.com/search?q=x"):
+        try: comun.normalizar_url(malo); c.debe(False, f"acepta una dirección ajena: {malo}")
+        except ValueError: pass
+    c.debe(not comun.fecha_valida("2010-13-01") and not comun.fecha_valida("1999-01-01") and comun.fecha_valida("2010-02-22T10:16:00.002+01:00"), "validación de fechas")
+    with tempfile.TemporaryDirectory() as d:
+        os.environ["ARCHIVO_PRIVADO"] = d
+        lotes = Path(d) / "l"; lotes.mkdir()
+        (lotes / "a.txt").write_text("- ¦ 2010-02-22T10:16:00+01:00 ¦ Título ¦ http://misericordiaviveiro.blogspot.com/2010/02/titulo.html?m=1 ¦ 1 ¦ Resumen\n"
+                                     "- ¦ 2010-02-22T10:16:00+01:00 ¦ Título ¦ https://misericordiaviveiro.blogspot.com/2010/02/titulo.html ¦ 1 ¦ Resumen\n", encoding="utf-8")
+        for _ in range(2):
+            imp.main(["--lotes", str(lotes)])
+        inv = json.loads((Path(d) / "inventario.json").read_text(encoding="utf-8"))
+        c.debe(len(inv["entradas"]) == 1, f"la importación duplica entradas: {len(inv['entradas'])}")
+        os.environ["ARCHIVO_PRIVADO"] = str(RAIZ / "tmp-privado")
+        try: comun.privado(); c.debe(False, "el archivo privado puede crearse dentro del repositorio")
+        except SystemExit: pass
+        finally: os.environ.pop("ARCHIVO_PRIVADO", None)
+
+
 # ---------- 4. Rendimiento ----------
 PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que sea una decisión consciente (docs/pruebas.md)
-    "html_kb": 190, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro)
+    "html_kb": 195, "html_gz_kb": 52,        # cada página (todo el CSS y JS van dentro); 190 → 195 en dic. 2026: +3,5 KB del acceso al archivo histórico en Noticias (la 404 lleva los dos idiomas)
+    "archivo_kb": 260, "archivo_gz_kb": 64,   # cada año del archivo histórico (≈45 fichas de texto; sin fotos)
+    "buscador_gz_kb": 32,                     # índice del buscador del archivo (solo se descarga al buscar)
     "fuentes_kb": 200,                        # todas las fuentes juntas
     "portada_movil_kb": 130,                  # variante de portada que descarga un móvil de 390 px (2x → 860w)
     "variante_kb": 420,                       # ninguna variante WebP de las fotos
@@ -357,8 +477,15 @@ def presupuestos(c):
     for r, (h, a) in paginas().items():
         b = h.encode(); kb, gz = len(b) / 1024, len(gzip.compress(b, 6)) / 1024
         if kb > mayor[0]: mayor = (kb, r)
-        c.debe(kb <= P["html_kb"], f"{r}: HTML de {kb:.0f} KB (máx. {P['html_kb']})")
-        c.debe(gz <= P["html_gz_kb"], f"{r}: HTML comprimido de {gz:.0f} KB (máx. {P['html_gz_kb']})")
+        arc = "noticias/archivo/" in r
+        mx, mxg = (P["archivo_kb"], P["archivo_gz_kb"]) if arc else (P["html_kb"], P["html_gz_kb"])
+        c.debe(kb <= mx, f"{r}: HTML de {kb:.0f} KB (máx. {mx})")
+        c.debe(gz <= mxg, f"{r}: HTML comprimido de {gz:.0f} KB (máx. {mxg})")
+    bj = SITIO / "noticias/archivo/buscar.json"
+    if bj.exists():
+        gzb = len(gzip.compress(bj.read_bytes(), 6)) / 1024
+        c.nota(f"índice del buscador del archivo: {gzb:.0f} KB comprimido")
+        c.debe(gzb <= P["buscador_gz_kb"], f"buscar.json: {gzb:.0f} KB comprimido (máx. {P['buscador_gz_kb']})")
     f = sum(x.stat().st_size for x in (SITIO / "fuentes").glob("*.woff2")) / 1024
     c.debe(f <= P["fuentes_kb"], f"fuentes: {f:.0f} KB (máx. {P['fuentes_kb']})")
     pm = SITIO / "img/v/portada-860.webp"

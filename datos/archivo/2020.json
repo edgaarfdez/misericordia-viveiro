@@ -1,0 +1,444 @@
+{
+ "anio": 2020,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 37,
+ "no_publicadas": 0,
+ "fichas": [
+  {
+   "id": "2020-12-feliz-navidad",
+   "f": "2020-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña sin texto de resumen, solo con una imagen.",
+   "c": [
+    "patrimonio",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-12-nos-toca-el-reintegro",
+   "f": "2020-12-22",
+   "t": "Nos toca el reintegro!",
+   "r": "La cofradía obtuvo el reintegro de la Lotería de Navidad, cobrable en Abanca desde enero.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/12/nos-toca-el-reintegro.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-12-tercer-viernes-de-mes-eucaristia-de-los",
+   "f": "2020-12-18",
+   "t": "Tercer viernes de mes, Eucaristía de los cofrades",
+   "r": "Misa mensual a las 18:30 y oficina abierta para comprar las últimas participaciones de lotería de Navidad.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/12/tercer-viernes-de-mes-eucaristia-de-los.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-11-tercer-viernes-del-mes-de-noviembre",
+   "f": "2020-11-19",
+   "t": "Tercer viernes del mes de noviembre, Función de Ánimas por nuestros difuntos",
+   "r": "Función de ánimas por los difuntos el viernes, retransmitida por las redes de la cofradía.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/11/tercer-viernes-del-mes-de-noviembre.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-10-nuestro-obispo-mons-de-las-heras-berzal",
+   "f": "2020-10-21",
+   "t": "Nuestro Obispo, Mons. de las Heras Berzal, nombrado Obispo de León",
+   "r": "El obispo de la diócesis fue nombrado para León; la cofradía le desea lo mejor.",
+   "c": [
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/10/nuestro-obispo-mons-de-las-heras-berzal.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-10-tercer-viernes-de-mes-con-nuevo-horario",
+   "f": "2020-10-15",
+   "t": "Tercer Viernes de mes, con nuevo horario",
+   "r": "La misa mensual pasa a las 18:30 con horario de invierno, con atención en secretaría.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/10/tercer-viernes-de-mes-con-nuevo-horario.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-10-39227-loteria-de-navidad",
+   "f": "2020-10-02",
+   "t": "39227: Lotería de Navidad",
+   "r": "Las participaciones de lotería de Navidad ya están disponibles en varios puntos locales.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/10/39227-loteria-de-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-09-tercer-viernes-de-mes-viernes-de-la",
+   "f": "2020-09-17",
+   "t": "Tercer Viernes de mes, Viernes de la Misericordia",
+   "r": "Misa mensual a las 19:00 en la capilla, con las medidas sanitarias establecidas.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/09/tercer-viernes-de-mes-viernes-de-la.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-09-hoy-festividad-de-la-santa-cruz",
+   "f": "2020-09-14",
+   "t": "Hoy, Festividad de la Santa Cruz",
+   "r": "Finaliza la novena al Ecce Homo y hay un acto por la tarde en San Francisco.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/09/hoy-festividad-de-la-santa-cruz.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-09-novena-en-honor-del-santisimo-eccehomo",
+   "f": "2020-09-02",
+   "t": "Novena en honor del Santísimo Eccehomo",
+   "r": "La tradicional novena al Ecce Homo empieza el domingo, con medidas de aforo por la Covid-19.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/09/novena-en-honor-del-santisimo-eccehomo.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-08-tercer-viernes-de-mes",
+   "f": "2020-08-20",
+   "t": "Tercer viernes de mes",
+   "r": "Misa mensual a las 19:00 con mascarilla obligatoria y oficina abierta hasta las 21:30.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/08/tercer-viernes-de-mes.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-08-nuevo-plazo-para-recoger-el-libro-pregon",
+   "f": "2020-08-09",
+   "t": "Nuevo plazo para recoger el Libro Pregón",
+   "r": "Se abre un nuevo plazo, del 10 al 16 de agosto, para recoger el Libro Pregón.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/08/nuevo-plazo-para-recoger-el-libro-pregon.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-07-tercer-viernes-de-mes-misa-y-ofivina",
+   "f": "2020-07-16",
+   "t": "Tercer viernes de mes, misa y oficina",
+   "r": "La misa del tercer viernes pasa a ese día, seguida de la oficina con medidas de seguridad.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/07/tercer-viernes-de-mes-misa-y-ofivina.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-06-nuevos-horarios-de-cultos-y-oficina",
+   "f": "2020-06-28",
+   "t": "Nuevos horarios de cultos y oficina",
+   "r": "Tras la suspensión por el estado de alarma, se retoman cultos y horarios de oficina.",
+   "c": [
+    "hermandad",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/06/nuevos-horarios-de-cultos-y-oficina.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-06-entrega-los-cofrades-del-libro-pregon",
+   "f": "2020-06-05",
+   "t": "Entrega a los cofrades del Libro Pregón",
+   "r": "Entrega del Libro Pregón a los cofrades en un local de la avenida de Cervantes, del 8 al 14 de junio.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/06/entrega-los-cofrades-del-libro-pregon.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-05-se-termina-el-mes-de-mayo",
+   "f": "2020-05-31",
+   "t": "Se termina el mes de Mayo",
+   "r": "Balance del cierre del curso cofrade en mayo, con la romería de hermandad en San Roque.",
+   "c": [
+    "hermandad",
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/05/se-termina-el-mes-de-mayo.html"
+  },
+  {
+   "id": "2020-05-el-trono-del-santisimo-eccehomo-ya-es",
+   "f": "2020-05-06",
+   "t": "El Trono del Santísimo Eccehomo ya es de nuestra propiedad",
+   "r": "La cofradía ya posee el trono del Santísimo Eccehomo tras cuatro años de uso en Viveiro.",
+   "c": [
+    "historia",
+    "ecce-homo",
+    "patrimonio",
+    "tronos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/05/el-trono-del-santisimo-eccehomo-ya-es.html",
+   "rg": "O trono do Santísimo Ecce-Homo pasa a ser propiedade da Confraría.",
+   "d": 1,
+   "fo": 1
+  },
+  {
+   "id": "2020-05-si-galicia-esta-de-luto-nuestra-senora",
+   "f": "2020-05-01",
+   "t": "Si Galicia está de luto, Nuestra Señora de la Clemencia, también",
+   "r": "Luto oficial en Galicia por la pandemia; la cofradía eleva oraciones por las víctimas durante mayo.",
+   "c": [
+    "clemencia",
+    "cultos",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/05/si-galicia-esta-de-luto-nuestra-senora.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-04-hoy-es-la-divina-misericordia-lo-que",
+   "f": "2020-04-18",
+   "t": "Hoy es la Divina Misericordia. Lo que estaríamos haciendo V...",
+   "r": "Invitación a celebrar la Divina Misericordia desde casa, con una imagen de Jesús de la Misericordia.",
+   "c": [
+    "cultos",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/04/hoy-es-la-divina-misericordia-lo-que.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2020-04-lo-que-estariamos-haciendo-iv",
+   "f": "2020-04-13",
+   "t": "Lo que estaríamos haciendo IV...",
+   "r": "Reflexión sobre el Lunes de Pascua habitual, con la recogida de enseres y la convivencia cofrade.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/04/lo-que-estariamos-haciendo-iv.html"
+  },
+  {
+   "id": "2020-04-lo-que-estariamos-haciendo-iii",
+   "f": "2020-04-03",
+   "t": "Lo que estaríamos haciendo III...",
+   "r": "Tristeza por no trasladar los pasos a la capilla; se comparte un enlace para seguir los actos.",
+   "c": [
+    "procesiones"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/04/lo-que-estariamos-haciendo-iii.html"
+  },
+  {
+   "id": "2020-04-a-lo-que-tenemos-que-hacer-frente",
+   "f": "2020-04-01",
+   "t": "A lo que tenemos que hacer frente...",
+   "r": "Detalle público de los gastos que la cofradía debe afrontar pese a cancelarse la Semana Santa.",
+   "c": [
+    "semana-santa",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/04/a-lo-que-tenemos-que-hacer-frente.html"
+  },
+  {
+   "id": "2020-04-a-365-de-la-gloria",
+   "f": "2020-04-01",
+   "t": "A 365 de la gloria...",
+   "r": "Cuenta atrás de un año hasta el Jueves Santo, con un llamamiento a quedarse en casa.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/04/a-365-de-la-gloria.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-lo-que-estariamos-haciendo-ii",
+   "f": "2020-03-29",
+   "t": "Lo que estaríamos haciendo II...",
+   "r": "Lamento por el Domingo de San Lázaro perdido y las celebraciones previstas que no se pueden realizar.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/lo-que-estariamos-haciendo-ii.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-lo-que-estariamos-haciendo",
+   "f": "2020-03-21",
+   "t": "Lo que estaríamos haciendo...",
+   "r": "Fin de semana sin montaje de la capilla; se pide priorizar la salud y actuar con responsabilidad.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/lo-que-estariamos-haciendo.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-se-suspenden-tambien-las-eucaristias",
+   "f": "2020-03-14",
+   "t": "Se suspenden también las Eucaristías",
+   "r": "Los párrocos suspenden las celebraciones, aunque la capilla permanece abierta para oración personal.",
+   "c": [
+    "cultos",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/se-suspenden-tambien-las-eucaristias.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-la-noticia-que-nunca-quisimos-dar",
+   "f": "2020-03-14",
+   "t": "La noticia que nunca quisimos dar...",
+   "r": "Comunicado de la suspensión de los actos de Semana Santa 2020, con invitación a la oración personal.",
+   "c": [
+    "semana-santa",
+    "cultos",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/la-noticia-que-nunca-quisimos-dar.html",
+   "rg": "Comunicado da suspensión dos actos da Semana Santa de 2020, con invitación á oración persoal.",
+   "d": 1
+  },
+  {
+   "id": "2020-03-suspendido-toda-actividad-de-nuestra",
+   "f": "2020-03-13",
+   "t": "Suspendida toda actividad de nuestra Cofradía",
+   "r": "Se cancelan el taller de costura y las actividades, y la oficina cierra hasta nuevo aviso.",
+   "c": [
+    "hermandad",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/suspendido-toda-actividad-de-nuestra.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-se-suspende-el-programa-adral",
+   "f": "2020-03-12",
+   "t": "Se suspende el Programa Adral",
+   "r": "La Xunta de Cofradías suspende el Programa Adral por la situación del coronavirus.",
+   "c": [
+    "semana-santa",
+    "patrimonio",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/se-suspende-el-programa-adral.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-comienza-el-programa-adral",
+   "f": "2020-03-12",
+   "t": "Comienza el Programa Adral",
+   "r": "Anuncio del inicio del Programa Adral, sin más detalles en el texto.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/comienza-el-programa-adral.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2020-03-cartel-de-la-semana-santa-2020",
+   "f": "2020-03-07",
+   "t": "Cartel de la Semana Santa 2020",
+   "r": "Publicación del cartel oficial de la Semana Santa 2020, sin texto adicional.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/cartel-de-la-semana-santa-2020.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-03-este-viernes-las-tres-gracias",
+   "f": "2020-03-03",
+   "t": "Este viernes, las Tres Gracias",
+   "r": "Anuncio de una actividad vinculada a las Tres Gracias para el viernes, sin texto adicional.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/este-viernes-las-tres-gracias.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2020-03-manana-comenzamos-nuestro-trabajo",
+   "f": "2020-03-01",
+   "t": "Mañana, comenzamos nuestro trabajo cuaresmal!",
+   "r": "Inicio del taller de costura para preparar elementos de Semana Santa, con horario de oficina ampliado.",
+   "c": [
+    "semana-santa",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/03/manana-comenzamos-nuestro-trabajo.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2020-02-manana-misa-mensual-y-asamblea",
+   "f": "2020-02-14",
+   "t": "Mañana, Misa Mensual y Asamblea",
+   "r": "Misa mensual y asamblea general ordinaria de 2020 con los puntos del día anunciados.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/02/manana-misa-mensual-y-asamblea.html",
+   "a": 1
+  },
+  {
+   "id": "2020-02-la-museologa-dna-aurelia-balseiro",
+   "f": "2020-02-12",
+   "t": "La museóloga Dña. Aurelia Balseiro, Pregonera de nuestra Semana Santa para este 2020",
+   "r": "Presenta a la directora del Museo Provincial de Lugo como pregonera de la Semana Santa 2020.",
+   "c": [
+    "semana-santa",
+    "actividades",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/02/la-museologa-dna-aurelia-balseiro.html",
+   "fo": 1
+  },
+  {
+   "id": "2020-01-programacion-de-actividades-2020",
+   "f": "2020-01-24",
+   "t": "Programación de Actividades 2020",
+   "r": "Anuncia la programación anual de actividades de 2020.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/01/programacion-de-actividades-2020.html",
+   "a": 1
+  },
+  {
+   "id": "2020-01-hoy-tercer-sabado-de-mes-misa-de-la",
+   "f": "2020-01-18",
+   "t": "Hoy, tercer sábado de mes, misa de la Cofradía",
+   "r": "Primera misa mensual de 2020 a las 19:00 en la capilla, precedida del rezo del Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2020/01/hoy-tercer-sabado-de-mes-misa-de-la.html",
+   "a": 1,
+   "fo": 1
+  }
+ ]
+}

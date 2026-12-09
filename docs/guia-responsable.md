@@ -221,3 +221,5 @@ carpeta aparte y regenera y comprueba la web: si dice ✔, la copia sirve.
 | WhatsApp de contacto | | |
 | Instagram / Facebook / X | | |
 | Ubicación de las copias de seguridad | | |
+
+- **Archivo histórico de noticias**: cómo se importa, qué se publica y cómo se mantiene, en [archivo-historico.md](archivo-historico.md). El inventario completo y las decisiones viven en el archivo privado, fuera de GitHub: inclúyelo en las copias de seguridad.

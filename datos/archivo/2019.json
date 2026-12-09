@@ -1,0 +1,335 @@
+{
+ "anio": 2019,
+ "fuente": "https://misericordiaviveiro.blogspot.com/",
+ "entradas_blog": 27,
+ "no_publicadas": 0,
+ "fichas": [
+  {
+   "id": "2019-12-feliz-navidad",
+   "f": "2019-12-24",
+   "t": "Feliz Navidad",
+   "r": "Felicitación navideña con una cita evangélica sobre la encarnación del Verbo.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/12/feliz-navidad.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-11-toma-de-posesion-de-la-nueva-junta-de",
+   "f": "2019-11-16",
+   "t": "Toma de posesión de la nueva Junta de Gobierno",
+   "r": "La nueva junta toma posesión durante la misa, seguida de un ágape en la casa hermandad.",
+   "c": [
+    "cultos",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/11/toma-de-posesion-de-la-nueva-junta-de.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-11-manana-funeral-por-los-cofrades",
+   "f": "2019-11-07",
+   "t": "Mañana, funeral por los cofrades difuntos y nuestros familiares",
+   "r": "Anuncia un funeral al día siguiente por los cofrades fallecidos y sus familiares.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/11/manana-funeral-por-los-cofrades.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-10-loteria-para-estas-navidades",
+   "f": "2019-10-27",
+   "t": "Lotería para estas navidades",
+   "r": "Venta de lotería de Navidad de la hermandad en participaciones de 5 euros.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/10/loteria-para-estas-navidades.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-10-hoy-tercer-sabado-de-mes-eucaristia-de",
+   "f": "2019-10-19",
+   "t": "Hoy, tercer sábado de mes, Eucaristía de la Cofradía",
+   "r": "Eucaristía mensual por los cofrades a las 19:00 en la capilla, tras el Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/10/hoy-tercer-sabado-de-mes-eucaristia-de.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-10-renovacion-de-la-junta-de-gobierno",
+   "f": "2019-10-16",
+   "t": "Renovación de la Junta de Gobierno",
+   "r": "Sin candidaturas presentadas, se renueva la junta de gobierno para los próximos cuatro años.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/10/renovacion-de-la-junta-de-gobierno.html"
+  },
+  {
+   "id": "2019-09-este-sabado-eucaristia-mensual-y",
+   "f": "2019-09-19",
+   "t": "Este sábado, Eucaristía mensual y Asamblea Extraordinaria de elecciones",
+   "r": "Misa mensual seguida de una asamblea extraordinaria de elecciones en la casa hermandad.",
+   "c": [
+    "cultos",
+    "comunicados",
+    "extraordinarias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/09/este-sabado-eucaristia-mensual-y.html",
+   "to": "Este sábado, Eucaristía mensual y Asamblea Extraordianaria de elecciones.",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-08-el-viernes-6-comienza-la-novena-al",
+   "f": "2019-08-30",
+   "t": "El Viernes 6, comienza la Novena al Santísimo Eccehomo de la Misericordia",
+   "r": "Anuncia el inicio de la novena al Santísimo Eccehomo el viernes día 6.",
+   "c": [
+    "ecce-homo",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/08/el-viernes-6-comienza-la-novena-al.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-08-hoy-misa-mensual-de-nuestra-cofradia",
+   "f": "2019-08-17",
+   "t": "Hoy, Misa mensual de nuestra Cofradía",
+   "r": "Misa mensual a las 19:00 por los cofrades, precedida del rezo del Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/08/hoy-misa-mensual-de-nuestra-cofradia.html",
+   "a": 1
+  },
+  {
+   "id": "2019-07-manana-comienza-el-plazo-de",
+   "f": "2019-07-31",
+   "t": "Mañana comienza el plazo de presentación de candidaturas a las Elecciones a Cofrade Mayor",
+   "r": "El plazo de candidaturas a Cofrade Mayor va del 1 de agosto al 13 de septiembre.",
+   "c": [
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/07/manana-comienza-el-plazo-de.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-07-hoy-misa-de-la-cofradia",
+   "f": "2019-07-20",
+   "t": "Hoy, Misa de la Cofradía",
+   "r": "Misa mensual a las 19:00 por los cofrades, precedida del rezo del Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/07/hoy-misa-de-la-cofradia.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-06-manana-estaremos-en-lugo",
+   "f": "2019-06-29",
+   "t": "Mañana, estaremos en Lugo",
+   "r": "La cofradía participa en Lugo en la misa y procesión por los 350 años de la Ofrenda del Reino.",
+   "c": [
+    "procesiones",
+    "cultos",
+    "actividades"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/06/manana-estaremos-en-lugo.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-06-hoy-eucaristia-de-hermandad",
+   "f": "2019-06-15",
+   "t": "Hoy, Eucaristía de Hermandad",
+   "r": "Eucaristía mensual por los cofrades a las 19:00, precedida del rezo del Rosario.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/06/hoy-eucaristia-de-hermandad.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-06-este-sabado-colaboraremos-en-la-gran",
+   "f": "2019-06-06",
+   "t": "Este Sábado, colaboraremos en la Gran Recogida de leche",
+   "r": "Busca voluntarios para la recogida de leche en supermercados y anuncia una donación de 100 litros.",
+   "c": [
+    "hermandad",
+    "obra-social"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/06/este-sabado-colaboraremos-en-la-gran.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-05-xi-romeria-de-hermandad-el-18-de-mayo",
+   "f": "2019-05-03",
+   "t": "XI Romería de Hermandad, el 18 de Mayo",
+   "r": "Romería del 18 de mayo al Monte San Roque, con misa y procesión en la ermita.",
+   "c": [
+    "procesiones",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/05/xi-romeria-de-hermandad-el-18-de-mayo.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-04-este-sabado-eucaristia-de-la-divina",
+   "f": "2019-04-25",
+   "t": "Este Sábado, Eucaristía de la Divina Misericordia",
+   "r": "Misa de la Divina Misericordia con el rezo de la coronilla ante su cuadro.",
+   "c": [
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/04/este-sabado-eucaristia-de-la-divina.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-04-cancelada-nuestra-procesion-de-semana",
+   "f": "2019-04-19",
+   "t": "Cancelada nuestra procesión de Semana Santa",
+   "r": "La procesión de Semana Santa se suspende por el mal pronóstico meteorológico.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "comunicados"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/04/cancelada-nuestra-procesion-de-semana.html",
+   "rg": "A procesión de Semana Santa suspéndese pola mala previsión meteorolóxica.",
+   "d": 1
+  },
+  {
+   "id": "2019-04-acompanamiento-musical-para-nuestra",
+   "f": "2019-04-09",
+   "t": "Acompañamiento musical para nuestra procesión del 2019",
+   "r": "Anuncia las bandas que acompañarán la procesión de 2019.",
+   "c": [
+    "procesiones",
+    "musica"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/04/acompanamiento-musical-para-nuestra.html",
+   "a": 1
+  },
+  {
+   "id": "2019-04-nueva-fachada-para-nuestra-capilla",
+   "f": "2019-04-06",
+   "t": "Nueva fachada para nuestra Capilla Procesional",
+   "r": "Mejora de la fachada de la Capilla Procesional con apoyo de empresas locales.",
+   "c": [
+    "semana-santa",
+    "procesiones",
+    "patrimonio"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/04/nueva-fachada-para-nuestra-capilla.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-03-hoy-comienza-el-programa-adral",
+   "f": "2019-03-19",
+   "t": "Hoy comienza el Programa Adral",
+   "r": "Anuncia el inicio del Programa Adral, sin más detalles.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/03/hoy-comienza-el-programa-adral.html",
+   "a": 1,
+   "fo": 1
+  },
+  {
+   "id": "2019-03-tercer-sabado-de-mes-eucaristia-de-la",
+   "f": "2019-03-15",
+   "t": "Tercer sábado de mes, eucaristía de la Cofradía",
+   "r": "Eucaristía mensual en la Capilla, precedida por el Vía Crucis durante la Cuaresma.",
+   "c": [
+    "semana-santa",
+    "cultos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/03/tercer-sabado-de-mes-eucaristia-de-la.html",
+   "to": "Tercer sábado de mes, eucaristía de la Cofradia.",
+   "fo": 1
+  },
+  {
+   "id": "2019-02-cartel-del-dia-de-las-tres-gracias",
+   "f": "2019-02-22",
+   "t": "Cartel del día de las Tres Gracias",
+   "r": "Presentación del cartel de la jornada de las Tres Gracias.",
+   "c": [
+    "tres-gracias"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/02/cartel-del-dia-de-las-tres-gracias.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-02-hoy-asamblea-general-ordinaria-de-2019",
+   "f": "2019-02-16",
+   "t": "Hoy, Asamblea General Ordinaria de 2019, tras la Eucaristía del tercer sábado",
+   "r": "Asamblea general ordinaria anual tras la misa mensual, con su orden del día.",
+   "c": [
+    "cultos",
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/02/hoy-asamblea-general-ordinaria-de-2019.html",
+   "to": "Hoy, Asamblea General Ordinaria de 2019, tras la Eucaristia del tercer sábado.",
+   "a": 1
+  },
+  {
+   "id": "2019-02-el-economista-jose-manuel-gonzalez",
+   "f": "2019-02-14",
+   "t": "El economista Jose Manuel González-Páramo, Pregonero de nuestra Semana Santa 2019",
+   "r": "Presenta al economista González-Páramo como pregonero de la Semana Santa 2019.",
+   "c": [
+    "semana-santa",
+    "nombramientos"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/02/el-economista-jose-manuel-gonzalez.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-02-donacion-de-las-mm-concepcionistas",
+   "f": "2019-02-10",
+   "t": "Donación de las MM. Concepcionistas a Nuestra Señora de la Clemencia",
+   "r": "Donación de las Madres Concepcionistas a Nuestra Señora de la Clemencia (detalle por revisar en la fuente).",
+   "c": [
+    "clemencia"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/02/donacion-de-las-mm-concepcionistas.html",
+   "fo": 1
+  },
+  {
+   "id": "2019-02-programacion-de-actividades-del-2019",
+   "f": "2019-02-01",
+   "t": "Programación de actividades del 2019",
+   "r": "Calendario de actividades de la cofradía para 2019.",
+   "c": [
+    "hermandad"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/02/programacion-de-actividades-del-2019.html",
+   "a": 1
+  },
+  {
+   "id": "2019-01-cartel-de-la-semana-santa-de-viveiro",
+   "f": "2019-01-24",
+   "t": "Cartel de la Semana Santa de Viveiro 2019",
+   "r": "Publicación del cartel oficial de la Semana Santa de Viveiro 2019.",
+   "c": [
+    "semana-santa"
+   ],
+   "u": "https://misericordiaviveiro.blogspot.com/2019/01/cartel-de-la-semana-santa-de-viveiro.html",
+   "fo": 1
+  }
+ ]
+}
