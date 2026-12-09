@@ -1,0 +1,321 @@
+{
+  "status": "parcial_no_catalogo_original",
+  "expected_original_count": 100,
+  "recovered_complete_original_entries": 0,
+  "references": [
+    {
+      "id": "REF_casa-reformada",
+      "original_id": null,
+      "name": {
+        "es": "Casa hermandad reformada",
+        "gl": "Casa da confraría reformada"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 500000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_local",
+      "original_id": null,
+      "name": {
+        "es": "Local",
+        "gl": "Local"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 1500000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_almacen",
+      "original_id": null,
+      "name": {
+        "es": "Almacén",
+        "gl": "Almacén"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 3000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_ampliacion",
+      "original_id": null,
+      "name": {
+        "es": "Ampliación",
+        "gl": "Ampliación"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 1000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_taller",
+      "original_id": null,
+      "name": {
+        "es": "Taller",
+        "gl": "Obradoiro"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 1200000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_museo",
+      "original_id": null,
+      "name": {
+        "es": "Museo",
+        "gl": "Museo"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 4000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_gran-almacen",
+      "original_id": null,
+      "name": {
+        "es": "Gran almacén",
+        "gl": "Gran almacén"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 6000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_ampliacion-museo",
+      "original_id": null,
+      "name": {
+        "es": "Ampliación del museo",
+        "gl": "Ampliación do museo"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 2000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_centro-integral",
+      "original_id": null,
+      "name": {
+        "es": "Centro integral",
+        "gl": "Centro integral"
+      },
+      "description": {
+        "es": "Posibilidad de inversión simulada; condiciones originales incompletas.",
+        "gl": "Posibilidade de investimento simulada; condicións orixinais incompletas."
+      },
+      "price_cents": 10000000,
+      "recurring_cents": null,
+      "requirements": null,
+      "actions": null,
+      "weeks": null,
+      "capacity": null,
+      "effects": null,
+      "unique": null,
+      "resalable": null,
+      "asset_id": null,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §47",
+      "missing": [
+        "id_original",
+        "requisitos_completos",
+        "acciones",
+        "plazo",
+        "mantenimiento",
+        "efectos"
+      ]
+    },
+    {
+      "id": "REF_tercer-paso",
+      "original_id": null,
+      "name": {
+        "es": "Tercer paso ficticio",
+        "gl": "Terceiro paso ficticio"
+      },
+      "price_cents": 4500000,
+      "status": "referencia_parcial",
+      "enabled": false,
+      "source": "ENCARGO §§15,48",
+      "missing": [
+        "plazos_por_fase",
+        "mantenimiento",
+        "condiciones_completas"
+      ]
+    }
+  ]
+}

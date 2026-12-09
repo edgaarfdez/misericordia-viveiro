@@ -1,0 +1,180 @@
+{
+ "_ayuda": "Equipos de voluntarios (ficticios y agrupados: nunca personas reales). objetivo: miembros deseables; minimo: por debajo, el equipo no cubre su función con seguridad. Valores 0–100 salvo miembros. Ninguna puntuación valora la fe ni a las personas.",
+ "equipos": [
+  {
+   "id": "llevadores-ecce",
+   "nombre": {
+    "es": "Llevadores del Santísimo Ecce-Homo",
+    "gl": "Portadores do Santísimo Ecce-Homo"
+   },
+   "desc": {
+    "es": "Cuadrilla del trono del Santísimo Ecce-Homo, con sus relevos. Unos 70 por trono, según la Cofradía.",
+    "gl": "Cuadrilla do trono do Santísimo Ecce-Homo, cos seus relevos. Uns 70 por trono, segundo a Confraría."
+   },
+   "icono": "trono",
+   "objetivo": 70,
+   "minimo": 58,
+   "inicio": {
+    "miembros": 62,
+    "preparacion": 25,
+    "experiencia": 45
+   },
+   "llevadores": true,
+   "paso": "ecce"
+  },
+  {
+   "id": "llevadores-clemencia",
+   "nombre": {
+    "es": "Llevadores de Nuestra Señora de la Clemencia",
+    "gl": "Portadores de Nosa Señora da Clemencia"
+   },
+   "desc": {
+    "es": "Cuadrilla del trono de la Clemencia, con sus relevos.",
+    "gl": "Cuadrilla do trono da Clemencia, cos seus relevos."
+   },
+   "icono": "trono",
+   "objetivo": 70,
+   "minimo": 58,
+   "inicio": {
+    "miembros": 58,
+    "preparacion": 22,
+    "experiencia": 40
+   },
+   "llevadores": true,
+   "paso": "clemencia"
+  },
+  {
+   "id": "montaje",
+   "nombre": {
+    "es": "Equipo de montaje",
+    "gl": "Equipo de montaxe"
+   },
+   "desc": {
+    "es": "Montan los tronos, revisan el material y hacen el mantenimiento sencillo.",
+    "gl": "Montan os tronos, revisan o material e fan o mantemento sinxelo."
+   },
+   "icono": "llave",
+   "objetivo": 14,
+   "minimo": 10,
+   "inicio": {
+    "miembros": 11,
+    "preparacion": 30,
+    "experiencia": 50
+   }
+  },
+  {
+   "id": "penitentes",
+   "nombre": {
+    "es": "Penitentes y hachones",
+    "gl": "Penitentes e hachóns"
+   },
+   "desc": {
+    "es": "Nazarenos con hábito que acompañan el cortejo con los hachones.",
+    "gl": "Nazarenos con hábito que acompañan o cortexo cos hachóns."
+   },
+   "icono": "hachon",
+   "objetivo": 45,
+   "minimo": 30,
+   "inicio": {
+    "miembros": 34,
+    "preparacion": 25,
+    "experiencia": 30
+   }
+  },
+  {
+   "id": "mantillas",
+   "nombre": {
+    "es": "Mantillas",
+    "gl": "Mantillas"
+   },
+   "desc": {
+    "es": "Hermanas cofrades de mantilla que preceden a la Clemencia.",
+    "gl": "Irmás cofrades de mantilla que preceden á Clemencia."
+   },
+   "icono": "mantilla",
+   "objetivo": 30,
+   "minimo": 18,
+   "inicio": {
+    "miembros": 22,
+    "preparacion": 30,
+    "experiencia": 35
+   }
+  },
+  {
+   "id": "organizacion",
+   "nombre": {
+    "es": "Responsables de organización",
+    "gl": "Responsables de organización"
+   },
+   "desc": {
+    "es": "Coordinan el cortejo, el recorrido, las listas y la jornada del Jueves Santo.",
+    "gl": "Coordinan o cortexo, o percorrido, as listas e a xornada do Xoves Santo."
+   },
+   "icono": "carpeta",
+   "objetivo": 10,
+   "minimo": 6,
+   "inicio": {
+    "miembros": 8,
+    "preparacion": 35,
+    "experiencia": 50
+   }
+  },
+  {
+   "id": "comunicacion",
+   "nombre": {
+    "es": "Equipo de comunicación",
+    "gl": "Equipo de comunicación"
+   },
+   "desc": {
+    "es": "Redes, avisos a los hermanos y difusión.",
+    "gl": "Redes, avisos aos irmáns e difusión."
+   },
+   "icono": "megafono",
+   "objetivo": 5,
+   "minimo": 3,
+   "inicio": {
+    "miembros": 3,
+    "preparacion": 30,
+    "experiencia": 25
+   }
+  },
+  {
+   "id": "grupo-joven",
+   "nombre": {
+    "es": "Grupo Joven",
+    "gl": "Grupo Mozo"
+   },
+   "desc": {
+    "es": "El relevo de la Cofradía: propone proyectos y echa una mano en los preparativos.",
+    "gl": "O relevo da Confraría: propón proxectos e bota unha man nos preparativos."
+   },
+   "icono": "estrella",
+   "objetivo": 15,
+   "minimo": 6,
+   "inicio": {
+    "miembros": 9,
+    "preparacion": 20,
+    "experiencia": 10
+   }
+  },
+  {
+   "id": "colaboradores",
+   "nombre": {
+    "es": "Colaboradores y voluntarios",
+    "gl": "Colaboradores e voluntarios"
+   },
+   "desc": {
+    "es": "Hermanos y amigos que ayudan donde haga falta: camareras, logística, reparto.",
+    "gl": "Irmáns e amigos que axudan onde faga falla: camareiras, loxística, reparto."
+   },
+   "icono": "manos",
+   "objetivo": 25,
+   "minimo": 12,
+   "inicio": {
+    "miembros": 16,
+    "preparacion": 25,
+    "experiencia": 35
+   }
+  }
+ ]
+}

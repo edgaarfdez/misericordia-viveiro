@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T15-01",
+    "case": "Factura",
+    "initial": "Pedido ya pagado",
+    "operation": "Emitirrecibo dosveces",
+    "expected": "Sin nuevopago",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "15_REALISMO_ADICIONAL",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T15-02",
+    "case": "Consumibles",
+    "initial": "Sobrantesdefinaño",
+    "operation": "Pasartemporada",
+    "expected": "Existenciasconservadas",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "15_REALISMO_ADICIONAL",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T15-03",
+    "case": "Cronología",
+    "initial": "Actosimuladoen2031",
+    "operation": "Verálbum",
+    "expected": "Ficciónseparadadehistoriareal",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "15_REALISMO_ADICIONAL",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]

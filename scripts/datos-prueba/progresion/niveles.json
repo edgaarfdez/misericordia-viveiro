@@ -1,0 +1,802 @@
+[
+  {
+    "id": "LVL_001",
+    "level": 1,
+    "xp_total": 0,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_002",
+    "level": 2,
+    "xp_total": 100,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_003",
+    "level": 3,
+    "xp_total": 205,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_004",
+    "level": 4,
+    "xp_total": 315,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_005",
+    "level": 5,
+    "xp_total": 430,
+    "reward_cents": 15000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_006",
+    "level": 6,
+    "xp_total": 550,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_007",
+    "level": 7,
+    "xp_total": 675,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_008",
+    "level": 8,
+    "xp_total": 805,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_009",
+    "level": 9,
+    "xp_total": 940,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_010",
+    "level": 10,
+    "xp_total": 1080,
+    "reward_cents": 30000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_011",
+    "level": 11,
+    "xp_total": 1225,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_012",
+    "level": 12,
+    "xp_total": 1375,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_013",
+    "level": 13,
+    "xp_total": 1530,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_014",
+    "level": 14,
+    "xp_total": 1690,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_015",
+    "level": 15,
+    "xp_total": 1855,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_016",
+    "level": 16,
+    "xp_total": 2025,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_017",
+    "level": 17,
+    "xp_total": 2200,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_018",
+    "level": 18,
+    "xp_total": 2380,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_019",
+    "level": 19,
+    "xp_total": 2565,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_020",
+    "level": 20,
+    "xp_total": 2755,
+    "reward_cents": 50000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_021",
+    "level": 21,
+    "xp_total": 2950,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_022",
+    "level": 22,
+    "xp_total": 3150,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_023",
+    "level": 23,
+    "xp_total": 3355,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_024",
+    "level": 24,
+    "xp_total": 3565,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_025",
+    "level": 25,
+    "xp_total": 3780,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_026",
+    "level": 26,
+    "xp_total": 4000,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_027",
+    "level": 27,
+    "xp_total": 4225,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_028",
+    "level": 28,
+    "xp_total": 4455,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_029",
+    "level": 29,
+    "xp_total": 4690,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_030",
+    "level": 30,
+    "xp_total": 4930,
+    "reward_cents": 75000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_031",
+    "level": 31,
+    "xp_total": 5175,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_032",
+    "level": 32,
+    "xp_total": 5425,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_033",
+    "level": 33,
+    "xp_total": 5680,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_034",
+    "level": 34,
+    "xp_total": 5940,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_035",
+    "level": 35,
+    "xp_total": 6205,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_036",
+    "level": 36,
+    "xp_total": 6475,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_037",
+    "level": 37,
+    "xp_total": 6750,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_038",
+    "level": 38,
+    "xp_total": 7030,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_039",
+    "level": 39,
+    "xp_total": 7315,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_040",
+    "level": 40,
+    "xp_total": 7605,
+    "reward_cents": 100000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_041",
+    "level": 41,
+    "xp_total": 7900,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_042",
+    "level": 42,
+    "xp_total": 8200,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_043",
+    "level": 43,
+    "xp_total": 8505,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_044",
+    "level": 44,
+    "xp_total": 8815,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_045",
+    "level": 45,
+    "xp_total": 9130,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_046",
+    "level": 46,
+    "xp_total": 9450,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_047",
+    "level": 47,
+    "xp_total": 9775,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_048",
+    "level": 48,
+    "xp_total": 10105,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_049",
+    "level": 49,
+    "xp_total": 10440,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_050",
+    "level": 50,
+    "xp_total": 10780,
+    "reward_cents": 125000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_051",
+    "level": 51,
+    "xp_total": 11125,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_052",
+    "level": 52,
+    "xp_total": 11475,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_053",
+    "level": 53,
+    "xp_total": 11830,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_054",
+    "level": 54,
+    "xp_total": 12190,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_055",
+    "level": 55,
+    "xp_total": 12555,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_056",
+    "level": 56,
+    "xp_total": 12925,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_057",
+    "level": 57,
+    "xp_total": 13300,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_058",
+    "level": 58,
+    "xp_total": 13680,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_059",
+    "level": 59,
+    "xp_total": 14065,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_060",
+    "level": 60,
+    "xp_total": 14455,
+    "reward_cents": 150000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_061",
+    "level": 61,
+    "xp_total": 14850,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_062",
+    "level": 62,
+    "xp_total": 15250,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_063",
+    "level": 63,
+    "xp_total": 15655,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_064",
+    "level": 64,
+    "xp_total": 16065,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_065",
+    "level": 65,
+    "xp_total": 16480,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_066",
+    "level": 66,
+    "xp_total": 16900,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_067",
+    "level": 67,
+    "xp_total": 17325,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_068",
+    "level": 68,
+    "xp_total": 17755,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_069",
+    "level": 69,
+    "xp_total": 18190,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_070",
+    "level": 70,
+    "xp_total": 18630,
+    "reward_cents": 200000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_071",
+    "level": 71,
+    "xp_total": 19075,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_072",
+    "level": 72,
+    "xp_total": 19525,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_073",
+    "level": 73,
+    "xp_total": 19980,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_074",
+    "level": 74,
+    "xp_total": 20440,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_075",
+    "level": 75,
+    "xp_total": 20905,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_076",
+    "level": 76,
+    "xp_total": 21375,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_077",
+    "level": 77,
+    "xp_total": 21850,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_078",
+    "level": 78,
+    "xp_total": 22330,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_079",
+    "level": 79,
+    "xp_total": 22815,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_080",
+    "level": 80,
+    "xp_total": 23305,
+    "reward_cents": 250000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_081",
+    "level": 81,
+    "xp_total": 23800,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_082",
+    "level": 82,
+    "xp_total": 24300,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_083",
+    "level": 83,
+    "xp_total": 24805,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_084",
+    "level": 84,
+    "xp_total": 25315,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_085",
+    "level": 85,
+    "xp_total": 25830,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_086",
+    "level": 86,
+    "xp_total": 26350,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_087",
+    "level": 87,
+    "xp_total": 26875,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_088",
+    "level": 88,
+    "xp_total": 27405,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_089",
+    "level": 89,
+    "xp_total": 27940,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_090",
+    "level": 90,
+    "xp_total": 28480,
+    "reward_cents": 300000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_091",
+    "level": 91,
+    "xp_total": 29025,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_092",
+    "level": 92,
+    "xp_total": 29575,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_093",
+    "level": 93,
+    "xp_total": 30130,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_094",
+    "level": 94,
+    "xp_total": 30690,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_095",
+    "level": 95,
+    "xp_total": 31255,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_096",
+    "level": 96,
+    "xp_total": 31825,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_097",
+    "level": 97,
+    "xp_total": 32400,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_098",
+    "level": 98,
+    "xp_total": 32980,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_099",
+    "level": 99,
+    "xp_total": 33565,
+    "reward_cents": 0,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  },
+  {
+    "id": "LVL_100",
+    "level": 100,
+    "xp_total": 34155,
+    "reward_cents": 500000,
+    "source": "ENCARGO §14",
+    "status": "calculado_de_formula_documentada"
+  }
+]

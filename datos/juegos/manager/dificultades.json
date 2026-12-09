@@ -1,0 +1,103 @@
+{
+ "_ayuda": "Niveles de dificultad. acciones: por semana; recursos e ingreso: unidades ficticias; eventos: [mínimo, máximo] de imprevistos por semana; severidad multiplica la probabilidad de los negativos y de las averías; lluvia: probabilidad base para el Jueves Santo; inicio: valores iniciales de equipos que cambian respecto a equipos.json.",
+ "dificultades": [
+  {
+   "id": "principiante",
+   "nombre": {
+    "es": "Hermano principiante",
+    "gl": "Irmán principiante"
+   },
+   "desc": {
+    "es": "Cuatro acciones por semana, más recursos, pocos imprevistos y consejos en el panel.",
+    "gl": "Catro accións por semana, máis recursos, poucos imprevistos e consellos no panel."
+   },
+   "acciones": 4,
+   "recursos": 80,
+   "ingreso": 8,
+   "eventos": [
+    0,
+    1
+   ],
+   "severidad": 0.7,
+   "ayudas": true,
+   "lluvia": 0.2,
+   "incidencias": 0.45,
+   "averias_iniciales": 0,
+   "inicio": {
+    "llevadores-ecce": {
+     "miembros": 62,
+     "preparacion": 28,
+     "experiencia": 45
+    },
+    "llevadores-clemencia": {
+     "miembros": 59,
+     "preparacion": 26,
+     "experiencia": 42
+    }
+   }
+  },
+  {
+   "id": "experimentado",
+   "nombre": {
+    "es": "Hermano experimentado",
+    "gl": "Irmán experimentado"
+   },
+   "desc": {
+    "es": "Tres acciones por semana, recursos equilibrados y acontecimientos variados.",
+    "gl": "Tres accións por semana, recursos equilibrados e acontecementos variados."
+   },
+   "acciones": 3,
+   "recursos": 60,
+   "ingreso": 6,
+   "eventos": [
+    1,
+    2
+   ],
+   "severidad": 1,
+   "ayudas": false,
+   "lluvia": 0.26,
+   "incidencias": 0.6,
+   "averias_iniciales": 1
+  },
+  {
+   "id": "mayor",
+   "nombre": {
+    "es": "Hermano Mayor",
+    "gl": "Irmán Maior"
+   },
+   "desc": {
+    "es": "Tres acciones, recursos escasos, más imprevistos y el patrimonio con más incidencias. Para planificar con cabeza. (En los Estatutos, el cargo se llama «Cofrade Mayor».)",
+    "gl": "Tres accións, recursos escasos, máis imprevistos e o patrimonio con máis incidencias. Para planificar con cabeza. (Nos Estatutos, o cargo chámase «Cofrade Maior».)"
+   },
+   "acciones": 3,
+   "recursos": 45,
+   "ingreso": 5,
+   "eventos": [
+    1,
+    3
+   ],
+   "severidad": 1.25,
+   "ayudas": false,
+   "lluvia": 0.32,
+   "incidencias": 0.75,
+   "averias_iniciales": 2,
+   "inicio": {
+    "llevadores-ecce": {
+     "miembros": 58,
+     "preparacion": 20,
+     "experiencia": 40
+    },
+    "llevadores-clemencia": {
+     "miembros": 54,
+     "preparacion": 18,
+     "experiencia": 36
+    },
+    "montaje": {
+     "miembros": 9,
+     "preparacion": 25,
+     "experiencia": 45
+    }
+   }
+  }
+ ]
+}

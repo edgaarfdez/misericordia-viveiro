@@ -1,0 +1,10 @@
+{
+  "reference_year": 2026,
+  "future_schedule_confirmed": false,
+  "fuente": "https://www.semanasantaviveiro.com/pdf/2026/librodeactos/librodemano26.pdf (texto indexado, p. 2, 14 y 22; apertura directa falló)",
+  "entries": [
+    { "id": "salida-virgen-dolores-2026", "date": "2026-03-27", "local_time": "21:00", "place": "Iglesia de San Francisco", "confirmation": "documentado_2026" }
+  ],
+  "recorrido_texto_2026": "capilla, puente, Avenida Galicia, Cervantes, Margarita Pardo de Cela, Plaza Mayor, María Sarmiento, Carlos V, puente (sin geometría exacta)",
+  "nota": "Solo se documenta el acto de Viernes de Dolores 2026; el resto del programa no se recuperó y NO se completa por inferencia."
+}

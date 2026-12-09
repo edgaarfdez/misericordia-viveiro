@@ -1,0 +1,47 @@
+[
+  {
+    "category": "vestimenta",
+    "expected_count": 15,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "orfebreria",
+    "expected_count": 12,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "enseres",
+    "expected_count": 12,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "mejoras_tronos",
+    "expected_count": 12,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "instalaciones",
+    "expected_count": 10,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "mobiliario",
+    "expected_count": 15,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "museo",
+    "expected_count": 8,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "merchandising",
+    "expected_count": 10,
+    "recovered_original_count": 0
+  },
+  {
+    "category": "grandes_proyectos",
+    "expected_count": 6,
+    "recovered_original_count": 0
+  }
+]
