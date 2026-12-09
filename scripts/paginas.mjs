@@ -72,6 +72,10 @@ const PAGINAS = [
     desc: "Cómo contactar con la Cofradía de la Misericordia de Viveiro: WhatsApp, redes sociales y sede en la Capilla de la Misericordia." },
   { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio", gl: { titulo: "Aviso legal e privacidade", desc: "Aviso legal, privacidade e servizos externos da web da Confraría da Misericordia de Viveiro." },
     desc: "Aviso legal, privacidad y servicios externos de la web de la Cofradía de la Misericordia de Viveiro." },
+  { ruta: "juegos/", vista: "juegos", titulo: "Juegos", og: "la-cofradia", gl: { titulo: "Xogos", desc: "Cofradía Manager 3.0: simulación de gestión de la Cofradía de la Misericordia de Viveiro. Sin registro ni publicidad." },
+    desc: "Cofradía Manager 3.0: simulación de gestión de la Cofradía de la Misericordia de Viveiro. Sin registro ni publicidad." },
+  { ruta: "juegos/manager/", vista: "manager", titulo: "Cofradía Manager 3.0", og: "la-cofradia", gl: { titulo: "Cofradía Manager 3.0", desc: "Xoga unha carreira de xestión da Confraría da Misericordia de Viveiro: tenda, obras, actividades, acontecementos e Xoves Santo. Simulación sen datos persoais." },
+    desc: "Juega una carrera de gestión de la Cofradía de la Misericordia de Viveiro: tienda, obras, actividades, acontecimientos y Jueves Santo. Simulación sin datos personales." },
   ...NOTICIAS.map(n => ({
     ruta: `noticias/${n.id}/`, vista: "noticia", noticia: n, titulo: n.es.t, desc: n.es.r, gl: { titulo: n.gl.t, desc: n.gl.r },
     og: n.img && existsSync(join(BASE, "img/og", n.img.replace(/\.\w+$/, ".jpg"))) ? n.img.replace(/\.\w+$/, "") : "noticias"
@@ -79,8 +83,8 @@ const PAGINAS = [
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
-const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad" },
-  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade" } };
+const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad", juegos: "Juegos", manager: "Cofradía Manager 3.0" },
+  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade", juegos: "Xogos", manager: "Cofradía Manager 3.0" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
 const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
@@ -108,6 +112,7 @@ function cabeza(p, url, l) {
   if (p.vista !== "inicio" && !p.noindex) {
     const migas = [{ n: MIGAS[l].inicio, u: base }];
     if (p.noticia) migas.push({ n: MIGAS[l].noticias, u: base + "noticias/" });
+    if (p.vista === "manager") migas.push({ n: MIGAS[l].juegos, u: base + "juegos/" });
     migas.push({ n: p.noticia ? t.titulo : MIGAS[l][p.vista], u: url });
     pagina.breadcrumb = { "@type": "BreadcrumbList", itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.n, item: m.u })) };
   }
@@ -221,9 +226,48 @@ function quitarIdioma(h, otro) {
     return trozo;
   }).join("");
 }
-const RUTA_PAGINA = /^(\.\/|(la-cofradia|procesion|noticias|galeria|hermandad|contacto|aviso-legal)\/)/;
+const RUTA_PAGINA = /^(\.\/|(la-cofradia|procesion|noticias|galeria|hermandad|contacto|aviso-legal|juegos)\/)/;
+
+
+// ---------- Cofradía Manager 3.0 (juegos/manager/) y su portada (juegos/) ----------
+// Página propia y mínima (no usa la plantilla de la web: su interfaz tiene estilos y comportamiento propios), con la misma CSP por huellas:
+// los scripts del juego se juntan en uno solo en línea y su CSS va en un <style>. Los datos que carga por fetch (recorrido de Carlos V y catálogos
+// del motor 2.0 para migrar partidas) se copian junto a la página en cada idioma. La carrera usa solo contenido de datos/ y secciones/juegos/ (sin fixtures).
+const DIR_JUEGOS = join(BASE, "secciones/juegos");
+const MODULOS_MANAGER = ["manager-motor", "manager-calendario", "manager-carrera", "manager-contratos", "manager-economia", "manager-financiacion", "manager-existencias", "manager-cofrades", "manager-tienda", "manager-progresion", "manager-patrimonio", "manager-reloj", "manager-agenda", "manager-eventos", "manager-instalaciones", "manager-plano", "manager-reputacion", "manager-procesion", "manager-orquestador", "manager-guardado", "manager-catalogo-eur", "manager-contenido-v3", "manager-eventos-eur", "manager-hitos-eur", "manager-migracion", "manager-indicadores"];
+const VERSION_MANAGER = "3.0";
+const TXT_JUEGOS = {
+  es: { volver: "Cofradía de la Misericordia · Viveiro", juegos: "Juegos", idioma: "Idioma", pie: "Simulación: los datos de la partida se guardan solo en tu navegador. Las cantidades, fechas y nombres del juego son de simulación y no son cuentas reales de la Cofradía.", legal: "Aviso legal y privacidad", sinjs: "Para jugar hay que activar JavaScript en el navegador.", saltar: "Saltar al contenido",
+    h1: "Juegos", intro: "Simulación de gestión de la Cofradía: tienda, obras, actividades, acontecimientos, cierres anuales y Jueves Santo.", jugar: "Jugar a Cofradía Manager 3.0", desc: "Versión 3.0. Carrera nueva o importación de partidas del Manager 2.0 guardadas en este navegador." },
+  gl: { volver: "Confraría da Misericordia · Viveiro", juegos: "Xogos", idioma: "Lingua", pie: "Simulación: os datos da partida gárdanse só no teu navegador. As cantidades, datas e nomes do xogo son de simulación e non son contas reais da Confraría.", legal: "Aviso legal e privacidade", sinjs: "Para xogar hai que activar JavaScript no navegador.", saltar: "Saltar ao contido",
+    h1: "Xogos", intro: "Simulación de xestión da Confraría: tenda, obras, actividades, acontecementos, peches anuais e Xoves Santo.", jugar: "Xogar a Cofradía Manager 3.0", desc: "Versión 3.0. Carreira nova ou importación de partidas do Manager 2.0 gardadas neste navegador." }
+};
+const CSS_BARRA = ".barra-web{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#2b1d3a;color:#fff;font:600 1rem/1.3 system-ui,sans-serif}.barra-web a{color:#fff;text-decoration:underline;text-underline-offset:3px}.barra-web a:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}.barra-web .idioma a{margin-left:.6rem;padding:.35rem .6rem;min-height:44px;display:inline-flex;align-items:center}.barra-web .idioma a[aria-current]{background:#fff;color:#2b1d3a;text-decoration:none;border-radius:4px}.pie-web{padding:1rem;font:.9rem/1.5 system-ui,sans-serif;max-width:60rem;margin:1rem auto}.pie-web a{color:inherit}.portada-juegos{max-width:40rem;margin:1.5rem auto;padding:0 1rem;font:1.05rem/1.6 system-ui,sans-serif}.portada-juegos .jugar{display:inline-block;margin-top:1rem;padding:.8rem 1.2rem;background:#2b1d3a;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;min-height:44px}.portada-juegos .jugar:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}";
+function datosManager() {
+  const v2 = readFileSync(join(BASE, "scripts/datos-prueba/datos-v2.json"), "utf8"), rec = readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8");
+  JSON.parse(v2); JSON.parse(rec);
+  for (const l of IDIOMAS) { const d = join(BASE, PRE[l], "juegos/manager/datos"); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "v2.json"), v2); writeFileSync(join(d, "recorrido.json"), rec); }
+}
+function paginaJuego(p, l) {
+  const T = TXT_JUEGOS[l], t = l === "gl" ? p.gl : p, ruta = PRE[l] + p.ruta, prof = ruta.split("/").filter(Boolean).length, pref = "../".repeat(prof), url = SITIO + ruta, esManager = p.vista === "manager";
+  const alt = IDIOMAS.map(x => ` data-alt-${x}="${pref + PRE[x] + p.ruta}"`).join("");
+  let css = CSS_BARRA, js = "";
+  if (esManager) {
+    css = readFileSync(join(BASE, "scripts/v3-dev/app.css"), "utf8") + "\n" + CSS_BARRA;
+    js = [...MODULOS_MANAGER.map(m => readFileSync(join(DIR_JUEGOS, m + ".js"), "utf8")), readFileSync(join(BASE, "scripts/v3-dev/app.js"), "utf8")].join("\n;\n");
+    if (/<\/script/i.test(js) || /fixtures-dev/.test(js)) throw new Error("Cofradía Manager: el script contiene </script> o referencias a fixtures");
+  }
+  const barra = `<header class="barra-web"><a href="${pref}${PRE[l] ? PRE[l] : ""}" lang="${l}">${T.volver}</a><nav class="idioma" role="group" aria-label="${T.idioma}"><a href="${pref}${p.ruta}" hreflang="es" lang="es" aria-label="Castellano"${l === "es" ? ' aria-current="true"' : ""}>ES</a><a href="${pref}gl/${p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${l === "gl" ? ' aria-current="true"' : ""}>GL</a></nav></header>`;
+  const cuerpo = esManager ? `<div id="app"><noscript><p>${T.sinjs}</p></noscript></div>` : `<main id="principal" class="portada-juegos" tabindex="-1"><h1>${T.h1}</h1><p>${T.intro}</p><p>${T.desc}</p><a class="jugar" href="manager/">${T.jugar}</a></main>`;
+  const pie = `<footer class="pie-web"><p>${T.pie}</p><p><a href="${pref}${PRE[l]}aviso-legal/">${T.legal}</a></p></footer>`;
+  const huella = x => `'sha256-${createHash("sha256").update(x, "utf8").digest("base64")}'`;
+  const csp = ["default-src 'none'", `script-src ${js ? huella(js) : "'none'"}`, `style-src ${huella(css)}`, "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'", "frame-src https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "upgrade-insecure-requests", "require-trusted-types-for 'script'"].join("; ");
+  const cab = cabeza(p, url, l);
+  return `<!doctype html>\n<html lang="${l}" data-lang="${l}"${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""} data-raiz="${pref}"${alt}>\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${cab}\n<style>${css}</style>\n</head>\n<body>\n<a class="salto" href="#principal">${T.saltar}</a>\n${barra}\n${cuerpo}\n${pie}\n${js ? `<script>${js}</script>\n` : ""}</body>\n</html>\n`;
+}
 
 function pagina(p, l = "es") {
+  if (p.vista === "juegos" || p.vista === "manager") return paginaJuego(p, l);
   const error = p.ruta === "404.html";
   const ruta = error ? "404.html" : PRE[l] + p.ruta;
   const prof = error ? -1 : ruta.split("/").filter(Boolean).length;
@@ -324,6 +368,7 @@ function pagina(p, l = "es") {
   return h;
 }
 
+datosManager();
 let n = 0;
 for (const p of PAGINAS) for (const l of p.ruta === "404.html" ? ["es"] : IDIOMAS) {
   const destino = p.ruta === "404.html" ? join(BASE, "404.html") : join(BASE, PRE[l], p.ruta, "index.html");

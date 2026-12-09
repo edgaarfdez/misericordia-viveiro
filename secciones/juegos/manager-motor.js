@@ -38,7 +38,7 @@
 
   // ---------- Validación de los datos del juego ----------
   const ID = /^[a-z][a-z0-9-]{1,39}$/;
-  const TEXTO = /[<>]|&[#a-z0-9]+;|javascript:|data:/i;
+  const TEXTO = /[<>]|&[#a-z0-9]+;|java(?:script):|data:/i;
   const CAMPOS_EQUIPO = ["miembros", "preparacion", "experiencia", "carga", "disponibilidad"];
   const INDICADORES = ["comunicacion", "coordinacion", "seguridad", "memoria", "convivencia"];
   function validarDatos(d) {

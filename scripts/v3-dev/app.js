@@ -1,13 +1,13 @@
-/* Cofradía Manager V3 · VERSIÓN DE DESARROLLO jugable (local). No sustituye ni publica el juego existente.
+/* Cofradía Manager V3 · versión 3.0 jugable. En la web pública se sirve incrustada por scripts/paginas.mjs.
  * Capa visual sobre los módulos reales (ManagerContratos/REGISTRO, ManagerOrquestador, ManagerGuardado). Una sola autoridad por dato: el estado V3.
- * Compras y obras usan FIXTURES identificados (fixtures-dev.js). Textos GL = propuesta pendiente de revisión humana. Sin innerHTML. */
+ * Compras y obras usan FIXTURES identificados. Textos GL = propuesta pendiente de revisión humana. Sin innerHTML. */
 (function () {
   "use strict";
   const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3 || {}, PUB = !window.FIXTURES_V3;   // PUB: compilación pública, sin datos de prueba ni gancho de depuración
   const CTX = { catalogo: F.catalogo, edificios: F.edificios, actividades: F.actividades, espacioLibre: e => ManagerInstalaciones.espacioLibre(e, CTX), config: { fuentesXp: { "gestion-anual": { max: 500 } }, indicadorBase: 50, actividadesMax: 4 } };   // el espacio libre se calcula sobre el estado vigente en cada orden
   const K = "cmv3dev:", DESTINOS = ["inicio", "cofradia", "economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"];
   const T = {
-    es: { avisoPub: "CANDIDATO de simulación. No es el juego publicado.", aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
+    es: { avisoPub: "Simulación: cantidades, fechas y nombres son ficticios; no son cuentas reales de la Cofradía.", aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager 3.0", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
       inicio: "Inicio", cofradia: "Cofradía", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalaciones", tienda: "Tienda", agenda: "Agenda", trayectoria: "Trayectoria",
       libre: "Dinero libre", cofrades: "Cofrades", fecha: "Fecha", acciones: "Acciones", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "desconocido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Cerrar",
       tareas: "Tareas pendientes", ninguna: "Nada pendiente ahora.", proximos: "Próximos vencimientos", cerrarAnio: "Cerrar ejercicio", reglas: "Reglas pendientes de definir", ir: "Ir",
@@ -22,7 +22,7 @@
       herramientas: "Herramientas de desarrollo", repetir: "Repetir última orden", decisionPrueba: "Abrir decisión de prueba (FIXTURE)", importar: "Importar partida del motor 2.0", importarTxt: "Pega aquí el contenido del archivo", importarBtn: "Importar sin tocar la partida actual",
       guardado: "Guardado.", respaldo: "Se ha guardado una copia de la carrera anterior.", sinMotorPantalla: "Faltan datos esenciales: no se simula.",
       ayudaTxt: "Gestiona la cofradía: cobra cuotas, encarga piezas, avanza semana a semana y decide si la procesión sale, se aplaza o se suspende. Tienes 5 acciones por semana. Esta versión es de desarrollo y usa datos de prueba.", costeAcc: "Acciones", dinero: "Importe" },
-    gl: { avisoPub: "CANDIDATO de simulación. Non é o xogo publicado.", aviso: "VERSIÓN DE DESENVOLVEMENTO — datos de proba (FIXTURES). Non é o xogo publicado.", titulo: "Cofradía Manager V3", nueva: "Nova carreira", continuar: "Continuar", ayuda: "Axuda", ajustes: "Axustes", sinGuardado: "Non hai carreira gardada.", volver: "Portada",
+    gl: { avisoPub: "Simulación: cantidades, datas e nomes son ficticios; non son contas reais da Confraría.", aviso: "VERSIÓN DE DESENVOLVEMENTO — datos de proba (FIXTURES). Non é o xogo publicado.", titulo: "Cofradía Manager 3.0", nueva: "Nova carreira", continuar: "Continuar", ayuda: "Axuda", ajustes: "Axustes", sinGuardado: "Non hai carreira gardada.", volver: "Portada",
       inicio: "Inicio", cofradia: "Confraría", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalacións", tienda: "Tenda", agenda: "Axenda", trayectoria: "Traxectoria",
       libre: "Diñeiro libre", cofrades: "Confrades", fecha: "Data", acciones: "Accións", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "descoñecido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Pechar",
       tareas: "Tarefas pendentes", ninguna: "Nada pendente agora.", proximos: "Próximos vencementos", cerrarAnio: "Pechar exercicio", reglas: "Regras pendentes de definir", ir: "Ir",
@@ -40,7 +40,8 @@
   };
   let alm; try { alm = window.localStorage; alm.setItem(K + "t", "1"); alm.removeItem(K + "t"); } catch (e) { const m = {}; alm = { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, key: i => Object.keys(m)[i] ?? null, get length() { return Object.keys(m).length; } }; }
   const GU = ManagerGuardado.crear({ almacen: alm });
-  const cargarAj = () => { try { return Object.assign({ idioma: "es", tema: "auto", texto: 100, reducido: false }, JSON.parse(alm.getItem(K + "ajustes") || "{}")); } catch (e) { return { idioma: "es", tema: "auto", texto: 100, reducido: false }; } };
+  const paginaGL = () => document.documentElement.getAttribute("data-lang") === "gl" ? "gl" : "es";   // en la web pública el idioma lo marca la dirección (/ o /gl/)
+  const cargarAj = () => { let a; try { a = Object.assign({ idioma: "es", tema: "auto", texto: 100, reducido: false }, JSON.parse(alm.getItem(K + "ajustes") || "{}")); } catch (e) { a = { idioma: "es", tema: "auto", texto: 100, reducido: false }; } if (PUB && document.documentElement.hasAttribute("data-lang")) a.idioma = paginaGL(); return a; };
   let aj = cargarAj(), estado = null, vista = "portada", destino = "inicio", recorrido = null, anuncio = "", n = 0, procesando = false, ultima = null, dialogoAbierto = null;
   const sesion = Date.now().toString(36).slice(-6);
   const t = k => T[aj.idioma][k] !== undefined ? T[aj.idioma][k] : T.es[k];
@@ -354,6 +355,6 @@
     document.body.dataset.listo = "1";
   }
   ajustar();
-  fetch(PUB ? "datos/recorrido.json" : "../datos-prueba/procesion/recorrido-repositorio.json").then(r => r.json()).then(j => { recorrido = j; pintar(); }).catch(() => { anuncio = "No se pudo cargar el recorrido de pruebas."; pintar(); });
+  fetch(PUB ? "datos/recorrido.json" : "../datos-prueba/procesion/recorrido-repositorio.json").then(r => r.json()).then(j => { recorrido = j; pintar(); }).catch(() => { anuncio = "No se pudo cargar el recorrido de la procesión."; pintar(); });
   pintar();
 })();

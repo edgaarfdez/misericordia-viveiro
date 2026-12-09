@@ -5,7 +5,7 @@
 // Usan el motor real (manager-motor.js, manager-carrera.js) y las partidas de scripts/datos-prueba/.
 //
 // Uso:  node scripts/pruebas_arquitectura.mjs        Sale con código 1 si alguna falla.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cargarMotor, datosManager, datosCarrera, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
@@ -398,7 +398,7 @@ prueba("ARQ-B16", "Ausencia de doble cobro: doble clic, recarga, fallo de guarda
 });
 
 prueba("ARQ-B17", "Páginas y motor 2.0 intactos: el módulo no define ni toca claves del motor 2.0 y no hay referencias en páginas ni en juegos.json", () => {
-  const juegos = readFileSync(join(BASE, "datos/juegos/juegos.json"), "utf8");
+  const jp = join(BASE, "datos/juegos/juegos.json"), juegos = existsSync(jp) ? readFileSync(jp, "utf8") : "";   // en main no hay juegos.json (solo el Manager 3.0)
   ok(!/manager-guardado|manager-contratos/.test(juegos), "juegos.json no los carga");
   const src = readFileSync(join(BASE, "secciones/juegos/manager-guardado.js"), "utf8");
   ok(!/setItem\(\s*LEGADO|removeItem\(\s*LEGADO|poner\(\s*LEGADO|quitar\(\s*LEGADO/.test(src), "no escribe en claves legadas");
