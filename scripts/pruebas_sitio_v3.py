@@ -3,6 +3,7 @@
 teclado/foco, claro/oscuro, movimiento reducido, axe-core, errores de consola y regresión de las demás páginas. Uso: python3 scripts/pruebas_sitio_v3.py"""
 import http.server, threading, socketserver, functools, os, sys
 from playwright.sync_api import sync_playwright
+NAVEGADOR = os.environ.get("NAVEGADOR", "chromium")   # chromium, firefox o webkit
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, "_site"); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -14,7 +15,7 @@ def prueba(i, d, f):
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
-    nav = pw.chromium.launch()
+    nav = getattr(pw, NAVEGADOR).launch(); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
         c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
     def t1():
@@ -26,12 +27,12 @@ with sync_playwright() as pw:
         ok(not errs, str(errs)); c.close()
     prueba("SIT-01", "navegación real ES/GL desde la web hasta el Manager, sin errores de consola", t1)
     def t2():
-        for w in (320, 360, 768, 1280):
+        for w, alto in ((320, 640), (360, 740), (375, 667), (390, 844), (430, 932), (768, 1024), (1024, 768), (1280, 800), (844, 390), (932, 430)):   # incluye apaisado
             for ruta in ("juegos/manager/", "gl/juegos/manager/", "juegos/"):
-                c, p, errs = nueva(viewport={"width": w, "height": 800}); p.goto(U + ruta); p.wait_for_load_state("load")
+                c, p, errs = nueva(viewport={"width": w, "height": alto}); p.goto(U + ruta); p.wait_for_load_state("load")
                 if "manager" in ruta: p.wait_for_selector("body[data-listo]")
                 ok(p.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"desborde horizontal a {w}px en {ruta}"); ok(not errs, str(errs)); c.close()
-    prueba("SIT-02", "sin desbordes a 320/360/768/1280 px (ES, GL y portada de juegos)", t2)
+    prueba("SIT-02", "sin desbordes a 320/360/375/390/430/768/1024/1280 px y apaisado (ES, GL y portada de juegos)", t2)
     def t3():
         c, p, errs = nueva(viewport={"width": 320, "height": 800}); p.goto(U + "juegos/manager/"); p.wait_for_selector("body[data-listo]")
         p.add_style_tag(content="") if False else None; p.evaluate("document.documentElement.style.fontSize='200%'"); ok(p.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), "texto al 200 % sin desborde"); c.close()
@@ -42,7 +43,7 @@ with sync_playwright() as pw:
             c, p, errs = nueva(color_scheme=esquema, reduced_motion="reduce"); p.goto(U + "juegos/manager/"); p.wait_for_selector("body[data-listo]"); ok(not errs, str(errs)); c.close()
     prueba("SIT-03", "texto 200 %, teclado/foco visible, claro/oscuro y movimiento reducido", t3)
     def t4():
-        if not os.path.exists(AXE): raise AssertionError("axe-core no disponible: NO EJECUTADO")
+        if not os.path.exists(AXE): raise AssertionError("axe-core no disponible: NO EJECUTADO (no cuenta como superada)")
         axe = open(AXE).read(); malos = []
         for ruta in ("juegos/manager/", "gl/juegos/manager/", "juegos/", "gl/juegos/"):
             for esquema in ("light", "dark"):
@@ -57,5 +58,14 @@ with sync_playwright() as pw:
         for ruta in ("", "la-cofradia/", "procesion/", "noticias/", "galeria/", "hermandad/", "contacto/", "aviso-legal/", "gl/", "gl/procesion/"):
             c, p, errs = nueva(); r = p.goto(U + ruta); p.wait_for_load_state("load"); errs = [e for e in errs if 'ERR_TUNNEL' not in e]; ok(r.status == 200 and not errs, f"{ruta}: {r.status} {errs}"); c.close()
     prueba("SIT-05", "regresión: las demás páginas del sitio cargan sin errores", t5)
+    def t6():
+        disp = pw.devices["iPhone 13"] if NAVEGADOR == "webkit" else pw.devices["Pixel 7"] if NAVEGADOR == "chromium" else {"viewport": {"width": 390, "height": 844}}
+        c, p, errs = nueva(**disp); p.goto(U + "juegos/manager/"); p.wait_for_selector("body[data-listo]")
+        boton = p.locator("#btn-nueva"); (boton.tap() if disp.get("has_touch") else boton.click()); p.wait_for_selector("#cab-avanzar-semana")
+        av = p.locator("#cab-avanzar-semana"); (av.tap() if disp.get("has_touch") else av.click()); p.wait_for_timeout(300)
+        fecha = p.evaluate("localStorage.length"); ok(fecha > 0, "la partida se guarda en el navegador")
+        p.reload(); p.wait_for_selector("body[data-listo]"); ok(p.locator("#btn-continuar, button:has-text('Continuar')").count() >= 1, "tras recargar se puede continuar")
+        ok(not errs, str(errs)); c.close()
+    prueba("SIT-06", "móvil (" + ("iPhone 13 emulado" if NAVEGADOR == "webkit" else "Pixel 7 emulado" if NAVEGADOR == "chromium" else "390 px") + "): toque, avance, guardado y recarga", t6)
     nav.close()
 print(f"\n{sum(res)}/{len(res)} pruebas del sitio correctas"); sys.exit(0 if all(res) else 1)

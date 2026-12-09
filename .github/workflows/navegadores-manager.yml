@@ -1,0 +1,54 @@
+# Cofradía Manager 3.0 en Chromium, Firefox y WebKit (no publica nada; solo lee).
+# Genera el sitio igual que la publicación y ejecuta las pruebas del sitio y de la compilación pública en cada motor.
+name: Manager 3.0 en navegadores
+
+on:
+  pull_request:
+    paths: ["secciones/juegos/**", "scripts/v3-dev/**", "scripts/paginas.mjs", "plantilla.html", "scripts/pruebas_sitio_v3.py", "scripts/pruebas_publico_v3.py", ".github/workflows/navegadores-manager.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: navegadores-manager-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probar:
+    name: Pruebas en ${{ matrix.navegador }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Generar el sitio
+        run: |
+          node scripts/paginas.mjs
+          python scripts/empaquetar.py _site
+      - name: Instalar navegador (versiones y huellas fijadas)
+        env:
+          NAVEGADOR: ${{ matrix.navegador }}
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
+          python -m playwright install --with-deps "$NAVEGADOR"
+          mkdir -p /tmp/axe && cd /tmp/axe && npm install --no-save --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - name: Pruebas del sitio generado
+        env:
+          NAVEGADOR: ${{ matrix.navegador }}
+        run: python scripts/pruebas_sitio_v3.py
+      - name: Compilación pública en castellano y gallego
+        env:
+          NAVEGADOR: ${{ matrix.navegador }}
+        run: |
+          SITIO=_site RUTA=juegos/manager/ python scripts/pruebas_publico_v3.py
+          SITIO=_site RUTA=gl/juegos/manager/ python scripts/pruebas_publico_v3.py

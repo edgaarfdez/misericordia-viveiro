@@ -16,7 +16,7 @@ def prueba(i, d, f):
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
-    b = pw.chromium.launch(); ctx = b.new_context(viewport={"width": 1280, "height": 800}); pg = ctx.new_page(); errs = []; ext = []
+    b = getattr(pw, os.environ.get("NAVEGADOR", "chromium")).launch(); ctx = b.new_context(viewport={"width": 1280, "height": 800}); pg = ctx.new_page(); errs = []; ext = []
     pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("response", lambda r: print("   404:", r.url) if r.status == 404 else None); pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"http://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
     pg.goto(URL); pg.wait_for_selector("body[data-listo]")
