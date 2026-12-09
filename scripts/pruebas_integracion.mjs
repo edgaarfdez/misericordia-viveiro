@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
+const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
 const X = c0.ManagerContratos, P = c0.ManagerProcesion, O = c0.ManagerOrquestador, GU = c0.ManagerGuardado, REG = P.REGISTRO;
 const REC = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8"));
 const copia = x => JSON.parse(JSON.stringify(x));
@@ -233,7 +233,9 @@ prueba("INT-19", "mantenimiento: solo importes definidos, una vez por año, lo d
   const { orq } = entorno(); let e = comprarManto(nuevaCarrera(), "cot-manto"); const av = orq.avanzar(e, { opId: "mant-av-0001", semanas: 48 }); e = av.estado;
   const c = orq.cerrarAnio(e, { opId: "mant-cierre-01" }); ok(c.ok, "cierre"); const d = c.estado.instalaciones.devengos["2027"];
   ok(d && d.lineas.every(l => Number.isSafeInteger(l.importe)) && d.total === d.lineas.reduce((s, l) => s + l.importe, 0), "solo líneas con importe definido");
-  ok(d.desconocidos.length >= 1 && c.faltantes.some(f => f.id === "mantenimiento_importes_desconocidos"), "lo desconocido queda pendiente y se avisa: " + d.desconocidos);
+  ok(d.desconocidos.length === 0 && !c.faltantes.some(f => f.id === "mantenimiento_importes_desconocidos"), "D1: el edificio inicial conserva sus gastos existentes y no genera pendiente ni línea nueva: " + d.desconocidos);
+  { const { orq: o2 } = entorno(5); let e2 = comprarManto(nuevaCarrera(), "cot-manto"); e2 = o2.avanzar(e2, { opId: "mant-av-0002", semanas: 48 }).estado; const I = JSON.parse(JSON.stringify(e2.instalaciones)); I.edificios.local = { capacidad: 100, estado: "activo", mantenimientoCents: null, desde: "2027-01-04" }; I.principal = "local"; I.edificios.inicial.estado = "sustituido"; e2.instalaciones = I;
+    const c2 = o2.cerrarAnio(e2, { opId: "mant-cierre-02" }); ok(c2.ok && c2.estado.instalaciones.devengos["2027"].desconocidos.includes("edificio:local") && c2.faltantes.some(f => f.id === "mantenimiento_importes_desconocidos"), "un edificio activo sin importe sigue como pendiente (no se supone 0)"); }
   const gastos = c.estado.libro.movimientos.filter(m => m.categoria === "mantenimiento"); ok(gastos.length === (d.total > 0 ? 1 : 0) && (gastos[0] ? gastos[0].importe === -d.total : true), "se devenga una sola vez");
 });
 prueba("INT-20", "suspender conserva gastos y obligaciones: no se devuelven ni se borran, y no hay penalización", () => {
@@ -271,6 +273,44 @@ prueba("INT-22", "catálogo EUR real (72 adquisiciones): todas ofertables, requi
   const c = orq.cerrarAnio(f, { opId: "esc-cierre-0001" }); ok(c.ok, "cierre " + (c.codigo || "")); const d = c.estado.instalaciones.devengos["2027"], l = d.lineas.find(x => /x-a001/.test(JSON.stringify(x)));
   ok(l && l.importe === 597, "mantenimiento conocido del artículo: 5,97 € una vez: " + JSON.stringify(d.lineas));
   ok(c.estado.libro.movimientos.filter(m => m.categoria === "mantenimiento").length === 1, "un solo gasto de mantenimiento"); const c2 = orq.cerrarAnio(c.estado, { opId: "esc-cierre-0001" }); ok(c2.repetida, "cierre repetido sin efectos");
+});
+
+prueba("INT-23", "D1 obras normales: precios y plazos documentados, 30/70, base obligatoria de la ampliación, mantenimiento 2 % prorrateado, sustituido sin doble cobro", () => {
+  const CON = c0.CONTENIDO_V3, CX = Object.assign({}, CTXP, { edificios: CON.edificios, actividades: CON.actividades }), I = CON.edificios.items.find(x => x.id === "local");
+  ok(I.precioCents === 1500000 && I.mantenimientoCents === 30000 && I.semanas === 12 && CON.edificios.items.map(x => x.semanas).join() === "8,12,16,24,32", "2 % de 15.000 € = 300 €/año; plazos 8/12/16/24/32");
+  const { orq } = entorno(3, null, CX); let e = nuevaCarrera(3, 20000000), caja0 = e.libro.fondos.caja;
+  ok(!pasoCErr(e, "contratar-obra", Object.assign({ edificio: "ampliado" }, CB), CX).ok, "la ampliación exige el almacén activo"); ok(!pasoCErr(e, "contratar-obra", Object.assign({ edificio: "inicial" }, CB), CX).ok, "el nivel inicial no se compra");
+  e = pasoC(e, "contratar-obra", Object.assign({ edificio: "local" }, CB), CX); ok(e.libro.fondos.caja === caja0 - 450000, "30 % al formalizar (4.500 €)");
+  ok(!pasoCErr(e, "contratar-obra", Object.assign({ edificio: "almacen" }, CB), CX).ok, "una sola obra en marcha");
+  let av = orq.avanzar(e, { opId: "obra-av-0001", semanas: 11 }); ok(av.ok && av.estado.instalaciones.principal === "inicial" && av.estado.libro.fondos.caja === caja0 - 450000, "a las 11 semanas aún no se entrega ni se cobra el resto");
+  av = orq.avanzar(av.estado, { opId: "obra-av-0002", semanas: 1 }); const f = av.estado; ok(av.ok && f.instalaciones.principal === "local" && f.libro.fondos.caja === caja0 - 1500000 && f.instalaciones.edificios.inicial.estado === "sustituido", "al entregar: 70 % restante y local activo: " + f.instalaciones.principal);
+  const hasta = f.instalaciones.edificios.local.desde; ok(hasta === "2027-04-26", "entrega a las 12 semanas del 01/02: " + hasta);
+  let g = f; for (let i = 0; i < 3 && !g.calendario.reloj.cierres["2027"]; i++) g = orq.avanzar(g, { opId: "obra-av-1" + i, semanas: i ? 1 : 40 }).estado;
+  const c = orq.cerrarAnio(g, { opId: "obra-cierre-001" }); ok(c.ok, "cierre " + c.codigo); const d = c.estado.instalaciones.devengos["2027"], l = d.lineas.filter(x => x.origen === "edificio:local");
+  const dias = Math.round((Date.UTC(2028, 0, 1) - Date.UTC(2027, 3, 26)) / 86400000); ok(l.length === 1 && l[0].importe === Math.round(30000 * dias / 365) && d.lineas.every(x => x.origen !== "edificio:inicial"), "mantenimiento prorrateado desde la entrega (" + dias + " días): " + JSON.stringify(d.lineas));
+  ok(c.estado.libro.movimientos.filter(m => m.categoria === "mantenimiento").length === 1 && d.desconocidos.length === 0, "un solo gasto y sin pendientes");
+  const c2 = orq.cerrarAnio(c.estado, { opId: "obra-cierre-001" }); ok(c2.repetida, "cierre repetido sin efectos");
+  // sustitución: almacén tras local; el local cesa en la fecha y la suma anual nunca excede un año de cada uno
+  let h = pasoC(f, "contratar-obra", Object.assign({ edificio: "almacen" }, CB), CX); const orq3 = entorno(3, null, CX).orq, hv = orq3.avanzar(h, { opId: "obra-av-2001", semanas: 16 }); h = hv.estado; ok(h.instalaciones.principal === "almacen" && h.instalaciones.edificios.local.estado === "sustituido" && JSON.stringify(h.instalaciones.edificios).length > 0 && h.instalaciones.edificios.local.estado === "sustituido" && h.instalaciones.edificios.local.hasta === h.instalaciones.edificios.almacen.desde, "el local cesa el día en que entra el almacén: " + JSON.stringify(h.instalaciones.edificios));
+  let k = pasoC(h, "contratar-obra", Object.assign({ edificio: "ampliado" }, CB), CX); ok(k.instalaciones.obras[Object.keys(k.instalaciones.obras).pop()].modo === "ampliacion" && k.instalaciones.obras[Object.keys(k.instalaciones.obras).pop()].mantenimientoCents === 80000, "ampliación: 800 € totales = almacén 600 + incremento 200");
+  ok(X.validarEstado(k).length === 0, "estado válido");
+});
+prueba("INT-24", "D2 actividades: coste y acciones, límites por temporada y mes, imagen/conflicto, acción social variable, exposición con espacio, participación sin abuso", () => {
+  const CON = c0.CONTENIDO_V3, CX = Object.assign({}, CTXP, { edificios: CON.edificios, actividades: CON.actividades }), prog = (e, id, fecha, extra) => pasoCErr(e, "programar-actividad", Object.assign({ actividadId: id, fecha }, CB, extra || {}), CX);
+  ok(CON.actividades.items.every(a => c0.ManagerAgenda.completa(a)), "las seis actividades son completas"); let e = paso(nuevaCarrera(4, 20000000), "iniciar-agenda", {}); const caja0 = e.libro.fondos.caja, acc0 = e.acciones.disponibles;
+  let r = prog(e, "besapies", "2027-03-05"); ok(r.ok && r.estado.libro.fondos.caja === caja0 - 15000 && r.estado.acciones.disponibles === acc0 - 1, "besapiés: 150 € y 1 acción " + r.codigo + " " + r.mensaje); e = r.estado;
+  r = prog(e, "besapies", "2027-04-05"); ok(!r.ok && r.codigo === "limite_temporada", "máximo uno por temporada: " + r.codigo);
+  r = prog(e, "besamanos", "2027-03-05"); ok(!r.ok && r.codigo === "conflicto_calendario", "conflicto de calendario con otro acto de imagen: " + r.codigo);
+  r = prog(e, "besamanos", "2027-03-12"); ok(r.ok, "besamanos otro día"); e = r.estado;
+  const rep = prog(e, "besamanos", "2027-03-12"); ok(!rep.ok, "repetir la misma orden no se acepta");
+  r = prog(e, "grupo-joven", "2027-03-20"); ok(r.ok && r.estado.libro.fondos.caja === e.libro.fondos.caja - 7500, "Grupo Joven 75 €"); e = r.estado; r = prog(e, "grupo-joven", "2027-03-27"); ok(!r.ok && r.codigo === "limite_mensual", "una al mes: " + r.codigo);
+  r = prog(e, "accion-social", "2027-03-22", { costeCents: 2000 }); ok(!r.ok && r.codigo === "coste_fuera_de_rango", "acción social < 50 €: " + r.codigo); r = prog(e, "accion-social", "2027-03-22", { costeCents: 60000 }); ok(!r.ok, "acción social > 500 €");
+  r = prog(e, "accion-social", "2027-03-22", { costeCents: 12345 }); ok(r.ok && r.estado.libro.fondos.caja === e.libro.fondos.caja - 12345, "acción social elegida por el jugador (123,45 €)"); e = r.estado;
+  r = prog(e, "exposicion-basica", "2027-05-10"); ok(!r.ok && ["sin_piezas", "espacio_incompatible"].includes(r.codigo), "exposición exige piezas y espacio compatible: " + r.codigo);
+  // realizar: cuenta para participación, una sola vez, sin XP/reputación por repetir
+  const { orq } = entorno(4, null, CX); let g = orq.avanzar(e, { opId: "act-av-0001", semanas: 8 }).estado; const clave = Object.keys(g.calendario.agenda.programadas).find(k => /^besapies/.test(k));
+  r = prog(g, "colaboracion-cultural", "2027-06-01"); ok(r.ok && r.estado.acciones.disponibles === g.acciones.disponibles - 2, "colaboración cultural: 2 acciones"); const re = pasoC(g, "realizar-actividad", { clave }, CX); ok(re.cofrades.contadores.actividades.length === 1 && re.libro.fondos.caja === g.libro.fondos.caja, "realizar cuenta como participación sin cobrar otra vez");
+  ok(!pasoCErr(re, "realizar-actividad", { clave }, CX).ok, "no se realiza dos veces"); ok(X.validarEstado(re).length === 0, "estado válido");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);

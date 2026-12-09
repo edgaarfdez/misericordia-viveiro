@@ -23,6 +23,8 @@
     obra_inexistente: { es: "No existe esa obra.", gl: "Non existe esa obra." },
     obra_no_lista: { es: "La obra aún no ha llegado a su fecha de entrega.", gl: "A obra aínda non chegou á súa data de entrega." },
     obra_estado: { es: "La obra no está en el estado adecuado.", gl: "A obra non está no estado adecuado." },
+    no_mejora: { es: "La nueva obra debe aumentar la capacidad actual.", gl: "A nova obra debe aumentar a capacidade actual." },
+    requiere_principal: { es: "Esta ampliación exige tener activo el edificio base.", gl: "Esta ampliación esixe ter activo o edificio base." },
     capacidad_menor: { es: "La nueva capacidad no cabe: hay más ocupación que capacidad.", gl: "A nova capacidade non cabe: hai máis ocupación que capacidade." },
     requisito_no_cumplido: { es: "No se cumplen los requisitos para contratar.", gl: "Non se cumpren os requisitos para contratar." },
     requisito_desconocido: { es: "Se desconoce si se cumplen los requisitos: no se contrata.", gl: "Descóñecese se se cumpren os requisitos: non se contrata." },
@@ -33,7 +35,7 @@
   const idOk = v => typeof v === "string" && RE_ID.test(v);
   const bilingue = c => E().texto(c.conceptoEs, 80) && E().texto(c.conceptoGl, 80);
   const ins = e => e.instalaciones;
-  const vacio = (reserva) => ({ v: 1, principal: "inicial", edificios: { inicial: { capacidad: CAPACIDADES.inicial, estado: "activo", mantenimientoCents: null, desde: null } }, obras: {}, reservaInicial: reserva, plano: null });
+  const vacio = (reserva) => ({ v: 1, principal: "inicial", edificios: { inicial: { capacidad: CAPACIDADES.inicial, estado: "activo", mantenimientoCents: null, desde: null, gastosExistentes: true } }, obras: {}, reservaInicial: reserva, plano: null });
   const edificioData = (ctx, id) => (ctx && esObj(ctx.edificios) && Array.isArray(ctx.edificios.items) ? ctx.edificios.items.find(x => x && x.id === id) : null) || null;
   const completo = d => esObj(d) && ENT(d.capacidad) && d.capacidad === CAPACIDADES[d.id] && ENT(d.precioCents) && d.precioCents > 0 && ENT(d.mantenimientoCents) && d.mantenimientoCents >= 0 && ENT(d.semanas) && d.semanas >= 1 && ENT(d.anticipoBps) && d.anticipoBps >= 0 && d.anticipoBps <= 10000;
   // Evaluación sin contratar: qué se conoce y qué falta (nunca 0 por defecto)
@@ -65,11 +67,11 @@
     "contratar-obra": { propietario: ["instalaciones", "economia"], escribe: ["instalaciones"],
       validar: (e, c, ctx) => { const I = ins(e); if (!("v" in I)) return no("instalaciones_no_iniciadas"); if (!esObj(c) || !idOk(c.edificio) || !bilingue(c)) return no("carga_invalida"); if (!(c.edificio in CAPACIDADES)) return no("edificio_desconocido");
         const d = edificioData(ctx, c.edificio); if (!completo(Object.assign({ id: c.edificio }, d))) return no("edificio_incompleto"); if (Object.values(I.obras).some(o => o.estado === "en-obra" || o.estado === "entregada")) return no("obra_en_curso");
-        if (I.principal === c.edificio) return no("edificio_ya_activo"); if (I.edificios[c.edificio] && I.edificios[c.edificio].estado !== "sustituido") return no("edificio_ya_activo");
+        if (I.principal === c.edificio) return no("edificio_ya_activo"); if (CAPACIDADES[c.edificio] <= I.edificios[I.principal].capacidad) return no("no_mejora"); if (typeof d.requierePrincipal === "string" && I.principal !== d.requierePrincipal) return no("requiere_principal"); if (I.edificios[c.edificio] && I.edificios[c.edificio].estado !== "sustituido") return no("edificio_ya_activo");
         if (d.requisitos !== undefined && d.requisitos !== null) { if (!T().requisitoValido(d.requisitos)) return no("requisito_desconocido"); const v = T().evaluar(d.requisitos, { nivel: e.progresion && ENT(e.progresion.nivel) ? e.progresion.nivel : null, cantidades: {}, recibidos: new Set(), capacidad: ctx && ctx.capacidad, cofrades: e.cofrades && ENT(e.cofrades.total) ? e.cofrades.total : null }); if (v === false) return no("requisito_no_cumplido"); if (v === null) return no("requisito_desconocido"); }
         if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente"); return E().resumen(e).libre < d.precioCents ? no("caja_libre_insuficiente") : null; },
       calcular: (b, c, api, ctx) => { const I = ins(b), d = edificioData(ctx, c.edificio), anticipo = Math.floor(d.precioCents * d.anticipoBps / 10000), hoy = b.calendario.gameDate, id = c.edificio + "-" + (Object.keys(I.obras).length + 1);
-        I.obras[id] = { edificio: c.edificio, modo: c.modo === "ampliacion" ? "ampliacion" : "sustitucion", estado: "en-obra", precioCents: d.precioCents, anticipoPagado: anticipo, restante: d.precioCents - anticipo, mantenimientoCents: d.mantenimientoCents, contratada: hoy, fechaFin: R().sumarDias(hoy, d.semanas * 7), pagado: anticipo };
+        I.obras[id] = { edificio: c.edificio, modo: d.modo === "ampliacion" || c.modo === "ampliacion" ? "ampliacion" : "sustitucion", estado: "en-obra", precioCents: d.precioCents, anticipoPagado: anticipo, restante: d.precioCents - anticipo, mantenimientoCents: d.mantenimientoCents, contratada: hoy, fechaFin: R().sumarDias(hoy, d.semanas * 7), pagado: anticipo };
         const mov = anticipo > 0 ? [Object.assign({ fondo: E().fondoDe(c), importe: -anticipo }, E().meta({ ambito: "inversion", categoria: "anticipo-encargo", proyecto: "obra:" + id, conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))] : [];
         return { cambios: { instalaciones: I }, movimientos: mov, resultado: { obra: id, fechaFin: I.obras[id].fechaFin } }; } },
     "entregar-obra": { propietario: ["instalaciones", "economia"], escribe: ["instalaciones"],
@@ -98,16 +100,22 @@
   // ---- Mantenimiento recurrente (decisión V3): solo importes definidos en el edificio vigente o en el catálogo; cada año se devenga una vez; lo desconocido queda pendiente ----
   const MENS_M = { mantenimiento_ya_devengado: { es: "El mantenimiento de ese año ya está devengado.", gl: "O mantemento dese ano xa está devengado." }, sin_mantenimiento_pendiente: { es: "No hay mantenimiento pendiente de pago.", gl: "Non hai mantemento pendente de pagamento." } };
   const noM = c => (MENS_M[c] ? { codigo: c, mensaje: MENS_M[c].es } : no(c));
-  function lineasMantenimiento(e, ctx) {
+  const dnum = f => { const [y, m, d] = f.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
+  function lineasMantenimiento(e, ctx, anio) {
     const I = ins(e), cat = ctx && ctx.catalogo && Array.isArray(ctx.catalogo.articulos) ? ctx.catalogo.articulos : [], lineas = [], desconocidos = [];
-    const b = I.edificios[I.principal]; if (b) { if (ENT(b.mantenimientoCents)) lineas.push({ origen: "edificio:" + I.principal, importe: b.mantenimientoCents }); else desconocidos.push("edificio:" + I.principal); }
+    // Instalaciones: 2 % anual del coste base, prorrateado por los días activos del año (desde la entrega). El edificio inicial conserva sus gastos existentes y no genera una línea nueva; un edificio sustituido cesa en la fecha de sustitución.
+    const ini = dnum(anio + "-01-01"), fin = dnum((anio + 1) + "-01-01"), dias = fin - ini;
+    for (const id of Object.keys(I.edificios).sort()) { const b = I.edificios[id]; if (b.gastosExistentes === true) continue;
+      if (!ENT(b.mantenimientoCents)) { if (b.estado === "activo") desconocidos.push("edificio:" + id); continue; }
+      const a = Math.max(ini, b.desde ? dnum(b.desde) : ini), z = Math.min(fin, b.hasta ? dnum(b.hasta) : fin), activos = Math.max(0, z - a); if (activos === 0) continue;
+      const imp = activos === dias ? b.mantenimientoCents : Math.round(b.mantenimientoCents * activos / dias); if (imp > 0) lineas.push({ origen: "edificio:" + id, importe: imp, diasActivos: activos }); }
     const ad = e.tienda && esObj(e.tienda.adquiridos) ? e.tienda.adquiridos : {};
     for (const id of Object.keys(ad).sort()) { const a = cat.find(x => x.id === id); if (a && ENT(a.recurring_cents) && ENT(ad[id])) { if (a.recurring_cents > 0 && ad[id] > 0) lineas.push({ origen: "articulo:" + id, importe: a.recurring_cents * ad[id] }); } else desconocidos.push("articulo:" + id); }
     return { lineas, desconocidos };
   }
   COMANDOS["devengar-mantenimiento"] = { propietario: ["instalaciones", "economia"], escribe: ["instalaciones"],
     validar: (e, c) => { if (!("v" in ins(e))) return no("instalaciones_no_iniciadas"); if (!esObj(c) || !ENT(c.anio) || c.anio < 2000 || c.anio > 2200 || !bilingue(c)) return no("carga_invalida"); if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente"); return ins(e).devengos && ins(e).devengos[String(c.anio)] ? noM("mantenimiento_ya_devengado") : null; },
-    calcular: (b, c, api, ctx) => { const I = ins(b), q = lineasMantenimiento(b, ctx), total = q.lineas.reduce((s, l) => s + l.importe, 0), paga = total > 0 && E().resumen(b).libre >= total; I.devengos = I.devengos || {};
+    calcular: (b, c, api, ctx) => { const I = ins(b), q = lineasMantenimiento(b, ctx, c.anio), total = q.lineas.reduce((s, l) => s + l.importe, 0), paga = total > 0 && E().resumen(b).libre >= total; I.devengos = I.devengos || {};
       I.devengos[String(c.anio)] = { lineas: q.lineas, desconocidos: q.desconocidos, total, pagado: paga ? total : 0, pendiente: paga ? 0 : total };
       const movs = paga ? [Object.assign({ fondo: E().fondoDe(c), importe: -total }, E().meta({ ambito: "ordinario", categoria: "mantenimiento", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))] : [];
       return { cambios: { instalaciones: I }, movimientos: movs, efectos: total > 0 && !paga ? [{ tipo: "aviso", codigo: "mantenimiento_pendiente", anio: c.anio, importe: total }] : [], resultado: { total, pendiente: paga ? 0 : total, desconocidos: q.desconocidos.length } }; } };
@@ -115,5 +123,5 @@
     validar: (e, c) => { if (!esObj(c) || !ENT(c.anio) || !bilingue(c)) return no("carga_invalida"); const d = ins(e).devengos && ins(e).devengos[String(c.anio)]; if (!d || !(d.pendiente > 0)) return noM("sin_mantenimiento_pendiente"); return E().resumen(e).libre < d.pendiente ? no("caja_libre_insuficiente") : null; },
     calcular: (b, c) => { const I = ins(b), d = I.devengos[String(c.anio)], imp = d.pendiente; d.pagado += imp; d.pendiente = 0; return { cambios: { instalaciones: I }, movimientos: [Object.assign({ fondo: E().fondoDe(c), importe: -imp }, E().meta({ ambito: "ordinario", categoria: "mantenimiento", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))], resultado: { pagado: imp } }; } };
   const REGISTRO = Object.freeze(Object.assign({}, global.ManagerEventos ? global.ManagerEventos.REGISTRO : {}, COMANDOS));
-  global.ManagerInstalaciones = Object.freeze({ CAPACIDADES, USOS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, evaluarEdificio, espacio, espacioLibre, mantenimientoFuturo, problemas });
+  global.ManagerInstalaciones = Object.freeze({ CAPACIDADES, USOS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, evaluarEdificio, espacio, espacioLibre, mantenimientoFuturo, problemas, usoDe });
 })(typeof window !== "undefined" ? window : globalThis);

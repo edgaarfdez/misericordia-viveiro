@@ -101,6 +101,7 @@
           const r = s.run(tipo, carga);
           if (!r.ok) { bloqueo = { motivo: "vencimiento-no-resuelto", tipo: v.tipo, id: v.id, fecha: v.fecha, codigo: r.codigo }; break; }
           hubo = true;
+          if (v.tipo === "obra") { const rv = s.run("verificar-obra", { obra: v.id }); if (!rv.ok) s.falta("obra_entregada_sin_verificar"); }   // al entregar se verifica y pasa a ser el edificio activo (cesa el mantenimiento del sustituido)
           if (v.tipo === "evento-diferido") break;   // aplicar-diferidos resuelve todos los vencidos a la vez
         }
       }

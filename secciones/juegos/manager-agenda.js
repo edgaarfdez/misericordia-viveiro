@@ -28,6 +28,13 @@
     fases_invalidas: { es: "Las fases del documental no son válidas.", gl: "As fases do documental non son válidas." },
     coste_duplicado: { es: "Ese coste ya está asignado: una fase o el pedido vinculado, nunca ambos.", gl: "Ese custo xa está asignado: unha fase ou o pedido vinculado, nunca ambos." },
     destino_invalido: { es: "La fase o el pedido indicado no existe.", gl: "A fase ou o pedido indicado non existe." },
+    limite_temporada: { es: "Se alcanzó el máximo de esta actividad en la temporada.", gl: "Alcanzouse o máximo desta actividade na tempada." },
+    limite_mensual: { es: "Esta actividad ya está programada ese mes.", gl: "Esta actividade xa está programada ese mes." },
+    imagen_no_disponible: { es: "No hay una imagen disponible para este acto.", gl: "Non hai unha imaxe dispoñible para este acto." },
+    conflicto_calendario: { es: "Hay un conflicto de calendario: ese día ya hay otro acto de imagen o la procesión.", gl: "Hai un conflito de calendario: ese día xa hai outro acto de imaxe ou a procesión." },
+    sin_piezas: { es: "Faltan piezas disponibles para la exposición.", gl: "Faltan pezas dispoñibles para a exposición." },
+    espacio_incompatible: { es: "El espacio actual no es compatible con una exposición.", gl: "O espazo actual non é compatible cunha exposición." },
+    coste_fuera_de_rango: { es: "La aportación está fuera del rango permitido.", gl: "A achega está fóra do rango permitido." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
   });
   const no = c => ({ codigo: c, mensaje: (MENSAJES[c] || E().MENSAJES[c] || MENSAJES.carga_invalida).es });
@@ -53,8 +60,21 @@
   }
   const catalogo = ctx => (ctx && esObj(ctx.actividades) && Array.isArray(ctx.actividades.items) ? ctx.actividades.items : []);
   const actividad = (ctx, id) => catalogo(ctx).find(a => a && a.id === id) || null;
-  const completa = a => esObj(a) && TIPOS.includes(a.tipo) && ENT(a.costeCents) && a.costeCents >= 0 && ENT(a.acciones) && a.acciones >= 0 && a.acciones <= 3 && E().CATEGORIAS && E().CATEGORIAS.ordinario.gasto.includes(a.categoria);
+  const variable = a => esObj(a.costeVariable) && ENT(a.costeVariable.minCents) && ENT(a.costeVariable.maxCents) && a.costeVariable.minCents >= 0 && a.costeVariable.maxCents >= a.costeVariable.minCents;
+  const completa = a => esObj(a) && TIPOS.includes(a.tipo) && (variable(a) || (ENT(a.costeCents) && a.costeCents >= 0)) && ENT(a.acciones) && a.acciones >= 0 && a.acciones <= 3 && E().CATEGORIAS && E().CATEGORIAS.ordinario.gasto.includes(a.categoria);
   const clave = (id, f) => id + "@" + f;
+  const costeDe = (a, c) => (variable(a) ? (ENT(c.costeCents) && c.costeCents >= a.costeVariable.minCents && c.costeCents <= a.costeVariable.maxCents ? c.costeCents : null) : a.costeCents);
+  // Reglas de simulación (decisión del 09/12/2026, no datos históricos): límites por temporada (año natural de la fecha) y por mes, imagen disponible, conflictos de calendario, piezas y espacio compatible
+  function reglas(e, a, c, ctx) {
+    const A = ag(e), prog = Object.values(A.programadas), anio = c.fecha.slice(0, 4), mes = c.fecha.slice(0, 7), mismas = prog.filter(x => x.actividadId === a.id);
+    if (ENT(a.maxTemporada) && mismas.filter(x => x.fecha.slice(0, 4) === anio).length >= a.maxTemporada) return "limite_temporada";
+    if (a.unaAlMes === true && mismas.some(x => x.fecha.slice(0, 7) === mes)) return "limite_mensual";
+    if (a.requiereImagen === true) { if (!e.inventario.some(x => x.tipo === "imagen" && x.prestado !== true)) return "imagen_no_disponible";
+      const imagenes = Object.values(A.programadas).filter(x => x.fecha === c.fecha && x.actividadId !== a.id && (x.tipo === "besapies" || x.tipo === "besamanos" || x.tipo === "exposicion")); const pr = e.procesion && e.procesion.jornada;
+      if (imagenes.length || (typeof pr === "string" && pr.slice(0, 10) === c.fecha)) return "conflicto_calendario"; }
+    if (a.requierePiezas === true && !e.inventario.some(x => !x.protegido && x.prestado !== true && ["textiles", "orfebreria", "enseres"].includes(global.ManagerInstalaciones && global.ManagerInstalaciones.usoDe ? global.ManagerInstalaciones.usoDe(x) : "enseres"))) return "sin_piezas";
+    if (ENT(a.capacidadMinima)) { const I = e.instalaciones, cap = I && I.edificios && I.principal ? I.edificios[I.principal].capacidad : 0; if (cap < a.capacidadMinima) return "espacio_incompatible"; }
+    return null; }
 
   const COMANDOS = {
     "iniciar-agenda": { propietario: "calendario", escribe: ["calendario"],
@@ -63,14 +83,17 @@
     // Programar una actividad del catálogo: paga su coste en la fecha de juego actual y consume sus acciones; sin datos originales queda pendiente
     "programar-actividad": { propietario: ["calendario", "planificador", "economia"], escribe: ["calendario", "acciones"],
       validar: (e, c, ctx) => { if (!ag(e)) return no("agenda_no_iniciada"); if (!esObj(c) || !idOk(c.actividadId) || !real(c.fecha) || !bilingue(c)) return no("carga_invalida"); const a = actividad(ctx, c.actividadId); if (!a) return no("actividad_desconocida"); if (!completa(a)) return no("actividad_pendiente");
-        if (c.fecha < e.calendario.gameDate) return no("fecha_pasada"); if (ag(e).programadas[clave(a.id, c.fecha)]) return no("actividad_repetida"); if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente");
-        if (e.acciones.disponibles < a.acciones) return no("acciones_insuficientes"); return E().resumen(e).libre < a.costeCents ? no("caja_libre_insuficiente") : null; },
-      calcular: (b, c, api, ctx) => { const a = actividad(ctx, c.actividadId), A = ag(b); A.programadas[clave(a.id, c.fecha)] = { actividadId: a.id, tipo: a.tipo, fecha: c.fecha, estado: "programada", costePagado: a.costeCents, acciones: a.acciones }; b.acciones.disponibles -= a.acciones;
-        const mov = a.costeCents > 0 ? [Object.assign({ fondo: E().fondoDe(c), importe: -a.costeCents }, E().meta({ ambito: "ordinario", categoria: a.categoria, proyecto: "actividad:" + clave(a.id, c.fecha), conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))] : [];
+        if (c.fecha < e.calendario.gameDate) return no("fecha_pasada"); if (ag(e).programadas[clave(a.id, c.fecha)]) return no("actividad_repetida");
+        const coste = costeDe(a, c); if (coste === null) return no("coste_fuera_de_rango"); const q = reglas(e, a, c, ctx); if (q) return no(q); if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente");
+        if (e.acciones.disponibles < a.acciones) return no("acciones_insuficientes"); return E().resumen(e).libre < coste ? no("caja_libre_insuficiente") : null; },
+      calcular: (b, c, api, ctx) => { const a = actividad(ctx, c.actividadId), A = ag(b), coste = costeDe(a, c); A.programadas[clave(a.id, c.fecha)] = { actividadId: a.id, tipo: a.tipo, fecha: c.fecha, estado: "programada", costePagado: coste, acciones: a.acciones }; b.acciones.disponibles -= a.acciones;
+        const mov = coste > 0 ? [Object.assign({ fondo: E().fondoDe(c), importe: -coste }, E().meta({ ambito: "ordinario", categoria: a.categoria, proyecto: "actividad:" + clave(a.id, c.fecha), conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))] : [];
         return { cambios: { calendario: b.calendario, acciones: b.acciones }, movimientos: mov, resultado: { clave: clave(a.id, c.fecha) } }; } },
-    "realizar-actividad": { propietario: "calendario", escribe: ["calendario"],   // la ejecución no cobra otra vez: el coste ya se pagó al programar
+    "realizar-actividad": { propietario: ["calendario", "cofrades"], escribe: ["calendario", "cofrades"],   // la ejecución no cobra otra vez: el coste ya se pagó al programar
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); const x = esObj(c) && typeof c.clave === "string" ? ag(e).programadas[c.clave] : null; if (!x) return no("sin_programar"); if (x.estado !== "programada") return no("actividad_no_pendiente"); return x.fecha > e.calendario.gameDate ? no("actividad_futura") : null; },
-      calcular: (b, c) => { ag(b).programadas[c.clave].estado = "realizada"; return { cambios: { calendario: b.calendario }, resultado: {} }; } },
+      calcular: (b, c) => { ag(b).programadas[c.clave].estado = "realizada"; const cambios = { calendario: b.calendario };
+        if (b.cofrades && b.cofrades.contadores && Array.isArray(b.cofrades.contadores.actividades)) { const id = ("act-" + c.clave.replace("@", "-")).slice(0, 40); if (!b.cofrades.contadores.actividades.includes(id)) b.cofrades.contadores.actividades.push(id); cambios.cofrades = b.cofrades; }   // cuenta para participación; el tope lo fija la fórmula de crecimiento
+        return { cambios, resultado: {} }; } },
     "registrar-documental": { propietario: "calendario", escribe: ["calendario"],   // conserva los ids de fase recibidos; no se inventan fases
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); if (ag(e).documental) return no("documental_iniciado"); return esObj(c) && Array.isArray(c.fases) && c.fases.length >= 1 && c.fases.length <= 40 && c.fases.every(idOk) && new Set(c.fases).size === c.fases.length ? null : no("fases_invalidas"); },
       calcular: (b, c) => { ag(b).documental = { fases: c.fases.slice(), costes: {}, archivado: false, fechaArchivo: null }; return { cambios: { calendario: b.calendario }, resultado: { fases: c.fases.length } }; } },
