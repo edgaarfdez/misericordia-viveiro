@@ -51,7 +51,7 @@
 
   let modo = "normal";   // "normal" = carrera sin datos de prueba; "pruebas" = datos FIXTURE (ranura propia)
   const RANURA = () => (modo === "pruebas" ? "pruebas" : "carrera");
-  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : window.CATALOGO_V3_EUR; CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; if (P) { delete CTX.eventos; CTX.config.probEventoSemana = 0; } else { CTX.eventos = window.EVENTOS_V3_EUR; CTX.config.probEventoSemana = 0.15; CTX.config.contextualesPorSemana = 1; } };
+  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : window.CATALOGO_V3_EUR; CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; if (P) { delete CTX.eventos; delete CTX.hitos; CTX.config.probEventoSemana = 0; } else { CTX.eventos = window.EVENTOS_V3_EUR; CTX.hitos = window.HITOS_V3_EUR; CTX.config.probEventoSemana = 0.15; CTX.config.contextualesPorSemana = 1; } };
   // ---- Guardado y órdenes ----
   const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: RANURA(), reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
   function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
@@ -270,9 +270,14 @@
       P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · " + (P.balance.preparacion === null ? L("preparación parcial (sin nota)", "preparación parcial (sen nota)") : "preparación " + P.balance.preparacion)), P.balance.suspension || P.balance.estadoFinal === "suspendido" ? h("p", null, L("La suspensión no añade penalización; los gastos y obligaciones ya contraídos se conservan.", "A suspensión non engade penalización; os gastos e obrigas xa contraídos consérvanse.")) : null) : null,
       tarjetaCarlosV(P), tarjetaActividades()].filter(Boolean);
   }
+  function hitosTarjeta() {
+    if (!CTX.hitos) return null; const hs = ManagerProgresion.estadoHitos(estado, CTX), ok = hs.filter(x => x.logrado).length, ev = hs.filter(x => x.evaluable).length;
+    return h("section", { class: "card", id: "hitos" }, h("h2", null, L("Hitos de la carrera", "Fitos da carreira") + " · " + ok + "/" + ev), h("p", { class: "etq" }, L("Adaptación del paquete EUR (propuesta de simulación): no son los logros originales; sin rareza, premio ni XP. Se registran una vez por carrera. Los indicadores solo cuentan con un efecto recibido.", "Adaptación do paquete EUR (proposta de simulación): non son os logros orixinais; sen raridade, premio nin XP. Rexístranse unha vez por carreira. Os indicadores só contan cun efecto recibido.")),
+      h("ul", null, hs.map(x => h("li", { "data-hito": x.id, class: x.logrado ? "logrado" : "" }, L(x.nombre.es, x.nombre.gl) + " — " + (x.logrado ? L("conseguido el ", "conseguido o ") + x.fecha : x.evaluable ? (x.avanceBps === null ? L("pendiente", "pendente") : Math.round(x.avanceBps / 100) + " %") : L("no evaluable: ", "non avaliable: ") + x.motivo)))));
+  }
   function pTrayectoria() {
     const p = estado.progresion || {};
-    return [tarjeta("Progreso", h("div", { class: "datos" }, dato(t("nivel"), p.nivel === undefined ? t("desconocido") : String(p.nivel)), dato(t("xp"), p.xp === undefined ? t("desconocido") : String(p.xp)))), tarjeta(t("logros"), vacio(t("sinLogros"))), tarjeta(t("objetivos"), vacio(t("sinObjetivos")))];
+    return [tarjeta("Progreso", h("div", { class: "datos" }, dato(t("nivel"), p.nivel === undefined ? t("desconocido") : String(p.nivel)), dato(t("xp"), p.xp === undefined ? t("desconocido") : String(p.xp)))), hitosTarjeta(), tarjeta(t("logros"), vacio(t("sinLogros"))), tarjeta(t("objetivos"), vacio(t("sinObjetivos")))];
   }
   const PANELES = { inicio: pInicio, cofradia: pCofradia, economia: pEconomia, patrimonio: pPatrimonio, instalaciones: pInstalaciones, tienda: pTienda, agenda: pAgenda, trayectoria: pTrayectoria };
 

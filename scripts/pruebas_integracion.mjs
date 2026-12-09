@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-eventos-eur.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
+const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-eventos-eur.js", "manager-hitos-eur.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
 const X = c0.ManagerContratos, P = c0.ManagerProcesion, O = c0.ManagerOrquestador, GU = c0.ManagerGuardado, REG = P.REGISTRO;
 const REC = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8"));
 const copia = x => JSON.parse(JSON.stringify(x));
@@ -372,6 +372,18 @@ prueba("INT-27", "D7 acontecimientos adaptados: contrato válido, exclusiones, E
     const rep = X.ejecutar(r.estado, { operationId: "ev-el-00001", careerId: e.careerId, revisionEsperada: r.estado.revision, tipo: "elegir-opcion", carga: { id, opcion: o.id, conceptoEs: "Decisión", conceptoGl: "Decisión", fondo: "caja" } }, REG, ctx); ok(rep.repetida || !rep.ok, "repetir la decisión no reaplica efectos");
     ok(EV.problemas(r.estado).length === 0, "estado coherente: " + EV.problemas(r.estado)); }
   const b2 = Object.assign({}, B.items.find(x => x.clase === "oportunidad"), { conditions: [{ id: "x-chain-busy", valor: false }] }); ok(EV.bloqueos(Object.assign({}, e, { eventos: Object.assign({}, e.eventos, { banderas: { "x-chain-busy": true } }) }), b2, ctx).some(b => b.codigo === "condicion_no_cumplida"), "condición de bandera bloquea mientras una cadena está activa");
+});
+prueba("INT-28", "D8 hitos adaptados: sin rareza/premio/XP, una vez por carrera, indicadores solo con efecto recibido, cadenas excluidas no evaluables", () => {
+  const H = c0.HITOS_V3_EUR, PR = c0.ManagerProgresion; ok(H.items.length === 32 && H.items.filter(h => h.evaluable).length === 29, "32 adaptados, 29 evaluables");
+  ok(H.items.every(h => h.adaptado === true && !("rarity" in h) && !("xp" in h) && !("reward_cents" in h)), "sin rareza, premio ni XP inventados");
+  ok(["x-l20", "x-l23", "x-l29"].every(i => H.items.find(h => h.id === i).evaluable === false && H.items.find(h => h.id === i).motivo), "fatiga y cadenas con relevos: no evaluables y con motivo");
+  const ctx = Object.assign({}, CTXP, { hitos: H }); let e = nuevaCarrera(41); ok(PR.hitosNuevos(e, ctx).length === 0, "carrera nueva: ningún hito regalado: " + PR.hitosNuevos(e, ctx));
+  const e4 = copia(e); e4.cofrades.historial = [{ ejercicio: 1 }]; ok(PR.hitosNuevos(e4, ctx).includes("x-l05"), "con un ejercicio cerrado la reserva de la caja sí se reconoce");
+  const e2 = copia(e); e2.eventos = Object.assign({}, e2.eventos, { banderas: { "x-c01-completo": true } }); e2.eventos.v = 1; ok(JSON.stringify(PR.hitosNuevos(e2, ctx)) === JSON.stringify(["x-l21"]), "la bandera de cadena completa desbloquea su hito");
+  const e3 = copia(e); e3.eventos = Object.assign({ v: 1, indicadores: { memoria: 6 }, programados: {}, abiertos: {}, usos: {}, temporadas: {}, avisos: {}, pendientes: {}, banderas: {}, extraordinario: { ultimaAnio: null, invitaciones: {} }, historial: [] }); const n3 = PR.hitosNuevos(e3, ctx); ok(n3.includes("x-l08") && !n3.includes("x-l09"), "memoria 56 con efecto recibido: x-l08 sí, x-l09 no: " + n3);
+  const r = X.ejecutar(e3, { operationId: "hit-reg-0001", careerId: e3.careerId, revisionEsperada: e3.revision, tipo: "registrar-hitos", carga: {} }, REG, ctx); ok(r.ok && r.estado.progresion.hitos["x-l08"], "se registra"); const xp0 = (r.estado.progresion.xp || 0); ok(xp0 === 0, "sin XP");
+  const r2 = X.ejecutar(r.estado, { operationId: "hit-reg-0002", careerId: e3.careerId, revisionEsperada: r.estado.revision, tipo: "registrar-hitos", carga: {} }, REG, ctx); ok(!r2.ok && r2.codigo === "sin_hitos_nuevos", "no se registra dos veces");
+  const rst = r.estado; rst.eventos.indicadores.memoria = 0; ok(PR.estadoHitos(rst, ctx).find(h => h.id === "x-l08").logrado === true, "un hito logrado persiste aunque la métrica baje");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);

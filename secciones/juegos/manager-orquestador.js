@@ -139,13 +139,14 @@
         }
         if (!parada) hechas++;
         if (!parada && hechas) logros(s, "entrega");
-        if (!parada) eventosSemana(s);
+        if (!parada) { eventosSemana(s); hitosSemana(s); }
       }
       return fin(s, { semanasAvanzadas: hechas, parada });
     }
 
     // ---- Preparación procesional y métricas: derivadas de operaciones realmente registradas (decisión V3) ----
     // D7: al cerrar cada semana se abren los acontecimientos programados y, si hay banco y probabilidad configurada, se sortea uno (RNG guardado → determinista). Nunca se decide por el jugador.
+    function hitosSemana(s) { if (!ctx || !ctx.hitos || !Array.isArray(ctx.hitos.items)) return; const r = s.run("registrar-hitos", {}); if (!r.ok && r.codigo !== "sin_hitos_nuevos") s.falta("hitos_" + r.codigo); }
     function eventosSemana(s) {
       const S = s.est.eventos; if (!esObj(S) || !("v" in S) || !ctx || !ctx.eventos || !Array.isArray(ctx.eventos.items) || !ctx.eventos.items.length) return;
       const p = ctx.config && typeof ctx.config.probEventoSemana === "number" ? ctx.config.probEventoSemana : 0;

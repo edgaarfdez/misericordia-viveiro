@@ -18,6 +18,7 @@
     xp_invalida: { es: "La cantidad de experiencia no es válida.", gl: "A cantidade de experiencia non é válida." },
     fuente_duplicada: { es: "Esa fuente de experiencia ya se contó.", gl: "Esa fonte de experiencia xa se contou." },
     momento_invalido: { es: "Momento de evaluación no válido.", gl: "Momento de avaliación non válido." },
+    sin_hitos_nuevos: { es: "No hay hitos nuevos que registrar.", gl: "Non hai fitos novos que rexistrar." },
     catalogo_logros_ausente: { es: "No hay catálogo de logros para evaluar.", gl: "Non hai catálogo de logros para avaliar." },
     perfil_invalido: { es: "El perfil no es válido.", gl: "O perfil non é válido." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
@@ -99,7 +100,24 @@
     return subidos;
   }
   const fondoOk = (e, c) => Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c));
+  // D8: hitos adaptados (sin rareza, premio ni XP). Métricas derivadas de lo ya registrado; los indicadores solo cuentan con efecto recibido (bonus > 0).
+  function metricasHitos(e, ctx) {
+    const m = { compras: e.inventario.filter(b => typeof b.articuloId === "string").length, caja_eur: e.cofrades && Array.isArray(e.cofrades.historial) && e.cofrades.historial.length >= 1 ? Math.trunc(((e.libro && e.libro.fondos && e.libro.fondos.caja) || 0) / 100) : 0 };   // las reservas solo se reconocen tras cerrar un ejercicio, no por el saldo inicial
+    if (global.ManagerIndicadores) { const ind = global.ManagerIndicadores.calcular(e, ctx); for (const id of global.ManagerIndicadores.IDS) m["ind_" + id] = ind[id].bonus > 0 ? ind[id].valor : 0; }
+    return m;
+  }
+  function hitosNuevos(e, ctx) {
+    const B = ctx && ctx.hitos && Array.isArray(ctx.hitos.items) ? ctx.hitos.items : [], P = prog(e), m = metricasHitos(e, ctx), ban = e.eventos && e.eventos.banderas ? e.eventos.banderas : {};
+    return B.filter(h => h.evaluable === true && h.condicion && !(P.hitos && P.hitos[h.id]) && (h.condicion.bandera ? ban[h.condicion.bandera] === true : ENT(m[h.condicion.metrica]) && m[h.condicion.metrica] >= h.condicion.min)).map(h => h.id);
+  }
+  function estadoHitos(e, ctx) {
+    const B = ctx && ctx.hitos && Array.isArray(ctx.hitos.items) ? ctx.hitos.items : [], P = prog(e), m = metricasHitos(e, ctx);
+    return B.map(h => ({ id: h.id, nombre: h.nombre, evaluable: h.evaluable === true, motivo: h.motivo || null, logrado: !!(P.hitos && P.hitos[h.id]), fecha: P.hitos && P.hitos[h.id] ? P.hitos[h.id].fecha : null, avanceBps: h.condicion && h.condicion.metrica && ENT(m[h.condicion.metrica]) ? Math.min(10000, Math.trunc(m[h.condicion.metrica] * 10000 / h.condicion.min)) : null }));
+  }
   const COMANDOS = {
+    "registrar-hitos": { propietario: "progresion", escribe: ["progresion"],
+      validar: (e, c, ctx) => (hitosNuevos(e, ctx).length ? null : no("sin_hitos_nuevos")),
+      calcular: (b, c, api, ctx) => { const P = prog(b), ids = hitosNuevos(b, ctx); P.hitos = Object.assign({}, P.hitos); for (const id of ids) P.hitos[id] = { fecha: b.calendario.gameDate }; return { cambios: { progresion: P }, resultado: { nuevos: ids } }; } },
     "otorgar-xp": { propietario: "progresion", escribe: ["progresion"],   // fuentes distintas de los logros: solo las autorizadas por configuración, con id único y tope por evento
       validar: (e, c, ctx) => { if (!esObj(c) || typeof c.fuenteId !== "string" || !RE_FUENTE.test(c.fuenteId) || typeof c.tipo !== "string") return no("carga_invalida");
         const f = ctx && ctx.config && esObj(ctx.config.fuentesXp) ? ctx.config.fuentesXp[c.tipo] : null; if (!esObj(f) || !ENT(f.max) || f.max < 1) return no("fuente_xp_no_autorizada");
@@ -149,6 +167,6 @@
     return err;
   }
   const REGISTRO = Object.freeze(Object.assign({}, global.ManagerTienda ? global.ManagerTienda.REGISTRO : {}, COMANDOS));
-  global.ManagerProgresion = Object.freeze({ RAREZAS, PREMIOS_NIVEL, NIVEL_MAX, MOMENTOS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, xpNivel, nivelDe, tablaNiveles, sumaPremiosLogros, sumaXpLogros, sumaPremiosNiveles, auditarXp,
+  global.ManagerProgresion = Object.freeze({ hitosNuevos, estadoHitos, metricasHitos, RAREZAS, PREMIOS_NIVEL, NIVEL_MAX, MOMENTOS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, xpNivel, nivelDe, tablaNiveles, sumaPremiosLogros, sumaXpLogros, sumaPremiosNiveles, auditarXp,
     condicionValida, evaluarCond, avanceCond, faltantes, validarCatalogoLogros, objetivosDestacados, exportarPerfil, tarjetaResultados, problemas });
 })(typeof window !== "undefined" ? window : globalThis);

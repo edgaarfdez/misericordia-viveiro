@@ -176,6 +176,7 @@ with sync_playwright() as pw:
         li.query_selector("button.ev-op").click(); pg.locator("dialog button:has-text('Confirmar')").click()
         ok(ev(pg, "libro.fondos.caja") == caja - cost, "coste de la opción cargado una vez: %d" % cost); ok(ev(pg, "eventos.usos['%s'].n" % id) == 1 and id not in pg.evaluate("Object.keys(window.__v3.estado.eventos.abiertos)"), "decisión registrada y evento cerrado")
         pg.click("#nav-inicio"); ok(pg.query_selector("li.evento[data-evento='%s']" % id) is None, "no vuelve a aparecer")
+        ir(pg, "trayectoria"); tx = pg.inner_text("#hitos"); ok("Hitos de la carrera" in tx and "0/29" in tx.replace(" ", "") or "/29" in tx, "tarjeta de hitos: " + tx[:80]); ok("no son los logros originales" in tx and "undefined" not in tx, "avisa de que no son los logros originales")
     prueba("V3D-21", "acontecimiento adaptado: aparece al avanzar, avisa de su procedencia, se decide una vez con su coste", t21)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
