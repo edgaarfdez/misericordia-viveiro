@@ -1,0 +1,18 @@
+COFRADÍA MANAGER V3 · VERSIÓN DE DESARROLLO (macOS)
+Es una versión para probar en tu ordenador. NO es el juego publicado y usa datos de prueba (FIXTURES).
+
+1) Descomprime el ZIP (doble clic).
+2) Abre la carpeta y haz doble clic en  INICIAR.command
+   - Si macOS dice que no se puede abrir: clic derecho sobre el archivo > Abrir > Abrir.
+   - Si dice «permiso denegado»: abre Terminal, escribe  chmod +x   (con un espacio), arrastra INICIAR.command a la ventana y pulsa Intro; luego repite el paso 2.
+3) Se abrirá el navegador en  http://localhost:8765/scripts/v3-dev/index.html
+   (No basta con abrir index.html haciendo doble clic: necesita este servidor local.)
+4) Para DETENERLO: Ctrl+C en la ventana de Terminal, o cierra esa ventana.
+
+Sin el lanzador (alternativa): en Terminal, dentro de esta carpeta:  python3 -m http.server 8765
+y abre http://localhost:8765/scripts/v3-dev/index.html
+
+Qué puedes probar: Portada → Nueva carrera → los 8 destinos (Inicio, Cofradía, Economía, Patrimonio, Instalaciones, Tienda, Agenda, Trayectoria),
+avanzar semanas, encargar el manto de prueba, cambiar cuota, cerrar el ejercicio, decidir la procesión (salir/aplazar/suspender), guardar y continuar.
+Tu partida se guarda solo en este navegador (localStorage), separada de cualquier otra cosa.
+Límites conocidos: ver LIMITES.txt y docs/juegos/integracion-v3.md.

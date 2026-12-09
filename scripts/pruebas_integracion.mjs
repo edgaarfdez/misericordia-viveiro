@@ -156,5 +156,39 @@ prueba("INT-12", "una orden suelta (ordenar) guarda y notifica; repetida no", ()
   const a = orq.ordenar(e, k); ok(a.ok && reg.guardados === 1, "guardada"); const b = orq.ordenar(a.estado, k); ok(b.ok && b.repetida && reg.guardados === 1, "repetida no vuelve a guardar");
 });
 
+
+prueba("INT-13", "intentos sin dinero y sin acciones: rechazo sin tocar estado, RNG ni dinero; patrimonio protegido no se vende ni se compra", () => {
+  const { orq } = entorno(); const pobre = nuevaCarrera(7, 50000);   // 500 €: el manto cuesta 1.000 €
+  let e = paso(pobre, "cotizar-articulo", { id: "cot-pobre", articuloId: "manto-prueba" });
+  const r = orq.ordenar(e, { operationId: "orden-pobre-001", careerId: e.careerId, revisionEsperada: e.revision, tipo: "confirmar-compra", carga: Object.assign({ cotizacionId: "cot-pobre" }, CB) });
+  ok(!r.ok && r.codigo === "caja_libre_insuficiente" && r.estado === e, "sin dinero: " + r.codigo);
+  let s = nuevaCarrera(); s = copia(s); s.acciones.disponibles = 0; s = X.sellar(s);
+  const q = X.ejecutar(s, { operationId: "orden-sin-acc-01", careerId: s.careerId, revisionEsperada: s.revision, tipo: "cotizar-articulo", carga: { id: "cot-sa", articuloId: "manto-prueba" } }, REG, CTX);
+  const c = X.ejecutar(q.estado, { operationId: "orden-sin-acc-02", careerId: s.careerId, revisionEsperada: q.estado.revision, tipo: "confirmar-compra", carga: Object.assign({ cotizacionId: "cot-sa" }, CB) }, REG, CTX);
+  ok(!c.ok && c.codigo === "acciones_insuficientes" && c.estado === q.estado, "sin acciones: " + c.codigo);
+  const base = nuevaCarrera(); const trono = base.inventario.find(x => x.id === "trono-antiguo-ecce"); ok(trono && trono.protegido === true && trono.costePagado === null && trono.origen === "inicial", "el antiguo trono es patrimonio inicial protegido, sin coste");
+  const v = X.ejecutar(base, { operationId: "venta-trono-0001", careerId: base.careerId, revisionEsperada: base.revision, tipo: "vender-bien", carga: { id: "trono-antiguo-ecce" } }, REG, CTX); ok(!v.ok && v.estado === base, "no se puede vender patrimonio protegido: " + v.codigo);
+  ok(base.libro.fondos.caja === 5000000 && base.acciones.disponibles === 5, "el patrimonio inicial no costó dinero ni acciones");
+});
+
+prueba("INT-14", "continuidad después de 2031: seis ejercicios consecutivos, un cierre por año y cofrades sin reiniciarse", () => {
+  const { orq } = entorno(); let e = nuevaCarrera(); const ej0 = e.cofrades.ejercicio;
+  for (let a = 2027; a <= 2032; a++) {
+    const av = orq.avanzar(e, { opId: "avance-anio-" + a, semanas: a === 2027 ? 48 : 52 }); ok(av.ok && !av.parada, a + " avance " + (av.codigo || JSON.stringify(av.parada))); e = av.estado;
+    if (!e.calendario.reloj.cierres[String(a)]) { const mas = orq.avanzar(e, { opId: "avance-extra-" + a, semanas: 1 }); ok(mas.ok, "semana extra"); e = mas.estado; }
+    if (e.calendario.reloj.cierres[String(a)]) { const c = orq.cerrarAnio(e, { opId: "cierre-anual-" + a }); ok(c.ok && c.ejercicioCerrado === ej0 + (a - 2027), a + " cierre " + (c.codigo || c.mensaje || "")); e = c.estado; }
+    else throw new Error("sin cierre de reloj para " + a + " en " + e.calendario.gameDate);
+  }
+  ok(e.cofrades.ejercicio === ej0 + 6 && Object.keys(e.calendario.reloj.cierres).join() === "2027,2028,2029,2030,2031,2032", "seis cierres: " + Object.keys(e.calendario.reloj.cierres));
+  ok(X.validarEstado(e).length === 0 && e.acciones.disponibles <= 5, "estado válido");
+});
+
+prueba("INT-15", "guardar/cargar conserva RNG, deuda, inventario y contratos; reanudar la procesión en marcha continúa en el mismo tramo", () => {
+  const { orq, gu } = entorno(); let e = comprarManto(nuevaCarrera(), "cot-manto"); e = paso(e, "generar-pronostico", {}); e = paso(e, "decidir", { opcion: "salir", confirmarRiesgo: true }); e = paso(e, "iniciar-marcha", {}); e = paso(e, "avanzar", { todos: 50 });
+  gu.guardar(e, { ranura: "1", reemplazar: true }); const L = gu.cargar({ ranura: "1" }).estado;
+  ok(JSON.stringify(L.rng) === JSON.stringify(e.rng) && JSON.stringify(L.inventario) === JSON.stringify(e.inventario) && JSON.stringify(L.encargos) === JSON.stringify(e.encargos) && JSON.stringify(L.economia) === JSON.stringify(e.economia), "RNG, inventario, contratos y deuda intactos");
+  ok(L.procesion.estado === "en-marcha" && L.procesion.secciones[0].cabeza === e.procesion.secciones[0].cabeza, "tramo conservado"); const a = paso(L, "avanzar", { todos: 10 }), b = paso(e, "avanzar", { todos: 10 }); ok(a.procesion.secciones[0].cabeza === b.procesion.secciones[0].cabeza, "reanudar = continuar sin guardar");
+});
+
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
 process.exit(fallos ? 1 : 0);

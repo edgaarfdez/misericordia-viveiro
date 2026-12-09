@@ -1,0 +1,202 @@
+/* Cofradía Manager V3 · VERSIÓN DE DESARROLLO jugable (local). No sustituye ni publica el juego existente.
+ * Capa visual sobre los módulos reales (ManagerContratos/REGISTRO, ManagerOrquestador, ManagerGuardado). Una sola autoridad por dato: el estado V3.
+ * Compras y obras usan FIXTURES identificados (fixtures-dev.js). Textos GL = propuesta pendiente de revisión humana. Sin innerHTML. */
+(function () {
+  "use strict";
+  const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3;
+  const CTX = { catalogo: F.catalogo, edificios: F.edificios };
+  const K = "cmv3dev:", DESTINOS = ["inicio", "cofradia", "economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"];
+  const T = {
+    es: { aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
+      inicio: "Inicio", cofradia: "Cofradía", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalaciones", tienda: "Tienda", agenda: "Agenda", trayectoria: "Trayectoria",
+      libre: "Dinero libre", cofrades: "Cofrades", fecha: "Fecha", acciones: "Acciones", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "desconocido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Cerrar",
+      tareas: "Tareas pendientes", ninguna: "Nada pendiente ahora.", proximos: "Próximos vencimientos", cerrarAnio: "Cerrar ejercicio", reglas: "Reglas pendientes de definir", ir: "Ir",
+      cuota: "Cuota", vigente: "Vigente", proxima: "Próxima", efectiva: "Efectiva desde el ejercicio", cambiarCuota: "Cambiar cuota", cuotaEuros: "Cuota (€ por cofrade)", confianza: "Confianza", ejercicio: "Ejercicio",
+      tesoreria: "Tesorería", comprometido: "Comprometido", ingresos: "Ingresos ordinarios", gastos: "Gastos ordinarios", inversiones: "Inversiones", deuda: "Deuda (préstamos)", movimientos: "Movimientos recientes", sinMov: "Aún no hay movimientos.",
+      protegido: "Protegido", noVenta: "Patrimonio protegido: no se compra ni se vende.", vestidor: "Vestidor", imagen: "Imagen", pieza: "Pieza", vestir: "Vestir (sin coste ni acciones)", sinPiezas: "No hay piezas poseídas para vestir.",
+      obras: "Obras", encargos: "Encargos", sinObras: "Sin obras.", sinEncargos: "Sin encargos.", contratar: "Contratar obra", coste: "Coste", plazo: "Plazo", semanasU: "semanas",
+      comprar: "Encargar", requisitos: "Requisitos", fixtureNota: "Catálogo de pruebas: el catálogo original (100 adquisiciones) sigue pendiente.", resultado: "Resultado",
+      procesion: "Procesión", jornada: "Jornada", pronostico: "Generar pronóstico", salir: "Salir", aplazar: "Aplazar una semana", suspender: "Suspender", preparacion: "Preparación (0–100, la introduces tú)", balance: "Cerrar balance", avanzarCortejo: "Avanzar cortejo 50 m",
+      nivel: "Nivel", xp: "XP", logros: "Logros", sinLogros: "Catálogo de logros ausente: no hay logros disponibles todavía.", objetivos: "Objetivos", sinObjetivos: "Sin objetivos definidos.",
+      idioma: "Idioma", tema: "Tema", texto: "Tamaño de texto", movReducido: "Movimiento reducido", claro: "Claro", oscuro: "Oscuro", auto: "Automático",
+      herramientas: "Herramientas de desarrollo", repetir: "Repetir última orden", decisionPrueba: "Abrir decisión de prueba (FIXTURE)", importar: "Importar partida del motor 2.0", importarTxt: "Pega aquí el contenido del archivo", importarBtn: "Importar sin tocar la partida actual",
+      guardado: "Guardado.", respaldo: "Se ha guardado una copia de la carrera anterior.", sinMotorPantalla: "Faltan datos esenciales: no se simula.",
+      ayudaTxt: "Gestiona la cofradía: cobra cuotas, encarga piezas, avanza semana a semana y decide si la procesión sale, se aplaza o se suspende. Tienes 5 acciones por semana. Esta versión es de desarrollo y usa datos de prueba.", costeAcc: "Acciones", dinero: "Importe" },
+    gl: { aviso: "VERSIÓN DE DESENVOLVEMENTO — datos de proba (FIXTURES). Non é o xogo publicado.", titulo: "Cofradía Manager V3", nueva: "Nova carreira", continuar: "Continuar", ayuda: "Axuda", ajustes: "Axustes", sinGuardado: "Non hai carreira gardada.", volver: "Portada",
+      inicio: "Inicio", cofradia: "Confraría", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalacións", tienda: "Tenda", agenda: "Axenda", trayectoria: "Traxectoria",
+      libre: "Diñeiro libre", cofrades: "Confrades", fecha: "Data", acciones: "Accións", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "descoñecido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Pechar",
+      tareas: "Tarefas pendentes", ninguna: "Nada pendente agora.", proximos: "Próximos vencementos", cerrarAnio: "Pechar exercicio", reglas: "Regras pendentes de definir", ir: "Ir",
+      cuota: "Cota", vigente: "Vixente", proxima: "Próxima", efectiva: "Efectiva desde o exercicio", cambiarCuota: "Cambiar cota", cuotaEuros: "Cota (€ por confrade)", confianza: "Confianza", ejercicio: "Exercicio",
+      tesoreria: "Tesouraría", comprometido: "Comprometido", ingresos: "Ingresos ordinarios", gastos: "Gastos ordinarios", inversiones: "Investimentos", deuda: "Débeda (préstamos)", movimientos: "Movementos recentes", sinMov: "Aínda non hai movementos.",
+      protegido: "Protexido", noVenta: "Patrimonio protexido: non se merca nin se vende.", vestidor: "Vestiario", imagen: "Imaxe", pieza: "Peza", vestir: "Vestir (sen custo nin accións)", sinPiezas: "Non hai pezas posuídas para vestir.",
+      obras: "Obras", encargos: "Encargos", sinObras: "Sen obras.", sinEncargos: "Sen encargos.", contratar: "Contratar obra", coste: "Custo", plazo: "Prazo", semanasU: "semanas",
+      comprar: "Encargar", requisitos: "Requisitos", fixtureNota: "Catálogo de probas: o catálogo orixinal (100 adquisicións) segue pendente.", resultado: "Resultado",
+      procesion: "Procesión", jornada: "Xornada", pronostico: "Xerar pronóstico", salir: "Saír", aplazar: "Aprazar unha semana", suspender: "Suspender", preparacion: "Preparación (0–100, introdúcela ti)", balance: "Pechar balance", avanzarCortejo: "Avanzar cortexo 50 m",
+      nivel: "Nivel", xp: "XP", logros: "Logros", sinLogros: "Catálogo de logros ausente: aínda non hai logros dispoñibles.", objetivos: "Obxectivos", sinObjetivos: "Sen obxectivos definidos.",
+      idioma: "Idioma", tema: "Tema", texto: "Tamaño de texto", movReducido: "Movemento reducido", claro: "Claro", oscuro: "Escuro", auto: "Automático",
+      herramientas: "Ferramentas de desenvolvemento", repetir: "Repetir última orde", decisionPrueba: "Abrir decisión de proba (FIXTURE)", importar: "Importar partida do motor 2.0", importarTxt: "Pega aquí o contido do ficheiro", importarBtn: "Importar sen tocar a partida actual",
+      guardado: "Gardado.", respaldo: "Gardouse unha copia da carreira anterior.", sinMotorPantalla: "Faltan datos esenciais: non se simula.",
+      ayudaTxt: "Xestiona a confraría: cobra cotas, encarga pezas, avanza semana a semana e decide se a procesión sae, se apraza ou se suspende. Tes 5 accións por semana. Esta versión é de desenvolvemento e usa datos de proba.", costeAcc: "Accións", dinero: "Importe" }
+  };
+  let alm; try { alm = window.localStorage; alm.setItem(K + "t", "1"); alm.removeItem(K + "t"); } catch (e) { const m = {}; alm = { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, key: i => Object.keys(m)[i] ?? null, get length() { return Object.keys(m).length; } }; }
+  const GU = ManagerGuardado.crear({ almacen: alm });
+  const cargarAj = () => { try { return Object.assign({ idioma: "es", tema: "auto", texto: 100, reducido: false }, JSON.parse(alm.getItem(K + "ajustes") || "{}")); } catch (e) { return { idioma: "es", tema: "auto", texto: 100, reducido: false }; } };
+  let aj = cargarAj(), estado = null, vista = "portada", destino = "inicio", recorrido = null, anuncio = "", n = 0, procesando = false, ultima = null, dialogoAbierto = null;
+  const sesion = Date.now().toString(36).slice(-6);
+  const t = k => T[aj.idioma][k] !== undefined ? T[aj.idioma][k] : T.es[k];
+  const op = p => p + "-" + sesion + "-" + String(++n).padStart(4, "0");
+  const eur = c => (c === null || c === undefined ? t("desconocido") : new Intl.NumberFormat(aj.idioma === "gl" ? "gl-ES" : "es-ES", { style: "currency", currency: "EUR" }).format(c / 100));
+  const h = (tag, a, ...kids) => { const x = document.createElement(tag); for (const k of Object.keys(a || {})) { const v = a[k]; if (v === false || v === null || v === undefined) continue; if (k === "class") x.className = v; else if (k.startsWith("on")) x.addEventListener(k.slice(2), v); else x.setAttribute(k, v === true ? "" : v); } for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) x.append(c.nodeType ? c : document.createTextNode(String(c))); return x; };
+  const btn = (txt, fn, a) => h("button", Object.assign({ type: "button", onclick: fn }, a || {}), txt);
+
+  // ---- Guardado y órdenes ----
+  const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: "carrera", reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
+  function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
+  function resultado(r, titulo) {
+    if (r.estado) estado = r.estado;
+    if (!r.ok) anuncio = (titulo ? titulo + ": " : "") + (r.mensaje || r.codigo || "error");
+    else { const f = (r.faltantes || []).map(x => x.mensaje); anuncio = (r.repetida ? "Orden ya aplicada: no se repite. " : "") + (r.parada ? "Parada: " + (r.parada.motivo === "decision-obligatoria" ? "decisión obligatoria" : r.parada.motivo) + ". " : "") + (r.faltantes && r.faltantes.length ? f.length + " regla(s) pendiente(s) sin aplicar. " : "") + (anuncio === t("guardado") ? t("guardado") : ""); }
+    ultimoFaltantes = (r.faltantes || []).map(x => x.mensaje);
+  }
+  let ultimoFaltantes = [];
+  function ejecutar(titulo, fn, reutilizar) { if (!estado || procesando) return; procesando = true; try { const o = reutilizar && ultima ? ultima.op : op(titulo.replace(/[^a-z]/gi, "").toLowerCase().slice(0, 6).padEnd(3, "x")); if (!reutilizar) ultima = { op: o, titulo, fn }; anuncio = ""; resultado(fn(o), titulo); } finally { procesando = false; } pintar(); }
+  const cmd = (o, tipo, carga) => ({ operationId: o, careerId: estado.careerId, revisionEsperada: estado.revision, tipo, carga });
+  const ordenar = (tipo, carga) => o => orq.ordenar(estado, cmd(o, tipo, carga));
+  const paso = (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: op("ini"), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTX); if (!r.ok) throw new Error(tipo + ": " + r.codigo); return r.estado; };
+
+  function nuevaCarrera() {
+    const previo = GU.cargar({ ranura: "carrera" });
+    if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: "respaldo", reemplazar: true }); }
+    let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: F.catalogo.version, fondos: { caja: 1000000 } }));
+    const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
+    for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI]]) e = paso(e, tp, c);
+    estado = e; GU.guardar(e, { ranura: "carrera", reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
+  }
+  function continuar() { const r = GU.cargar({ ranura: "carrera" }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
+
+  // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
+  function confirmar(titulo, lineas, alOk, opener) {
+    const d = h("dialog", { "aria-labelledby": "dlg-t", class: "dlg" });
+    d.append(h("h2", { id: "dlg-t" }, titulo), h("ul", null, lineas.map(l => h("li", null, l))), h("div", { class: "fila" }, btn(t("confirmar"), () => { d.close(); alOk(); }), btn(t("cancelar"), () => d.close())));
+    d.addEventListener("close", () => { d.remove(); if (opener && document.body.contains(opener)) opener.focus(); });
+    document.body.append(d); d.showModal(); dialogoAbierto = d;
+  }
+
+  // ---- Piezas de interfaz ----
+  function cabecera() {
+    const r = E.resumen(estado), c = estado.cofrades, bloq = !estado.calendario.reloj;
+    const cel = (id, et, v) => h("div", { id: "cab-" + id }, h("small", null, et), h("strong", null, v));
+    return h("header", { class: "cab", role: "banner" }, h("button", { type: "button", class: "mini", onclick: () => { vista = "portada"; pintar(); } }, "☰ " + t("volver")),
+      cel("dinero", t("libre"), eur(r.libre)), cel("cofrades", t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), cel("fecha", t("fecha"), estado.calendario.gameDate), cel("acciones", t("acciones"), estado.acciones.disponibles + " / 5"),
+      btn(t("semana"), () => ejecutar("Avanzar semana", o => orq.avanzar(estado, { opId: o, semanas: 1 })), { id: "cab-avanzar-semana", disabled: bloq || procesando }));
+  }
+  function nav() { return h("nav", { class: "nav", "aria-label": "Principal" }, DESTINOS.map(d => h("button", { type: "button", id: "nav-" + d, "aria-current": destino === d ? "page" : false, onclick: () => { destino = d; pintar(); document.getElementById("titulo").focus(); } }, t(d)))); }
+  const tarjeta = (titulo, ...c) => h("section", { class: "card" }, h("h2", null, titulo), c);
+  const dato = (k, v) => h("div", { class: "dato" }, h("small", null, k), h("strong", null, v));
+  const vacio = txt => h("p", { class: "vacio" }, txt);
+
+  function pInicio() {
+    const tareas = [], dec = orq.decisionesPendientes(estado), c = estado.cofrades, RE = estado.calendario.reloj;
+    for (const id of dec) tareas.push(h("li", null, "Decisión obligatoria: " + id + " ", btn("Aplazar una semana", () => ejecutar("Aplazar decisión", ordenar("aplazar-evento", { id, hasta: R.sumarDias(estado.calendario.gameDate, 8) })))));
+    const anioEj = RE ? Number(RE.inicio.slice(0, 4)) + c.ejercicio - 1 : null;
+    if (RE && RE.cierres[String(anioEj)]) tareas.push(h("li", null, t("cerrarAnio") + " " + c.ejercicio + " (" + anioEj + ") ", btn(t("cerrarAnio"), () => ejecutar("Cerrar ejercicio", o => orq.cerrarAnio(estado, { opId: o })), { id: "btn-cerrar-anio" })));
+    const P = estado.procesion; if (P && P.estado === "listo") tareas.push(h("li", null, t("procesion") + ": " + t("jornada") + " " + P.jornada + (P.meteo.decision ? "" : " · pendiente de decidir"), " ", btn(t("ir"), () => { destino = "agenda"; pintar(); })));
+    const venc = RE ? R.vencimientos(estado).slice(0, 5) : [];
+    return [tarjeta(t("tareas"), tareas.length ? h("ul", null, tareas) : vacio(t("ninguna"))), tarjeta(t("proximos"), venc.length ? h("ul", null, venc.map(v => h("li", null, v.fecha + " · " + v.tipo + " · " + v.id))) : vacio(t("ninguna")), btn(t("cuatro"), () => ejecutar("Avanzar 4 semanas", o => orq.avanzar(estado, { opId: o, semanas: 4 })), { id: "btn-cuatro" })),
+      h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];
+  }
+  function pCofradia() {
+    const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });
+    return [tarjeta("Datos", h("div", { class: "datos" }, dato(t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), dato(t("confianza"), c.confianza === null ? t("desconocido") : String(c.confianza)), dato(t("ejercicio"), String(c.ejercicio)))),
+      tarjeta(t("cuota"), h("div", { class: "datos" }, dato(t("vigente"), eur(c.cuota.vigente)), dato(t("proxima"), eur(c.cuota.proxima)), dato(t("efectiva"), String(c.cuota.efectivaDesde))),
+        h("label", { for: "in-cuota" }, t("cuotaEuros")), inp, btn(t("cambiarCuota"), ev => { const cents = Math.round(Number(inp.value) * 100); confirmar(t("cambiarCuota"), [t("cuota") + ": " + eur(cents), "Sin cobro nuevo: el cambio rige en el siguiente ejercicio.", t("costeAcc") + ": 0"], () => ejecutar("Cambiar cuota", ordenar("cambiar-cuota", { cuota: cents })), ev.currentTarget); }, { id: "btn-cuota" }))];
+  }
+  function pEconomia() {
+    const r = E.resumen(estado), mv = estado.libro.movimientos.slice(-15).reverse();
+    return [tarjeta("Resumen", h("div", { class: "datos" }, dato(t("tesoreria"), eur(r.tesoreria)), dato(t("comprometido"), eur(r.comprometido)), dato(t("libre"), eur(r.libre)), dato(t("ingresos"), eur(r.ingresosOrdinarios)), dato(t("gastos"), eur(r.gastosOrdinarios)), dato(t("inversiones"), eur(r.inversiones)), dato(t("deuda"), eur(r.deuda)))),
+      tarjeta(t("movimientos"), mv.length ? h("table", null, h("tbody", null, mv.map(m => h("tr", null, h("td", null, m.fecha || ""), h("td", null, m.concepto || m.conceptoEs || m.categoria || ""), h("td", { class: "num" }, eur(m.importe)))))) : vacio(t("sinMov")))];
+  }
+  function pPatrimonio() {
+    const inv = estado.inventario, im = inv.filter(x => x.tipo === "imagen"), pz = inv.filter(x => !["imagen", "trono"].includes(x.tipo) && !x.protegido), s1 = h("select", { id: "sel-imagen" }, im.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id))), s2 = h("select", { id: "sel-pieza" }, pz.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id)));
+    return [tarjeta("Inventario", h("ul", { class: "lista" }, inv.map(x => h("li", null, (x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id) + " ", x.protegido ? h("span", { class: "etq" }, "🔒 " + t("protegido")) : null, x.ubicacion ? " · " + x.ubicacion : "")), ), h("p", null, t("noVenta"))),
+      tarjeta(t("vestidor"), pz.length ? [h("label", { for: "sel-imagen" }, t("imagen")), s1, h("label", { for: "sel-pieza" }, t("pieza")), s2, btn(t("vestir"), () => ejecutar("Vestir", ordenar("vestir-imagen", { imagen: s1.value, pieza: s2.value })), { id: "btn-vestir" })] : vacio(t("sinPiezas")))];
+  }
+  function pInstalaciones() {
+    const ob = Object.entries(estado.instalaciones.obras || {}), en = estado.encargos, ed = F.edificios.items[0];
+    return [tarjeta("Capacidad", h("div", { class: "datos" }, dato("Reserva inicial", String(estado.instalaciones.reserva === undefined ? t("desconocido") : estado.instalaciones.reserva)))),
+      tarjeta(t("obras"), ob.length ? h("ul", null, ob.map(([id, o]) => h("li", null, id + " · " + o.estado + " · " + (o.fechaFin || "")))) : vacio(t("sinObras")),
+        btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
+      tarjeta(t("encargos"), en.length ? h("ul", null, en.map(x => h("li", null, (x.articuloId || x.id) + " · " + (x.estado || "") + " · " + (x.fechaEntrega || "")))) : vacio(t("sinEncargos")))];
+  }
+  function pTienda() {
+    const Tn = ManagerTienda, a = F.catalogo.articulos[0], f = Tn.ficha(estado, a, CTX), nom = a.name[aj.idioma], bl = f.bloqueos;
+    return [tarjeta("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
+      h("article", { class: "art" }, h("h3", null, nom), h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(f.precio)), dato(t("plazo"), f.plazoSemanas + " " + t("semanasU")), dato(t("costeAcc"), String(f.acciones))),
+        bl.length ? h("p", { class: "aviso-b" }, bl.map(b => b.codigo).join(", ")) : null,
+        btn(t("comprar"), ev => confirmar(t("comprar") + ": " + nom, [t("coste") + ": " + eur(f.precio), t("costeAcc") + ": " + f.acciones, t("plazo") + ": " + f.plazoSemanas + " " + t("semanasU"), t("resultado") + ": encargo pendiente de entrega"], () => ejecutar("Encargar", o => { const id = "cot-" + o.slice(-10), r = orq.ordenar(estado, cmd(o + "a", "cotizar-articulo", { id, articuloId: a.id })); if (!r.ok) return r; return orq.ordenar(r.estado, { operationId: o + "b", careerId: estado.careerId, revisionEsperada: r.estado.revision, tipo: "confirmar-compra", carga: { cotizacionId: id, conceptoEs: "Encargo (fixture)", conceptoGl: "Encargo (fixture)" } }); }), ev.currentTarget), { id: "btn-comprar", class: "fix", disabled: bl.length > 0 }) ))];
+  }
+  function pAgenda() {
+    const P = estado.procesion, pr = P.meteo.pronostico, dec = P.meteo.decision, prepI = h("input", { id: "in-prep", type: "number", min: "0", max: "100", step: "1" });
+    const TR = { "iniciar-marcha": ["listo"], pausar: ["en-marcha"], reanudar: ["pausa"], "entrar-maniobra": ["en-marcha"], "salir-maniobra": ["maniobra"], "iniciar-retorno": ["en-marcha"], finalizar: ["retorno"] };
+    const proc = [dato(t("jornada"), P.jornada), dato("Estado", P.estado), dato("Cabeza", String(P.secciones[0].cabeza))];
+    const ctrl = [];
+    if (P.estado === "listo" && !dec) {
+      ctrl.push(btn(t("pronostico"), () => ejecutar("Pronóstico", ordenar("generar-pronostico", {})), { id: "btn-pron", disabled: !!pr }));
+      if (pr) {
+        const riesgo = ["alto", "grave"].includes(pr.riesgo);
+        ctrl.push(btn(t("salir"), ev => confirmar(t("salir"), ["Riesgo: " + pr.riesgo + " (" + pr.probabilidadPct + " %, simulado)", riesgo ? "Salir con riesgo alto no es premiable." : "Salida sin penalización.", t("costeAcc") + ": 0"], () => ejecutar("Salir", o => orq.procesion(estado, { opId: o, paso: "decidir", opcion: "salir", confirmarRiesgo: riesgo })), ev.currentTarget), { id: "btn-salir" }),
+          btn(t("aplazar"), ev => confirmar(t("aplazar"), ["Nueva jornada: " + R.sumarDias(P.jornada, 7), "La fecha de juego no cambia."], () => ejecutar("Aplazar procesión", o => orq.procesion(estado, { opId: o, paso: "decidir", opcion: "aplazar", nuevaJornada: R.sumarDias(P.jornada, 7) })), ev.currentTarget), { id: "btn-aplazar" }),
+          btn(t("suspender"), ev => confirmar(t("suspender"), ["Una suspensión responsable (riesgo alto o grave) no penaliza.", "Se registra una sola vez."], () => ejecutar("Suspender", o => orq.procesion(estado, { opId: o, paso: "decidir", opcion: "suspender" })), ev.currentTarget), { id: "btn-suspender" }));
+      }
+    }
+    for (const [nombre, desde] of Object.entries(TR)) if (desde.includes(P.estado) && !(P.estado === "listo" && !dec)) ctrl.push(btn(nombre, () => ejecutar(nombre, ordenar(nombre, {}))));
+    if (["en-marcha", "retorno"].includes(P.estado)) ctrl.push(btn(t("avanzarCortejo"), () => ejecutar("Avanzar cortejo", ordenar("avanzar", { todos: 50 })), { id: "btn-cortejo" }));
+    const term = ["suspendido", "finalizado"].includes(P.estado);
+    return [tarjeta(t("procesion"), h("div", { class: "datos" }, proc), pr ? h("p", null, "Pronóstico (simulado): riesgo " + pr.riesgo + " · " + pr.probabilidadPct + " %") : null, dec ? h("p", null, "Decisión: " + dec.opcion) : null, h("div", { class: "fila" }, ctrl)),
+      term && !P.balance ? tarjeta(t("balance"), h("label", { for: "in-prep" }, t("preparacion")), prepI, btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar", preparacion: Number(prepI.value) })), { id: "btn-balance", disabled: false })) : null,
+      P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · preparación " + P.balance.preparacion)) : null,
+      h("p", { class: "vacio" }, "Carlos V: los comandos de pasos y subfases existen en el motor, pero esta interfaz aún no los expone; no se simulan.")];
+  }
+  function pTrayectoria() {
+    const p = estado.progresion || {};
+    return [tarjeta("Progreso", h("div", { class: "datos" }, dato(t("nivel"), p.nivel === undefined ? t("desconocido") : String(p.nivel)), dato(t("xp"), p.xp === undefined ? t("desconocido") : String(p.xp)))), tarjeta(t("logros"), vacio(t("sinLogros"))), tarjeta(t("objetivos"), vacio(t("sinObjetivos")))];
+  }
+  const PANELES = { inicio: pInicio, cofradia: pCofradia, economia: pEconomia, patrimonio: pPatrimonio, instalaciones: pInstalaciones, tienda: pTienda, agenda: pAgenda, trayectoria: pTrayectoria };
+
+  function ajustesUI() {
+    const sel = (id, lab, opts, val, fn) => h("div", { class: "campo" }, h("label", { for: id }, lab), h("select", { id, onchange: ev => fn(ev.target.value) }, opts.map(([v, tx]) => h("option", { value: v, selected: String(v) === String(val) }, tx))));
+    return h("section", { class: "card", id: "ajustes" }, h("h2", null, t("ajustes")),
+      sel("aj-idioma", t("idioma"), [["es", "Español"], ["gl", "Galego"]], aj.idioma, v => { aj.idioma = v; ajustar(); pintar(); }),
+      sel("aj-tema", t("tema"), [["auto", t("auto")], ["claro", t("claro")], ["oscuro", t("oscuro")]], aj.tema, v => { aj.tema = v; ajustar(); pintar(); }),
+      sel("aj-texto", t("texto"), [[100, "100 %"], [150, "150 %"], [200, "200 %"]], aj.texto, v => { aj.texto = Number(v); ajustar(); pintar(); }),
+      h("label", { class: "chk" }, h("input", { type: "checkbox", id: "aj-red", checked: aj.reducido, onchange: ev => { aj.reducido = ev.target.checked; ajustar(); pintar(); } }), " " + t("movReducido")));
+  }
+  function herramientas() {
+    const ta = h("textarea", { id: "ta-import", rows: "3", "aria-label": t("importarTxt") }), res = h("p", { id: "res-import", role: "status" });
+    return h("details", { class: "card", id: "herr" }, h("summary", null, t("herramientas")),
+      btn(t("repetir"), () => { if (ultima) ejecutar(ultima.titulo, ultima.fn, true); }, { id: "btn-repetir" }),
+      btn(t("decisionPrueba"), () => { const s = JSON.parse(JSON.stringify(estado)); s.eventos.abiertos["decision-fixture"] = { desde: s.calendario.gameDate, aplazadoHasta: null }; estado = X.sellar(s); pintar(); }, { id: "btn-decision", class: "fix" }),
+      h("h3", null, t("importar")), ta, btn(t("importarBtn"), () => { const r = GU.importar(ta.value, { ranura: "importada" }); res.textContent = r.ok ? "Importada en una ranura aparte." : "Bloqueada: " + (r.mensaje || r.codigo) + ". La partida actual no se ha tocado."; }, { id: "btn-importar" }), res);
+  }
+
+  function portada() {
+    const hay = (() => { const r = GU.cargar({ ranura: "carrera" }); return r.ok && r.estado; })();
+    return h("main", { id: "principal", class: "portada", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("titulo")), h("p", { class: "lema" }, "Hermandad de la Misericordia · Viveiro"),
+      h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera(); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), continuar, { id: "btn-continuar", disabled: !hay }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay ? h("p", { class: "vacio" }, t("sinGuardado")) : null);
+  }
+  function pintar() {
+    const app = document.getElementById("app"), foco = document.activeElement && document.activeElement.id; app.replaceChildren();
+    app.append(h("aside", { class: "aviso", "aria-label": "Aviso" }, t("aviso")));
+    if (vista === "portada") app.append(portada());
+    else if (vista === "ayuda") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ayuda")), h("p", null, t("ayudaTxt")), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
+    else if (vista === "ajustes") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ajustes")), ajustesUI(), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
+    else { app.append(cabecera(), h("div", { class: "marco" }, nav(), h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t(destino)), PANELES[destino](), destino === "inicio" ? [ajustesUI(), herramientas()] : null))); }
+    app.append(h("div", { id: "anuncio", role: "status", "aria-live": "polite", class: "anuncio" }, anuncio));
+    if (foco) { const x = document.getElementById(foco); if (x && !x.disabled) x.focus(); }
+    window.__v3 = { get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
+    document.body.dataset.listo = "1";
+  }
+  ajustar();
+  fetch("../datos-prueba/procesion/recorrido-repositorio.json").then(r => r.json()).then(j => { recorrido = j; pintar(); }).catch(() => { anuncio = "No se pudo cargar el recorrido de pruebas."; pintar(); });
+  pintar();
+})();

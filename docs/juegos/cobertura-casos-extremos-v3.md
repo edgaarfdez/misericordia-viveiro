@@ -1,0 +1,40 @@
+# Cobertura real de los 33 casos extremos (16_AUDITORIA_FINAL/CASOS_EXTREMOS.md)
+Estado tras la integración (rama `cmv3-integracion`). «Probado» = hay una prueba ejecutada y leída en esta sesión; «Por módulo» = la suite del módulo cubre el ámbito, pero NO se ha mapeado caso a caso; «No ejecutable» = falta contenido o interfaz.
+
+| Caso | Estado | Evidencia |
+|---|---|---|
+| 001 compra sin dinero | Probado | INT-13 |
+| 002 sin acciones | Probado | INT-13, V3D-04 |
+| 003 requisito incumplido | Por módulo | pruebas_tienda |
+| 004 pieza única | Por módulo | pruebas_tienda (T05) |
+| 005 vender antiguo trono | Probado | INT-13 |
+| 006 pieza expuesta | Por módulo | pruebas_patrimonio |
+| 007 huella ocupada | Por módulo | pruebas_instalaciones (plano) |
+| 008 manto encargado sin entrega | Por módulo | pruebas_patrimonio |
+| 009 capacidad insuficiente | Por módulo | pruebas_instalaciones |
+| 010 sexto manto | Por módulo | pruebas_patrimonio |
+| 011 préstamo para gasto no elegible | Por módulo | pruebas_financiacion |
+| 012 cancelar encargo con adelanto | Por módulo | pruebas_tienda |
+| 013 donación mayor que el espacio | Por módulo | pruebas_patrimonio |
+| 014 baja de cofrades con edificio | Por módulo | pruebas_instalaciones |
+| 015 cambio de cuota tras cobro | Probado | V3D-05 (sin cobro, efecto el ejercicio siguiente) |
+| 016 logro premiado y recarga | No ejecutable | no hay catálogo de logros |
+| 017 importar de nuevo | Por módulo | pruebas_arquitectura |
+| 018 JSON manipulado | Probado (parcial) | V3D-10 (texto dañado bloqueado sin tocar la partida) + pruebas_arquitectura |
+| 019 cierre ya ejecutado | Probado | INT-06, V3D-06 |
+| 020 pedido listo antes de entrega + guardar/cargar | Probado (parcial) | INT-07, INT-02 |
+| 021 pedido entregado y pagado + guardar/cargar | Probado (parcial) | INT-07 |
+| 022 Carlos V en ruedas + guardar/cargar | No ejecutable | la interfaz no expone pasos de Carlos V; INT-15/V3D-08 prueban reanudar el tramo general |
+| 023 reabrir procesión terminal | Por módulo | pruebas_procesion |
+| 024 medianoche | Por módulo | pruebas_procesion |
+| 025 31 dic 23:59 → 1 ene | Probado | INT-14 (cierre de reloj único por año) |
+| 026 29 feb | Por módulo | pruebas_reloj |
+| 027 jugar 2032 tras 2031 | Probado | INT-14 |
+| 028 carrera en 2126 | Por módulo | pruebas_carrera |
+| 029 XP 34155 | Por módulo | pruebas_progresion |
+| 030 100 logros | No ejecutable | catálogo original pendiente |
+| 031 grandes proyectos completados | No ejecutable | contenido pendiente |
+| 032 todos los objetivos | No ejecutable | objetivos pendientes |
+| 033 destitución | No ejecutable | criterios originales ausentes (no se habilita) |
+
+Las 270 carreras previstas NO se han ejecutado: faltan estrategias y catálogos reales; no se sustituyen por cálculos simplificados.
