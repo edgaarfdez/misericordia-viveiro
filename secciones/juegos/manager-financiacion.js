@@ -105,6 +105,12 @@
   const bilingue = c => texto(c.conceptoEs, 80) && texto(c.conceptoGl, 80);
   const idOk = v => typeof v === "string" && E().RE_ID.test(v);
   function prestamoPend(l) { return l.desembolsado - l.amortizado; }
+  // Fecha de vencimiento: aniversario de la firma (k años después). El 29 de febrero pasa al último día de febrero si el año no es bisiesto.
+  function fechaVto(firma, k) {
+    const y = Number(firma.slice(0, 4)) + k, mm = firma.slice(5, 7); let d = firma.slice(8, 10);
+    if (mm === "02" && d === "29") { const bis = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; d = bis ? "29" : "28"; }
+    return String(y).padStart(4, "0") + "-" + mm + "-" + d;
+  }
   function pagoCuota(b, id, cuota, c, devengar) {
     const Eco = E(), D = Eco.eco(b), l = D.prestamos[id], cal = l.calendario[cuota - 1], movs = [], mt = { conceptoEs: c.conceptoEs || "Cuota del préstamo " + id, conceptoGl: c.conceptoGl || "Cota do préstamo " + id };
     l.pagadas = cuota;
@@ -123,7 +129,8 @@
       },
       calcular: (b, c, api, ctx) => {
         const Eco = E(), q = cotizar(b, c, ctx), D = Eco.eco(b);
-        D.prestamos[c.id] = { principal: q.principal, desembolsado: q.principal, amortizado: 0, anios: q.anios, tipoBps: q.tipoBps, sistema: q.sistema, destino: c.destino, precio: c.precio, aportacionPropia: c.aportacionPropia, calendario: q.calendario, pagadas: 0 };
+        const firma = b.calendario.gameDate;   // regla de simulación (decisión V3 de esta conversación): pagos anuales, primer vencimiento un año después de la firma
+        D.prestamos[c.id] = { principal: q.principal, desembolsado: q.principal, amortizado: 0, anios: q.anios, tipoBps: q.tipoBps, sistema: q.sistema, destino: c.destino, precio: c.precio, aportacionPropia: c.aportacionPropia, calendario: q.calendario.map(x => Object.assign({}, x, { fecha: fechaVto(firma, x.cuota) })), pagadas: 0, firma, primerVencimiento: fechaVto(firma, 1) };
         return { cambios: { economia: D }, movimientos: [Object.assign({ fondo: Eco.fondoDe(c), importe: q.principal }, Eco.meta({ ambito: "financiacion", categoria: "prestamo-desembolso", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))],
           resultado: { principal: q.principal, interesTotal: q.interesTotal, servicioMaximoAnual: q.servicioMaximoAnual, advertencias: q.advertencias } };
       } },
@@ -169,7 +176,7 @@
         const anticipada = (l.calendario[k].anticipada || 0) + c.importe, saldoIni = prevSaldo - anticipada, restan = l.calendario.length - k;
         const resto = saldoIni === 0 ? Array.from({ length: restan }, (_, i) => ({ cuota: k + i + 1, principal: 0, interes: 0, saldoFinal: 0 })) : calendario(saldoIni, restan, l.tipoBps, k);
         resto[0].anticipada = anticipada;   // los intereses de los periodos siguientes se recalculan sobre el saldo menor: ningún interés futuro no devengado
-        l.calendario = l.calendario.slice(0, k).concat(resto); l.amortizado += c.importe;
+        l.calendario = l.calendario.slice(0, k).concat(resto); if (l.firma) l.calendario.forEach(x => { if (!x.fecha) x.fecha = fechaVto(l.firma, x.cuota); }); l.amortizado += c.importe;
         if (saldoIni === 0) l.pagadas = l.calendario.length;   // saldada: no quedan cuotas
         return { cambios: { economia: D }, movimientos: [Object.assign({ fondo: Eco.fondoDe(c), importe: -c.importe }, Eco.meta({ ambito: "financiacion", categoria: "prestamo-amortizacion", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))],
           resultado: { deudaPendiente: prestamoPend(l), penalizacion: 0 } };
@@ -216,6 +223,6 @@
       } }
   };
 
-  global.ManagerFinanciacion = Object.freeze({ CONFIG_REFERENCIA, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), calendario, cotizar, capacidad, planSaneamiento,
+  global.ManagerFinanciacion = Object.freeze({ CONFIG_REFERENCIA, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), calendario, fechaVto, cotizar, capacidad, planSaneamiento,
     REGISTRO: Object.freeze(Object.assign({}, global.ManagerEconomia ? global.ManagerEconomia.COMANDOS : {}, COMANDOS)) });
 })(typeof window !== "undefined" ? window : globalThis);

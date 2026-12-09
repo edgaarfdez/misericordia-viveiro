@@ -22,7 +22,7 @@
   function nueva() {
     let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-01", gameDate: "2027-02-01", semilla: 7, catalogoVersion: "fixture-dev", fondos: { caja: 5000000 } }));
     const INI = { recorrido, secciones: SEC, limites: { separacionMin: 10, separacionMax: 150, avanceMax: 100 }, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
-    for (const [t, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI]]) e = paso(e, t, c);
+    for (const [t, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, t, c);
     estado = e; gu.guardar(e, { ranura: RANURA, reemplazar: true }); log("Nueva carrera de desarrollo (datos de prueba)."); pintar();
   }
   function resumen(r, titulo) {

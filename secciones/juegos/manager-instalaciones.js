@@ -49,6 +49,7 @@
     let ocupado = 0; const sinPeso = [], porUso = {}; for (const u of USOS) porUso[u] = 0;
     for (const p of e.inventario) { if (p.incluidoEnReservaInicial === true) continue; let w = null; if (ENT(p.espacio)) w = p.espacio; else if (typeof p.articuloId === "string") { const a = cat.find(x => x.id === p.articuloId); if (a && ENT(a.espacio)) w = a.espacio; }
       if (w === null) { sinPeso.push(p.id); continue; } ocupado += w; const u = usoDe(p) || "enseres"; porUso[u] += w; }
+    const cesiones = e.patrimonio && esObj(e.patrimonio.donaciones) ? Object.values(e.patrimonio.donaciones).filter(d => d && d.estado === "cesion" && ENT(d.espacio)).reduce((q, d) => q + d.espacio, 0) : 0; ocupado += cesiones;   // el espacio de una cesión propia se reserva desde la salida
     const reservados = e.tienda && esObj(e.tienda.pedidos) ? Object.values(e.tienda.pedidos).filter(x => x.estado === "pendiente").reduce((s, x) => s + (ENT(x.espacio) ? x.espacio : 0), 0) : 0;
     const libre = I.reservaInicial === null || sinPeso.length ? null : cap - I.reservaInicial - ocupado;
     return { capacidad: cap, reservaInicial: I.reservaInicial, ocupado, porUso, sinPeso, pedidosReservados: reservados, libre };
@@ -94,6 +95,25 @@
     if (e.patrimonio && e.patrimonio.iniciado) { const t = e.inventario.find(x => x.id === "trono-antiguo-ecce"); if (!t || t.protegido !== true || t.incluidoEnReservaInicial !== true) err.push("el antiguo trono debe seguir incluido en la reserva inicial"); }
     return err;
   }
+  // ---- Mantenimiento recurrente (decisión V3): solo importes definidos en el edificio vigente o en el catálogo; cada año se devenga una vez; lo desconocido queda pendiente ----
+  const MENS_M = { mantenimiento_ya_devengado: { es: "El mantenimiento de ese año ya está devengado.", gl: "O mantemento dese ano xa está devengado." }, sin_mantenimiento_pendiente: { es: "No hay mantenimiento pendiente de pago.", gl: "Non hai mantemento pendente de pagamento." } };
+  const noM = c => (MENS_M[c] ? { codigo: c, mensaje: MENS_M[c].es } : no(c));
+  function lineasMantenimiento(e, ctx) {
+    const I = ins(e), cat = ctx && ctx.catalogo && Array.isArray(ctx.catalogo.articulos) ? ctx.catalogo.articulos : [], lineas = [], desconocidos = [];
+    const b = I.edificios[I.principal]; if (b) { if (ENT(b.mantenimientoCents)) lineas.push({ origen: "edificio:" + I.principal, importe: b.mantenimientoCents }); else desconocidos.push("edificio:" + I.principal); }
+    const ad = e.tienda && esObj(e.tienda.adquiridos) ? e.tienda.adquiridos : {};
+    for (const id of Object.keys(ad).sort()) { const a = cat.find(x => x.id === id); if (a && ENT(a.recurring_cents) && ENT(ad[id])) { if (a.recurring_cents > 0 && ad[id] > 0) lineas.push({ origen: "articulo:" + id, importe: a.recurring_cents * ad[id] }); } else desconocidos.push("articulo:" + id); }
+    return { lineas, desconocidos };
+  }
+  COMANDOS["devengar-mantenimiento"] = { propietario: ["instalaciones", "economia"], escribe: ["instalaciones"],
+    validar: (e, c) => { if (!("v" in ins(e))) return no("instalaciones_no_iniciadas"); if (!esObj(c) || !ENT(c.anio) || c.anio < 2000 || c.anio > 2200 || !bilingue(c)) return no("carga_invalida"); if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente"); return ins(e).devengos && ins(e).devengos[String(c.anio)] ? noM("mantenimiento_ya_devengado") : null; },
+    calcular: (b, c, api, ctx) => { const I = ins(b), q = lineasMantenimiento(b, ctx), total = q.lineas.reduce((s, l) => s + l.importe, 0), paga = total > 0 && E().resumen(b).libre >= total; I.devengos = I.devengos || {};
+      I.devengos[String(c.anio)] = { lineas: q.lineas, desconocidos: q.desconocidos, total, pagado: paga ? total : 0, pendiente: paga ? 0 : total };
+      const movs = paga ? [Object.assign({ fondo: E().fondoDe(c), importe: -total }, E().meta({ ambito: "ordinario", categoria: "mantenimiento", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))] : [];
+      return { cambios: { instalaciones: I }, movimientos: movs, efectos: total > 0 && !paga ? [{ tipo: "aviso", codigo: "mantenimiento_pendiente", anio: c.anio, importe: total }] : [], resultado: { total, pendiente: paga ? 0 : total, desconocidos: q.desconocidos.length } }; } };
+  COMANDOS["pagar-mantenimiento"] = { propietario: ["instalaciones", "economia"], escribe: ["instalaciones"],
+    validar: (e, c) => { if (!esObj(c) || !ENT(c.anio) || !bilingue(c)) return no("carga_invalida"); const d = ins(e).devengos && ins(e).devengos[String(c.anio)]; if (!d || !(d.pendiente > 0)) return noM("sin_mantenimiento_pendiente"); return E().resumen(e).libre < d.pendiente ? no("caja_libre_insuficiente") : null; },
+    calcular: (b, c) => { const I = ins(b), d = I.devengos[String(c.anio)], imp = d.pendiente; d.pagado += imp; d.pendiente = 0; return { cambios: { instalaciones: I }, movimientos: [Object.assign({ fondo: E().fondoDe(c), importe: -imp }, E().meta({ ambito: "ordinario", categoria: "mantenimiento", conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))], resultado: { pagado: imp } }; } };
   const REGISTRO = Object.freeze(Object.assign({}, global.ManagerEventos ? global.ManagerEventos.REGISTRO : {}, COMANDOS));
   global.ManagerInstalaciones = Object.freeze({ CAPACIDADES, USOS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, evaluarEdificio, espacio, espacioLibre, mantenimientoFuturo, problemas });
 })(typeof window !== "undefined" ? window : globalThis);

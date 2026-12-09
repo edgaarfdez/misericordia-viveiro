@@ -21,22 +21,22 @@ const CB = { conceptoEs: "Prueba", conceptoGl: "Proba" };
 // ---- Fixtures (identificados) ----
 const art = id => ({ id, name: { es: "Artículo " + id, gl: "Artigo " + id }, description: { es: "Fixture", gl: "Fixture" }, category: "enseres", price_cents: 100000, recurring_cents: 2000, requirements: { ninguno: true },
   actions: 1, weeks: 2, capacity: 0, effects: [], unique: false, resalable: true, asset_id: "ASSET_" + id, status: "verificada", espacio: 0, contrato: { anticipoBps: 3000, reembolsoBps: 5000 } });
-const CTX = { catalogo: { version: "fixture-int", articulos: [art("manto-prueba")] },
+const CTX = { catalogo: { version: "fixture-int", articulos: [art("manto-prueba"), Object.assign(art("manto-caro"), { price_cents: 99000000 })] },
   edificios: { items: [{ id: "local", capacidad: 100, precioCents: 1000000, mantenimientoCents: 12000, semanas: 8, anticipoBps: 3000 }] } };
 const SEC = [{ id: "cruz", tipo: "cruz-guia", largo: 0, cabeza: 600 }, { id: "hachones", tipo: "hachones", largo: 80, cabeza: 500 }, { id: "cofrades", tipo: "cofrades", largo: 100, cabeza: 380 }, { id: "ecce-homo", tipo: "ecce-homo", largo: 40, cabeza: 250 }, { id: "clemencia", tipo: "clemencia", largo: 40, cabeza: 170 }, { id: "banda", tipo: "banda", largo: 60, cabeza: 60 }];
 const INI = { recorrido: REC, secciones: SEC, limites: { separacionMin: 10, separacionMax: 150, avanceMax: 100 }, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
 
 const almacen = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); }, key: i => [...m.keys()][i] ?? null, get length() { return m.size; }, _m: m }; };
-function entorno(semilla, falloGuardado) {
+function entorno(semilla, falloGuardado, ctxX) {
   const alm = almacen(), gu = GU.crear({ almacen: alm, ahora: () => 1 }), reg = { guardados: 0, notif: 0, nots: [] };
-  const orq = O.crear({ ctx: CTX, guardar: e => { if (falloGuardado && falloGuardado()) return { ok: false }; reg.guardados++; return gu.guardar(e, { ranura: "1", reemplazar: true }); }, notificar: ef => { reg.notif++; reg.nots.push(ef); } });
+  const orq = O.crear({ ctx: ctxX || CTX, guardar: e => { if (falloGuardado && falloGuardado()) return { ok: false }; reg.guardados++; return gu.guardar(e, { ranura: "1", reemplazar: true }); }, notificar: ef => { reg.notif++; reg.nots.push(ef); } });
   return { alm, gu, reg, orq };
 }
 const paso = (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: OPS(), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTX); ok(r.ok, `${tipo}: ${r.codigo} ${r.mensaje}`); return r.estado; };
-function nuevaCarrera(semilla, caja) {   // nueva carrera: módulos iniciados con los comandos reales
+function nuevaCarrera(semilla, caja, sinCuota) {   // nueva carrera: módulos iniciados con los comandos reales
   let e = X.sellar(Object.assign(X.estadoNuevo({ careerId: "carrera-int-01", gameDate: "2027-02-01", semilla: semilla || 7, catalogoVersion: "fixture-int", fondos: { caja: caja === undefined ? 5000000 : caja } }), {}));
   for (const [t, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }],
-    ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI]]) e = paso(e, t, c);
+    ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]].filter(x => !(sinCuota && x[0] === "cobrar-cuotas"))) e = paso(e, t, c);   // decisión V3: la cuota se cobra al iniciar el ejercicio, una sola vez
   return e;
 }
 const proy = O.proyeccion;
@@ -94,8 +94,8 @@ prueba("INT-06", "cierre anual: cobra cuotas, cierra el ejercicio, informa lo qu
   e = hastaFinDeAnio(orq, e); ok(e.calendario.reloj.cierres["2027"], "el reloj registró el cierre 2027 una vez");
   const caja0 = e.libro.fondos.caja, inv0 = copia(e.inventario), enc0 = copia(e.encargos), hist0 = e.libro.movimientos.length, ej0 = e.cofrades.ejercicio;
   const c = orq.cerrarAnio(e, { opId: "cierre-2027-01" }); ok(c.ok && c.ejercicioCerrado === ej0, "cierre " + (c.codigo || c.mensaje));
-  ok(c.estado.cofrades.ejercicio === ej0 + 1 && c.estado.libro.fondos.caja > caja0, "ejercicio avanzado y cuotas cobradas");
-  const ids = c.faltantes.map(f => f.id); ok(ids.includes("reputacion_sin_metricas") && ids.includes("logros_sin_catalogo") && ids.includes("mantenimiento_sin_importes"), "faltantes explícitos: " + ids);
+  ok(c.estado.cofrades.ejercicio === ej0 + 1 && Object.keys(c.estado.cofrades.cobros).join() === "1,2", "ejercicio avanzado; cuota cobrada una vez por ejercicio (al inicio), no al cerrar: " + Object.keys(c.estado.cofrades.cobros));
+  const ids = c.faltantes.map(f => f.id); ok(ids.includes("reputacion_parcial") && ids.includes("logros_sin_catalogo"), "faltantes explícitos: " + ids); ok(c.estado.reputaciones.historial.length === 1, "reputación evaluada (parcial) con métricas derivadas"); ok(c.estado.instalaciones.devengos["2027"] && c.estado.instalaciones.devengos["2027"].lineas.length >= 1, "mantenimiento devengado una vez con importes definidos");
   ok(JSON.stringify(c.estado.inventario) === JSON.stringify(inv0) && JSON.stringify(c.estado.encargos) === JSON.stringify(enc0) && c.estado.libro.movimientos.length > hist0 && c.estado.libro.movimientos.slice(0, hist0).every((m, i) => m.id === e.libro.movimientos[i].id), "inventario, contratos e historial conservados");
   const rep = orq.cerrarAnio(c.estado, { opId: "cierre-2027-01" }); ok(rep.repetida && rep.estado === c.estado, "misma orden: nada se repite");
   const otra = orq.cerrarAnio(c.estado, { opId: "cierre-2027-02" }); ok(!otra.ok && otra.codigo === "ejercicio_no_terminado", "otra orden: el año siguiente aún no ha terminado");
@@ -140,8 +140,8 @@ prueba("INT-10", "aplazar mueve la jornada sin tocar la fecha de juego; sin prep
   const { orq } = entorno(); const e = conPronostico(() => true), hoy = e.calendario.gameDate;
   const r = orq.procesion(e, { opId: "proc-aplaza-001", paso: "decidir", opcion: "aplazar", nuevaJornada: "2027-04-01" }); ok(r.ok && r.estado.procesion.jornada === "2027-04-01" && r.estado.procesion.meteo.aplazamientos === 1 && r.estado.calendario.gameDate === hoy, "aplazada " + (r.codigo || ""));
   const pasada = entorno().orq.procesion(e, { opId: "proc-aplaza-002", paso: "decidir", opcion: "aplazar", nuevaJornada: "2027-03-26" }); ok(pasada.ok, "otra jornada válida " + pasada.codigo + pasada.mensaje);
-  const f = orq.procesion(r.estado, { opId: "proc-final-0001", paso: "finalizar" }); ok(f.ok && f.cerrado === false && f.faltantes.some(x => x.id === "preparacion_desconocida") && f.estado === r.estado, "sin preparación no hay balance");
-  const s = orq.procesion(conPronostico(() => true), { opId: "proc-suspende-3", paso: "decidir", opcion: "suspender" }); ok(s.ok && s.faltantes.some(x => x.id === "preparacion_desconocida") && !s.estado.procesion.balance, "suspensión sin preparación: balance pendiente, no inventado");
+  const f = orq.procesion(r.estado, { opId: "proc-final-0001", paso: "finalizar" }); ok(!f.ok && f.codigo === "balance_no_disponible" && f.estado === r.estado, "no hay balance antes de terminar");
+  const s = orq.procesion(conPronostico(() => true), { opId: "proc-suspende-3", paso: "decidir", opcion: "suspender" }); ok(s.ok && s.faltantes.some(x => x.id === "preparacion_parcial") && s.estado.procesion.balance && s.estado.procesion.balance.parcial === true && s.estado.procesion.balance.preparacion === null, "suspensión: balance parcial conservado, sin nota inventada");
 });
 
 prueba("INT-11", "guardado atómico: si falla no se promueve el estado ni se notifica; si funciona, un guardado y notificación después", () => {
@@ -158,8 +158,8 @@ prueba("INT-12", "una orden suelta (ordenar) guarda y notifica; repetida no", ()
 
 
 prueba("INT-13", "intentos sin dinero y sin acciones: rechazo sin tocar estado, RNG ni dinero; patrimonio protegido no se vende ni se compra", () => {
-  const { orq } = entorno(); const pobre = nuevaCarrera(7, 50000);   // 500 €: el manto cuesta 1.000 €
-  let e = paso(pobre, "cotizar-articulo", { id: "cot-pobre", articuloId: "manto-prueba" });
+  const { orq } = entorno(); const pobre = nuevaCarrera();   // el manto caro (fixture) cuesta 990.000 €, más que la caja
+  let e = paso(pobre, "cotizar-articulo", { id: "cot-pobre", articuloId: "manto-caro" });
   const r = orq.ordenar(e, { operationId: "orden-pobre-001", careerId: e.careerId, revisionEsperada: e.revision, tipo: "confirmar-compra", carga: Object.assign({ cotizacionId: "cot-pobre" }, CB) });
   ok(!r.ok && r.codigo === "caja_libre_insuficiente" && r.estado === e, "sin dinero: " + r.codigo);
   let s = nuevaCarrera(); s = copia(s); s.acciones.disponibles = 0; s = X.sellar(s);
@@ -168,7 +168,7 @@ prueba("INT-13", "intentos sin dinero y sin acciones: rechazo sin tocar estado, 
   ok(!c.ok && c.codigo === "acciones_insuficientes" && c.estado === q.estado, "sin acciones: " + c.codigo);
   const base = nuevaCarrera(); const trono = base.inventario.find(x => x.id === "trono-antiguo-ecce"); ok(trono && trono.protegido === true && trono.costePagado === null && trono.origen === "inicial", "el antiguo trono es patrimonio inicial protegido, sin coste");
   const v = X.ejecutar(base, { operationId: "venta-trono-0001", careerId: base.careerId, revisionEsperada: base.revision, tipo: "vender-bien", carga: { id: "trono-antiguo-ecce" } }, REG, CTX); ok(!v.ok && v.estado === base, "no se puede vender patrimonio protegido: " + v.codigo);
-  ok(base.libro.fondos.caja === 5000000 && base.acciones.disponibles === 5, "el patrimonio inicial no costó dinero ni acciones");
+  ok(base.libro.fondos.caja === 5000000 + 600 * 2000 && base.acciones.disponibles === 5, "el patrimonio inicial no costó dinero ni acciones");
 });
 
 prueba("INT-14", "continuidad después de 2031: seis ejercicios consecutivos, un cierre por año y cofrades sin reiniciarse", () => {
@@ -188,6 +188,70 @@ prueba("INT-15", "guardar/cargar conserva RNG, deuda, inventario y contratos; re
   gu.guardar(e, { ranura: "1", reemplazar: true }); const L = gu.cargar({ ranura: "1" }).estado;
   ok(JSON.stringify(L.rng) === JSON.stringify(e.rng) && JSON.stringify(L.inventario) === JSON.stringify(e.inventario) && JSON.stringify(L.encargos) === JSON.stringify(e.encargos) && JSON.stringify(L.economia) === JSON.stringify(e.economia), "RNG, inventario, contratos y deuda intactos");
   ok(L.procesion.estado === "en-marcha" && L.procesion.secciones[0].cabeza === e.procesion.secciones[0].cabeza, "tramo conservado"); const a = paso(L, "avanzar", { todos: 10 }), b = paso(e, "avanzar", { todos: 10 }); ok(a.procesion.secciones[0].cabeza === b.procesion.secciones[0].cabeza, "reanudar = continuar sin guardar");
+});
+
+const PREV = { prevision: { superavitPrevisto: 300000, ahorrosNetos: 0 } }, CTXP = Object.assign({}, CTX, PREV);
+const pasoC = (e, tipo, carga, c) => { const r = X.ejecutar(e, { operationId: OPS(), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, c || CTXP); ok(r.ok, `${tipo}: ${r.codigo} ${r.mensaje}`); return r.estado; };
+const PRESTAMO = { id: "prestamo-sala", destino: "instalacion", precio: 1000000, aportacionPropia: 300000, anios: 5, tipoBps: 500, conceptoEs: "Préstamo", conceptoGl: "Préstamo" };
+prueba("INT-16", "préstamo nuevo: firma, primer vencimiento a un año, calendario fechado, principal e intereses separados y pagos anuales sin repetir", () => {
+  const { orq } = entorno(7, null, CTXP); let e = pasoC(nuevaCarrera(), "contratar-prestamo", PRESTAMO); const l0 = e.economia.prestamos["prestamo-sala"];
+  ok(l0.firma === "2027-02-01" && l0.primerVencimiento === "2028-02-01" && l0.calendario.length === 5 && l0.calendario.every((c, i) => c.fecha === (2028 + i) + "-02-01"), "contrato fechado");
+  const snap = JSON.stringify(l0.calendario.map(c => [c.principal, c.interes]));
+  let r = orq.avanzar(e, { opId: "prestamo-av-0001", semanas: 52 }); ok(r.ok && !r.parada, "52 semanas"); r = orq.avanzar(r.estado, { opId: "prestamo-av-0002", semanas: 2 }); ok(r.ok, "otras 2"); const E2 = r.estado, l1 = E2.economia.prestamos["prestamo-sala"];
+  ok(l1.pagadas === 1 && l1.amortizado === l0.calendario[0].principal && JSON.stringify(l1.calendario.map(c => [c.principal, c.interes])) === snap, "primer pago en su fecha y contrato sin recalcular");
+  const mv = E2.libro.movimientos.filter(m => /prestamo-sala/.test(m.concepto + m.conceptoEs) || m.categoria === "prestamo-amortizacion" || m.categoria === "intereses"); ok(mv.some(m => m.categoria === "prestamo-amortizacion") && mv.some(m => m.categoria === "intereses"), "principal e intereses en movimientos distintos");
+  const rep = orq.avanzar(E2, { opId: "prestamo-av-0002", semanas: 2 }); ok(rep.repetida && rep.estado === E2, "repetir no paga dos veces");
+  const F = c0.ManagerFinanciacion; ok(F.fechaVto("2028-02-29", 1) === "2029-02-28" && F.fechaVto("2028-02-29", 4) === "2032-02-29", "29 de febrero: último día de febrero cuando corresponde");
+});
+prueba("INT-17", "impago: sin dinero se registra obligación pendiente y el calendario sigue; no hay financiación automática", () => {
+  const { orq } = entorno(7, null, CTXP); let e = pasoC(nuevaCarrera(), "contratar-prestamo", PRESTAMO); const libre = c0.ManagerEconomia.resumen(e).libre;
+  e = pasoC(e, "registrar-gasto", { ambito: "ordinario", categoria: "administracion", importe: libre - 1000, conceptoEs: "Gasto de prueba", conceptoGl: "Gasto de proba" });
+  let r = orq.avanzar(e, { opId: "impago-av-0001", semanas: 52 }); r = orq.avanzar(r.estado, { opId: "impago-av-0002", semanas: 2 }); ok(r.ok && !r.parada, "no se detiene: " + JSON.stringify(r.parada)); const E2 = r.estado;
+  ok(r.impagos.length === 1 && Object.values(E2.economia.obligaciones).some(o => o.tipo === "cuota-prestamo"), "obligación pendiente registrada");
+  ok(E2.libro.fondos.caja >= 1000 && E2.economia.prestamos["prestamo-sala"].pagadas === 1, "sin préstamo automático; el calendario avanza a la cuota 2");
+  const r3 = orq.avanzar(E2, { opId: "impago-av-0003", semanas: 52 }); ok(r3.ok, "sigue avanzando");
+});
+prueba("INT-18", "piezas: propia cedida vuelve conservando identidad; ajena recibida se retira sin venta ni ingreso; devolución idempotente y persistente", () => {
+  const { orq, gu } = entorno(7, null, Object.assign({}, CTX, { espacioLibre: 10 })); const CX = Object.assign({}, CTX, { espacioLibre: 10 }); let e = nuevaCarrera();
+  e = pasoC(e, "recibir-donacion", { id: "don-propia", nombre: { es: "Manto donado (FIXTURE)", gl: "Manto doado (FIXTURE)" }, tipo: "manto", espacio: 1, compatibleCon: [] }, CX);
+  e = pasoC(e, "prestar-pieza", { pieza: "don-propia", entidad: "museo-prueba", retorno: "2027-02-15" }, CX);
+  e = pasoC(e, "recibir-prestamo", { id: "pieza-ajena", nombre: { es: "Pieza ajena (FIXTURE)", gl: "Peza allea (FIXTURE)" }, tipo: "manto", espacio: 1, entidad: "museo-prueba", retorno: "2027-02-15" }, CX);
+  const v = X.ejecutar(e, { operationId: "venta-ajena-001", careerId: e.careerId, revisionEsperada: e.revision, tipo: "vender-bien", carga: { id: "pieza-ajena" } }, REG, CX); ok(!v.ok, "una pieza ajena no se vende");
+  const caja = e.libro.fondos.caja, hist0 = e.patrimonio.historial ? e.patrimonio.historial.length : 0;
+  const r = orq.avanzar(e, { opId: "pieza-av-0001", semanas: 3 }); ok(r.ok && !r.parada, "avance " + (r.codigo || JSON.stringify(r.parada))); const E2 = r.estado;
+  const propia = E2.inventario.find(x => x.id === "don-propia"); ok(propia && propia.prestado === false && propia.origen === "donacion" && !E2.patrimonio.prestamos["don-propia"], "propia: vuelve disponible con su identidad");
+  ok(!E2.inventario.some(x => x.id === "pieza-ajena") && !E2.patrimonio.prestamos["pieza-ajena"] && E2.libro.fondos.caja === caja, "ajena: retirada sin ingresos ni venta");
+  gu.guardar(E2, { ranura: "1", reemplazar: true }); const L = gu.cargar({ ranura: "1" }).estado; const rep = orq.avanzar(L, { opId: "pieza-av-0001", semanas: 3 }); ok(rep.repetida && JSON.stringify(L.inventario) === JSON.stringify(E2.inventario), "idempotente tras guardar/cargar");
+  // cesión de una donación pendiente: espacio reservado desde la salida y retorno al vencer
+  let c = nuevaCarrera(); c = pasoC(c, "recibir-donacion", { id: "don-cedida", nombre: { es: "Donación (FIXTURE)", gl: "Doazón (FIXTURE)" }, tipo: "manto", espacio: 3, compatibleCon: [] }, Object.assign({}, CTX, { espacioLibre: 0 }));
+  const libre0 = c0.ManagerInstalaciones.espacio(c, CTX).libre; c = pasoC(c, "ceder-donacion", { id: "don-cedida", entidad: "museo-prueba", retorno: "2027-02-10" }, CX);
+  ok(c0.ManagerInstalaciones.espacio(c, CTX).libre === libre0 - 3, "el espacio queda reservado desde la salida");
+  const rc = entorno(8, null, CX).orq.avanzar(c, { opId: "cesion-av-0001", semanas: 2 }); if (process.env.DBG) console.log(JSON.stringify({ ok: rc.ok, c: rc.codigo, m: rc.detalle, e: rc.errores, p: rc.parada, i: rc.incidencias, d: rc.estado.patrimonio.donaciones["don-cedida"], f: rc.faltantes, g: rc.estado.calendario.gameDate })); ok(rc.ok && rc.estado.inventario.some(x => x.id === "don-cedida") && rc.estado.patrimonio.donaciones["don-cedida"].estado === "recibida", "al vencer la cesión la pieza vuelve al inventario");
+});
+prueba("INT-19", "mantenimiento: solo importes definidos, una vez por año, lo desconocido queda pendiente y no se interpreta como cero", () => {
+  const { orq } = entorno(); let e = comprarManto(nuevaCarrera(), "cot-manto"); const av = orq.avanzar(e, { opId: "mant-av-0001", semanas: 48 }); e = av.estado;
+  const c = orq.cerrarAnio(e, { opId: "mant-cierre-01" }); ok(c.ok, "cierre"); const d = c.estado.instalaciones.devengos["2027"];
+  ok(d && d.lineas.every(l => Number.isSafeInteger(l.importe)) && d.total === d.lineas.reduce((s, l) => s + l.importe, 0), "solo líneas con importe definido");
+  ok(d.desconocidos.length >= 1 && c.faltantes.some(f => f.id === "mantenimiento_importes_desconocidos"), "lo desconocido queda pendiente y se avisa: " + d.desconocidos);
+  const gastos = c.estado.libro.movimientos.filter(m => m.categoria === "mantenimiento"); ok(gastos.length === (d.total > 0 ? 1 : 0) && (gastos[0] ? gastos[0].importe === -d.total : true), "se devenga una sola vez");
+});
+prueba("INT-20", "suspender conserva gastos y obligaciones: no se devuelven ni se borran, y no hay penalización", () => {
+  const { orq } = entorno(); let e = conPronostico(r => r === "alto" || r === "grave"); const caja0 = e.libro.fondos.caja, tienda = JSON.stringify(e.tienda), enc = JSON.stringify(e.economia);
+  const r = orq.procesion(e, { opId: "susp-gastos-01", paso: "decidir", opcion: "suspender" }); ok(r.ok, "suspender"); const E2 = r.estado;
+  ok(E2.libro.fondos.caja === caja0 && JSON.stringify(E2.tienda) === tienda && JSON.stringify(E2.economia) === enc, "gastos y contratos intactos");
+  const b = E2.procesion.balance; ok(b && b.decision && b.decision.opcion === "suspender" && b.incidencias && b.parcial === true && b.tareas && b.tareas.tareas.length === 5, "balance conserva decisión, incidencias, preparación (parcial) y tareas");
+  ok(E2.reputaciones.suspensiones[String(E2.cofrades.ejercicio)].responsable === true, "suspensión responsable registrada sin penalización");
+});
+
+prueba("INT-21", "partidas antiguas: préstamo sin firma ni calendario fechado no se recalcula, se avisa; sin devengos previos el cierre funciona; cuota sin cobrar bloquea el cierre sin cobro retroactivo", () => {
+  const { orq } = entorno(7, null, CTXP); let e = pasoC(nuevaCarrera(), "contratar-prestamo", PRESTAMO); const v = copia(e), l = v.economia.prestamos["prestamo-sala"];
+  delete l.firma; delete l.primerVencimiento; l.calendario.forEach(c => delete c.fecha); delete v.instalaciones.devengos; const viejo = X.sellar ? X.sellar(v) : v;
+  const cal0 = JSON.stringify(l.calendario), r = orq.avanzar(viejo, { opId: "viejo-av-00001", semanas: 2 });
+  ok(r.ok && r.faltantes.some(f => f.id === "prestamo_antiguo_sin_calendario_fechado") && JSON.stringify(r.estado.economia.prestamos["prestamo-sala"].calendario) === cal0, "aviso y contrato intacto: " + (r.codigo || ""));
+  const orq2 = entorno(9, null, CTXP).orq; const t = orq2.avanzar(nuevaCarrera(7, undefined, true), { opId: "viejo-av-00002", semanas: 52 }); const t2 = orq2.avanzar(t.estado, { opId: "viejo-av-00003", semanas: 2 });
+  const caja = t2.estado.libro.fondos.caja; let t3 = t2; for (let i = 0; i < 6 && !t3.estado.calendario.reloj.cierres["2027"]; i++) t3 = orq2.avanzar(t3.estado, { opId: "viejo-av-1000" + i, semanas: 1 }); const c = orq2.cerrarAnio(t3.estado, { opId: "viejo-cierre-01" });
+  ok(c.faltantes.some(f => f.id === "cuota_ejercicio_sin_cobrar") && c.incidencias.some(i => i.codigo === "cuota_ejercicio_sin_cobrar") && c.estado.cofrades.ejercicio === t3.estado.cofrades.ejercicio, "cuota sin cobrar: incidencia y cierre bloqueado");
+  ok(!c.estado.libro.movimientos.some(m => m.categoria === "cuotas" && m.fecha > "2027-12-01"), "sin cobro retroactivo al cerrar");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);

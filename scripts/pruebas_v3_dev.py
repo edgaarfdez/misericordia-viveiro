@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         nueva(pg); ok(not pg._errs and not pg._ext, f"{pg._errs} {pg._ext}")
     prueba("V3D-01", "portada: nueva carrera, continuar, ayuda y ajustes; sin errores ni red externa", t1)
     def t2():
-        pg = abrir(b); nueva(pg); ok("10.000,00" in pg.inner_text("#cab-dinero") and "600" in pg.inner_text("#cab-cofrades") and "5 / 5" in pg.inner_text("#cab-acciones") and "2027-02-01" in pg.inner_text("#cab-fecha"), "cabecera")
-        pg.click("#nav-cofradia"); ok("20,00" in pg.inner_text("main"), "cuota visible"); pg.click("#nav-economia"); ok("10.000,00" in pg.inner_text("main"), "economía")
+        pg = abrir(b); nueva(pg); ok("22.000,00" in pg.inner_text("#cab-dinero") and "600" in pg.inner_text("#cab-cofrades") and "5 / 5" in pg.inner_text("#cab-acciones") and "2027-02-01" in pg.inner_text("#cab-fecha"), "cabecera")
+        pg.click("#nav-cofradia"); ok("20,00" in pg.inner_text("main"), "cuota visible"); pg.click("#nav-economia"); ok("22.000,00" in pg.inner_text("main") and "Cuotas" in pg.inner_text("main"), "economía con cuotas iniciales")
         pg.click("#nav-patrimonio"); tx = pg.inner_text("main"); ok("Antiguo trono del Ecce-Homo" in tx and "Protegido" in tx and "no se compra ni se vende" in tx and pg.query_selector("#btn-vestir") is None, "patrimonio protegido, sin botón de venta")
         pg.click("#nav-instalaciones"); ok(pg.query_selector("#btn-obra"), "obras"); pg.click("#nav-tienda"); ok("FIXTURE" in pg.inner_text("main"), "tienda marcada fixture"); pg.click("#nav-agenda"); ok(pg.query_selector("#btn-pron"), "agenda"); pg.click("#nav-trayectoria"); ok("Catálogo de logros ausente" in pg.inner_text("main"), "limitación explicada")
         for d in DEST: pg.click("#nav-" + d); ok(pg.inner_text("h1").strip() != "", d)
@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     def t7():
         pg = abrir(b); nueva(pg); ir(pg, "agenda"); pg.click("#btn-pron"); caja = ev(pg, "libro.fondos.caja"); pg.click("#btn-suspender"); pg.locator("dialog button:has-text('Confirmar')").click()
         ok(ev(pg, "procesion.estado") == "suspendido" and ev(pg, "libro.fondos.caja") == caja, "suspendida sin coste"); n = pg.evaluate("Object.keys(window.__v3.estado.reputaciones.suspensiones).length"); ok(n == 1, "registrada una vez")
-        pg.fill("#in-prep", "80"); pg.click("#btn-balance"); ok(ev(pg, "procesion.balance.estadoFinal") == "suspendido" and pg.query_selector("#btn-balance") is None, "balance único")
+        ok(ev(pg, "procesion.balance.estadoFinal") == "suspendido" and ev(pg, "procesion.balance.parcial") is True and pg.query_selector("#btn-balance") is None, "balance parcial único, cerrado al suspender"); ok("pendiente" in pg.inner_text("#lista-prep") and "no evaluable" in pg.inner_text("#lista-prep"), "preparación: pendiente / no evaluable visibles")
     prueba("V3D-07", "suspensión: sin penalización ni coste, registrada una vez y balance único", t7)
     def t8():
         pg = abrir(b); nueva(pg); ir(pg, "agenda"); pg.click("#btn-pron"); pg.click("#btn-salir"); pg.locator("dialog button:has-text('Confirmar')").click()

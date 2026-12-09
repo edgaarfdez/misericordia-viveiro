@@ -10,8 +10,29 @@ Rama `cmv3-integracion` (desde `cmv3-04-cofrades-cuotas` c7d3f8a, todos los comm
 ## Reglas del avance
 Semana fija = fecha+7 (modo `fecha`), paradas en vencimientos que se resuelven con su comando: entrega→`entregar-pedido`, restauración→`finalizar-restauracion`, tercer paso→`cerrar-fase-tercer-paso`, préstamo→`devolver-prestamo`, obra→`entregar-obra`, evento diferido→`aplicar-diferidos`. Una decisión obligatoria (evento abierto sin aplazar) detiene el avance antes de cambiar nada. Si un vencimiento no se puede resolver (p. ej. caja libre insuficiente) se para y se informa.
 
-## Reglas que FALTAN (se informan en `faltantes`, no se inventan)
-1. Cuotas de préstamo sin fecha de vencimiento → no se pagan solas. 2. Sin comando para `retorno-cesion`. 3. Sin importes de mantenimiento. 4. Métricas de reputación del ejercicio (`componentes`). 5. Catálogo de logros. 6. Medición de la preparación de la procesión (necesaria para `cerrar-balance`). 7. Momento exacto del cobro de cuotas: aquí se cobra al cerrar el ejercicio (decisión provisional, no verificada). 8. Sin catálogo de eventos/tienda/obras definitivos: las pruebas usan FIXTURES.
+## Decisiones V3 de esta conversación (2026-12-09 16:50)
+Autorizadas por Edgar **para la simulación V3**. Son decisiones nuevas de esta conversación: **no** son decisiones originales recuperadas ni datos reales de la Cofradía. Todo parámetro es configurable y está marcado como provisional.
+
+| # | Decisión | Dónde vive | Prueba |
+|---|---|---|---|
+| 1 | Cuota de cofrades: se cobra **al inicio del ejercicio, una vez**; en 2027 al empezar la carrera, sobre los 10.000 € iniciales (con 600 cofrades × 20 € → 22.000 €). Un cambio de cuota rige en el ejercicio siguiente. **No** se cobra al cerrar. Partidas antiguas: no hay cobro retroactivo; sin cobro registrado → incidencia `cuota_ejercicio_sin_cobrar` y cierre bloqueado, saldo intacto | `ManagerOrquestador.iniciarEjercicio` / `cerrarAnio` | INT-06, INT-14, INT-21 |
+| 2 | Préstamos nuevos guardan `firma`, `primerVencimiento` (1 año después) y calendario fechado anual; 29-feb → último día de febrero cuando corresponde; sistema de amortización contratado sin recalcular; en cada vencimiento principal e intereses en movimientos separados; sin dinero → obligación pendiente `cuota-prestamo` + aviso, el calendario sigue y no hay financiación automática | `ManagerFinanciacion.fechaVto`, `ManagerReloj` (vencimiento `cuota-prestamo`) | INT-16, INT-17, INT-21 |
+| 3 | Piezas: cesión propia vencida → vuelve a inventario con identidad, propiedad e historial (espacio reservado desde la salida); préstamo ajeno recibido → se retira al vencer sin venta ni ingreso; devoluciones idempotentes y persistentes | `ManagerPatrimonio` (`cerrar-cesion`, `recibir-prestamo`, `devolver-prestamo`), `ManagerInstalaciones.espacio` | INT-18 |
+| 4 | Mantenimiento: solo importes recurrentes ya definidos en contratos/catálogos; un devengo por año; importe desconocido = pendiente (≠ 0); sin tesorería → obligación + aviso, sin bloquear el avance | `ManagerInstalaciones` (`devengar-mantenimiento`, `pagar-mantenimiento`) | INT-19 |
+| 5 | Reputación anual: rúbrica candidata ya implementada, como regla de simulación configurable, con métricas **derivadas** de operaciones registradas (procedencia documentada en `derivarMetricas`); lo no derivable queda sin dato; evaluación parcial si falta una métrica esencial; destitución desactivada | `ManagerOrquestador.derivarMetricas` | INT-06, INT-14 |
+| 6 | Logros/XP: catálogo original pendiente; no se inventan condiciones ni se presenta el catálogo anterior de 32 como el de 100; niveles y fuentes de XP verificadas siguen operativas; sin fórmula nueva de XP recurrente | `faltantes: logros_sin_catalogo` | INT-06 |
+| 7 | Preparación procesional derivada de tareas registradas (participantes, bandas, patrimonio, logística, recorrido) con estados resuelto/pendiente/no evaluable; balance parcial sin nota inventada; suspensión responsable sin penalización, conserva gastos y obligaciones | `ManagerOrquestador.preparacion`, `ManagerProcesion` (`cerrar-balance` parcial) | INT-09, INT-10, INT-20 |
+
+Distinción de paradas: una **decisión del jugador** (evento obligatorio abierto) pausa el avance; una **obligación impagada** se registra y el avance continúa.
+
+### Parámetros y límites de estas decisiones
+- Cuota inicial de prueba: 20 € por cofrade (`establecer-cuota-inicial`), 600 cofrades: valores de carrera de prueba, no datos reales.
+- Rúbrica de reputación: pesos de `manager-reputacion.js` (candidatos). Métricas derivadas hoy: economía.pagos, economía.conciliación, organización.preparación (solo si la preparación es completa), organización.decisión, cofrades.confianza. El resto (reserva, resultado, coordinación, participación, captación, revisiones, conservación, actividades) queda **sin dato**.
+- Bandas: sin modelo verificado → `no evaluable` (la preparación completa no se puede alcanzar aún; el balance es siempre parcial).
+- Partidas con préstamo antiguo (sin `firma`): se conservan y se avisa `prestamo_antiguo_sin_calendario_fechado`; no se les inventan fechas.
+
+## Reglas que SIGUEN faltando (se informan en `faltantes`, no se inventan)
+1. Catálogo original de logros (100) y fórmula de XP recurrente. 2. Importes de mantenimiento de edificios/piezas sin contrato. 3. Métricas de reputación sin fuente (lista arriba). 4. Modelo de bandas. 5. Pasos de Carlos V y actividades de cofradía en la interfaz.
 
 ## Pruebas
-`node scripts/pruebas_integracion.mjs` (12 recorridos multi-módulo), `python3 scripts/pruebas_carrera_dev.py` (5, Chromium), más las 20 suites previas.
+`node scripts/pruebas_integracion.mjs` (21 recorridos multi-módulo), `python3 scripts/pruebas_carrera_dev.py` (5, Chromium), más las 20 suites previas.

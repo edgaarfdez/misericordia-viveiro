@@ -26,3 +26,5 @@ dialog.dlg{border:3px solid var(--gr);border-radius:.6rem;background:var(--card)
 :root[data-reducido="1"] *{animation:none!important;transition:none!important}
 
 input,select,textarea{max-width:100%}
+
+.card.fixture{border-style:dashed;border-color:var(--ong)}.etq{font-weight:600}

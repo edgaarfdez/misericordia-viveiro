@@ -69,7 +69,7 @@
     if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: "respaldo", reemplazar: true }); }
     let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: F.catalogo.version, fondos: { caja: 1000000 } }));
     const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
-    for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI]]) e = paso(e, tp, c);
+    for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
     estado = e; GU.guardar(e, { ranura: "carrera", reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
   }
   function continuar() { const r = GU.cargar({ ranura: "carrera" }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
@@ -92,6 +92,8 @@
   }
   function nav() { return h("nav", { class: "nav", "aria-label": "Principal" }, DESTINOS.map(d => h("button", { type: "button", id: "nav-" + d, "aria-current": destino === d ? "page" : false, onclick: () => { destino = d; pintar(); document.getElementById("titulo").focus(); } }, t(d)))); }
   const tarjeta = (titulo, ...c) => h("section", { class: "card" }, h("h2", null, titulo), c);
+  const L = (es, gl) => aj.idioma === "gl" ? gl : es;
+  const tarjetaFx = (titulo, ...c) => h("section", { class: "card fixture" }, h("h2", null, titulo), h("p", { class: "etq" }, L("DATOS DE PRUEBA (FIXTURE): no son datos reales de la Cofradía ni parte de la carrera normal.", "DATOS DE PROBA (FIXTURE): non son datos reais da Confraría nin parte da carreira normal.")), c);
   const dato = (k, v) => h("div", { class: "dato" }, h("small", null, k), h("strong", null, v));
   const vacio = txt => h("p", { class: "vacio" }, txt);
 
@@ -108,12 +110,17 @@
   function pCofradia() {
     const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });
     return [tarjeta("Datos", h("div", { class: "datos" }, dato(t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), dato(t("confianza"), c.confianza === null ? t("desconocido") : String(c.confianza)), dato(t("ejercicio"), String(c.ejercicio)))),
-      tarjeta(t("cuota"), h("div", { class: "datos" }, dato(t("vigente"), eur(c.cuota.vigente)), dato(t("proxima"), eur(c.cuota.proxima)), dato(t("efectiva"), String(c.cuota.efectivaDesde))),
+      tarjeta(t("cuota"), h("p", null, c.cuota.ultimoCobrado === c.ejercicio ? L("La cuota del ejercicio " + c.ejercicio + " ya se cobró al inicio del ejercicio (una sola vez; no se vuelve a cobrar al cerrar el año).", "A cota do exercicio " + c.ejercicio + " cobrouse ao inicio do exercicio (unha soa vez; non se volve cobrar ao pechar o ano).") : L("Cuota del ejercicio " + c.ejercicio + " aún sin cobrar.", "Cota do exercicio " + c.ejercicio + " aínda sen cobrar.")), h("div", { class: "datos" }, dato(t("vigente"), eur(c.cuota.vigente)), dato(t("proxima"), eur(c.cuota.proxima)), dato(t("efectiva"), String(c.cuota.efectivaDesde))),
         h("label", { for: "in-cuota" }, t("cuotaEuros")), inp, btn(t("cambiarCuota"), ev => { const cents = Math.round(Number(inp.value) * 100); confirmar(t("cambiarCuota"), [t("cuota") + ": " + eur(cents), "Sin cobro nuevo: el cambio rige en el siguiente ejercicio.", t("costeAcc") + ": 0"], () => ejecutar("Cambiar cuota", ordenar("cambiar-cuota", { cuota: cents })), ev.currentTarget); }, { id: "btn-cuota" }))];
   }
   function pEconomia() {
     const r = E.resumen(estado), mv = estado.libro.movimientos.slice(-15).reverse();
     return [tarjeta("Resumen", h("div", { class: "datos" }, dato(t("tesoreria"), eur(r.tesoreria)), dato(t("comprometido"), eur(r.comprometido)), dato(t("libre"), eur(r.libre)), dato(t("ingresos"), eur(r.ingresosOrdinarios)), dato(t("gastos"), eur(r.gastosOrdinarios)), dato(t("inversiones"), eur(r.inversiones)), dato(t("deuda"), eur(r.deuda)))),
+      tarjeta(L("Préstamos, obligaciones y mantenimiento", "Préstamos, obrigas e mantemento"), (() => { const pr = Object.entries(estado.economia.prestamos || {}), ob = Object.values(estado.economia.obligaciones || {}), dv = Object.entries(estado.instalaciones.devengos || {}); const it = [];
+        for (const [id, l] of pr) it.push(h("li", null, id + " · " + L("firmado ", "asinado ") + (l.firma || L("sin fecha (contrato antiguo)", "sen data (contrato antigo)")) + (l.calendario && l.calendario[l.pagadas] && l.calendario[l.pagadas].fecha ? " · " + L("próximo vencimiento ", "próximo vencemento ") + l.calendario[l.pagadas].fecha + " · " + eur(l.calendario[l.pagadas].principal) + " + " + eur(l.calendario[l.pagadas].interes) : "") + " · " + l.pagadas + "/" + (l.calendario ? l.calendario.length : "?")));
+        for (const o of ob) it.push(h("li", { class: "aviso-b" }, L("Obligación pendiente: ", "Obriga pendente: ") + (o.tipo || "") + " · " + eur(o.importe)));
+        for (const [y, d] of dv) it.push(h("li", null, L("Mantenimiento ", "Mantemento ") + y + ": " + eur(d.total) + (d.pendiente > 0 ? " · " + L("pendiente ", "pendente ") + eur(d.pendiente) : "") + (d.desconocidos && d.desconocidos.length ? " · " + L("importes desconocidos (no son 0): ", "importes descoñecidos (non son 0): ") + d.desconocidos.length : "")));
+        return it.length ? h("ul", null, it) : vacio(L("Sin préstamos, obligaciones ni mantenimiento devengado.", "Sen préstamos, obrigas nin mantemento devindicado.")); })()),
       tarjeta(t("movimientos"), mv.length ? h("table", null, h("tbody", null, mv.map(m => h("tr", null, h("td", null, m.fecha || ""), h("td", null, m.concepto || m.conceptoEs || m.categoria || ""), h("td", { class: "num" }, eur(m.importe)))))) : vacio(t("sinMov")))];
   }
   function pPatrimonio() {
@@ -124,19 +131,19 @@
   function pInstalaciones() {
     const ob = Object.entries(estado.instalaciones.obras || {}), en = estado.encargos, ed = F.edificios.items[0];
     return [tarjeta("Capacidad", h("div", { class: "datos" }, dato("Reserva inicial", String(estado.instalaciones.reserva === undefined ? t("desconocido") : estado.instalaciones.reserva)))),
-      tarjeta(t("obras"), ob.length ? h("ul", null, ob.map(([id, o]) => h("li", null, id + " · " + o.estado + " · " + (o.fechaFin || "")))) : vacio(t("sinObras")),
-        btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
+      tarjeta(t("obras"), ob.length ? h("ul", null, ob.map(([id, o]) => h("li", null, id + " · " + o.estado + " · " + (o.fechaFin || "")))) : vacio(t("sinObras"))),
+      tarjetaFx(L("Obras de prueba", "Obras de proba"), btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
       tarjeta(t("encargos"), en.length ? h("ul", null, en.map(x => h("li", null, (x.articuloId || x.id) + " · " + (x.estado || "") + " · " + (x.fechaEntrega || "")))) : vacio(t("sinEncargos")))];
   }
   function pTienda() {
     const Tn = ManagerTienda, a = F.catalogo.articulos[0], f = Tn.ficha(estado, a, CTX), nom = a.name[aj.idioma], bl = f.bloqueos;
-    return [tarjeta("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
+    return [tarjetaFx("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
       h("article", { class: "art" }, h("h3", null, nom), h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(f.precio)), dato(t("plazo"), f.plazoSemanas + " " + t("semanasU")), dato(t("costeAcc"), String(f.acciones))),
         bl.length ? h("p", { class: "aviso-b" }, bl.map(b => b.codigo).join(", ")) : null,
         btn(t("comprar"), ev => confirmar(t("comprar") + ": " + nom, [t("coste") + ": " + eur(f.precio), t("costeAcc") + ": " + f.acciones, t("plazo") + ": " + f.plazoSemanas + " " + t("semanasU"), t("resultado") + ": encargo pendiente de entrega"], () => ejecutar("Encargar", o => { const id = "cot-" + o.slice(-10), r = orq.ordenar(estado, cmd(o + "a", "cotizar-articulo", { id, articuloId: a.id })); if (!r.ok) return r; return orq.ordenar(r.estado, { operationId: o + "b", careerId: estado.careerId, revisionEsperada: r.estado.revision, tipo: "confirmar-compra", carga: { cotizacionId: id, conceptoEs: "Encargo (fixture)", conceptoGl: "Encargo (fixture)" } }); }), ev.currentTarget), { id: "btn-comprar", class: "fix", disabled: bl.length > 0 }) ))];
   }
   function pAgenda() {
-    const P = estado.procesion, pr = P.meteo.pronostico, dec = P.meteo.decision, prepI = h("input", { id: "in-prep", type: "number", min: "0", max: "100", step: "1" });
+    const P = estado.procesion, pr = P.meteo.pronostico, dec = P.meteo.decision;
     const TR = { "iniciar-marcha": ["listo"], pausar: ["en-marcha"], reanudar: ["pausa"], "entrar-maniobra": ["en-marcha"], "salir-maniobra": ["maniobra"], "iniciar-retorno": ["en-marcha"], finalizar: ["retorno"] };
     const proc = [dato(t("jornada"), P.jornada), dato("Estado", P.estado), dato("Cabeza", String(P.secciones[0].cabeza))];
     const ctrl = [];
@@ -153,8 +160,10 @@
     if (["en-marcha", "retorno"].includes(P.estado)) ctrl.push(btn(t("avanzarCortejo"), () => ejecutar("Avanzar cortejo", ordenar("avanzar", { todos: 50 })), { id: "btn-cortejo" }));
     const term = ["suspendido", "finalizado"].includes(P.estado);
     return [tarjeta(t("procesion"), h("div", { class: "datos" }, proc), pr ? h("p", null, "Pronóstico (simulado): riesgo " + pr.riesgo + " · " + pr.probabilidadPct + " %") : null, dec ? h("p", null, "Decisión: " + dec.opcion) : null, h("div", { class: "fila" }, ctrl)),
-      term && !P.balance ? tarjeta(t("balance"), h("label", { for: "in-prep" }, t("preparacion")), prepI, btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar", preparacion: Number(prepI.value) })), { id: "btn-balance", disabled: false })) : null,
-      P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · preparación " + P.balance.preparacion)) : null,
+      tarjeta(L("Preparación procesional", "Preparación procesional"), ...(() => { const pp = orq.preparacion(estado), ET = { resuelto: L("resuelto", "resolto"), pendiente: L("pendiente", "pendente"), no_evaluable: L("no evaluable", "non avaliable") }, NT = { participantes: L("Participantes", "Participantes"), bandas: L("Bandas", "Bandas"), patrimonio: L("Patrimonio", "Patrimonio"), logistica: L("Logística", "Loxística"), recorrido: L("Recorrido", "Percorrido") };
+        return [h("ul", { id: "lista-prep" }, pp.tareas.map(x => h("li", null, NT[x.id] + ": " + ET[x.estado]))), h("p", null, pp.porcentaje === null ? L("Evaluación parcial: no se inventa una nota.", "Avaliación parcial: non se inventa unha nota.") : L("Preparación ", "Preparación ") + pp.porcentaje + " %")]; })()),
+      term && !P.balance ? tarjeta(t("balance"), btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar" })), { id: "btn-balance", disabled: false })) : null,
+      P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · " + (P.balance.preparacion === null ? L("preparación parcial (sin nota)", "preparación parcial (sen nota)") : "preparación " + P.balance.preparacion)), P.balance.suspension || P.balance.estadoFinal === "suspendido" ? h("p", null, L("La suspensión no añade penalización; los gastos y obligaciones ya contraídos se conservan.", "A suspensión non engade penalización; os gastos e obrigas xa contraídos consérvanse.")) : null) : null,
       h("p", { class: "vacio" }, "Carlos V: los comandos de pasos y subfases existen en el motor, pero esta interfaz aún no los expone; no se simulan.")];
   }
   function pTrayectoria() {
