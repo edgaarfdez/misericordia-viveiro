@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de la compilación PÚBLICA candidata (dist/manager-v3-publico): sin fixtures, sin modo de pruebas, sin gancho de depuración; carrera normal jugable, guardado y reanudación, ES/GL, sin red externa."""
-import http.server, threading, socketserver, sys, os, functools, re
+import json, http.server, threading, socketserver, sys, os, functools, re
 from playwright.sync_api import sync_playwright
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITIO = os.environ.get("SITIO")   # carpeta del sitio generado (_site); si no, la compilación aparte dist/manager-v3-publico
@@ -51,5 +51,19 @@ with sync_playwright() as pw:
         for i in range(3): pg2.click("#cab-avanzar-semana")
         ok("FIXTURE" not in pg2.inner_text("body"), "sin textos de prueba")
     prueba("PUB-05", "migración desde el almacén 2.0 en la compilación pública", t5)
+    def t6():
+        c = b.new_context(viewport={"width": 1280, "height": 800}); p = c.new_page(); er = []; p.on("pageerror", lambda e: er.append(str(e))); p.goto(URL); p.wait_for_selector("body[data-listo]")
+        p.click("#btn-nueva"); p.wait_for_selector("#cab-avanzar-semana"); p.click("#cab-avanzar-semana"); p.wait_for_timeout(200)
+        ok("desarrollo" not in p.inner_text("body").lower() and p.query_selector("#btn-repetir") is None, "sin textos ni botones de desarrollo")
+        p.click("#herr summary"); p.click("#btn-exportar"); tx = p.input_value("#ta-export"); ok(tx.startswith("{") and '"schemaVersion":3' in tx, "exporta el estado V3")
+        ok(p.get_attribute("#a-export", "href").startswith("blob:"), "archivo descargable")
+        c2 = b.new_context(); p2 = c2.new_page(); p2.goto(URL); p2.wait_for_selector("body[data-listo]"); p2.click("#btn-nueva"); p2.wait_for_selector("#cab-avanzar-semana")
+        p2.click("#herr summary"); p2.fill("#ta-import", tx); p2.click("#btn-importar"); ok("Importada" in p2.inner_text("#res-import"), p2.inner_text("#res-import"))
+        p2.click("#btn-jugar-importada"); p2.locator("dialog button:has-text('Confirmar')").click(); p2.wait_for_timeout(300)
+        a = json.loads(tx); bb = json.loads(p2.evaluate("(()=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/:carrera:actual$/.test(k))return localStorage.getItem(k)}})()"))
+        ok(a["checksum"] == bb["checksum"] and a["careerId"] == bb["careerId"], "la partida importada es la carrera activa, idéntica")
+        ok(any(k.endswith(":respaldo:actual") for k in p2.evaluate("Object.keys(localStorage)")), "la carrera anterior queda como respaldo")
+        p2.reload(); p2.wait_for_selector("body[data-listo]"); ok(not er, str(er)); c.close(); c2.close()
+    prueba("PUB-06", "exportar la partida, importarla en otro navegador, jugarla y conservar la anterior como respaldo", t6)
     b.close()
 srv.shutdown(); f = [i for i, o in res if not o]; print(f"\n{len(res)-len(f)}/{len(res)} pruebas de compilación pública correctas"); sys.exit(1 if f else 0)

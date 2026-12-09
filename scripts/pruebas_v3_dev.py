@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         d = ev(pg, "calendario.gameDate"); ok(pg.query_selector("#btn-cerrar-anio") is not None, "tarea de cierre accionable desde Inicio (" + d + ")")
         caja = ev(pg, "libro.fondos.caja"); pg.click("#btn-cerrar-anio"); ok(ev(pg, "cofrades.ejercicio") == 2 and ev(pg, "libro.fondos.caja") > caja, "cierre cobra cuotas una vez y avanza ejercicio")
         ok(pg.query_selector("#btn-cerrar-anio") is None, "no se ofrece cerrar otra vez")
-        caja2 = ev(pg, "libro.fondos.caja"); pg.click("summary:has-text('Herramientas')"); pg.click("#btn-repetir"); ok(ev(pg, "libro.fondos.caja") == caja2 and ev(pg, "cofrades.ejercicio") == 2 and "no se repite" in espera_anuncio(pg), "repetir el cierre no duplica")
+        caja2 = ev(pg, "libro.fondos.caja"); pg.click("#herr summary"); pg.click("#btn-repetir"); ok(ev(pg, "libro.fondos.caja") == caja2 and ev(pg, "cofrades.ejercicio") == 2 and "no se repite" in espera_anuncio(pg), "repetir el cierre no duplica")
         rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar-pruebas"); ok(ev(pg, "revision") == rev and ev(pg, "cofrades.ejercicio") == 2, "continuar tras recargar")
         pg.click("#cab-avanzar-semana"); ok(ev(pg, "calendario.gameDate").startswith("2028-") and ev(pg, "acciones.disponibles") == 5, "temporada siguiente")
     prueba("V3D-06", "avance 4 semanas/entregas → cierre anual (una vez) → recargar → continuar → temporada siguiente", t6)
@@ -205,7 +205,7 @@ with sync_playwright() as pw:
             pg.click("#nav-" + d); tx = pg.inner_text("body"); ok("undefined" not in tx and "[object" not in tx, d)
     prueba("V3D-09", "ES→GL→ES sin tocar el estado; claves completas; sin textos rotos", t9)
     def t10():
-        pg = abrir(b); nueva(pg); rev = ev(pg, "revision"); pg.click("summary:has-text('Herramientas')"); pg.fill("#ta-import", "{esto no es una partida"); pg.click("#btn-importar"); ok("Bloqueada" in pg.inner_text("#res-import"), pg.inner_text("#res-import"))
+        pg = abrir(b); nueva(pg); rev = ev(pg, "revision"); pg.click("#herr summary"); pg.fill("#ta-import", "{esto no es una partida"); pg.click("#btn-importar"); ok("Bloqueada" in pg.inner_text("#res-import"), pg.inner_text("#res-import"))
         ok(ev(pg, "revision") == rev, "estado intacto"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar-pruebas"); ok(ev(pg, "revision") == rev, "la partida sigue cargando")
     prueba("V3D-10", "importación dañada: bloqueada sin destruir la partida", t10)
     def t11():
