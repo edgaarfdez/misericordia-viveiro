@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T14-01",
+    "case": "Derechos",
+    "initial": "Foto conautor,sinlicencia",
+    "operation": "Seleccionarrecurso",
+    "expected": "No marcarautorizada;alternativaneutral",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "14_IDENTIDAD_DE_VIVEIRO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T14-02",
+    "case": "Historia",
+    "initial": "Hora2026documentada",
+    "operation": "Generar agenda2027",
+    "expected": "Simulada/pendiente,noconfirmada",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "14_IDENTIDAD_DE_VIVEIRO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T14-03",
+    "case": "Entidades",
+    "initial": "Otra cofradía",
+    "operation": "Abrir ficha",
+    "expected": "Nocuentas reales nifuncionesjugables",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "14_IDENTIDAD_DE_VIVEIRO",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]
