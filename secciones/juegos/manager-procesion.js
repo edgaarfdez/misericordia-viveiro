@@ -1,0 +1,118 @@
+/* Cofradía Manager V3 · procesión (CMV3-12). Sin DOM ni renderer: estado independiente de SVG/canvas/zoom (sustituible por 3D). Pasa por ManagerContratos; propietario «procesional» (porción `procesion`).
+ * A · Recorrido y motor: grafo de aristas con longitud de plano (NO GPS), siete tramos de referencia, secciones con posición propia (cabeza/largo) sobre la ruta, separación mínima/máxima, sin adelantamientos ni solapes,
+ *     estados listo/en-marcha/pausa/maniobra/retorno/suspendido/finalizado con transiciones explícitas, reloj procesional en minutos (cruza medianoche en la MISMA jornada), terminal = solo balance.
+ * Datos pendientes (no inventados): orden oficial completo del cortejo (se marca `ordenVerificado:false`), cotejo con mapa/itinerario oficial (discrepancias registradas, polilínea sin cambiar), ruta 2027 no confirmada.
+ * No existen relevos de llevadores. Sin recompensas por velocidad o riesgo. */
+(function (global) {
+  "use strict";
+  const X = () => global.ManagerContratos, E = () => global.ManagerEconomia;
+  const esObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const ENT = n => Number.isSafeInteger(n), copia = x => JSON.parse(JSON.stringify(x));
+  const RE_ID = /^[a-z][a-z0-9_-]{1,39}$/, RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
+  const TIPOS = Object.freeze(["cruz-guia", "hachones", "cofrades", "infantiles", "ecce-homo", "clemencia", "banda"]);
+  const ESTADOS = Object.freeze(["listo", "en-marcha", "pausa", "maniobra", "retorno", "suspendido", "finalizado"]);
+  const TERMINALES = Object.freeze(["suspendido", "finalizado"]);
+  // Correspondencia aristas del repositorio ↔ siete tramos de referencia del encargo; las etiquetas discrepantes se registran, no se «corrigen»
+  const ARISTAS = Object.freeze({ salida: { id: "salida", ref: 1 }, puente: { id: "puente-ida", ref: 2 }, marina: { id: "marina", ref: 3 }, cervantes: { id: "cervantes", ref: 4 }, plaza: { id: "plaza", ref: 5 }, puerta: { id: "puerta", ref: 6 }, regreso: { id: "puente-vuelta", ref: 7 } });
+  const ORDEN_ARISTAS = Object.freeze(["salida", "puente-ida", "marina", "cervantes", "plaza", "puerta", "puente-vuelta"]);
+  const DISCREPANCIAS = Object.freeze([
+    { arista: "marina", repositorio: "Travesía da Mariña", referencia: "Avenida de Galicia", estado: "sin_comprobar_mapa" },
+    { arista: "cervantes", repositorio: "Avenida Cervantes", referencia: "Cervantes y Margarita Pardo de Cela", estado: "sin_comprobar_mapa" },
+    { arista: "plaza", repositorio: "Plaza Mayor y calle María Sarmiento", referencia: "Plaza Mayor (María Sarmiento y Carlos V en el tramo 6)", estado: "sin_comprobar_mapa" },
+    { arista: "*", repositorio: "recorrido-repositorio.json", referencia: "itinerario 4 oficial", estado: "cotejo_pendiente", nota: "No afirmar ruta 2027 confirmada" }]);
+  const MENSAJES = Object.freeze({
+    procesion_no_iniciada: { es: "La procesión aún no está iniciada.", gl: "A procesión aínda non está iniciada." },
+    procesion_iniciada: { es: "La procesión ya está iniciada.", gl: "A procesión xa está iniciada." },
+    procesion_terminal: { es: "La procesión terminó: solo se consulta el balance, no se reinicia.", gl: "A procesión rematou: só se consulta o balance, non se reinicia." },
+    recorrido_invalido: { es: "El recorrido no es válido.", gl: "O percorrido non é válido." },
+    secciones_invalidas: { es: "Las secciones del cortejo no son válidas.", gl: "As seccións do cortexo non son válidas." },
+    limites_invalidos: { es: "Los límites de ritmo o separación no son válidos.", gl: "Os límites de ritmo ou separación non son válidos." },
+    jornada_invalida: { es: "La jornada o la hora no son válidas.", gl: "A xornada ou a hora non son válidas." },
+    transicion_invalida: { es: "Esa transición de estado no está permitida.", gl: "Esa transición de estado non está permitida." },
+    avance_invalido: { es: "El avance no es válido.", gl: "O avance non é válido." },
+    avance_excesivo: { es: "El avance supera el ritmo máximo permitido.", gl: "O avance supera o ritmo máximo permitido." },
+    fuera_de_ruta: { es: "El avance sale de la ruta.", gl: "O avance sae da ruta." },
+    adelantamiento: { es: "Una sección no puede adelantar a otra.", gl: "Unha sección non pode adiantar a outra." },
+    solapamiento: { es: "Las secciones se solaparían.", gl: "As seccións sobreporíanse." },
+    separacion_minima: { es: "Se rompería la separación mínima entre secciones.", gl: "Rompería a separación mínima entre seccións." },
+    separacion_maxima: { es: "El cortejo se estiraría más de lo permitido.", gl: "O cortexo estiraríase máis do permitido." },
+    seccion_inexistente: { es: "No existe esa sección.", gl: "Non existe esa sección." },
+    no_en_puerta: { es: "La cabeza aún no ha llegado al tramo de vuelta.", gl: "A cabeza aínda non chegou ao tramo de volta." },
+    no_en_capilla: { es: "La cabeza aún no ha llegado a la capilla.", gl: "A cabeza aínda non chegou á capela." },
+    minutos_invalidos: { es: "Minutos no válidos.", gl: "Minutos non válidos." },
+    carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
+  });
+  const no = (c, extra) => ({ codigo: c, mensaje: (MENSAJES[c] || E().MENSAJES[c] || MENSAJES.carga_invalida).es + (extra ? " (" + extra + ")" : "") });
+  const idOk = v => typeof v === "string" && RE_ID.test(v);
+  const pr = e => e.procesion, hay = e => esObj(e.procesion) && e.procesion.v === 1;
+
+  // ---------- Geometría (pura) ----------
+  const segLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const largoPol = pts => { let s = 0; for (let i = 1; i < pts.length; i++) s += segLen(pts[i - 1], pts[i]); return s; };
+  // Construye el grafo desde el JSON del repositorio SIN modificar las polilíneas
+  function crearGrafo(rec) {
+    if (!esObj(rec) || !Array.isArray(rec.tramos) || rec.tramos.length !== ORDEN_ARISTAS.length) return null; const aristas = []; let acum = 0;
+    for (let i = 0; i < rec.tramos.length; i++) { const t = rec.tramos[i], m = ARISTAS[t && t.id]; if (!m || m.id !== ORDEN_ARISTAS[i] || !Array.isArray(t.puntos) || !t.puntos.length || !t.puntos.every(p => Array.isArray(p) && p.length === 2 && ENT(p[0]) && ENT(p[1]))) return null;
+      const long = Math.round(largoPol(t.puntos)); aristas.push({ id: m.id, ref: m.ref, es: String(t.es || ""), gl: String(t.gl || ""), puntos: copia(t.puntos), longitud: long, inicio: acum, hito: Array.isArray(t.hito) ? copia(t.hito) : null }); acum += long; }
+    for (let i = 1; i < aristas.length; i++) { const a = aristas[i - 1].puntos, b = aristas[i].puntos; if (a[a.length - 1][0] !== b[0][0] || a[a.length - 1][1] !== b[0][1]) return null; }
+    return { aristas, longitud: acum, unidad: "plano", gps: false };
+  }
+  const aristaEn = (g, d) => { if (d <= 0) return g.aristas[0]; for (const a of g.aristas) if (a.longitud > 0 && d >= a.inicio && d <= a.inicio + a.longitud) return a; return g.aristas[0]; };   // el punto de salida (longitud 0) no se divide
+  function posicion(g, d) {
+    const dd = Math.max(0, Math.min(g.longitud, d)), a = aristaEn(g, dd); if (a.longitud === 0) return { arista: a.id, ref: a.ref, x: a.puntos[0][0], y: a.puntos[0][1], rumbo: 0 };
+    const raw = largoPol(a.puntos), objetivo = (dd - a.inicio) / a.longitud * raw; let acc = 0;
+    for (let i = 1; i < a.puntos.length; i++) { const l = segLen(a.puntos[i - 1], a.puntos[i]); if (acc + l >= objetivo || i === a.puntos.length - 1) { const t = l === 0 ? 0 : Math.min(1, Math.max(0, (objetivo - acc) / l)), p = a.puntos[i - 1], q = a.puntos[i];
+      return { arista: a.id, ref: a.ref, x: Math.round((p[0] + (q[0] - p[0]) * t) * 100) / 100, y: Math.round((p[1] + (q[1] - p[1]) * t) * 100) / 100, rumbo: (Math.round(Math.atan2(q[0] - p[0], -(q[1] - p[1])) * 180 / Math.PI) + 360) % 360 }; } acc += l; }
+    return { arista: a.id, ref: a.ref, x: a.puntos[0][0], y: a.puntos[0][1], rumbo: 0 };
+  }
+  const posiciones = e => (hay(e) ? pr(e).secciones.map(s => Object.assign({ id: s.id, tipo: s.tipo, cabeza: s.cabeza, cola: s.cabeza - s.largo }, posicion(pr(e).grafo, s.cabeza))) : []);
+
+  // ---------- Reglas de separación (puras) ----------
+  function revisar(secs, L, lim, estricto) {   // devuelve null o código
+    for (const s of secs) if (s.cabeza < 0 || s.cabeza > L) return "fuera_de_ruta";
+    for (let i = 0; i + 1 < secs.length; i++) { const a = secs[i], b = secs[i + 1], hueco = (a.cabeza - a.largo) - b.cabeza; if (b.cabeza >= a.cabeza) return "adelantamiento"; if (hueco < 0) return "solapamiento"; if (hueco < lim.separacionMin) return "separacion_minima"; if (estricto && lim.separacionMax !== null && hueco > lim.separacionMax) return "separacion_maxima"; }
+    return null;
+  }
+  const limOk = l => esObj(l) && ENT(l.separacionMin) && l.separacionMin >= 0 && ENT(l.avanceMax) && l.avanceMax >= 1 && (l.separacionMax === null || (ENT(l.separacionMax) && l.separacionMax >= l.separacionMin));
+  const secOk = (s, L) => esObj(s) && idOk(s.id) && TIPOS.includes(s.tipo) && ENT(s.largo) && s.largo >= 0 && s.largo <= 2000 && ENT(s.cabeza) && s.cabeza >= 0 && s.cabeza <= L;
+  function sumarDias(f, n) { const d = new Date(f + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  const relojOk = r => esObj(r) && RE_FECHA.test(r.fecha || "") && ENT(r.minuto) && r.minuto >= 0 && r.minuto < 1440;
+
+  const base = e => (!hay(e) ? no("procesion_no_iniciada") : TERMINALES.includes(pr(e).estado) ? no("procesion_terminal") : null);
+  const TRANS = { "iniciar-marcha": [["listo"], "en-marcha"], pausar: [["en-marcha"], "pausa"], reanudar: [["pausa"], "en-marcha"], "entrar-maniobra": [["en-marcha"], "maniobra"], "salir-maniobra": [["maniobra"], "en-marcha"], "iniciar-retorno": [["en-marcha"], "retorno"], finalizar: [["retorno"], "finalizado"] };
+  const COMANDOS = {
+    "iniciar-procesion": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { if (hay(e)) return no("procesion_iniciada"); if (!esObj(c)) return no("carga_invalida"); const g = crearGrafo(c.recorrido); if (!g) return no("recorrido_invalido"); if (!limOk(c.limites)) return no("limites_invalidos");
+        if (!RE_FECHA.test(c.jornada || "") || !esObj(c.inicio) || !relojOk(c.inicio) || (c.inicio.fecha !== c.jornada && c.inicio.fecha !== sumarDias(c.jornada, 1))) return no("jornada_invalida"); if (!Array.isArray(c.secciones) || !c.secciones.length || c.secciones.length > 40) return no("secciones_invalidas");
+        const ids = new Set(); for (const s of c.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) return no("secciones_invalidas"); ids.add(s.id); } const f = revisar(c.secciones, g.longitud, c.limites, false); return f ? no(f) : null; },
+      calcular: (b, c) => { b.procesion = { v: 1, estado: "listo", jornada: c.jornada, inicio: copia(c.inicio), reloj: copia(c.inicio), grafo: crearGrafo(c.recorrido), limites: copia(c.limites), ordenVerificado: c.ordenVerificado === true, discrepancias: copia(DISCREPANCIAS),
+        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
+    avanzar: { propietario: "procesional", escribe: ["procesion"],   // `todos` = misma distancia para todo el cortejo; `avances` = distancias por sección
+      validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!["en-marcha", "retorno"].includes(P.estado)) return no("transicion_invalida", P.estado); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia"); if (!esObj(c) || ((c.todos === undefined) === (c.avances === undefined))) return no("avance_invalido");
+        const mov = {}; if (c.todos !== undefined) { if (!ENT(c.todos) || c.todos < 1) return no("avance_invalido"); for (const s of P.secciones) mov[s.id] = c.todos; } else { if (!esObj(c.avances) || !Object.keys(c.avances).length) return no("avance_invalido"); for (const [k, v] of Object.entries(c.avances)) { if (!P.secciones.some(s => s.id === k)) return no("seccion_inexistente"); if (!ENT(v) || v < 0) return no("avance_invalido"); mov[k] = v; } }
+        if (Object.values(mov).some(v => v > P.limites.avanceMax)) return no("avance_excesivo"); const nuevas = P.secciones.map(s => Object.assign({}, s, { cabeza: s.cabeza + (mov[s.id] || 0) })); const f = revisar(nuevas, P.grafo.longitud, P.limites, true); return f ? no(f) : null; },
+      calcular: (b, c) => { const P = pr(b); for (const s of P.secciones) s.cabeza += c.todos !== undefined ? c.todos : (c.avances[s.id] || 0); return { cambios: { procesion: P }, resultado: { cabeza: P.secciones[0].cabeza } }; } },
+    "avanzar-reloj": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; return esObj(c) && ENT(c.minutos) && c.minutos >= 1 && c.minutos <= 240 ? null : no("minutos_invalidos"); },
+      calcular: (b, c) => { const R = pr(b).reloj, t = R.minuto + c.minutos; R.fecha = sumarDias(R.fecha, Math.floor(t / 1440)); R.minuto = t % 1440; return { cambios: { procesion: pr(b) }, resultado: { fecha: R.fecha, minuto: R.minuto, jornada: pr(b).jornada } }; } }
+  };
+  for (const [nombre, [desde, hacia]] of Object.entries(TRANS)) COMANDOS[nombre] = { propietario: "procesional", escribe: ["procesion"],
+    validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!desde.includes(P.estado)) return no("transicion_invalida", P.estado + "→" + hacia); if (nombre !== "reanudar" && P.incidenciaAbierta) return no("transicion_invalida", "incidencia");
+      if (nombre === "iniciar-retorno") { const ini = P.grafo.aristas.find(a => a.id === "puente-vuelta").inicio; if (P.secciones[0].cabeza < ini) return no("no_en_puerta"); } if (nombre === "finalizar" && P.secciones[0].cabeza < P.grafo.longitud) return no("no_en_capilla"); return null; },
+    calcular: b => { const P = pr(b); P.estado = hacia; P.historial.push({ estado: hacia, minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: hacia } }; } };
+  COMANDOS.suspender = { propietario: "procesional", escribe: ["procesion"], validar: e => base(e), calcular: b => { const P = pr(b); P.estado = "suspendido"; P.historial.push({ estado: "suspendido", minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: "suspendido", penalizacion: false } }; } };
+  // Reabrir una procesión terminal no la reinicia: solo se ofrece el balance
+  COMANDOS["reabrir-procesion"] = { propietario: "procesional", escribe: ["procesion"], validar: e => (!hay(e) ? no("procesion_no_iniciada") : no(TERMINALES.includes(pr(e).estado) ? "procesion_terminal" : "transicion_invalida")), calcular: b => ({ cambios: {}, resultado: {} }) };
+  /*@@B*/
+  /*@@C*/
+  /*@@D*/
+  // ---------- Lectura pura ----------
+  const balance = e => (hay(e) && pr(e).balance ? copia(pr(e).balance) : null);
+  function problemas(e) {
+    if (!hay(e)) return []; const P = pr(e), err = []; if (!ESTADOS.includes(P.estado)) err.push("estado"); const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito })) : [] });
+    if (!g || g.longitud !== P.grafo.longitud || g.aristas.some((a, i) => a.longitud !== P.grafo.aristas[i].longitud || a.inicio !== P.grafo.aristas[i].inicio)) return ["grafo"]; if (!limOk(P.limites)) err.push("límites"); if (!relojOk(P.reloj) || !relojOk(P.inicio) || P.reloj.fecha < P.inicio.fecha || (P.reloj.fecha === P.inicio.fecha && P.reloj.minuto < P.inicio.minuto)) err.push("reloj");
+    const ids = new Set(); for (const s of P.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) err.push("sección " + s.id); ids.add(s.id); } if (!err.length) { const f = revisar(P.secciones, g.longitud, P.limites, false); if (f) err.push("secciones: " + f); }
+    if (P.estado === "finalizado" && P.secciones[0].cabeza < g.longitud) err.push("finalizada sin llegar"); if (P.balance && !TERMINALES.includes(P.estado)) err.push("balance sin terminar"); return err; }
+  const REGISTRO = Object.freeze(Object.assign({}, (global.ManagerReputacion || global.ManagerPlano || global.ManagerInstalaciones || {}).REGISTRO || {}, COMANDOS));
+  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
+})(typeof window !== "undefined" ? window : globalThis);
