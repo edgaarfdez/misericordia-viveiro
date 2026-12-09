@@ -2,11 +2,14 @@
 """Pruebas de la compilación PÚBLICA candidata (dist/manager-v3-publico): sin fixtures, sin modo de pruebas, sin gancho de depuración; carrera normal jugable, guardado y reanudación, ES/GL, sin red externa."""
 import http.server, threading, socketserver, sys, os, functools, re
 from playwright.sync_api import sync_playwright
-RAIZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist/manager-v3-publico")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITIO = os.environ.get("SITIO")   # carpeta del sitio generado (_site); si no, la compilación aparte dist/manager-v3-publico
+RAIZ = os.path.join(BASE, SITIO) if SITIO else os.path.join(BASE, "dist/manager-v3-publico")
+RUTA = os.environ.get("RUTA", "juegos/manager/" if SITIO else "index.html")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); PORT = srv.server_address[1]
-threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{PORT}/index.html"; res = []
+threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{PORT}/{RUTA}"; res = []
 def prueba(i, d, f):
     try: f(); res.append((i, True)); print(f"✔ {i}  {d}")
     except Exception as e: res.append((i, False)); print(f"✘ {i}  {d}\n    {str(e)[:400]}")
@@ -40,7 +43,7 @@ with sync_playwright() as pw:
         ok(not ext, "sin peticiones externas: " + str(ext[:3])); ok(not [e for e in errs if "favicon" not in e], "sin errores de consola: " + str(errs[:3]))
     prueba("PUB-04", "sin red externa ni errores de consola", t4)
     def t5():
-        orig = open(os.path.join(os.path.dirname(RAIZ), "..", "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read(); pg2 = ctx.new_page(); pg2.goto(URL); pg2.wait_for_selector("body[data-listo]")
+        orig = open(os.path.join(BASE, "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read(); pg2 = ctx.new_page(); pg2.goto(URL); pg2.wait_for_selector("body[data-listo]")
         pg2.evaluate("(t) => { localStorage.removeItem('misericordia-manager-v3:carrera:actual'); localStorage.setItem('misericordia-manager-v2', JSON.stringify({ranuras:[{texto:t},null,null],auto:false})); }", orig)
         pg2.click("#btn-migrar"); pg2.click("#btn-buscar-v2"); pg2.wait_for_selector("#mig-lista .mig-crear"); ok("633" in pg2.inner_text("#mig-lista"), "partida 2.0 detectada en la compilación pública")
         pg2.click(".mig-crear"); pg2.locator("dialog button:has-text('Confirmar')").click(); pg2.wait_for_selector("#cab-avanzar-semana"); ok("633" in pg2.inner_text("#cab-cofrades"), "carrera V3 con los 633 hermanos")
