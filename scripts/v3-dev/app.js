@@ -152,7 +152,7 @@
     const P = estado.procesion; if (P && P.estado === "listo") tareas.push(h("li", null, t("procesion") + ": " + t("jornada") + " " + P.jornada + (P.meteo.decision ? "" : " · pendiente de decidir"), " ", btn(t("ir"), () => { destino = "agenda"; pintar(); })));
     const venc = RE ? R.vencimientos(estado).slice(0, 5) : [];
     return [tarjeta(t("tareas"), tareas.length ? h("ul", null, tareas) : vacio(t("ninguna"))), tarjeta(t("proximos"), venc.length ? h("ul", null, venc.map(v => h("li", null, v.fecha + " · " + v.tipo + " · " + v.id))) : vacio(t("ninguna")), btn(t("cuatro"), () => ejecutar("Avanzar 4 semanas", o => orq.avanzar(estado, { opId: o, semanas: 4 })), { id: "btn-cuatro" })),
-      h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];
+      PUB ? null : h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];   // aviso técnico: solo en desarrollo
   }
   function pCofradia() {
     const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });

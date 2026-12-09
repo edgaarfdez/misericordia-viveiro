@@ -2,7 +2,7 @@
 <html lang="gl" data-lang="gl" data-rutas="gl/" data-raiz="../../../" data-alt-es="../../../juegos/manager/" data-alt-gl="../../../gl/juegos/manager/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0OQ1gXQwqzBPZKkQltrx/wCWCfKXMUv5bZ9HVb/rCvU='; style-src 'sha256-/GDReGB6tSwbrpxypktpf9q9hHC7nnQGvxDeQQ6E60o='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-99r/vR25knnHEYZSwzQ861hN2mStKX933FEU/VZphsk='; style-src 'sha256-/GDReGB6tSwbrpxypktpf9q9hHC7nnQGvxDeQQ6E60o='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cofradía Manager 3.0 · Confraría da Misericordia · Viveiro</title>
@@ -5383,7 +5383,7 @@ input,select,textarea{max-width:100%}
     const P = estado.procesion; if (P && P.estado === "listo") tareas.push(h("li", null, t("procesion") + ": " + t("jornada") + " " + P.jornada + (P.meteo.decision ? "" : " · pendiente de decidir"), " ", btn(t("ir"), () => { destino = "agenda"; pintar(); })));
     const venc = RE ? R.vencimientos(estado).slice(0, 5) : [];
     return [tarjeta(t("tareas"), tareas.length ? h("ul", null, tareas) : vacio(t("ninguna"))), tarjeta(t("proximos"), venc.length ? h("ul", null, venc.map(v => h("li", null, v.fecha + " · " + v.tipo + " · " + v.id))) : vacio(t("ninguna")), btn(t("cuatro"), () => ejecutar("Avanzar 4 semanas", o => orq.avanzar(estado, { opId: o, semanas: 4 })), { id: "btn-cuatro" })),
-      h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];
+      PUB ? null : h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];   // aviso técnico: solo en desarrollo
   }
   function pCofradia() {
     const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });
