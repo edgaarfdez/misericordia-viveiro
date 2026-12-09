@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3;
-  const CTX = { catalogo: F.catalogo, edificios: F.edificios };
+  const CTX = { catalogo: F.catalogo, edificios: F.edificios, actividades: F.actividades };
   const K = "cmv3dev:", DESTINOS = ["inicio", "cofradia", "economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"];
   const T = {
     es: { aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
@@ -72,7 +72,7 @@
     if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: modo === "pruebas" ? "respaldo-pruebas" : "respaldo", reemplazar: true }); }
     let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: modo === "pruebas" ? F.catalogo.version : "v3-sin-catalogo", fondos: { caja: 1000000 } }));
     const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
-    for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
+    for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-agenda", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
     estado = e; GU.guardar(e, { ranura: RANURA(), reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
   }
   function continuar(m) { modo = m === "pruebas" ? "pruebas" : "normal"; const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
@@ -129,6 +129,10 @@
   function pPatrimonio() {
     const inv = estado.inventario, im = inv.filter(x => x.tipo === "imagen"), pz = inv.filter(x => !["imagen", "trono"].includes(x.tipo) && !x.protegido), s1 = h("select", { id: "sel-imagen" }, im.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id))), s2 = h("select", { id: "sel-pieza" }, pz.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id)));
     return [tarjeta("Inventario", h("ul", { class: "lista" }, inv.map(x => h("li", null, (x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id) + " ", x.protegido ? h("span", { class: "etq" }, "🔒 " + t("protegido")) : null, x.ubicacion ? " · " + x.ubicacion : "")), ), h("p", null, t("noVenta"))),
+      tarjeta(L("Cesiones y préstamos de piezas", "Cesións e préstamos de pezas"), (() => { const P = estado.patrimonio, pr = Object.entries(P.prestamos || {}), ce = Object.entries(P.donaciones || {}).filter(([, d]) => d.estado === "cesion"), it = [];
+        for (const [id, x] of pr) it.push(h("li", null, id + " · " + (x.direccion === "entrada" ? L("pieza ajena recibida de ", "peza allea recibida de ") : L("pieza propia prestada a ", "peza propia prestada a ")) + x.entidad + " · " + L("retorno ", "retorno ") + x.retorno));
+        for (const [id, d] of ce) it.push(h("li", null, id + " · " + L("cesión propia a ", "cesión propia a ") + d.cesion.entidad + " · " + L("retorno ", "retorno ") + d.cesion.retorno + " · " + L("espacio reservado", "espazo reservado")));
+        return h("div", null, it.length ? h("ul", { id: "lista-cesiones" }, it) : vacio(L("Sin cesiones ni préstamos en curso.", "Sen cesións nin préstamos en curso.")), h("p", { class: "vacio" }, L("Al vencer, la pieza propia vuelve al inventario con su identidad e historial; la ajena se devuelve sin venta ni ingreso. Nuevas cesiones: pendiente de definir entidades y condiciones.", "Ao vencer, a peza propia volve ao inventario coa súa identidade e historial; a allea devólvese sen venda nin ingreso. Novas cesións: pendente de definir entidades e condicións."))); })()),
       tarjeta(t("vestidor"), pz.length ? [h("label", { for: "sel-imagen" }, t("imagen")), s1, h("label", { for: "sel-pieza" }, t("pieza")), s2, btn(t("vestir"), () => ejecutar("Vestir", ordenar("vestir-imagen", { imagen: s1.value, pieza: s2.value })), { id: "btn-vestir" })] : vacio(t("sinPiezas")))];
   }
   function pInstalaciones() {
@@ -175,6 +179,15 @@
     return tarjeta("Carlos V", h("ul", { id: "lista-carlosv" }, filas), P.arco && P.arco.ocupadoPor ? h("p", null, L("Arco ocupado por: ", "Arco ocupado por: ") + PASOL(P.arco.ocupadoPor)) : null,
       h("p", { class: "vacio" }, P.estado === "maniobra" ? L("Cada subfase se guarda al confirmarse; al continuar la partida se retoma exactamente donde la dejaste. No hay relevos de llevadores, pruebas de velocidad ni premios por maniobras peligrosas; las dimensiones del arco no están verificadas.", "Cada subfase gárdase ao confirmarse; ao continuar a partida retómase exactamente onde a deixaches. Non hai relevos de levadores, probas de velocidade nin premios por manobras perigosas; as dimensións do arco non están verificadas.") : L("Entra en maniobra cuando el paso esté en la puerta de Carlos V.", "Entra en manobra cando o paso estea na porta de Carlos V.")));
   }
+  function tarjetaActividades() {
+    const A = estado.calendario.agenda, tit = L("Actividades de la cofradía", "Actividades da confraría");
+    if (!A) return tarjeta(tit, vacio(L("Agenda no iniciada en esta partida.", "Axenda non iniciada nesta partida.")));
+    if (modo !== "pruebas") return tarjeta(tit, vacio(L("Pendiente de datos: el catálogo de actividades (coste, requisitos y efectos) no está definido, así que no se puede programar ninguna actividad real. El documental de 2031 y las fechas históricas se conservan en el calendario. Para probar el flujo usa el modo de pruebas.", "Pendente de datos: o catálogo de actividades (custo, requisitos e efectos) non está definido, así que non se pode programar ningunha actividade real. O documental de 2031 e as datas históricas consérvanse no calendario. Para probar o fluxo usa o modo de probas.")));
+    const hoy = estado.calendario.gameDate, cat = F.actividades.items, prog = Object.entries(A.programadas || {});
+    return tarjetaFx(tit,
+      h("ul", { id: "lista-act" }, cat.map(a => h("li", null, a.name[aj.idioma] + " · " + eur(a.costeCents) + " · " + a.acciones + " " + L("acción", "acción") + " ", btn(L("Programar hoy", "Programar hoxe"), ev => confirmar(L("Programar actividad", "Programar actividade") + " · FIXTURE", [a.name[aj.idioma], L("Coste: ", "Custo: ") + eur(a.costeCents), t("costeAcc") + ": " + a.acciones, L("Fecha: ", "Data: ") + hoy, L("El coste se paga ahora; al realizarla no se cobra otra vez.", "O custo págase agora; ao realizala non se cobra outra vez.")], () => ejecutar("Programar actividad", ordenar("programar-actividad", { actividadId: a.id, fecha: hoy, conceptoEs: "Actividad (fixture)", conceptoGl: "Actividade (fixture)" })), ev.currentTarget), { id: "btn-prog-" + a.id })))),
+      prog.length ? h("ul", { id: "lista-prog" }, prog.map(([k, x]) => h("li", null, k + " · " + x.estado + " ", x.estado === "programada" && x.fecha <= hoy ? btn(L("Realizar", "Realizar"), () => ejecutar("Realizar actividad", ordenar("realizar-actividad", { clave: k })), { id: "btn-real-" + x.actividadId }) : null))) : vacio(L("Sin actividades programadas.", "Sen actividades programadas.")));
+  }
   function pAgenda() {
     const P = estado.procesion, pr = P.meteo.pronostico, dec = P.meteo.decision;
     const ETQ = { "iniciar-marcha": L("Iniciar la marcha", "Iniciar a marcha"), pausar: L("Pausar", "Pausar"), reanudar: L("Reanudar", "Reanudar"), "entrar-maniobra": L("Entrar en maniobra (Carlos V)", "Entrar en manobra (Carlos V)"), "salir-maniobra": L("Salir de la maniobra", "Saír da manobra"), "iniciar-retorno": L("Iniciar el regreso por el puente", "Iniciar o regreso pola ponte"), finalizar: L("Finalizar en la capilla", "Finalizar na capela") };
@@ -199,7 +212,7 @@
         return [h("ul", { id: "lista-prep" }, pp.tareas.map(x => h("li", null, NT[x.id] + ": " + ET[x.estado]))), h("p", null, pp.porcentaje === null ? L("Evaluación parcial: no se inventa una nota.", "Avaliación parcial: non se inventa unha nota.") : L("Preparación ", "Preparación ") + pp.porcentaje + " %")]; })()),
       term && !P.balance ? tarjeta(t("balance"), btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar" })), { id: "btn-balance", disabled: false })) : null,
       P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · " + (P.balance.preparacion === null ? L("preparación parcial (sin nota)", "preparación parcial (sen nota)") : "preparación " + P.balance.preparacion)), P.balance.suspension || P.balance.estadoFinal === "suspendido" ? h("p", null, L("La suspensión no añade penalización; los gastos y obligaciones ya contraídos se conservan.", "A suspensión non engade penalización; os gastos e obrigas xa contraídos consérvanse.")) : null) : null,
-      tarjetaCarlosV(P)].filter(Boolean);
+      tarjetaCarlosV(P), tarjetaActividades()].filter(Boolean);
   }
   function pTrayectoria() {
     const p = estado.progresion || {};

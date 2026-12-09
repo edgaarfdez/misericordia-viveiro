@@ -32,7 +32,12 @@ Distinción de paradas: una **decisión del jugador** (evento obligatorio abiert
 - Partidas con préstamo antiguo (sin `firma`): se conservan y se avisa `prestamo_antiguo_sin_calendario_fechado`; no se les inventan fechas.
 
 ## Reglas que SIGUEN faltando (se informan en `faltantes`, no se inventan)
-1. Catálogo original de logros (100) y fórmula de XP recurrente. 2. Importes de mantenimiento de edificios/piezas sin contrato. 3. Métricas de reputación sin fuente (lista arriba). 4. Modelo de bandas. 5. Pasos de Carlos V y actividades de cofradía en la interfaz.
+1. Catálogo original de logros (100) y fórmula de XP recurrente. 2. Importes de mantenimiento de edificios/piezas sin contrato. 3. Métricas de reputación sin fuente (lista arriba). 4. Modelo de bandas. 5. Catálogo de actividades (coste, requisitos, efectos) y de obras/artículos originales; hasta entonces la carrera normal los muestra como «pendiente de datos» y solo el modo de pruebas usa FIXTURES.
 
 ## Pruebas
 `node scripts/pruebas_integracion.mjs` (21 recorridos multi-módulo), `python3 scripts/pruebas_carrera_dev.py` (5, Chromium), más las 20 suites previas.
+
+## Interfaz V3 de desarrollo (actualización)
+- **Carrera normal** (`#btn-nueva`, ranura `carrera`, respaldo `respaldo`) y **Modo de pruebas** (`#btn-pruebas`, ranura `pruebas`, respaldo `respaldo-pruebas`) están separados y el segundo se identifica en la cabecera. Artículos, obras y actividades FIXTURE solo existen en el modo de pruebas; en la carrera normal esas pantallas explican qué dato falta.
+- **Carlos V** conectado: Ecce-Homo (llegada, ruedas, descenso de la segunda columna, cruce del arco, salida, hombros) y Clemencia (llegada, ruedas, cruce, salida, hombros), maniobra de entrada/salida, puente de vuelta y capilla. Cada subfase se guarda al confirmarse y se reanuda exacta (V3D-14). Sin relevos, velocidad ni geometría inventada.
+- Cesiones/préstamos de piezas en curso visibles en Patrimonio (solo lectura; nuevas cesiones pendientes de definir entidades y condiciones).

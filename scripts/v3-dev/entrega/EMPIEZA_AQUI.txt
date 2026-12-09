@@ -12,7 +12,8 @@ Es una versión para probar en tu ordenador. NO es el juego publicado y usa dato
 Sin el lanzador (alternativa): en Terminal, dentro de esta carpeta:  python3 -m http.server 8765
 y abre http://localhost:8765/scripts/v3-dev/index.html
 
+Dos modos: «Nueva carrera» (normal, sin artículos ni obras de prueba) y «Modo de pruebas» (en la portada; carrera aparte con FIXTURES para probar compras, obras y actividades).
 Qué puedes probar: Portada → Nueva carrera → los 8 destinos (Inicio, Cofradía, Economía, Patrimonio, Instalaciones, Tienda, Agenda, Trayectoria),
-avanzar semanas, encargar el manto de prueba, cambiar cuota, cerrar el ejercicio, decidir la procesión (salir/aplazar/suspender), guardar y continuar.
+avanzar semanas, encargar el manto de prueba (modo de pruebas), cambiar cuota, cerrar el ejercicio, decidir la procesión (salir/aplazar/suspender) y recorrerla con los pasos de Carlos V hasta la capilla, guardar y continuar.
 Tu partida se guarda solo en este navegador (localStorage), separada de cualquier otra cosa.
 Límites conocidos: ver LIMITES.txt y docs/juegos/integracion-v3.md.

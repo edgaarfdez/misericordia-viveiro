@@ -117,6 +117,12 @@ with sync_playwright() as pw:
         pg.click("button:has-text('Portada')"); pg.click("#btn-pruebas"); ok(pg.query_selector("#cab-modo") is not None and pg.evaluate("window.__v3.modo") == "pruebas", "modo de pruebas identificado")
         ir(pg, "tienda"); ok(pg.query_selector("#btn-comprar") is not None, "compras FIXTURE solo en pruebas"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'carrera'}).ok"), "la carrera normal sigue guardada aparte")
     prueba("V3D-15", "carrera normal sin artículos ni obras FIXTURE; modo de pruebas separado, identificado y con ranura propia", t15)
+    def t16():
+        pg = abrir(b); nueva(pg, "normal"); ir(pg, "agenda"); ok("Pendiente de datos" in pg.inner_text("main") and pg.query_selector("#btn-prog-culto-prueba") is None, "actividades sin catálogo: pendiente explicado")
+        pg.click("button:has-text('Portada')"); pg.click("#btn-pruebas"); ir(pg, "agenda"); caja = ev(pg, "libro.fondos.caja"); ac = ev(pg, "acciones.disponibles")
+        pg.click("#btn-prog-culto-prueba"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1, "coste y acción al programar")
+        pg.click("#btn-real-culto-prueba"); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1 and "realizada" in pg.inner_text("#lista-prog"), "realizar no cobra otra vez")
+    prueba("V3D-16", "actividades: sin datos explicadas; con datos de prueba se programan y realizan sin doble cobro", t16)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")
