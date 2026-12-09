@@ -9,12 +9,20 @@ const leer = f => JSON.parse(readFileSync(join(BASE, f), "utf8"));
 const M = leer("datos/museo/museo.json");
 export const APROBADO = leer("datos/museo/estado.json").aprobado === true;
 const RECORRIDO = leer("datos/recorrido.json");
+const GL = leer("datos/museo/galego.json");
+const FOTOS = leer("datos/galeria.json").fotos;
 const CSS = readFileSync(join(BASE, "secciones/museo.css"), "utf8");
 const JS = readFileSync(join(BASE, "secciones/museo.js"), "utf8");
 
 const PIEZA = Object.fromEntries(M.catalogo.map(f => [f.id, f]));
 const SALA = Object.fromEntries(M.salas.map(s => [s.id, s]));
+// Cifras de la galería calculadas en cada generación («Archivo de la Cofradía» es una procedencia, no una autoría)
+const CIFRAS = { total: FOTOS.length, sin: FOTOS.filter(f => !f.autor).length, archivo: FOTOS.filter(f => f.autor === "Archivo de la Cofradía").length };
+CIFRAS.autor = CIFRAS.total - CIFRAS.sin - CIFRAS.archivo;
+for (const p of M.salas.flatMap(s => s.paneles)) for (const l of ["es", "gl"]) p.texto[l] = p.texto[l].replace(/\{(total|autor|archivo|sin)\}/g, (_, c) => CIFRAS[c]);
 const PANEL = Object.fromEntries(M.salas.flatMap(s => s.paneles.map(p => [p.id, { ...p, sala: s }])));
+// Datos de ficha escritos en castellano en el paquete: su versión gallega está en datos/museo/galego.json (si falta, se detiene)
+const enGalego = v => { if (!(v in GL.datos)) throw new Error(`museo: falta en datos/museo/galego.json «${v}»`); return GL.datos[v]; };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
@@ -51,11 +59,13 @@ const MESES = [["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", 
 const fecha = (f, k) => { const [y, m, d] = f.split("-"); return d ? `${+d} de ${MESES[k][m - 1]} de ${y}` : m ? `${MESES[k][m - 1]} de ${y}` : y; };
 
 // Fuentes: si la web ya tiene esa información en una página propia, se enlaza la propia (no se duplica el archivo)
-const urlFuente = (id, f) => /^A\d{4}$/.test(id) ? `noticias/archivo/${id.slice(1)}/` : id === "WEB" ? "historia/" : id === "RRI" ? "documentacion/" : id === "RUTA" ? "procesion/#itinerario" : f.url;
+const urlFuente = (id, f) => /^A\d{4}$/.test(id) ? `noticias/archivo/${id.slice(1)}/` : id === "WEB" ? "historia/" : id === "RRI" ? "documentacion/" : id === "RUTA" ? "procesion/#itinerario" : id === "GAL" ? "galeria/" : f.url;
 function fuentes(ids, k) {
   const li = ids.map(id => {
     const f = M.fuentes[id]; if (!f) throw new Error("museo: fuente desconocida " + id);
-    const u = urlFuente(id, f), t = `<span${k ? ' lang="es"' : ""}>${esc(f.titulo)}</span>`;
+    const u = urlFuente(id, f), gl = k ? GL.fuentes[id] : null;
+    // En gallego: título traducido si es descriptivo; el título propio de una publicación se deja en su idioma
+    const t = `<span${k && !gl ? ' lang="es"' : ""}>${esc(gl || f.titulo)}</span>`;
     return `<li>${u ? `<a href="${esc(u)}"${u.startsWith("https:") ? ' rel="noopener"' : ""}>${t}</a>` : t} <span class="mu-acceso">· ${de(ACCESO, f.acceso, k)}</span></li>`;
   }).join("");
   return `<div class="mu-fuentes"><p class="mu-fuentes-tit">${["Fuentes", "Fontes"][k]}</p><ul>${li}</ul></div>`;
@@ -126,15 +136,15 @@ function sala(s, l, k) {
 
 // ---------- Fichas
 function pieza(f, l, k) {
-  const s = SALA[f.sala], es = k ? ' lang="es"' : "", no = ["No consta", "Non consta"][k];
-  const dato = v => v ? `<span${es}>${esc(v)}</span>` : no;
-  const filas = [[["Autoría", "Autoría"], dato(f.autoria)], [["Fecha", "Data"], dato(f.fecha)], [["Materiales", "Materiais"], dato(f.materiales && f.materiales.join("; "))],
+  const s = SALA[f.sala], no = ["No consta", "Non consta"][k];
+  const dato = v => v ? `<span>${esc(k ? enGalego(v) : v)}</span>` : no;
+  const filas = [[["Autoría", "Autoría"], dato(f.autoria)], [["Fecha", "Data"], /^\d{4}-\d\d-\d\d$/.test(f.fecha || "") ? fecha(f.fecha, k) : dato(f.fecha)], [["Materiales", "Materiais"], f.materiales && f.materiales.length ? esc(f.materiales.map(m => k ? enGalego(m) : m).join("; ")) : no],
     [["Procedencia", "Procedencia"], dato(f.procedencia)], [["Estado", "Estado"], de(NIVEL, f.estado_verificacion, k)], [["Identificador", "Identificador"], f.id]];
   const ampl = f.descripcion_ampliada[l], hist = f.historia_documentada[l];
   return migas(k, [NOMBRE_MUSEO[k], "museo/"], [s.titulo[l], `museo/${s.slug}/`], [f.titulo[l]]) + subnav(k, "pieza")
     + `<header class="mu-cab"><p class="mu-ojo">${de(CATEGORIA, f.categoria, k)}</p><h1 tabindex="-1">${esc(f.titulo[l])}</h1><p class="mu-entrada">${esc(f.descripcion_breve[l])}</p></header>` + aviso(k)
     + `<div class="mu-dos">${reserva(f.titulo[l], k, ROMANO[s.numero])}<div><p>${esc(ampl)}</p>${hist !== ampl ? `<p>${esc(hist)}</p>` : ""}<dl class="mu-datos">${filas.map(([t, v]) => `<dt>${t[k]}</dt><dd>${v}</dd>`).join("")}</dl>${fuentes(f.fuentes, k)}`
-    + (f.pendientes.length ? `<div class="mu-aviso"><p>${["Datos pendientes", "Datos pendentes"][k]}:</p><ul${es}>${f.pendientes.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>` : "") + `</div></div>`
+    + (f.pendientes.length ? `<div class="mu-aviso"><p>${["Datos pendientes", "Datos pendentes"][k]}:</p><ul>${f.pendientes.map(p => `<li>${esc(k ? enGalego(p) : p)}</li>`).join("")}</ul></div>` : "") + `</div></div>`
     + (f.relacionadas.length ? `<section class="mu-bloque" aria-labelledby="mu-rel"><h2 id="mu-rel">${["Fichas relacionadas", "Fichas relacionadas"][k]}</h2>${piezas(f.relacionadas, k)}</section>` : "")
     + `<p class="mu-acciones"><a class="mu-btn sec" href="museo/${s.slug}/">${["Volver a la sala", "Volver á sala"][k]}</a><a class="mu-btn sec" href="museo/catalogo/">${["Catálogo", "Catálogo"][k]}</a></p>`;
 }
@@ -213,6 +223,26 @@ export const PAGINAS_MUSEO = [
 ];
 for (const p of PAGINAS_MUSEO) { const f = p.ruta.match(/pieza\/(M-\d+)\//); if (f) p.museo.ficha = PIEZA[f[1]]; }
 
+// ---------- Estilos: del armazón solo se publican las reglas que pueden aplicarse a una página del museo (peso).
+// Conservador: una regla se quita únicamente si todos sus selectores nombran una clase o id que el museo no usa.
+function podar(css, usados) {
+  let out = "", i = 0;
+  while (i < css.length) {
+    const a = css.indexOf("{", i); if (a < 0) break;
+    let n = 1, j = a + 1;
+    for (; j < css.length && n; j++) n += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0;
+    let sel = css.slice(i, a).trim(); const cuerpo = css.slice(a + 1, j - 1); i = j;
+    while (/^@(import|charset)[^;]*;/.test(sel)) { out += sel.slice(0, sel.indexOf(";") + 1); sel = sel.slice(sel.indexOf(";") + 1).trim(); }
+    if (/^@(media|supports|layer|container)/.test(sel)) { const dentro = podar(cuerpo, usados); if (dentro) out += `${sel}{${dentro}}\n`; continue; }
+    if (sel.startsWith("@")) { out += `${sel}{${cuerpo}}\n`; continue; }
+    const vivos = sel.split(/,(?![^()]*\))/).filter(s => /:(is|where|has)\(/.test(s)
+      || [...s.replace(/\[[^\]]*\]|:not\([^)]*\)/g, "").matchAll(/[.#]([A-Za-z_][\w-]*)/g)].every(m => usados.has(m[1])));
+    if (vivos.length) out += `${vivos.join(",").trim()}{${cuerpo.trim()}}\n`;
+  }
+  return out;
+}
+const MJS = readFileSync(fileURLToPath(import.meta.url), "utf8");
+
 // ---------- Armazón: la cabecera, el menú, el selector de idioma y el pie de plantilla.html, sin ninguna fotografía
 export function armazon(plantilla) {
   const entre = (a, b) => { const i = plantilla.indexOf(a), j = plantilla.indexOf(b, i); if (i < 0 || j < 0) throw new Error(`museo: no encuentro en plantilla.html el tramo «${a}»…«${b}»`); return plantilla.slice(i, j); };
@@ -227,6 +257,8 @@ export function armazon(plantilla) {
   h = h.replace(/<a class="escudo"[\s\S]*?<\/a>/, "").replace(/<img\b[^>]*>/g, "").replace(/<div class="foto" aria-hidden="true"><\/div>/, "");
   // Fondos fotográficos de la cabecera, el menú y el pie: fuera
   h = h.replace(/<style>[\s\S]*?<\/style>/g, c => c.replace(/image-set\((?:[^()]|\([^()]*\))*url\(img\/(?:[^()]|\([^()]*\))*\)/g, "none").replace(/url\(img\/[^)]*\)/g, "none"));
+  const usados = new Set((h.replace(/<style>[\s\S]*?<\/style>/g, "") + MJS + JS).match(/[A-Za-z_][\w-]*/g));
+  h = h.replace(/<style>([\s\S]*?)<\/style>\n?/g, (_, c) => { const p = podar(c.replace(/\/\*[\s\S]*?\*\//g, ""), usados); return p ? `<style>\n${p}</style>\n` : ""; });
   h = h.replace("</head>", `<style>\n${CSS}</style>\n</head>`).replace("<body>", '<body class="museo">');
   h = h.replace('<li><a href="la-cofradia/"><span', '<li><a class="activo" href="la-cofradia/"><span');
   return h;

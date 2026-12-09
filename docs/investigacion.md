@@ -36,7 +36,7 @@ repositorio; aquí quedan las conclusiones, sus fuentes y lo que sigue abierto. 
 ## Derechos
 
 - Vídeos de la Xunta de Cofradías: se insertan desde su canal de YouTube; no hay licencia para descargarlos, editarlos o
-  alojarlos aquí. Para un vídeo propio, autorización escrita de la Xunta (contacto público: websemanasantaviveiro@gmail.com).
+  alojarlos aquí. Para un vídeo propio, autorización escrita de la Xunta (su correo de contacto figura en su web).
 - Fotografías de María Simón: compradas por la Cofradía según el responsable; conservar factura o autorización con el
   alcance del uso (web, redes, impresos).
 - Archivo de la Xunta de Cofradías: fuente prioritaria para el 25.º aniversario; permisos pieza por pieza.

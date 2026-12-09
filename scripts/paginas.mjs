@@ -219,11 +219,11 @@ const tam = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " M
 const IDIOMA_DOC = { es: ["castellano", "castelán"], gl: ["gallego", "galego"] };
 function tarjetaDoc(d) {
   const meta = `<dl class="doc-meta"><div><dt>${bi("Fecha", "Data")}</dt><dd>${bi(esc(d.fecha[0]), esc(d.fecha[1]))}</dd></div>`
-    + `<div><dt>${bi("Formato", "Formato")}</dt><dd>PDF · ${tam(d.bytes)} · ${d.paginas} ${bi(d.paginas === 1 ? "página" : "páginas", d.paginas === 1 ? "páxina" : "páxinas")}</dd></div>`
+    + (d.publicado ? `<div><dt>${bi("Formato", "Formato")}</dt><dd>PDF · ${tam(d.bytes)} · ${d.paginas} ${bi(d.paginas === 1 ? "página" : "páginas", d.paginas === 1 ? "páxina" : "páxinas")}</dd></div>` : "")
     + `<div><dt>${bi("Idioma", "Idioma")}</dt><dd>${bi(IDIOMA_DOC[d.idioma][0], IDIOMA_DOC[d.idioma][1])}</dd></div></dl>`;
   const boton = d.publicado
     ? `<a class="btn lleno" href="${esc(d.archivo)}" download type="application/pdf" hreflang="${d.idioma}">${bi("Descargar PDF", "Descargar PDF")}<span class="u-sr"> · ${bi(esc(d.titulo[0]), esc(d.titulo[1]))}, ${tam(d.bytes)}</span></a>`
-    : `<p class="doc-secr">${bi("Mientras tanto, pide el formulario en la secretaría o por WhatsApp.", "Mentres tanto, pide o formulario na secretaría ou por WhatsApp.")}</p>`;
+    : `<p class="doc-secr">${d.grupo === "formularios" ? bi("Mientras tanto, pide el formulario en la secretaría o por WhatsApp.", "Mentres tanto, pide o formulario na secretaría ou por WhatsApp.") : bi("Este documento no está disponible para descarga. Puedes consultarlo en la secretaría.", "Este documento non está dispoñible para descarga. Podes consultalo na secretaría.")}</p>`;
   return `<article class="doc doc-${d.estado}" id="doc-${esc(d.id)}"><div class="doc-ic" aria-hidden="true">PDF</div><div class="doc-tx">`
     + `<p class="doc-estado">${bi(esc(d.estado_txt[0]), esc(d.estado_txt[1]))}</p>`
     + `<h3>${bi(esc(d.titulo[0]), esc(d.titulo[1]))}</h3><p>${bi(esc(d.desc[0]), esc(d.desc[1]))}</p>`

@@ -18,6 +18,13 @@ Las páginas usan la cabecera, el menú, el selector de idioma y el pie de `plan
 
 Mientras `datos/museo/estado.json` tenga `"aprobado": false`, las páginas llevan `noindex`, no entran en `sitemap.xml` y muestran el aviso «Edición en revisión». **Ojo:** eso no las oculta. Si esta rama se fusiona y se publica, cualquiera puede entrar por el menú. Tras la revisión institucional de los textos y del gallego, cambia a `true` y vuelve a generar.
 
+Edgar aprobó la publicación de los textos corregidos el 9-12-2026 (`aprobado: true`). Esa aprobación no convierte en confirmado ningún dato: cada panel, ficha e hito conserva su nivel de evidencia.
+
+- Correcciones editoriales: lista `CORRECCIONES` de `scripts/museo/importar.py` (se vuelven a aplicar al reimportar).
+- Gallego de los datos de ficha y de los títulos de fuentes: `datos/museo/galego.json`.
+- Cifras de fotografías de la sala VII: se calculan en cada generación desde `datos/galeria.json`.
+- Peso: de los estilos de la plantilla solo se publican las reglas que usa el museo (`podar` en `scripts/museo.mjs`).
+
 ## Actualizar los textos
 
     python3 -I scripts/museo/importar.py /ruta/al/paquete
@@ -27,7 +34,7 @@ El importador se detiene si el paquete trae fotografías autorizadas, facsímile
 
 ## Pendiente
 
-- Revisión institucional de los textos y revisión del gallego.
+- Revisión del gallego por una persona (la hecha el 9-12-2026 es de Claude).
 - Autoría, fecha, materiales, procedencia, datos pendientes, nombres de las fuentes y de las bandas solo existen en castellano (en gallego van marcados con `lang="es"` cuando son texto suelto).
 - Algunos nombres de fuentes usan lenguaje de trabajo («de main», «preparados en desarrollo»).
 - El panel S7-P2 habla de veinticinco fotografías (las de `main`); la galería de esta rama tiene más. Menciona además el alcance contractual de las compras: confirmar que debe publicarse.

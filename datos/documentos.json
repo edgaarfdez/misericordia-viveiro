@@ -12,7 +12,7 @@
    "paginas": 15,
    "estado": "vigente",
    "estado_txt": ["Vigente", "Vixente"],
-   "publicado": true
+   "publicado": false
   },
   {
    "id": "reglamento",
@@ -26,7 +26,7 @@
    "estado": "consulta",
    "estado_txt": ["Anterior a los Estatutos de 2023: léase junto a ellos", "Anterior aos Estatutos de 2023: léase xunto a eles"],
    "nota": ["Es anterior a los Estatutos de 2023, que son la norma principal y a los que el Reglamento debe completar (art. 1). Algunas reglas usan cargos o procedimientos que los Estatutos regulan de otra forma, como la composición de la Junta, la admisión de hermanos o las elecciones. En caso de duda, consulta en la secretaría.", "É anterior aos Estatutos de 2023, que son a norma principal e que o Regulamento debe completar (art. 1). Algunhas regras usan cargos ou procedementos que os Estatutos regulan doutra forma, como a composición da Xunta, a admisión de irmáns ou as eleccións. En caso de dúbida, consulta na secretaría."],
-   "publicado": true
+   "publicado": false
   },
   {
    "id": "solicitud-es",
@@ -96,7 +96,7 @@
    "estado": "historico",
    "estado_txt": ["Histórico: año 2026", "Histórico: ano 2026"],
    "nota": ["Se publica solo la página de la programación; la carta de la circular lleva datos que no son públicos. La programación de 2027 se añadirá cuando la Cofradía la envíe.", "Publícase só a páxina da programación; a carta da circular leva datos que non son públicos. A programación de 2027 engadirase cando a Confraría a envíe."],
-   "publicado": true
+   "publicado": false
   }
  ]
 }

@@ -140,7 +140,7 @@
      },
      "texto": {
       "es": "La nave está cubierta con bóveda de medio cañón y dividida por dos arcos torales. Una reja marca la separación del presbiterio, cubierto por una cúpula con pinturas de Camilo Díaz Baliño. El altar mayor, proyectado por Juan Sarmiento, está dedicado a la Asunción; en los laterales se veneran San Antonio de Padua y el Ecce-Homo. El recorrido del museo permite leer estos elementos por separado antes de volver al conjunto.",
-      "gl": "A nave está cuberta con bóveda de medio canón e dividida por dous arcos torais. Unha reixa marca a separación do presbiterio, cuberto por unha cúpula con pinturas de Camilo Díaz Baliño. O altar maior, proxectado por Juan Sarmiento, está dedicado á Asunción; nos laterais venéranse Santo Antón de Padua e o Ecce-Homo. O percorrido do museo permite ler estes elementos por separado antes de volver ao conxunto."
+      "gl": "A nave está cuberta con bóveda de medio canón e dividida por dous arcos torais. Unha reixa marca a separación do presbiterio, cuberto por unha cúpula con pinturas de Camilo Díaz Baliño. O altar maior, proxectado por Juan Sarmiento, está dedicado á Asunción; nos laterais venéranse Santo Antonio de Padua e o Ecce-Homo. O percorrido do museo permite ler estes elementos por separado antes de volver ao conxunto."
      },
      "fuentes": [
       "EST"
@@ -322,8 +322,8 @@
       "gl": "Antes da data fundacional"
      },
      "texto": {
-      "es": "La investigación anterior recupera del Pregón de 2007 el origen de la iniciativa en 2005 y la participación de René Gómez, Enrique Pernas e Iván Arias Balsa en sus primeros pasos. La reseña estatutaria recuerda el apoyo de don José Bello Lagüela. No se presenta esa relación parcial como lista completa de los cinco fundadores ni se reconstruyen conversaciones.",
-      "gl": "A investigación anterior recupera do Pregón de 2007 a orixe da iniciativa en 2005 e a participación de René Gómez, Enrique Pernas e Iván Arias Balsa nos seus primeiros pasos. A reseña estatutaria lembra o apoio de don José Bello Lagüela. Esa relación parcial non se presenta como lista completa dos cinco fundadores nin se reconstrúen conversas."
+      "es": "La investigación previa recupera del Pregón de 2007 el origen de la iniciativa en 2005 y la participación de René Gómez, Enrique Pernas e Iván Arias Balsa en sus primeros pasos. La reseña estatutaria recuerda el apoyo de don José Bello Lagüela. No se presenta esa relación parcial como lista completa de los cinco fundadores ni se reconstruyen conversaciones.",
+      "gl": "A investigación previa recupera do Pregón de 2007 a orixe da iniciativa en 2005 e a participación de René Gómez, Enrique Pernas e Iván Arias Balsa nos seus primeiros pasos. A reseña estatutaria lembra o apoio de don José Bello Lagüela. Esa relación parcial non se presenta como lista completa dos cinco fundadores nin se reconstrúen conversas."
      },
      "fuentes": [
       "INV",
@@ -445,8 +445,8 @@
       "gl": "Símbolos dunha comunidade mariñeira"
      },
      "texto": {
-      "es": "La explicación del emblema en la web de desarrollo identifica ondas, ancla y Estrella de los Mares como elementos de tradición marinera. El significado se mantiene atribuido al Reglamento, pendiente del cotejo directo de sus figuras y reglas. El escudo familiar de la fachada de la Capilla pertenece a otro contexto y no se utiliza como emblema de la hermandad.",
-      "gl": "A explicación do emblema na web de desenvolvemento identifica ondas, áncora e Estrela dos Mares como elementos de tradición mariñeira. O significado mantense atribuído ao Regulamento, pendente do cotexo directo das súas figuras e regras. O escudo familiar da fachada da Capela pertence a outro contexto e non se utiliza como emblema da irmandade."
+      "es": "La explicación del emblema en la web de la Cofradía identifica ondas, ancla y Estrella de los Mares como elementos de tradición marinera. El significado se mantiene atribuido al Reglamento, pendiente del cotejo directo de sus figuras y reglas. El escudo familiar de la fachada de la Capilla pertenece a otro contexto y no se utiliza como emblema de la hermandad.",
+      "gl": "A explicación do emblema na web da Confraría identifica ondas, áncora e Estrela dos Mares como elementos de tradición mariñeira. O significado mantense atribuído ao Regulamento, pendente do cotexo directo das súas figuras e regras. O escudo familiar da fachada da Capela pertence a outro contexto e non se utiliza como emblema da irmandade."
      },
      "fuentes": [
       "RRI",
@@ -653,12 +653,11 @@
       "gl": "Fotografías con identidade"
      },
      "texto": {
-      "es": "La galería de la web reúne veinticinco fotografías. Veinte acreditan a María Simón y cinco carecen de autor en sus metadatos. La investigación anterior recoge que la Cofradía compró fotografías de María Simón, pero no aporta el alcance contractual por archivo. El museo conserva créditos y referencias y mantiene bloqueada la reproducción hasta vincular cada imagen a su autorización.",
-      "gl": "A galería da web reúne vinte e cinco fotografías. Vinte acreditan a María Simón e cinco carecen de autor nos seus metadatos. A investigación anterior recolle que a Confraría comprou fotografías de María Simón, pero non achega o alcance contractual por arquivo. O museo conserva créditos e referencias e mantén bloqueada a reprodución ata vincular cada imaxe á súa autorización."
+      "es": "La galería de la web reúne {total} fotografías. {autor} identifican a la persona autora, {archivo} indican solo «Archivo de la Cofradía» y {sin} no indican autoría. Autoría y alcance de utilización pendientes de verificación para cada fotografía. El museo se publica sin reproducir fotografías.",
+      "gl": "A galería da web reúne {total} fotografías. {autor} identifican a persoa autora, {archivo} indican só «Arquivo da Confraría» e {sin} non indican autoría. Autoría e alcance de utilización pendentes de verificación para cada fotografía. O museo publícase sen reproducir fotografías."
      },
      "fuentes": [
-      "GAL",
-      "INV"
+      "GAL"
      ],
      "estado": "verificado_metadatos"
     },
@@ -669,8 +668,8 @@
       "gl": "O público e o reservado"
      },
      "texto": {
-      "es": "El museo no incorpora listados de hermanos, firmas, cuentas bancarias ni formularios internos. Las actas fundacionales y circulares podrán representarse mediante una ficha o un extracto aprobado cuando exista una copia publicable. Un visor documental no debe cargar nunca el archivo íntegro confidencial para ocultar después sus datos en pantalla.",
-      "gl": "O museo non incorpora listaxes de irmáns, sinaturas, contas bancarias nin formularios internos. As actas fundacionais e circulares poderán representarse mediante unha ficha ou un extracto aprobado cando exista unha copia publicable. Un visor documental nunca debe cargar o arquivo íntegro confidencial para ocultar despois os seus datos na pantalla."
+      "es": "El museo no incorpora listados de hermanos, firmas, cuentas bancarias ni formularios internos. Las actas fundacionales y circulares podrán representarse mediante una ficha o un extracto aprobado cuando exista una copia publicable.",
+      "gl": "O museo non incorpora listaxes de irmáns, sinaturas, contas bancarias nin formularios internos. As actas fundacionais e circulares poderán representarse mediante unha ficha ou un extracto aprobado cando exista unha copia publicable."
      },
      "fuentes": [
       "EST",
@@ -1338,12 +1337,12 @@
     "gl": "Memoria histórica e norma institucional."
    },
    "descripcion_ampliada": {
-    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se entrega ficha descriptiva y referencia, sin reproducir el archivo aportado por Edgar.",
-    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Entrégase ficha descritiva e referencia, sen reproducir o arquivo achegado por Edgar."
+    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se ofrecen una ficha descriptiva y la referencia, sin reproducir el documento.",
+    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Ofrécense unha ficha descritiva e a referencia, sen reproducir o documento."
    },
    "historia_documentada": {
-    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se entrega ficha descriptiva y referencia, sin reproducir el archivo aportado por Edgar.",
-    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Entrégase ficha descritiva e referencia, sen reproducir o arquivo achegado por Edgar."
+    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se ofrecen una ficha descriptiva y la referencia, sin reproducir el documento.",
+    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Ofrécense unha ficha descritiva e a referencia, sen reproducir o documento."
    },
    "autoria": null,
    "fecha": "2023",
@@ -1923,8 +1922,8 @@
     "gl": "A iniciativa"
    },
    "descripcion": {
-    "es": "La investigación anterior sitúa el origen de la idea en 2005; falta cotejo completo del Pregón.",
-    "gl": "A investigación anterior sitúa a orixe da idea en 2005; falta cotexo completo do Pregón."
+    "es": "La investigación previa sitúa el origen de la idea en 2005; falta cotejo completo del Pregón.",
+    "gl": "A investigación previa sitúa a orixe da idea en 2005; falta cotexo completo do Pregón."
    },
    "fuentes": [
     "INV",
@@ -2174,8 +2173,8 @@
     "gl": "Novo estandarte"
    },
    "descripcion": {
-    "es": "El archivo de desarrollo recoge anuncio y presentación del nuevo estandarte; original pendiente.",
-    "gl": "O arquivo de desenvolvemento recolle anuncio e presentación do novo estandarte; orixinal pendente."
+    "es": "El archivo histórico de la web recoge anuncio y presentación del nuevo estandarte; original pendiente.",
+    "gl": "O arquivo histórico da web recolle anuncio e presentación do novo estandarte; orixinal pendente."
    },
    "fuentes": [
     "A2014"
@@ -2384,8 +2383,8 @@
     "gl": "25.º aniversario"
    },
    "descripcion": {
-    "es": "Fecha calculada desde la fundación de 2006. Programa conmemorativo no aprobado en este paquete.",
-    "gl": "Data calculada desde a fundación de 2006. Programa conmemorativo non aprobado neste paquete."
+    "es": "Fecha calculada desde la fundación de 2006. No hay un programa conmemorativo aprobado.",
+    "gl": "Data calculada desde a fundación de 2006. Non hai un programa conmemorativo aprobado."
    },
    "fuentes": [
     "EST"
@@ -2612,31 +2611,31 @@
    "url": "https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22"
   },
   "INV": {
-   "titulo": "Investigación avanzada anterior",
+   "titulo": "Investigación previa sobre la Cofradía",
    "tipo": "investigacion_previa",
    "acceso": "leida",
    "url": null
   },
   "REG": {
-   "titulo": "Registro de verificación del desarrollo",
+   "titulo": "Registro de verificación de datos de la web",
    "tipo": "registro_institucional_secundario",
    "acceso": "leida",
-   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/verificacion.json"
+   "url": null
   },
   "WEB": {
-   "titulo": "Historia y patrimonio preparados en desarrollo",
+   "titulo": "Página «Historia y patrimonio» de la web",
    "tipo": "contenido_reutilizable",
    "acceso": "leida",
    "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/secciones/historia.html"
   },
   "GAL": {
-   "titulo": "Galería y créditos de main",
+   "titulo": "Galería de la web y sus créditos",
    "tipo": "metadatos_fotograficos",
    "acceso": "leida",
-   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/bcd75de47814487775f4ec219bec6da0561c07d3/datos/galeria.json"
+   "url": null
   },
   "RUTA": {
-   "titulo": "Recorrido esquemático de main",
+   "titulo": "Recorrido esquemático de la web",
    "tipo": "datos_institucionales",
    "acceso": "leida",
    "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/bcd75de47814487775f4ec219bec6da0561c07d3/datos/recorrido.json"
