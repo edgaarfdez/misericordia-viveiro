@@ -8,7 +8,8 @@ RAIZ = os.path.join(BASE, SITIO) if SITIO else os.path.join(BASE, "dist/manager-
 RUTA = os.environ.get("RUTA", "juegos/manager/" if SITIO else "index.html")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); PORT = srv.server_address[1]
+socketserver.ThreadingTCPServer.daemon_threads = True
+srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); PORT = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{PORT}/{RUTA}"; res = []
 def prueba(i, d, f):
     try: f(); res.append((i, True)); print(f"✔ {i}  {d}")

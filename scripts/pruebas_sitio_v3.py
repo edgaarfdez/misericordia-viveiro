@@ -7,8 +7,14 @@ NAVEGADOR = os.environ.get("NAVEGADOR", "chromium")   # chromium, firefox o webk
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, "_site"); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"http://127.0.0.1:{P}/"
+socketserver.ThreadingTCPServer.daemon_threads = True
+srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"http://127.0.0.1:{P}/"
 res = []
+# Errores de consola propios: los que vienen de este sitio. Los de terceros (el vídeo de YouTube de la portada, fuera del Manager) no cuentan;
+# las páginas del Manager no cargan nada de fuera (CSP connect-src/img-src 'self'), así que ahí no se descarta nada.
+def propio(m):
+    u = (m.location or {}).get("url") or ""
+    return not u or u.startswith(U)
 def prueba(i, d, f):
     try: f(); res.append(True); print(f"✔ {i}  {d}")
     except Exception as e: res.append(False); print(f"✘ {i}  {d}\n    {str(e)[:500]}")
@@ -17,7 +23,7 @@ def ok(c, m="falló"):
 with sync_playwright() as pw:
     nav = getattr(pw, NAVEGADOR).launch(); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
-        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
+        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
     def t1():
         c, p, errs = nueva(viewport={"width": 1280, "height": 800}); p.goto(U); p.wait_for_load_state("load")
         ok(p.locator("a[href$='juegos/manager/']").count() >= 1, "enlace al Manager en la portada ES")
@@ -56,7 +62,7 @@ with sync_playwright() as pw:
     prueba("SIT-04", "axe-core WCAG 2.2 AA en ES/GL, claro/oscuro", t4)
     def t5():
         for ruta in ("", "la-cofradia/", "procesion/", "noticias/", "galeria/", "hermandad/", "contacto/", "aviso-legal/", "gl/", "gl/procesion/"):
-            c, p, errs = nueva(); r = p.goto(U + ruta); p.wait_for_load_state("load"); errs = [e for e in errs if 'ERR_TUNNEL' not in e]; ok(r.status == 200 and not errs, f"{ruta}: {r.status} {errs}"); c.close()
+            c, p, errs = nueva(); r = p.goto(U + ruta); p.wait_for_load_state("load"); ok(r.status == 200 and not errs, f"{ruta}: {r.status} {errs}"); c.close()
     prueba("SIT-05", "regresión: las demás páginas del sitio cargan sin errores", t5)
     def t6():
         disp = pw.devices["iPhone 13"] if NAVEGADOR == "webkit" else pw.devices["Pixel 7"] if NAVEGADOR == "chromium" else {"viewport": {"width": 390, "height": 844}}
