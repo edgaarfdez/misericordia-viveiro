@@ -27,6 +27,7 @@
     cuotas_sin_poblacion_o_cuota: "Faltan población o cuota vigente para cobrar y cerrar el ejercicio de cofrades.",
     confianza_desconocida: "La confianza de los cofrades es desconocida: no se cierra el ejercicio.",
     cuota_ejercicio_sin_cobrar: "INCIDENCIA: el ejercicio no tiene la cuota cobrada (partida anterior o historial ambiguo). Se preserva el saldo, no se cobra con efecto retroactivo y el cierre queda bloqueado hasta decidirlo.",
+    procesion_sin_balance: "El Jueves Santo anterior no tiene balance cerrado: ciérralo para preparar el del año siguiente.",
     preparacion_parcial: "La preparación procesional es parcial: hay tareas pendientes o no evaluables; el balance no inventa una nota."
   });
 
@@ -239,6 +240,11 @@
       const lg = logros(s, "cierre"); if (lg && !lg.ok) return fallo(s, lg.codigo, lg.mensaje);
       // 5) Siguiente ejercicio: la cuota nueva se cobra UNA vez al inicio
       if (cerrado) { const c2 = s.est.cofrades; if (c2.cuota.vigente !== null && c2.cuota.ultimoCobrado !== c2.ejercicio) { const r = s.run("cobrar-cuotas", CONCEPTO("Cuotas del ejercicio " + c2.ejercicio + " (inicio de ejercicio)", "Cotas do exercicio " + c2.ejercicio + " (inicio de exercicio)", ""), "c.6"); if (!r.ok) return fallo(s, r.codigo, r.mensaje); } }
+      // 6) Jueves Santo del año siguiente (misma ruta y cortejo del contenido): solo si la jornada anterior tiene balance; si no, se avisa
+      if (cerrado && esObj(s.est.procesion) && s.est.procesion.v && ctx && ctx.procesion && Array.isArray(ctx.procesion.secciones) && global.ManagerCalendario) {
+        const P = s.est.procesion, sig = info.anio + 1, js = global.ManagerCalendario.liturgicas(sig).jueves;
+        if (anioDe(P.jornada) < sig) { if (!P.balance) s.falta("procesion_sin_balance"); else { const r = s.run("renovar-procesion", { jornada: js, inicio: { fecha: js, minuto: P.inicio.minuto }, secciones: ctx.procesion.secciones }, "c.7"); if (!r.ok) return fallo(s, r.codigo, r.mensaje); } }
+      }
       return fin(s, { ejercicioCerrado: cerrado ? ej : null, anio: info.anio });
     }
 

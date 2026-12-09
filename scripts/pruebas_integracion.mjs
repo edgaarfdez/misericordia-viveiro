@@ -450,6 +450,20 @@ prueba("INT-31", "Batería sintética de partidas 2.0: nueva, avanzada, fondos s
   for (const [n, txt] of Object.entries(malos)) { const alm = almacen(), gu = GU.crear({ almacen: alm, ahora: () => 1, D: datosManager(BASE), C: datosCarrera(BASE) }); const r = gu.importar(txt, { politica: MG.POLITICA }); ok(!r.ok && (r.preservado || r.bloqueada || r.codigo), n + ": no se importa y no se pierde el texto (" + (r.codigo || r.mensaje) + ")"); huecos.push(n + "→rechazada"); }
   console.log("   batería:", huecos.join(" | "));
 });
+prueba("INT-32", "Jueves Santo cada año: renovar exige balance cerrado, usa el Jueves Santo litúrgico, archiva la jornada anterior y no se repite", () => {
+  const { orq } = entorno(11, null, Object.assign({}, CTXP)); let e = nuevaCarrera(11), n = 0; const op = () => "rp-" + String(++n).padStart(4, "0");
+  const secc = e.procesion.secciones.map(x => ({ id: x.id, tipo: x.tipo, largo: x.largo, cabeza: x.cabeza })), cmd = (tipo, carga) => ({ operationId: op(), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga });
+  const sin = X.ejecutar(e, cmd("renovar-procesion", { jornada: "2028-04-13", inicio: { fecha: "2028-04-13", minuto: 1260 }, secciones: secc }), REG, CTXP); ok(!sin.ok && sin.codigo === "balance_no_disponible", "sin balance no se renueva: " + sin.codigo);
+  let r = orq.ordenar(e, cmd("generar-pronostico", {})); e = r.estado; r = orq.procesion(e, { opId: op(), paso: "decidir", opcion: "suspender" }); ok(r.ok && r.estado.procesion.balance, "suspendida con balance"); e = r.estado;
+  const mismoAnio = X.ejecutar(e, cmd("renovar-procesion", { jornada: "2027-12-01", inicio: { fecha: "2027-12-01", minuto: 1260 }, secciones: secc }), REG, CTXP); ok(!mismoAnio.ok, "no se renueva dentro del mismo año");
+  const ctxP = Object.assign({}, CTXP, { procesion: { secciones: secc } }), o2 = entorno(11, null, ctxP).orq;
+  e = o2.avanzar(e, { opId: op(), semanas: 48 }).estado; for (let i = 0; i < 60 && !e.calendario.reloj.cierres["2027"]; i++) e = o2.avanzar(e, { opId: op(), semanas: 1 }).estado;
+  const c = o2.cerrarAnio(e, { opId: "rp-cierre" }); ok(c.ok, "cierre: " + c.codigo); const P = c.estado.procesion;
+  ok(P.estado === "listo" && P.jornada === "2028-04-13" && P.balance === null && P.anteriores.length === 1 && P.anteriores[0].jornada === "2027-03-25" && P.anteriores[0].balance, "nueva jornada 13/04/2028 y la de 2027 archivada con su balance");
+  ok(P.secciones.every((x, i) => x.cabeza === secc[i].cabeza), "el cortejo vuelve a su posición inicial");
+  const c2 = o2.cerrarAnio(c.estado, { opId: "rp-cierre" }); ok(c2.repetida && c2.estado.procesion.anteriores.length === 1, "repetir el cierre no renueva dos veces");
+  const g = GU.crear({ almacen: almacen(), ahora: () => 1 }); g.guardar(c.estado, { ranura: "carrera", reemplazar: true }); const cg = g.cargar({ ranura: "carrera" }); ok(cg.ok && cg.estado.checksum === c.estado.checksum, "guardar y cargar con la jornada renovada");
+});
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
 process.exit(fallos ? 1 : 0);
