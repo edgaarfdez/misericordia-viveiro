@@ -337,6 +337,22 @@ prueba("INT-25", "D5 indicadores derivados: solo recibidos y activos, servicio c
   const { orq } = entorno(5, null, CX); ok(!orq.derivarMetricas(e).componentes.organizacion || !orq.derivarMetricas(e).componentes.organizacion.coordinacion, "sin mejoras no se inventa coordinación");
   const dm = orq.derivarMetricas(z); ok(dm.componentes.organizacion.coordinacion.valor === 62 && !dm.faltan.includes("organizacion.coordinacion"), "con mejoras activas alimenta la rúbrica de organización · coordinación"); ok(JSON.stringify(IND.calcular(z, CX)) === JSON.stringify(IND.calcular(JSON.parse(JSON.stringify(z)), CX)), "cálculo puro: cargar o repetir no reaplica");
 });
+prueba("INT-26", "D8 XP anual: 5 × valoración, tope 500, una vez por ejercicio, nunca con valoración incompleta; simulación de tiempo hasta el nivel 100", () => {
+  const cfg = Object.assign({}, CTXP.config || {}, { fuentesXp: { "gestion-anual": { max: 500 } } }), completa = v => () => ({ economia: { pagos: { valor: v, bruto: v }, reserva: { valor: v, bruto: v }, resultado: { valor: v, bruto: v } }, cofrades: { participacion: { valor: v, bruto: v }, captacion: { valor: v, bruto: v } }, patrimonio: { revisiones: { valor: v, bruto: v }, conservacion: { valor: v, bruto: v } }, actividades: { plan: { valor: v, bruto: v }, participacion: { valor: v, bruto: v } }, organizacion: { coordinacion: { valor: v, bruto: v }, decision: { valor: v, bruto: v }, preparacion: { valor: v, bruto: v } } });
+  const cierre = (ctxX, op) => { const { orq } = entorno(11, null, ctxX); let e = nuevaCarrera(11); e = orq.avanzar(e, { opId: op + "-av", semanas: 48 }).estado; for (let i = 0; i < 3 && !e.calendario.reloj.cierres["2027"] && e.calendario.gameDate < "2027-12-30"; i++) e = orq.avanzar(e, { opId: op + "-a" + i, semanas: 1 }).estado; return { orq, r: orq.cerrarAnio(e, { opId: op + "-cierre" }) }; };
+  const a = cierre(Object.assign({}, CTXP, { config: cfg }), "xp-a"); ok(a.r.ok && (a.r.estado.progresion.xp || 0) === 0 && a.r.faltantes.some(f => f.id === "xp_anual_valoracion_incompleta"), "valoración incompleta: no se concede XP y se avisa");
+  const b = cierre(Object.assign({}, CTXP, { config: cfg, metricasExtra: completa(80) }), "xp-b"); const ev = b.r.estado.reputaciones.historial[0]; ok(b.r.ok && ev.parcial === false, "valoración completa: " + JSON.stringify(ev && ev.parcial));
+  const esperado = Math.min(500, Math.round(5 * ev.global)); ok(b.r.estado.progresion.xp === esperado && b.r.estado.progresion.xpFuentes["gestion-anual-1"] === esperado && esperado > 0, "XP = 5 × " + ev.global + " = " + esperado);
+  const b2 = b.orq.cerrarAnio(b.r.estado, { opId: "xp-b-cierre" }); ok(b2.repetida && b2.estado.progresion.xp === esperado, "repetir el cierre no concede otra vez");
+  const b3 = b.orq.cerrarAnio(b.r.estado, { opId: "xp-b-cierre-otro" }); ok(b3.estado.progresion.xp === esperado, "otro opId para el mismo ejercicio tampoco duplica");
+  // sin concesiones retroactivas: una carrera cargada sin XP anual no recibe XP al migrar (la concesión solo ocurre al cerrar un ejercicio)
+  const c = cierre(Object.assign({}, CTXP, { config: Object.assign({}, cfg, { fuentesXp: {} }), metricasExtra: completa(80) }), "xp-c"); ok((c.r.estado.progresion.xp || 0) === 0, "sin fuente autorizada no hay XP");
+  // simulación: años hasta el nivel 100 con XP anual constante (sin logros originales recuperados) y con el máximo teórico de los logros del diseño (9.800 XP)
+  const xpNivel = n => 100 * (n - 1) + 5 * (n - 1) * (n - 2) / 2, anios = (xpAnual, base) => Math.ceil((xpNivel(100) - base) / xpAnual);
+  ok(xpNivel(100) === 34155, "nivel 100 = 34.155 XP"); const tabla = [100, 90, 80, 70, 60].map(v => [v, Math.min(500, Math.round(5 * v)), anios(Math.min(500, Math.round(5 * v)), 0), anios(Math.min(500, Math.round(5 * v)), 9800)]);
+  ok(tabla[0][2] === 69 && tabla[0][3] === 49, "con valoración 100: " + tabla[0][2] + " años sin logros; " + tabla[0][3] + " con los 9.800 XP de logros; tabla " + JSON.stringify(tabla));
+  console.log("  [simulación D8] valoración → XP/año → años a nivel 100 (sin logros / con 9.800 XP de logros): " + JSON.stringify(tabla));
+});
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
 process.exit(fallos ? 1 : 0);

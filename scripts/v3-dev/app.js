@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3;
-  const CTX = { catalogo: F.catalogo, edificios: F.edificios, actividades: F.actividades, espacioLibre: e => ManagerInstalaciones.espacioLibre(e, CTX) };   // el espacio libre se calcula sobre el estado vigente en cada orden
+  const CTX = { catalogo: F.catalogo, edificios: F.edificios, actividades: F.actividades, espacioLibre: e => ManagerInstalaciones.espacioLibre(e, CTX), config: { fuentesXp: { "gestion-anual": { max: 500 } }, indicadorBase: 50, actividadesMax: 4 } };   // el espacio libre se calcula sobre el estado vigente en cada orden
   const K = "cmv3dev:", DESTINOS = ["inicio", "cofradia", "economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"];
   const T = {
     es: { aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",

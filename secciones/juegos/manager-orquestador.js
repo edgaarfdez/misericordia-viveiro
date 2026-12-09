@@ -165,8 +165,11 @@
       if (mv.length) { const sin = mv.filter(m => m.ambito === undefined && m.categoria === undefined).length; (comp.economia = comp.economia || {}).conciliacion = { valor: Math.round(100 * (mv.length - sin) / mv.length), bruto: mv.length - sin }; proc["economia.conciliacion"] = "movimientos clasificados / movimientos del libro"; }
       const pr = preparacion(e); if (pr.porcentaje !== null) { (comp.organizacion = comp.organizacion || {}).preparacion = { valor: pr.porcentaje, bruto: pr.resueltas }; proc["organizacion.preparacion"] = "tareas de preparación resueltas / tareas"; }
       const d = e.procesion && e.procesion.meteo && e.procesion.meteo.decision; if (d && anio !== null && String(e.procesion.jornada).startsWith(String(anio))) { (comp.organizacion = comp.organizacion || {}).decision = { valor: d.premiable === true ? 100 : 0, bruto: null }; proc["organizacion.decision"] = "decisión meteorológica registrada (premiable sí/no)"; }
+      { const hc = e.cofrades && Array.isArray(e.cofrades.historial) ? e.cofrades.historial[e.cofrades.historial.length - 1] : null, mx = ctx && ctx.config && ENT(ctx.config.actividadesMax) && ctx.config.actividadesMax > 0 ? ctx.config.actividadesMax : 4;
+        if (hc && ENT(hc.actividades)) { (comp.actividades = comp.actividades || {}).participacion = { valor: Math.min(100, Math.round(100 * hc.actividades / mx)), bruto: hc.actividades }; proc["actividades.participacion"] = "actividades realizadas del ejercicio (tope de la fórmula de crecimiento) / máximo " + mx; } }   // D2: las actividades cuentan para la evaluación anual sin superar el límite
       if (global.ManagerIndicadores) { const ind = global.ManagerIndicadores.calcular(e, ctx); if (ind.coordinacion.fuentes.length) { (comp.organizacion = comp.organizacion || {}).coordinacion = { valor: ind.coordinacion.valor, bruto: ind.coordinacion.bonus }; proc["organizacion.coordinacion"] = "indicador de simulación 50/100 más mejoras activas de adquisiciones (tope +12)"; } }   // D5: solo con mejoras recibidas y activas
       if (ENT(e.cofrades.confianza)) { (comp.cofrades = comp.cofrades || {}).confianza = { valor: e.cofrades.confianza, bruto: e.cofrades.confianza }; proc["cofrades.confianza"] = "confianza registrada de los cofrades"; }
+      if (ctx && typeof ctx.metricasExtra === "function") { const ex = ctx.metricasExtra(e) || {}; for (const [a, o] of Object.entries(ex)) for (const [b, v] of Object.entries(o || {})) { comp[a] = comp[a] || {}; if (!comp[a][b]) { comp[a][b] = v; proc[a + "." + b] = "métrica aportada por un módulo adicional"; } } }   // métricas de módulos aún no integrados: solo rellenan huecos
       return { componentes: comp, procedencia: proc, faltan: ["economia.reserva", "economia.resultado", "organizacion.coordinacion", "cofrades.participacion", "cofrades.captacion", "patrimonio.revisiones", "patrimonio.conservacion", "actividades.plan", "actividades.participacion"].filter(k => { const [a, b] = k.split("."); return !(comp[a] && comp[a][b]); }) };
     }
 
@@ -207,6 +210,12 @@
       // 3) Reputación: rúbrica candidata con las métricas derivables (evaluación parcial si faltan)
       if (cerrado) { const dm = derivarMetricas(s.est);
         if (Object.keys(dm.componentes).length) { const r = s.run("evaluar-ejercicio", { ejercicio: ej, componentes: dm.componentes }, "c.3"); if (!r.ok && r.codigo !== "ejercicio_ya_evaluado") return fallo(s, r.codigo, r.mensaje); s.falta("reputacion_parcial"); } else s.falta("reputacion_sin_metricas"); }
+      // 3b) XP anual (D8, 09/12/2026): 5 × puntuación anual de gestión, máx. 500 por ejercicio, una sola concesión por carrera y ejercicio; nunca con valoración incompleta ni retroactiva
+      if (cerrado && s.est.reputaciones && s.est.progresion && ctx && ctx.config && ctx.config.fuentesXp && ctx.config.fuentesXp["gestion-anual"]) {
+        const ev = (s.est.reputaciones.historial || []).find(x => x.ejercicio === ej);
+        if (!ev || ev.parcial !== false || ev.global === null) s.falta("xp_anual_valoracion_incompleta");
+        else { const xp = Math.min(500, Math.round(5 * ev.global)), fid = "gestion-anual-" + ej; if (xp >= 1 && !(fid in (s.est.progresion.xpFuentes || {}))) { const r = s.run("otorgar-xp", { tipo: "gestion-anual", fuenteId: fid, cantidad: xp, fondo: "caja", conceptoEs: "XP anual", conceptoGl: "XP anual" }, "c.3x"); if (!r.ok) return fallo(s, r.codigo, r.mensaje); } }
+      }
       // 4) Progresión: solo con catálogo
       const lg = logros(s, "cierre"); if (lg && !lg.ok) return fallo(s, lg.codigo, lg.mensaje);
       // 5) Siguiente ejercicio: la cuota nueva se cobra UNA vez al inicio
