@@ -182,7 +182,7 @@ with sync_playwright() as pw:
         pg = abrir(b); orig = open(os.path.join(RAIZ, "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read()
         pg.evaluate("(t) => localStorage.setItem('misericordia-manager-v2', JSON.stringify({ranuras:[{texto:t},null,null],auto:false}))", orig); antes = pg.evaluate("localStorage.getItem('misericordia-manager-v2')")
         pg.click("#btn-migrar"); pg.click("#btn-buscar-v2"); pg.wait_for_selector("#mig-lista li .mig-crear"); tx = pg.inner_text("#mig-lista"); ok("2029" in tx and "633" in tx, "lista la partida con año y hermanos: " + tx)
-        pg.click(".mig-crear"); d = pg.inner_text("dialog"); ok("100 €" in d and "NUEVA" in d and "no se modifican" in d, "el diálogo explica qué se traslada y qué no: " + d[:200]); pg.locator("dialog button:has-text('Confirmar')").click()
+        pg.click(".mig-crear"); d = pg.inner_text("dialog"); ok("100 €" in d and "NUEVA" in d and "No modifica tu partida" in d and "exporta antes una copia" in d and "conserva aparte" in d, "el diálogo explica qué se traslada y qué no: " + d[:200]); pg.locator("dialog button:has-text('Confirmar')").click()
         pg.wait_for_selector("#cab-avanzar-semana"); ok(ev(pg, "cofrades.total") == 633 and ev(pg, "calendario.gameDate") == "2030-02-01" and ev(pg, "migraciones[0].id") == "legado-a-carrera-v3", "carrera V3 creada con 633 hermanos, 2030-02-01 y nota de migración")
         ok(pg.evaluate("localStorage.getItem('misericordia-manager-v2')") == antes, "el guardado 2.0 queda intacto")
         for i in range(4): pg.click("#cab-avanzar-semana")
