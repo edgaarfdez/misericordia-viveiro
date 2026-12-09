@@ -1,0 +1,26 @@
+import http.server, threading, socketserver, functools, json, sys
+from playwright.sync_api import sync_playwright
+R="/home/claude/work"; axe=open("/tmp/axe/node_modules/axe-core/axe.min.js").read()
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+srv=socketserver.TCPServer(("127.0.0.1",0),functools.partial(Q,directory=R)); P=srv.server_address[1]; threading.Thread(target=srv.serve_forever,daemon=True).start()
+tot=0
+with sync_playwright() as pw:
+    for nombre in ("chromium","firefox"):
+        try: b=getattr(pw,nombre).launch()
+        except Exception as e: print(nombre,"no disponible:",str(e)[:80]); continue
+        for ancho in (1280,320):
+            pg=b.new_context(viewport={"width":ancho,"height":800}).new_page(); pg.goto(f"http://127.0.0.1:{P}/scripts/banco-v3/banco.html"); pg.wait_for_selector("body[data-listo]")
+            pg.click("#btn-nueva")
+            for lang in ("es","gl"):
+                pg.click("#nav-inicio") if ancho>=768 else pg.click("#nav-inicio"); pg.click(f"#idioma-{lang}")
+                for pant in ("inicio","tienda","economia","agenda","dialogo"):
+                    if pant=="dialogo": pg.click("#nav-tienda") if ancho>=768 else pg.click("#nav-tienda"); pg.click("#btn-comprar")
+                    elif ancho>=768 or pant in("inicio","tienda","agenda"): pg.click(f"#nav-{pant}")
+                    else: pg.click("#nav-mas"); pg.click(f"#nav-{pant}")
+                    r=pg.evaluate("(src)=>{(0,eval)(src);return axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})}",axe)
+                    v=[(x['id'],x['impact'],len(x['nodes'])) for x in r['violations']]; tot+=len(v)
+                    print(nombre,ancho,lang,pant,"violaciones:",v if v else 0)
+                    if pant=="dialogo": pg.keyboard.press("Escape")
+        b.close()
+print("TOTAL violaciones:",tot)
