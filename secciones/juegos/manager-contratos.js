@@ -102,6 +102,7 @@
     eventos: { propietario: "despachador", solicitan: ["calendario", "hechos"], emite: "decisión y consecuencias persistidas" },
     procesion: { propietario: "procesional", solicitan: ["calendario", "ui"], emite: "subfase/posiciones/balance único" },
     economia: { propietario: "economia", solicitan: ["tienda", "eventos", "prestamos", "proyectos", "ui"], emite: "sobres, fondos finalistas, compromisos y préstamos; el saldo sigue siendo del libro" },
+    patrimonio: { propietario: "patrimonio", solicitan: ["tienda", "ui", "calendario"], emite: "fichas históricas, vestidor, restauraciones, exposiciones, préstamos, donaciones y tercer paso" },
     tienda: { propietario: "tienda", solicitan: ["ui", "proyectos"], emite: "cotizaciones congeladas, ofertas con caducidad, pedidos y artículos adquiridos" },
     cofrades: { propietario: "cofrades", solicitan: ["calendario", "actividades", "ui"], emite: "población agregada, cuota vigente/próxima, contadores del ejercicio y crecimiento con residuo" },
     activo: { propietario: "motor-legado", solicitan: ["ui"], emite: "estado del motor 2.0 hasta que cada parte tenga dueño" },
@@ -109,7 +110,7 @@
     persistencia: { propietario: "guardado", solicitan: ["motor tras commit"], emite: "última revisión válida y copia" },
     notificacion: { propietario: "presentacion", solicitan: ["hechos firmados"], emite: "mensaje accesible sin mutar estado" }
   });
-  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "tienda", "activo"];
+  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "tienda", "patrimonio", "activo"];
   const propietarioDe = porcion => PROPIETARIOS[porcion] ? PROPIETARIOS[porcion].propietario : null;
 
   // ---------- Envoltorio del estado persistido ----------
@@ -117,8 +118,8 @@
   const RE_FONDO = /^[a-z][a-z0-9-]{1,39}$/;
   const RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
   const CAMPOS = ["juego", "schemaVersion", "unidad", "catalogoVersion", "careerId", "revision", "createdAt", "calendario", "rng", "libro", "operaciones",
-    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "tienda", "activo", "migraciones", "checksum"];
-  const OPCIONALES = ["economia", "cofrades", "tienda"];   // estados guardados antes de CMV3-03 no la tienen: se leen como «sin sobres, fondos ni compromisos»
+    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "tienda", "patrimonio", "activo", "migraciones", "checksum"];
+  const OPCIONALES = ["economia", "cofrades", "tienda", "patrimonio"];   // estados guardados antes de CMV3-03 no la tienen: se leen como «sin sobres, fondos ni compromisos»
   const LIM_MOVIMIENTOS = 200000, LIM_OPERACIONES = 200000;
 
   function estadoNuevo(op) {
@@ -183,6 +184,8 @@
     if ("cofrades" in e && !esObj(e.cofrades)) mal("cofrades");
     else if (esObj(e.cofrades) && global.ManagerCofrades && typeof global.ManagerCofrades.problemas === "function") for (const m of global.ManagerCofrades.problemas(e)) mal("cofrades: " + m);
     if (esObj(e.progresion) && "v" in e.progresion && global.ManagerProgresion && typeof global.ManagerProgresion.problemas === "function") for (const m of global.ManagerProgresion.problemas(e)) mal("progresión: " + m);
+    if ("patrimonio" in e && !esObj(e.patrimonio)) mal("patrimonio");
+    else if (esObj(e.patrimonio) && global.ManagerPatrimonio && typeof global.ManagerPatrimonio.problemas === "function") for (const m of global.ManagerPatrimonio.problemas(e)) mal("patrimonio: " + m);
     if ("tienda" in e && !esObj(e.tienda)) mal("tienda");
     else if (esObj(e.tienda) && global.ManagerTienda && typeof global.ManagerTienda.problemas === "function") for (const m of global.ManagerTienda.problemas(e)) mal("tienda: " + m);
     if (typeof e.checksum !== "string" || e.checksum !== checksum(e)) mal("checksum de integridad");

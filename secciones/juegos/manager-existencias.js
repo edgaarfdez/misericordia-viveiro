@@ -15,6 +15,7 @@
   const MENSAJES = Object.freeze({
     reventa_no_disponible: { es: "La reventa no está disponible: falta el porcentaje de reventa en la configuración.", gl: "A reventa non está dispoñible: falta a porcentaxe de reventa na configuración." },
     bien_protegido: { es: "Un bien protegido no puede venderse.", gl: "Un ben protexido non pode venderse." },
+    bien_no_vendible: { es: "Este bien no se puede vender mientras esté prestado, expuesto, en restauración o sea de otra persona.", gl: "Este ben non se pode vender mentres estea prestado, exposto, en restauración ou sexa doutra persoa." },
     coste_desconocido: { es: "Se desconoce el coste pagado de ese bien: no se puede revender.", gl: "Descóñecese o custo pagado dese ben: non se pode revender." }
   });
   const msg = (c, i) => (MENSAJES[c] || E().MENSAJES[c] || E().MENSAJES.carga_invalida)[i === "gl" ? "gl" : "es"];
@@ -72,7 +73,7 @@
       validar: (e, c, ctx) => {
         if (!esObj(c) || typeof c.id !== "string" || !c.id) return no("identificador_invalido"); const b = e.inventario.find(x => x.id === c.id); if (!b) return no("no_existe");
         const bps = ctx && ctx.config && ctx.config.reventaBps; if (!ENT(bps) || bps < 0 || bps > 10000) return no("reventa_no_disponible");
-        if (b.protegido === true) return no("bien_protegido"); if (!ENT(b.costePagado) || b.costePagado < 0) return no("coste_desconocido");
+        if (b.protegido === true) return no("bien_protegido"); if (b.prestado === true || b.expuesto === true || b.comprometido === true || b.propiedad === "ajena") return no("bien_no_vendible"); if (!ENT(b.costePagado) || b.costePagado < 0) return no("coste_desconocido");
         if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, E().fondoDe(c))) return no("fondo_inexistente"); return bilingue(c) ? null : no("concepto_invalido");
       },
       calcular: (b, c, api, ctx) => {
