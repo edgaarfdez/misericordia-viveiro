@@ -1,0 +1,21 @@
+{
+  "status": "base_previa_con_revision_humana_pendiente",
+  "terms": {
+    "Cofradía": "Confraría",
+    "Grupo Joven": "Grupo Xove",
+    "acontecimiento": "acontecemento",
+    "enseres": "aveños",
+    "inventario": "inventario",
+    "mantenimiento": "mantemento",
+    "llevadores": "levadores",
+    "archivo": "arquivo",
+    "turno": "quenda",
+    "presupuesto": "orzamento",
+    "negociación": "negociación",
+    "requisitos": "requisitos",
+    "entrega": "entrega",
+    "plazo": "prazo",
+    "Nuestra Señora de la Clemencia": "Nosa Señora da Clemencia"
+  },
+  "proper_names_policy": "Conservar denominación oficial,no traducir automáticamente nombres propios."
+}
