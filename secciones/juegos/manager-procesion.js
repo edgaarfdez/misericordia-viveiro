@@ -52,6 +52,18 @@
     incidencia_inexistente: { es: "No existe esa incidencia.", gl: "Non existe esa incidencia." },
     incidencia_estado: { es: "La incidencia no está en un estado que lo permita.", gl: "A incidencia non está nun estado que o permita." },
     opcion_invalida: { es: "Opción de resolución no válida.", gl: "Opción de resolución non válida." },
+    paso_invalido: { es: "Ese paso no existe en el cortejo.", gl: "Ese paso non existe no cortexo." },
+    maniobra_requerida: { es: "Hay que estar en maniobra para ese movimiento.", gl: "Hai que estar en manobra para ese movemento." },
+    fuera_de_zona_carlos_v: { es: "El paso aún no ha llegado a la zona de Carlos V.", gl: "O paso aínda non chegou á zona de Carlos V." },
+    subfase_fuera_de_orden: { es: "Esa no es la siguiente subfase.", gl: "Esa non é a seguinte subfase." },
+    subfase_ya_completada: { es: "Esa subfase ya está hecha: no se repite.", gl: "Esa subfase xa está feita: non se repite." },
+    animacion_incompleta: { es: "La subfase actual aún no ha terminado.", gl: "A subfase actual aínda non rematou." },
+    progreso_invalido: { es: "El progreso debe avanzar sin pasar de 100.", gl: "O progreso debe avanzar sen pasar de 100." },
+    paso_completado: { es: "El paso ya volvió a hombros.", gl: "O paso xa volveu a ombros." },
+    arco_ocupado: { es: "El arco está ocupado por otro paso: solo pasa uno a la vez.", gl: "O arco está ocupado por outro paso: só pasa un á vez." },
+    orden_arco: { es: "Antes debe cruzar el paso que va delante.", gl: "Antes debe cruzar o paso que vai diante." },
+    maniobra_en_curso: { es: "Hay un paso a mitad de la maniobra de Carlos V.", gl: "Hai un paso a metade da manobra de Carlos V." },
+    pasos_pendientes: { es: "Un paso no ha terminado su maniobra: no se puede iniciar el retorno.", gl: "Un paso non rematou a súa manobra: non se pode iniciar o retorno." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
   });
   const no = (c, extra) => ({ codigo: c, mensaje: (MENSAJES[c] || E().MENSAJES[c] || MENSAJES.carga_invalida).es + (extra ? " (" + extra + ")" : "") });
@@ -98,7 +110,7 @@
         if (!RE_FECHA.test(c.jornada || "") || !esObj(c.inicio) || !relojOk(c.inicio) || (c.inicio.fecha !== c.jornada && c.inicio.fecha !== sumarDias(c.jornada, 1))) return no("jornada_invalida"); if (!Array.isArray(c.secciones) || !c.secciones.length || c.secciones.length > 40) return no("secciones_invalidas");
         const ids = new Set(); for (const s of c.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) return no("secciones_invalidas"); ids.add(s.id); } const f = revisar(c.secciones, g.longitud, c.limites, false); return f ? no(f) : null; },
       calcular: (b, c) => { b.procesion = { v: 1, estado: "listo", jornada: c.jornada, inicio: copia(c.inicio), reloj: copia(c.inicio), grafo: crearGrafo(c.recorrido), limites: copia(c.limites), ordenVerificado: c.ordenVerificado === true, discrepancias: copia(DISCREPANCIAS),
-        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, meteo: { pronostico: null, decision: null, aplazamientos: 0 }, incidencias: [], incidenciaAbierta: null, chequeos: {}, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
+        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, meteo: { pronostico: null, decision: null, aplazamientos: 0 }, incidencias: [], incidenciaAbierta: null, chequeos: {}, pasos: {}, arco: { ocupadoPor: null }, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
     avanzar: { propietario: "procesional", escribe: ["procesion"],   // `todos` = misma distancia para todo el cortejo; `avances` = distancias por sección
       validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!["en-marcha", "retorno"].includes(P.estado)) return no("transicion_invalida", P.estado); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia"); if (!esObj(c) || ((c.todos === undefined) === (c.avances === undefined))) return no("avance_invalido");
         const mov = {}; if (c.todos !== undefined) { if (!ENT(c.todos) || c.todos < 1) return no("avance_invalido"); for (const s of P.secciones) mov[s.id] = c.todos; } else { if (!esObj(c.avances) || !Object.keys(c.avances).length) return no("avance_invalido"); for (const [k, v] of Object.entries(c.avances)) { if (!P.secciones.some(s => s.id === k)) return no("seccion_inexistente"); if (!ENT(v) || v < 0) return no("avance_invalido"); mov[k] = v; } }
@@ -157,16 +169,41 @@
       validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !idOk(c.id)) return no("carga_invalida"); const i = incDe(pr(e), c.id); return !i ? no("incidencia_inexistente") : i.estado !== "resuelta" || pr(e).incidenciaAbierta !== i.id ? no("incidencia_estado") : null; },
       calcular: (b, c) => { const P = pr(b), i = incDe(P, c.id); P.incidenciaAbierta = null; P.estado = i.previo; P.historial.push({ estado: i.previo, minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: i.previo } }; } }
   });
-  /*@@C*/
+  // ---------- C · Máquina de Carlos V (sin relevos de llevadores) ----------
+  // Ecce-Homo: llegada segura → ruedas → columna bajada → cruce del arco → salida despejada → hombros. Clemencia: llegada → ruedas → cruce → salida despejada → hombros.
+  const SUBFASES = Object.freeze({ "ecce-homo": Object.freeze(["llegada-segura", "ruedas", "columna-bajada", "cruce-arco", "salida-despejada", "hombros"]), clemencia: Object.freeze(["llegada-segura", "ruedas", "cruce-arco", "salida-despejada", "hombros"]) });
+  const PASOS = Object.freeze(Object.keys(SUBFASES));
+  const pasoEst = (P, t) => P.pasos[t] || { idx: -1, progreso: 0, completado: false };
+  const pasoSec = (P, t) => P.secciones.findIndex(x => x.tipo === t);
+  const enCurso = P => PASOS.some(t => P.pasos[t] && !P.pasos[t].completado);
+  const salidaIdx = t => SUBFASES[t].indexOf("salida-despejada");
+  const salirManiobra0 = COMANDOS["salir-maniobra"], retorno0 = COMANDOS["iniciar-retorno"];
+  COMANDOS["salir-maniobra"] = Object.assign({}, salirManiobra0, { validar: (e, c) => salirManiobra0.validar(e, c) || (enCurso(pr(e)) ? no("maniobra_en_curso") : null) });
+  COMANDOS["iniciar-retorno"] = Object.assign({}, retorno0, { validar: (e, c) => retorno0.validar(e, c) || (enCurso(pr(e)) ? no("pasos_pendientes") : null) });
+  Object.assign(COMANDOS, {
+    "avanzar-subfase": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!esObj(c) || !PASOS.includes(c.paso) || pasoSec(P, c.paso) < 0) return no("paso_invalido"); if (P.estado !== "maniobra") return no("maniobra_requerida"); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia");
+        const st = pasoEst(P, c.paso), lista = SUBFASES[c.paso]; if (st.completado) return no("paso_completado"); const sig = lista[st.idx + 1]; if (c.subfase !== undefined) { const j = lista.indexOf(c.subfase); if (j < 0) return no("carga_invalida"); if (j <= st.idx) return no("subfase_ya_completada"); if (j !== st.idx + 1) return no("subfase_fuera_de_orden"); }
+        if (st.idx >= 0 && st.progreso < 100) return no("animacion_incompleta");
+        if (sig === "llegada-segura") { const pu = P.grafo.aristas.find(a => a.id === "puerta"); if (P.secciones[pasoSec(P, c.paso)].cabeza < pu.inicio) return no("fuera_de_zona_carlos_v"); }
+        if (sig === "cruce-arco") { if (P.arco.ocupadoPor !== null) return no("arco_ocupado"); for (let i = 0; i < pasoSec(P, c.paso); i++) { const t = P.secciones[i].tipo; if (PASOS.includes(t) && !(pasoEst(P, t).idx >= salidaIdx(t))) return no("orden_arco"); } } return null; },
+      calcular: (b, c) => { const P = pr(b), st = Object.assign({ idx: -1, progreso: 0, completado: false }, P.pasos[c.paso]), sig = SUBFASES[c.paso][st.idx + 1]; st.idx += 1; st.progreso = 0; if (sig === "cruce-arco") P.arco.ocupadoPor = c.paso; if (sig === "salida-despejada") P.arco.ocupadoPor = null; P.pasos[c.paso] = st;
+        return { cambios: { procesion: P }, resultado: { paso: c.paso, subfase: sig } }; } },
+    "avanzar-animacion": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!esObj(c) || !PASOS.includes(c.paso) || pasoSec(P, c.paso) < 0) return no("paso_invalido"); const st = pasoEst(P, c.paso); if (st.idx < 0) return no("subfase_fuera_de_orden"); if (st.completado) return no("paso_completado"); return ENT(c.progreso) && c.progreso > st.progreso && c.progreso <= 100 ? null : no("progreso_invalido"); },
+      calcular: (b, c) => { const P = pr(b), st = P.pasos[c.paso]; st.progreso = c.progreso; if (c.progreso === 100 && st.idx === SUBFASES[c.paso].length - 1) { st.completado = true; if (P.arco.ocupadoPor === c.paso) P.arco.ocupadoPor = null; }
+        return { cambios: { procesion: P }, resultado: { paso: c.paso, subfase: SUBFASES[c.paso][st.idx], progreso: st.progreso, completado: st.completado } }; } }
+  });
   /*@@D*/
   // ---------- Lectura pura ----------
   const balance = e => (hay(e) && pr(e).balance ? copia(pr(e).balance) : null);
   function problemas(e) {
     if (!hay(e)) return []; const P = pr(e), err = []; if (!ESTADOS.includes(P.estado)) err.push("estado"); if (P.incidenciaAbierta !== null && !(incDe(P, P.incidenciaAbierta) && ["abierta", "reconocida", "resuelta"].includes(incDe(P, P.incidenciaAbierta).estado))) err.push("incidencia abierta"); if (P.incidencias.filter(i => i.estado !== "resuelta").length > 1) err.push("varias incidencias abiertas"); if (P.meteo.decision && !P.meteo.pronostico) err.push("decisión sin pronóstico");
+    let ocupa = null; for (const [t, st] of Object.entries(P.pasos)) { const L = SUBFASES[t]; if (!L || !ENT(st.idx) || st.idx < -1 || st.idx >= L.length || !ENT(st.progreso) || st.progreso < 0 || st.progreso > 100 || (st.completado && !(st.idx === L.length - 1 && st.progreso === 100))) err.push("paso " + t); else if (L[st.idx] === "cruce-arco") { if (ocupa) err.push("arco con dos pasos"); ocupa = t; } } if ((P.arco.ocupadoPor || null) !== ocupa) err.push("arco inconsistente");
     const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito })) : [] });
     if (!g || g.longitud !== P.grafo.longitud || g.aristas.some((a, i) => a.longitud !== P.grafo.aristas[i].longitud || a.inicio !== P.grafo.aristas[i].inicio)) return ["grafo"]; if (!limOk(P.limites)) err.push("límites"); if (!relojOk(P.reloj) || !relojOk(P.inicio) || P.reloj.fecha < P.inicio.fecha || (P.reloj.fecha === P.inicio.fecha && P.reloj.minuto < P.inicio.minuto)) err.push("reloj");
     const ids = new Set(); for (const s of P.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) err.push("sección " + s.id); ids.add(s.id); } if (!err.length) { const f = revisar(P.secciones, g.longitud, P.limites, false); if (f) err.push("secciones: " + f); }
     if (P.estado === "finalizado" && P.secciones[0].cabeza < g.longitud) err.push("finalizada sin llegar"); if (P.balance && !TERMINALES.includes(P.estado)) err.push("balance sin terminar"); return err; }
   const REGISTRO = Object.freeze(Object.assign({}, (global.ManagerReputacion || global.ManagerPlano || global.ManagerInstalaciones || {}).REGISTRO || {}, COMANDOS));
-  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, METEO_REFERENCIA, probIncidencia, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
+  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, METEO_REFERENCIA, probIncidencia, SUBFASES, PASOS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
 })(typeof window !== "undefined" ? window : globalThis);
