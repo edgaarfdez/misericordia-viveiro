@@ -96,7 +96,7 @@ def estatico(sitio: Path):
         js = [huella(x) for x in re.findall(r"<script>([\s\S]*?)</script>", h)]
         css = [huella(x) for x in re.findall(r"<style>([\s\S]*?)</style>", h)]
         for d, fuentes in dirs.items():
-            permitidas = CSP_EXACTA.get(d, set()) | (set(js) if d == "script-src" else set(css) if d == "style-src" else set())
+            permitidas = CSP_EXACTA.get(d, set()) | (set(js) | ({"'none'"} if not js else set()) if d == "script-src" else set(css) if d == "style-src" else set())
             extra = set(fuentes) - permitidas
             if extra: fallo(f"{r}: {d} incluye fuentes no permitidas: {sorted(extra)[:3]}")
             if d in CSP_EXACTA and d not in CON_HUELLAS and set(fuentes) != CSP_EXACTA[d]: fallo(f"{r}: {d} no es exactamente {CSP_EXACTA[d]}")

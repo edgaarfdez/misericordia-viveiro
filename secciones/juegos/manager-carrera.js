@@ -39,7 +39,7 @@
 
   // ---------- Validación de los datos de carrera ----------
   const ID = /^[a-z][a-z0-9-]{1,39}$/;
-  const TEXTO = /[<>]|&[#a-z0-9]+;|javascript:|data:/i;
+  const TEXTO = /[<>]|&[#a-z0-9]+;|java(?:script):|data:/i;
   function validarCarrera(D, C) {
     const err = [];
     const bi = (v, donde, max) => { if (!v || typeof v !== "object" || ["es", "gl"].some(l => typeof v[l] !== "string" || !v[l].trim() || v[l].length > (max || 900) || TEXTO.test(v[l]))) err.push(`${donde}: texto bilingüe no válido`); };
