@@ -110,7 +110,7 @@ with sync_playwright() as pw:
     def t15():
         pg = abrir(b); nueva(pg, "normal"); ok(ev(pg, "careerId").startswith("carrera-dev") and pg.evaluate("window.__v3.modo") == "normal", "carrera normal")
         ir(pg, "tienda"); tx = pg.inner_text("main"); ok("(72)" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in tx, "tienda normal con el catálogo EUR de 72 y sin FIXTURE")
-        ir(pg, "instalaciones"); ok(pg.query_selector("#btn-obra") is None and "Pendiente de datos" in pg.inner_text("main"), "sin obras FIXTURE en carrera normal")
+        ir(pg, "instalaciones"); ok(pg.query_selector("#btn-obra") is None and "FIXTURE" not in pg.inner_text("main") and pg.query_selector("#btn-obra-local") is not None, "obras normales de simulación y sin FIXTURE")
         pg.click("#nav-inicio"); pg.click("#herr summary"); ok(pg.query_selector("#btn-decision") is None, "sin decisión FIXTURE en carrera normal")
         pg.click("button:has-text('Portada')"); pg.click("#btn-nueva"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo'}).ok"), "respaldo al sustituir la carrera normal")
         ok(not pg.evaluate("window.__v3.GU.cargar({ranura:'pruebas'}).estado"), "la ranura de pruebas no se toca")
@@ -118,7 +118,7 @@ with sync_playwright() as pw:
         ir(pg, "tienda"); ok(pg.query_selector("#btn-comprar") is not None, "compras FIXTURE solo en pruebas"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'carrera'}).ok"), "la carrera normal sigue guardada aparte")
     prueba("V3D-15", "carrera normal sin artículos ni obras FIXTURE; modo de pruebas separado, identificado y con ranura propia", t15)
     def t16():
-        pg = abrir(b); nueva(pg, "normal"); ir(pg, "agenda"); ok("Pendiente de datos" in pg.inner_text("main") and pg.query_selector("#btn-prog-culto-prueba") is None, "actividades sin catálogo: pendiente explicado")
+        pg = abrir(b); nueva(pg, "normal"); ir(pg, "agenda"); ok(pg.query_selector("#btn-prog-besapies") is not None and pg.query_selector("#btn-prog-culto-prueba") is None, "actividades normales de simulación y sin culto FIXTURE")
         pg.click("button:has-text('Portada')"); pg.click("#btn-pruebas"); ir(pg, "agenda"); caja = ev(pg, "libro.fondos.caja"); ac = ev(pg, "acciones.disponibles")
         pg.click("#btn-prog-culto-prueba"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1, "coste y acción al programar")
         pg.click("#btn-real-culto-prueba"); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1 and "realizada" in pg.inner_text("#lista-prog"), "realizar no cobra otra vez")
@@ -147,6 +147,19 @@ with sync_playwright() as pw:
         pg.click("#nav-cofradia"); ok("Memoria: +2 / 12" in pg.inner_text("main"), "mejora visible")
         rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar"); ir(pg, "tienda"); ok(ev(pg, "revision") == rev and pg.evaluate("window.__v3.estado.inventario.some(x=>x.articuloId==='x-a001')"), "guardar/cargar conserva la compra")
     prueba("V3D-18", "tienda normal: filtro, ficha, bloqueo por requisito, encargo, entrega por avance, estado y guardado", t18)
+    def t19():
+        pg = abrir(b); nueva(pg, "normal"); ir(pg, "instalaciones"); caja = ev(pg, "libro.fondos.caja")
+        ok(pg.query_selector("#btn-obra-ampliado") is None and "almacén" in pg.inner_text("#obra-ampliado").lower(), "la ampliación explica que exige el almacén")
+        pg.click("#btn-obra-local"); tx = pg.inner_text("dialog"); ok("4500,00" in tx and "10.500,00" in tx and "300,00" in tx, "diálogo: 30 % / 70 % y mantenimiento 300 €: " + tx); pg.locator("dialog button:has-text('Confirmar')").click()
+        ok(ev(pg, "libro.fondos.caja") == caja - 450000, "30 % al formalizar"); ok(pg.query_selector("#btn-obra-local") is None and "en marcha" in pg.inner_text("#obra-almacen"), "una sola obra en marcha, con causa")
+        for i in range(12): pg.click("#cab-avanzar-semana")
+        ok(ev(pg, "instalaciones.principal") == "local" and ev(pg, "libro.fondos.caja") == caja - 1500000, "entrega a las 12 semanas con el 70 % restante"); ok("100" in pg.inner_text("main"), "capacidad 100 visible")
+        ir(pg, "agenda"); caja = ev(pg, "libro.fondos.caja"); ac = ev(pg, "acciones.disponibles"); pg.click("#btn-prog-besapies"); pg.locator("dialog button:has-text('Confirmar')").click()
+        ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1, "besapiés: 150 € y 1 acción"); ok("1/1" in pg.inner_text("#act-besapies"), "contador de la temporada")
+        pg.fill("#c-accion-social", "123"); pg.click("#btn-prog-accion-social"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 - 12300, "acción social elegida por el jugador")
+        pg.click("#btn-prog-besapies"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 - 12300, "segundo besapiés rechazado, sin cobro")
+        pg.click("#btn-real-besapies"); ok(ev(pg, "cofrades.contadores.actividades.length") == 1, "realizar cuenta como participación una vez")
+    prueba("V3D-19", "obras y actividades de la carrera normal: 30/70, plazo, entrega, límites y participación", t19)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")
