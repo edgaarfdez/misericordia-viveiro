@@ -85,6 +85,8 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | SEO-02 | Dirección canónica: una sola por página, absoluta, https y apuntando a sí misma; la 404 no se indexa | bloqueante | sin navegador |  |
 | SEO-03 | hreflang recíproco: cada página enlaza su equivalente es/gl y x-default, y la otra le devuelve el enlace | bloqueante | sin navegador |  |
 | SEO-04 | Títulos y descripciones propios de cada página e idioma, de longitud útil en los resultados de búsqueda | aviso | sin navegador |  |
+| MUS-01 | Museo: una página por portada, sala, catálogo, cronología, ficha publicable y exposición, en los dos idiomas | bloqueante | sin navegador |  |
+| MUS-02 | Museo: ni fotografías, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos | bloqueante | sin navegador | derechos de imagen |
 | CON-01 | Ningún dato sin confirmar se presenta como hecho: hora, recorrido, bandas y cuota llevan su aviso mientras no estén confirmados | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-01 | Registro de verificación (verificacion.json): entradas completas, sin datos personales, y ninguna bandera «confirmada» de sitio.json sin su entrada confirmada con fuente | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-02 | Datos oficiales al día: ninguna revisión vencida, ninguna previsión caducada y ningún dato publicado sin respaldo | aviso | sin navegador | veracidad (docs/verificacion-datos.md) |
@@ -132,6 +134,10 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | TEC-01 | Navegación completa con teclado en escritorio: todo control visible se alcanza, sin trampas, foco visible y nunca tapado por el menú fijo | bloqueante | Chromium · Firefox | WCAG 2.1.1 · 2.1.2 · 2.4.3 · 2.4.7 · 2.4.11 |
 | TEC-02 | Navegación completa con teclado en móvil (320 y 390 px), con el contenido desplazándose bajo el menú fijo | bloqueante | Chromium | WCAG 2.1.1 · 2.4.7 · 2.4.11 |
 | TEC-03 | «Saltar al contenido» es lo primero, se ve al recibir el foco y lleva al contenido principal | bloqueante | Chromium · Firefox · Webkit | WCAG 2.4.1 · 2.4.7 |
+| MUS-03 | Museo: todas las páginas caben a 320 px, solo piden la propia página y sus fuentes, y no dan errores | bloqueante | Chromium | WCAG 1.4.10 |
+| MUS-04 | Museo: buscador y filtros (tildes, varias palabras, sin resultados, dirección compartible, cambio de idioma), cronología y recorrido | bloqueante | Chromium · Firefox · Webkit |  |
+| MUS-05 | Museo sin JavaScript: textos, fuentes, enlaces y cambio de idioma disponibles; sin controles que no funcionen | bloqueante | Chromium |  |
+| MUS-06 | Museo: axe-core sin infracciones WCAG 2.2 A/AA y recorrido completo con teclado (escritorio y 320 px) | bloqueante | Chromium | WCAG 2.2 AA |
 | PAN-01 | Pantallas de 320 px (y zoom al 400 %): nada obliga a desplazarse en horizontal y todo cabe | bloqueante | Chromium · Firefox · Webkit | WCAG 1.4.10 |
 | PAN-02 | Zoom al 200 % (ventana de 1280 px): sin desplazamiento horizontal y el menú fijo deja ver el contenido | bloqueante | Chromium · Firefox · Webkit | WCAG 1.4.4 · 1.4.10 · 2.4.11 |
 | PAN-03 | Móvil en horizontal: cabecera y menú fijos no tapan más de un tercio, el menú abierto se puede recorrer entero | bloqueante | Chromium · Firefox · Webkit | WCAG 1.3.4 · 1.4.10 |

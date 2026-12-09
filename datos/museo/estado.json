@@ -1,0 +1,4 @@
+{
+ "_ayuda": "aprobado: true solo tras la revisión institucional de los textos y del gallego. Mientras sea false las páginas del museo llevan noindex, no entran en el sitemap y muestran el aviso de revisión.",
+ "aprobado": false
+}

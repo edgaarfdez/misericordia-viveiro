@@ -139,7 +139,7 @@ main:focus{outline:none}
     <ul class="nav" id="nav">
       <li><a href="./"><span class="es">Inicio</span><span class="gl">Inicio</span></a></li>
       <li><a href="la-cofradia/"><span class="es">La Cofradía</span><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a></li><li><a href="la-cofradia/#titulares">Titulares</a></li><li><a href="la-cofradia/#identidad"><span class="es">Escudo y símbolos</span><span class="gl">Escudo e símbolos</span></a></li><li><a href="la-cofradia/#junta"><span class="es">Junta de Gobierno</span><span class="gl">Xunta de Goberno</span></a></li><li><a href="la-cofradia/#sede">Sede</a></li><li><a href="historia/"><span class="es">Historia y patrimonio</span><span class="gl">Historia e patrimonio</span></a></li><li><a href="documentacion/"><span class="es">Documentación</span><span class="gl">Documentación</span></a></li></ul></li>
+        <ul><li><a href="la-cofradia/#historia"><span class="es">Historia</span><span class="gl">Historia</span></a></li><li><a href="la-cofradia/#titulares">Titulares</a></li><li><a href="la-cofradia/#identidad"><span class="es">Escudo y símbolos</span><span class="gl">Escudo e símbolos</span></a></li><li><a href="la-cofradia/#junta"><span class="es">Junta de Gobierno</span><span class="gl">Xunta de Goberno</span></a></li><li><a href="la-cofradia/#sede">Sede</a></li><li><a href="historia/"><span class="es">Historia y patrimonio</span><span class="gl">Historia e patrimonio</span></a></li><li><a href="museo/"><span class="es">Museo Digital</span><span class="gl">Museo Dixital</span></a></li><li><a href="documentacion/"><span class="es">Documentación</span><span class="gl">Documentación</span></a></li></ul></li>
       <li><a href="procesion/"><span class="es">Procesión</span><span class="gl">Procesión</span> <span class="flecha">▼</span></a>
         <ul><li><a href="procesion/#dia-hora"><span class="es">Día y hora</span><span class="gl">Día e hora</span></a></li><li><a href="procesion/#itinerario">Itinerario</a></li><li><a href="procesion/#asistir"><span class="es">Para asistir</span><span class="gl">Para asistir</span></a></li><li><a href="procesion/#participar"><span class="es">Participar</span><span class="gl">Participar</span></a></li><li><a href="procesion/#bandas"><span class="es">Cortejo y bandas</span><span class="gl">Cortexo e bandas</span></a></li></ul></li>
       <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
@@ -863,6 +863,7 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
     <nav class="pie-cols" aria-label="Mapa de la web" data-es-label="Mapa de la web" data-gl-label="Mapa da web">
       <div class="pcol"><h2><span class="es">La Cofradía</span><span class="gl">A Confraría</span></h2><ul class="penl">
         <li><a href="historia/"><span class="es">Historia y patrimonio</span><span class="gl">Historia e patrimonio</span></a></li>
+        <li><a href="museo/"><span class="es">Museo Digital</span><span class="gl">Museo Dixital</span></a></li>
         <li><a href="la-cofradia/#titulares">Titulares</a></li>
         <li><a href="la-cofradia/#junta"><span class="es">Junta de Gobierno</span><span class="gl">Xunta de Goberno</span></a></li>
         <li><a href="documentacion/">Documentación</a></li>
@@ -1378,6 +1379,7 @@ document.addEventListener("click", e => {
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin || !u.pathname.startsWith(RR) || (RR === R && u.pathname.startsWith(R + "gl/")) || /\.[a-z0-9]+$/i.test(u.pathname)) return;   // el otro idioma es otra página: navegación normal
   if (u.pathname.startsWith(RR + "noticias/archivo/") && u.pathname !== location.pathname) return;
+  if (u.pathname.startsWith(RR + "museo/")) return;   // el museo son páginas propias: carga normal
   if ((u.pathname === RR + "documentacion/" || u.pathname === RR + "historia/") && u.pathname !== location.pathname) return;   // contenido solo en su propia página: carga normal   // Documentación: su lista solo está en su página, carga normal   // cada año del archivo es su propia página: carga normal
   e.preventDefault();
   const misma = u.pathname === location.pathname;

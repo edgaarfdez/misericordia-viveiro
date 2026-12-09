@@ -11,12 +11,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { PAGINAS_MUSEO, armazon } from "./museo.mjs";
 
 // Dirección pública de la web. Si la Cofradía estrena dominio propio, basta con cambiarla aquí y volver a generar.
 const SITIO = "https://edgaarfdez.github.io/misericordia-viveiro/";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
+const plantillaMuseo = armazon(plantilla);
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
 const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
@@ -112,6 +114,7 @@ const PAGINAS = [
   ...ARC.map(A => ({ ruta: `noticias/archivo/${A.anio}/`, vista: "archivo", archivo: A, og: "noticias",
     titulo: `Archivo histórico · ${A.anio}`, desc: `${A.fichas.length} publicaciones de la Cofradía de la Misericordia de Viveiro en ${A.anio}, con su fecha original, un resumen y el enlace a la entrada original.`,
     gl: { titulo: `Arquivo histórico · ${A.anio}`, desc: `${A.fichas.length} publicacións da Confraría da Misericordia de Viveiro en ${A.anio}, coa súa data orixinal, un resumo e a ligazón á entrada orixinal.` } })),
+  ...PAGINAS_MUSEO,
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
@@ -136,12 +139,20 @@ const srcset = p => IMG[p][2].map(w => `img/v/${p.replace(/\.\w+$/, "")}-${w}.we
 
 function cabeza(p, url, l) {
   const t = l === "gl" ? p.gl : p, nombre = NOMBRES[l], base = SITIO + PRE[l];
-  const titulo = p.vista === "inicio" ? nombre : `${t.titulo} · ${nombre}`;
-  const imagen = `${SITIO}img/og/${p.og}.jpg`;
+  const titulo = p.museo ? t.completo : p.vista === "inicio" ? nombre : `${t.titulo} · ${nombre}`;
+  const imagen = `${SITIO}img/og/${p.og}.${p.museo ? "png" : "jpg"}`;   // museo: composición propia, sin fotografías
   const alt = Object.fromEntries(IDIOMAS.map(x => [x, SITIO + PRE[x] + p.ruta]));
   const pagina = { "@type": p.noticia ? "NewsArticle" : p.vista === "archivo" ? "CollectionPage" : "WebPage", "@id": url + "#pagina", url, name: titulo, description: t.desc, inLanguage: l, isPartOf: { "@id": SITIO + "#web" }, image: imagen };
   if (p.noticia) Object.assign(pagina, { headline: t.titulo, datePublished: p.noticia.fecha, dateModified: p.noticia.actualizado || p.noticia.fecha, author: { "@id": SITIO + "#cofradia" }, publisher: { "@id": SITIO + "#cofradia" } });
-  if (p.vista !== "inicio" && !p.noindex) {
+  if (p.museo) {
+    // CollectionPage / CreativeWork: nunca «Museum» (no es un establecimiento físico). Sin imágenes de obras.
+    const f = p.museo.ficha;
+    delete pagina.image; pagina["@type"] = f ? "WebPage" : "CollectionPage";
+    if (f) pagina.mainEntity = { "@type": "CreativeWork", "@id": url + "#obra", identifier: f.id, name: f.titulo[l], description: f.descripcion_ampliada[l], inLanguage: l,
+      ...(/^\d{4}(-\d\d-\d\d)?$/.test(f.fecha || "") ? { dateCreated: f.fecha } : {}) };
+    pagina.breadcrumb = { "@type": "BreadcrumbList", itemListElement: [{ n: MIGAS[l].inicio, u: base }, ...t.migas.map(m => ({ n: m.n, u: base + m.u }))].map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.n, item: m.u })) };
+  }
+  if (p.vista !== "inicio" && !p.noindex && !p.museo) {
     const migas = [{ n: MIGAS[l].inicio, u: base }];
     if (p.noticia || p.vista === "archivo") migas.push({ n: MIGAS[l].noticias, u: base + "noticias/" });
     if (p.archivo) migas.push({ n: l === "gl" ? "Arquivo histórico" : "Archivo histórico", u: base + "noticias/archivo/" });
@@ -153,6 +164,7 @@ function cabeza(p, url, l) {
     `<title>${esc(titulo)}</title>`,
     `<meta name="description" content="${esc(t.desc)}">`,
     p.noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url}">`,
+    p.revision ? `<meta name="robots" content="noindex">` : "",
     ...(p.noindex ? [] : [...IDIOMAS.map(x => `<link rel="alternate" hreflang="${x}" href="${alt[x]}">`), `<link rel="alternate" hreflang="x-default" href="${alt.es}">`]),
     `<meta property="og:type" content="${p.noticia ? "article" : "website"}">`,
     `<meta property="og:site_name" content="${nombre}">`,
@@ -360,7 +372,7 @@ function quitarIdioma(h, otro) {
     return trozo;
   }).join("");
 }
-const RUTA_PAGINA = /^(\.\/|(la-cofradia|procesion|noticias|galeria|hermandad|contacto|aviso-legal)\/)/;
+const RUTA_PAGINA = /^(\.\/|(la-cofradia|procesion|noticias|galeria|hermandad|contacto|aviso-legal|historia|documentacion|museo)\/)/;
 
 function pagina(p, l = "es") {
   const error = p.ruta === "404.html";
@@ -368,7 +380,7 @@ function pagina(p, l = "es") {
   const prof = error ? -1 : ruta.split("/").filter(Boolean).length;
   const pref = prof === -1 ? new URL(SITIO).pathname : "../".repeat(prof);   // 404.html: GitHub la sirve en cualquier dirección
   const url = SITIO + (error ? "" : ruta);
-  let h = plantilla;
+  let h = p.museo ? plantillaMuseo : plantilla;
   h = h.replace(/<!--cabeza[\s\S]*?<!--\/cabeza-->/, cabeza(p, url, l));
   // Página equivalente en cada idioma, relativa a esta (para redirigir los enlaces antiguos con ?lang=)
   const alt = error ? "" : IDIOMAS.map(x => ` data-alt-${x}="${(pref + PRE[x] + p.ruta) || "./"}"`).join("");
@@ -385,13 +397,14 @@ function pagina(p, l = "es") {
     const miga = p.archivo ? `<a href="noticias/archivo/">${ARC_TXT[l].arc}</a> › ${p.archivo.anio}` : (l === "gl" ? "Arquivo histórico" : "Archivo histórico");
     h = h.replace("<!--archivoMiga-->", p.vista === "archivo" ? miga : "").replace("<!--archivoTitulo-->", esc(A.titulo)).replace("<!--archivoEntradilla-->", A.entradilla).replace("<!--archivoCuerpo-->", A.cuerpo);
   }
+  if (p.museo) h = h.replace("<!--museo-->", () => p.museo.cuerpo(l, l === "gl" ? 1 : 0));
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
   const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, archivo: p.vista === "archivo", donativos: !!DON.bizum };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\/\*si:(\w+)\*\/([\s\S]*?)\/\*\/si:\1\*\//g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });
   // Sección visible en esta página
-  if (p.vista !== "inicio") {
+  if (p.vista !== "inicio" && !p.museo) {
     h = h.replace('<section class="vista" data-vista="inicio" id="inicio">', '<section class="vista" data-vista="inicio" id="inicio" hidden>');
     h = h.replace(new RegExp(`(<section class="vista" data-vista="${p.vista}"[^>]*?) hidden>`), "$1>");
   }
@@ -477,6 +490,8 @@ function pagina(p, l = "es") {
   return h;
 }
 
+// El museo se genera entero cada vez: así no quedan fichas retiradas
+for (const l of IDIOMAS) rmSync(join(BASE, PRE[l], "museo"), { recursive: true, force: true });
 let n = 0;
 const DOCUMENTOS_HTML = documentosHTML();
 for (const p of PAGINAS) for (const l of p.ruta === "404.html" ? ["es"] : IDIOMAS) {
@@ -497,7 +512,7 @@ if (ARC.length) writeFileSync(join(BASE, "noticias/archivo/buscar.json"), JSON.s
 else rmSync(join(BASE, "noticias/archivo"), { recursive: true, force: true });
 
 // Mapa de la web para buscadores: cada dirección con sus equivalentes en el otro idioma (hreflang)
-const urls = PAGINAS.filter(p => !p.noindex).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));
+const urls = PAGINAS.filter(p => !p.noindex && !p.revision).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));
 writeFileSync(join(BASE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(BASE, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}sitemap.xml\n`);
 writeFileSync(join(BASE, ".nojekyll"), "");

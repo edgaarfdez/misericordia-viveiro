@@ -1,0 +1,2991 @@
+{
+ "_ayuda": "Generado por scripts/museo/importar.py desde el paquete de preproducción. No editar a mano salvo para corregir un texto aprobado.",
+ "salas": [
+  {
+   "id": "S1",
+   "numero": 1,
+   "titulo": {
+    "es": "Los Sagrados Titulares",
+    "gl": "Os Sagrados Titulares"
+   },
+   "subtitulo": {
+    "es": "Dos imágenes, una comunidad de fe",
+    "gl": "Dúas imaxes, unha comunidade de fe"
+   },
+   "slug": "titulares",
+   "paneles": [
+    {
+     "id": "S1-P1",
+     "titulo": {
+      "es": "El Ecce-Homo: una presencia antigua",
+      "gl": "O Ecce-Homo: unha presenza antiga"
+     },
+     "texto": {
+      "es": "La devoción al Santísimo Ecce-Homo precede a la Cofradía actual. Los Estatutos describen una talla anónima del siglo XVII: Cristo flagelado y atado a la columna, tallado en madera de bulto redondo y policromado al óleo. La denominación devocional Ecce-Homo convive aquí con esa representación de Cristo junto a la columna. No se conoce en las fuentes consultadas un contrato de ejecución ni el nombre de su autor.",
+      "gl": "A devoción ao Santísimo Ecce-Homo precede á Confraría actual. Os Estatutos describen unha talla anónima do século XVII: Cristo flaxelado e atado á columna, tallado en madeira de vulto redondo e policromado ao óleo. A denominación devocional Ecce-Homo convive aquí con esa representación de Cristo xunto á columna. Nas fontes consultadas non se coñece un contrato de execución nin o nome do seu autor."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S1-P2",
+     "titulo": {
+      "es": "Mirar la imagen",
+      "gl": "Mirar a imaxe"
+     },
+     "texto": {
+      "es": "La columna, el rostro y la policromía articulan la lectura de la escultura. El museo propone observarlos sin separar su valor artístico de la veneración que reciben. La datación en el siglo XVII procede de los Estatutos; no equivale a una fecha exacta de talla. Las dimensiones, la especie de madera y una relación completa de restauraciones quedan abiertas a un estudio técnico.",
+      "gl": "A columna, o rostro e a policromía articulan a lectura da escultura. O museo propón observalos sen separar o seu valor artístico da veneración que reciben. A datación no século XVII procede dos Estatutos; non equivale a unha data exacta de talla. As dimensións, a especie de madeira e unha relación completa de restauracións quedan abertas a un estudo técnico."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S1-P3",
+     "titulo": {
+      "es": "La Clemencia: una nueva presencia mariana",
+      "gl": "A Clemencia: unha nova presenza mariana"
+     },
+     "texto": {
+      "es": "Nuestra Señora de la Clemencia fue donada el 15 de septiembre de 2009. Los Estatutos la describen como talla de cedro real del Brasil, de bulto redondo, con candelero para vestir y policromía al óleo. Atribuyen su autoría a Francisco Gijón y la intervención que le dio nueva policromía y su cuerpo actual a Francisco Ramón Martín García. Se conserva esa atribución documental sin ampliar el nombre ni identificarlo con otros artistas homónimos.",
+      "gl": "Nosa Señora da Clemencia foi doada o 15 de setembro de 2009. Os Estatutos descríbena como talla de cedro real do Brasil, de vulto redondo, con candeeiro para vestir e policromía ao óleo. Atribúen a súa autoría a Francisco Gijón e a intervención que lle deu nova policromía e o seu corpo actual a Francisco Ramón Martín García. Consérvase esa atribución documental sen ampliar o nome nin identificalo con outros artistas homónimos."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S1-P4",
+     "titulo": {
+      "es": "De la llegada al culto compartido",
+      "gl": "Da chegada ao culto compartido"
+     },
+     "texto": {
+      "es": "La convocatoria de febrero de 2010 fijó la bendición para el día 27 en la iglesia de las Madres Concepcionistas. Una entrada del 1 de marzo muestra la imagen en su bendición. Son testimonios distintos: anuncio y memoria posterior. En 2011 los dos titulares participaron en la primera procesión propia. La llegada de 2009, la bendición de 2010 y la procesión de 2011 deben conservar su lugar propio en la cronología.",
+      "gl": "A convocatoria de febreiro de 2010 fixou a bendición para o día 27 na igrexa das Madres Concepcionistas. Unha entrada do 1 de marzo mostra a imaxe na súa bendición. Son testemuños distintos: anuncio e memoria posterior. En 2011 os dous titulares participaron na primeira procesión propia. A chegada de 2009, a bendición de 2010 e a procesión de 2011 deben conservar o seu lugar propio na cronoloxía."
+     },
+     "fuentes": [
+      "EST",
+      "B10B",
+      "B10C"
+     ],
+     "estado": "verificado_con_fuente_indexada"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "B10B",
+    "B10C"
+   ],
+   "piezas": [
+    "M-001",
+    "M-002"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S2",
+   "numero": 2,
+   "titulo": {
+    "es": "La Capilla de la Misericordia",
+    "gl": "A Capela da Misericordia"
+   },
+   "subtitulo": {
+    "es": "Un lugar de culto desde 1603",
+    "gl": "Un lugar de culto desde 1603"
+   },
+   "slug": "capilla",
+   "paneles": [
+    {
+     "id": "S2-P1",
+     "titulo": {
+      "es": "La fundación",
+      "gl": "A fundación"
+     },
+     "texto": {
+      "es": "La reseña estatutaria sitúa el origen de la Capilla en la escritura de 29 de julio de 1603 otorgada por Rodrigo Alfonso Alfeirán ante el escribano Miguel Galo. El proyecto vinculaba culto, memoria de los difuntos y ayuda a personas necesitadas. La forma del nombre del fundador varía en las fuentes: se mantiene aquí la de los Estatutos y se registra la variante Rodrigo Alonso en la documentación diocesana.",
+      "gl": "A reseña estatutaria sitúa a orixe da Capela na escritura do 29 de xullo de 1603 outorgada por Rodrigo Alfonso Alfeirán ante o escribán Miguel Galo. O proxecto vinculaba culto, memoria dos defuntos e axuda a persoas necesitadas. A forma do nome do fundador varía nas fontes: mantense aquí a dos Estatutos e rexístrase a variante Rodrigo Alonso na documentación diocesana."
+     },
+     "fuentes": [
+      "EST",
+      "CAP"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S2-P2",
+     "titulo": {
+      "es": "Una fachada junto al puente",
+      "gl": "Unha fachada xunto á ponte"
+     },
+     "texto": {
+      "es": "La Capilla se encuentra al final del puente de Viveiro. Su fachada renacentista presenta dos puertas, una ventana y una espadaña. En el ático figura un escudo cuartelado que los Estatutos relacionan con los linajes Posada, Pajares, Somoza y Alfeirán. Esta heráldica del edificio es distinta del emblema de la Cofradía actual.",
+      "gl": "A Capela atópase ao final da ponte de Viveiro. A súa fachada renacentista presenta dúas portas, unha ventá e unha espadana. No ático figura un escudo cuartelado que os Estatutos relacionan coas liñaxes Posada, Pajares, Somoza e Alfeirán. Esta heráldica do edificio é distinta do emblema da Confraría actual."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S2-P3",
+     "titulo": {
+      "es": "Del espacio de la nave al presbiterio",
+      "gl": "Do espazo da nave ao presbiterio"
+     },
+     "texto": {
+      "es": "La nave está cubierta con bóveda de medio cañón y dividida por dos arcos torales. Una reja marca la separación del presbiterio, cubierto por una cúpula con pinturas de Camilo Díaz Baliño. El altar mayor, proyectado por Juan Sarmiento, está dedicado a la Asunción; en los laterales se veneran San Antonio de Padua y el Ecce-Homo. El recorrido del museo permite leer estos elementos por separado antes de volver al conjunto.",
+      "gl": "A nave está cuberta con bóveda de medio canón e dividida por dous arcos torais. Unha reixa marca a separación do presbiterio, cuberto por unha cúpula con pinturas de Camilo Díaz Baliño. O altar maior, proxectado por Juan Sarmiento, está dedicado á Asunción; nos laterais venéranse Santo Antón de Padua e o Ecce-Homo. O percorrido do museo permite ler estes elementos por separado antes de volver ao conxunto."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S2-P4",
+     "titulo": {
+      "es": "Conservar un edificio vivo",
+      "gl": "Conservar un edificio vivo"
+     },
+     "texto": {
+      "es": "El directorio diocesano menciona una reedificación en 1648 y arreglos en 1791 y 1800. Los Estatutos de 2023 describen una intervención en el presbiterio en 2006 y el paso de la propiedad familiar al Ayuntamiento, con cesión al Obispado para el culto. No se deduce de ello una historia completa de obras ni se afirma que 2006 sea la última restauración realizada hasta hoy.",
+      "gl": "O directorio diocesano menciona unha reedificación en 1648 e arranxos en 1791 e 1800. Os Estatutos de 2023 describen unha intervención no presbiterio en 2006 e o paso da propiedade familiar ao Concello, con cesión ao Bispado para o culto. Diso non se deduce unha historia completa de obras nin se afirma que 2006 sexa a última restauración realizada ata hoxe."
+     },
+     "fuentes": [
+      "EST",
+      "CAP"
+     ],
+     "estado": "verificado_con_fuente_indexada"
+    },
+    {
+     "id": "S2-P5",
+     "titulo": {
+      "es": "Recorrer sin reconstruir",
+      "gl": "Percorrer sen reconstruír"
+     },
+     "texto": {
+      "es": "El itinerario visual se organiza en fachada, heráldica, nave, reja, cúpula y altares. Hasta disponer de fotografías autorizadas de esos espacios, se ofrece una lectura documental con un esquema conceptual. No representa una planta medida ni una visita fotográfica de 360 grados.",
+      "gl": "O itinerario visual organízase en fachada, heráldica, nave, reixa, cúpula e altares. Ata dispoñer de fotografías autorizadas deses espazos, ofrécese unha lectura documental cun esquema conceptual. Non representa unha planta medida nin unha visita fotográfica de 360 graos."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "propuesta_museografica"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "CAP"
+   ],
+   "piezas": [
+    "M-003",
+    "M-004",
+    "M-005",
+    "M-006",
+    "M-007",
+    "M-008",
+    "M-009"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S3",
+   "numero": 3,
+   "titulo": {
+    "es": "El arte que sale a la calle",
+    "gl": "A arte que sae á rúa"
+   },
+   "subtitulo": {
+    "es": "Patrimonio procesional y trabajo compartido",
+    "gl": "Patrimonio procesional e traballo compartido"
+   },
+   "slug": "patrimonio-procesional",
+   "paneles": [
+    {
+     "id": "S3-P1",
+     "titulo": {
+      "es": "Los tronos",
+      "gl": "Os tronos"
+     },
+     "texto": {
+      "es": "Los tronos reúnen obras y adaptaciones de épocas diferentes. El del Ecce-Homo procede de Alcalá de Guadaíra y se atribuye a José Sanjuan. Su presentación de 2016 lo fecha en 1964; el registro del proyecto recoge 1962, confirmado por el responsable. Se muestran ambas referencias hasta cotejar documentación de taller.",
+      "gl": "Os tronos reúnen obras e adaptacións de épocas diferentes. O do Ecce-Homo procede de Alcalá de Guadaíra e atribúese a José Sanjuan. A súa presentación de 2016 dátao en 1964; o rexistro do proxecto recolle 1962, confirmado polo responsable. Móstranse ambas as referencias ata cotexar documentación de obradoiro."
+     },
+     "fuentes": [
+      "B16",
+      "REG"
+     ],
+     "estado": "discrepancia_documentada"
+    },
+    {
+     "id": "S3-P2",
+     "titulo": {
+      "es": "El trono de la Clemencia",
+      "gl": "O trono da Clemencia"
+     },
+     "texto": {
+      "es": "La presentación de 2011 identifica la procedencia del conjunto de orfebrería en la Cofradía de la Virgen de la Piedad de Cabra. Cita candelabros de cola, candelería delantera y ánforas. El taller y la fecha de fabricación no quedan establecidos en la documentación consultada.",
+      "gl": "A presentación de 2011 identifica a procedencia do conxunto de ourivaría na Cofradía de la Virgen de la Piedad de Cabra. Cita candelabros de cola, candeeiros dianteiros e ánforas. O obradoiro e a data de fabricación non quedan establecidos na documentación consultada."
+     },
+     "fuentes": [
+      "B11O"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S3-P3",
+     "titulo": {
+      "es": "Vestir, iluminar, acompañar",
+      "gl": "Vestir, iluminar, acompañar"
+     },
+     "texto": {
+      "es": "La galería existente documenta cruces, hachones, cirios, indumentaria y detalles de los pasos. Una fotografía acredita la presencia visible de un elemento, pero no su autoría, material exacto ni propiedad. Los mantos, bordados y ángeles necesitan inventario y fotografías individualizadas para formar fichas de pieza, sin convertir una referencia general en un objeto catalogado.",
+      "gl": "A galería existente documenta cruces, fachóns, cirios, indumentaria e detalles dos pasos. Unha fotografía acredita a presenza visible dun elemento, pero non a súa autoría, material exacto nin propiedade. Os mantos, bordados e anxos necesitan inventario e fotografías individualizadas para formar fichas de peza, sen converter unha referencia xeral nun obxecto catalogado."
+     },
+     "fuentes": [
+      "GAL"
+     ],
+     "estado": "metadatos_revisar_imagen"
+    },
+    {
+     "id": "S3-P4",
+     "titulo": {
+      "es": "Un libro que también es un enser",
+      "gl": "Un libro que tamén é un enser"
+     },
+     "texto": {
+      "es": "El Libro de Reglas anunciado en marzo de 2024 fue realizado por Orobio de la Torre, de Ciudad Real. La noticia describe terciopelo granate y adornos cincelados en metal plateado y dorado. Su presencia enlaza la dimensión material del cortejo con los Estatutos aprobados en 2023. No se identifica el metal de base ni se convierte el acabado dorado en oro macizo.",
+      "gl": "O Libro de Regras anunciado en marzo de 2024 foi realizado por Orobio de la Torre, de Ciudad Real. A nova describe veludo granate e adornos cicelados en metal prateado e dourado. A súa presenza enlaza a dimensión material do cortexo cos Estatutos aprobados en 2023. Non se identifica o metal de base nin se converte o acabado dourado en ouro macizo."
+     },
+     "fuentes": [
+      "B24"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S3-P5",
+     "titulo": {
+      "es": "El patrimonio sonoro",
+      "gl": "O patrimonio sonoro"
+     },
+     "texto": {
+      "es": "El anuncio musical de 2026 sitúa a la Banda de Gaitas de Ortegal en la apertura, a la Banda Nuestra Señora de la Misericordia junto al Ecce-Homo y a la Banda CCTT Naval de Viveiro junto a la Clemencia. Es una referencia histórica de 2026. No acredita contratos para 2027 ni derechos para reproducir grabaciones o partituras.",
+      "gl": "O anuncio musical de 2026 sitúa a Banda de Gaitas de Ortegal na apertura, a Banda Nuestra Señora de la Misericordia xunto ao Ecce-Homo e a Banda CCTT Naval de Viveiro xunto á Clemencia. É unha referencia histórica de 2026. Non acredita contratos para 2027 nin dereitos para reproducir gravacións ou partituras."
+     },
+     "fuentes": [
+      "B26"
+     ],
+     "estado": "verificado_con_fuente_indexada"
+    }
+   ],
+   "fuentes": [
+    "B16",
+    "B11O",
+    "B24",
+    "B26",
+    "GAL"
+   ],
+   "piezas": [
+    "M-010",
+    "M-011",
+    "M-012",
+    "M-013",
+    "M-014",
+    "M-015",
+    "M-016"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S4",
+   "numero": 4,
+   "titulo": {
+    "es": "De la iniciativa a la Cofradía",
+    "gl": "Da iniciativa á Confraría"
+   },
+   "subtitulo": {
+    "es": "Los años 2005–2011",
+    "gl": "Os anos 2005–2011"
+   },
+   "slug": "origenes",
+   "paneles": [
+    {
+     "id": "S4-P1",
+     "titulo": {
+      "es": "Antes de la fecha fundacional",
+      "gl": "Antes da data fundacional"
+     },
+     "texto": {
+      "es": "La investigación anterior recupera del Pregón de 2007 el origen de la iniciativa en 2005 y la participación de René Gómez, Enrique Pernas e Iván Arias Balsa en sus primeros pasos. La reseña estatutaria recuerda el apoyo de don José Bello Lagüela. No se presenta esa relación parcial como lista completa de los cinco fundadores ni se reconstruyen conversaciones.",
+      "gl": "A investigación anterior recupera do Pregón de 2007 a orixe da iniciativa en 2005 e a participación de René Gómez, Enrique Pernas e Iván Arias Balsa nos seus primeiros pasos. A reseña estatutaria lembra o apoio de don José Bello Lagüela. Esa relación parcial non se presenta como lista completa dos cinco fundadores nin se reconstrúen conversas."
+     },
+     "fuentes": [
+      "INV",
+      "P07",
+      "EST"
+     ],
+     "estado": "revision_original_pendiente"
+    },
+    {
+     "id": "S4-P2",
+     "titulo": {
+      "es": "Fundar y constituir",
+      "gl": "Fundar e constituír"
+     },
+     "texto": {
+      "es": "Los Estatutos fijan el 22 de abril de 2006, en Santiago de Compostela, como fecha de fundación por cinco estudiantes universitarios. La investigación del Pregón distingue una Junta Constitutiva el 22 de septiembre y una Asamblea el 30 de diciembre de aquel año. Son momentos diferentes de un proceso; el acta original y la continuación del artículo permitirán precisar su alcance documental.",
+      "gl": "Os Estatutos fixan o 22 de abril de 2006, en Santiago de Compostela, como data de fundación por cinco estudantes universitarios. A investigación do Pregón distingue unha Xunta Constitutiva o 22 de setembro e unha Asemblea o 30 de decembro daquel ano. Son momentos diferentes dun proceso; a acta orixinal e a continuación do artigo permitirán precisar o seu alcance documental."
+     },
+     "fuentes": [
+      "EST",
+      "INV",
+      "P07"
+     ],
+     "estado": "mixto_documental_y_revision"
+    },
+    {
+     "id": "S4-P3",
+     "titulo": {
+      "es": "La primera participación",
+      "gl": "A primeira participación"
+     },
+     "texto": {
+      "es": "El 6 de abril de 2007, Viernes Santo, la Cofradía participó con el Ecce-Homo en la Procesión de la Pasión organizada por la Cofradía del Santísimo Cristo de la Piedad. Esa acogida fraterna no debe confundirse con una procesión propia de la Misericordia. La imagen tenía, además, una historia procesional anterior al nacimiento de la entidad.",
+      "gl": "O 6 de abril de 2007, Venres Santo, a Confraría participou co Ecce-Homo na Procesión da Paixón organizada pola Confraría do Santísimo Cristo da Piedade. Esa acollida fraterna non debe confundirse cunha procesión propia da Misericordia. A imaxe tiña, ademais, unha historia procesional anterior ao nacemento da entidade."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S4-P4",
+     "titulo": {
+      "es": "Una presencia mariana y una procesión propia",
+      "gl": "Unha presenza mariana e unha procesión propia"
+     },
+     "texto": {
+      "es": "La donación de la Clemencia en 2009 amplió el horizonte devocional de la hermandad. Tras su bendición y traslado de 2010, ambos titulares participaron en la procesión propia de Jueves Santo de 2011. El balance publicado en mayo de ese año la denomina Penitencial de la Redención. El museo conserva el nombre histórico sin sustituir el actual de Procesión de la Misericordia.",
+      "gl": "A doazón da Clemencia en 2009 ampliou o horizonte devocional da irmandade. Tras a súa bendición e traslado de 2010, ambos os titulares participaron na procesión propia do Xoves Santo de 2011. O balance publicado en maio dese ano denomínaa Penitencial de la Redención. O museo conserva o nome histórico sen substituír o actual de Procesión da Misericordia."
+     },
+     "fuentes": [
+      "EST",
+      "B11P"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S4-P5",
+     "titulo": {
+      "es": "El reconocimiento canónico",
+      "gl": "O recoñecemento canónico"
+     },
+     "texto": {
+      "es": "La fundación de 2006 y la erección canónica son hitos distintos. El decreto del 18 de octubre de 2023 erige la Cofradía como asociación pública de fieles y aprueba sus Estatutos. Por ello, el aniversario de 2031 se calcula desde la fundación asumida por la entidad, no desde el decreto de 2023.",
+      "gl": "A fundación de 2006 e a erección canónica son fitos distintos. O decreto do 18 de outubro de 2023 erixe a Confraría como asociación pública de fieis e aproba os seus Estatutos. Por iso, o aniversario de 2031 calcúlase desde a fundación asumida pola entidade, non desde o decreto de 2023."
+     },
+     "fuentes": [
+      "DIO",
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "P07",
+    "INV",
+    "B11P",
+    "DIO"
+   ],
+   "piezas": [
+    "M-017",
+    "M-018"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S5",
+   "numero": 5,
+   "titulo": {
+    "es": "La Misericordia y el mar",
+    "gl": "A Misericordia e o mar"
+   },
+   "subtitulo": {
+    "es": "Devoción, memoria y tradición marinera",
+    "gl": "Devoción, memoria e tradición mariñeira"
+   },
+   "slug": "devocion-marinera",
+   "paneles": [
+    {
+     "id": "S5-P1",
+     "titulo": {
+      "es": "La Capilla desde la ría",
+      "gl": "A Capela desde a ría"
+     },
+     "texto": {
+      "es": "Los Estatutos recogen la tradición de los barcos de Celeiro que orientan la proa hacia la Capilla y hacen una ofrenda al partir. El museo presenta esta práctica como tradición devocional transmitida por la institución, sin afirmar que todos los barcos la realicen hoy ni fijarle una antigüedad no demostrada.",
+      "gl": "Os Estatutos recollen a tradición dos barcos de Celeiro que orientan a proa cara á Capela e fan unha ofrenda ao partir. O museo presenta esta práctica como tradición devocional transmitida pola institución, sen afirmar que todos os barcos a realicen hoxe nin fixarlle unha antigüidade non demostrada."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "tradicion_recogida_en_documento"
+    },
+    {
+     "id": "S5-P2",
+     "titulo": {
+      "es": "Símbolos de una comunidad marinera",
+      "gl": "Símbolos dunha comunidade mariñeira"
+     },
+     "texto": {
+      "es": "La explicación del emblema en la web de desarrollo identifica ondas, ancla y Estrella de los Mares como elementos de tradición marinera. El significado se mantiene atribuido al Reglamento, pendiente del cotejo directo de sus figuras y reglas. El escudo familiar de la fachada de la Capilla pertenece a otro contexto y no se utiliza como emblema de la hermandad.",
+      "gl": "A explicación do emblema na web de desenvolvemento identifica ondas, áncora e Estrela dos Mares como elementos de tradición mariñeira. O significado mantense atribuído ao Regulamento, pendente do cotexo directo das súas figuras e regras. O escudo familiar da fachada da Capela pertence a outro contexto e non se utiliza como emblema da irmandade."
+     },
+     "fuentes": [
+      "RRI",
+      "WEB",
+      "EST"
+     ],
+     "estado": "revision_original_pendiente"
+    },
+    {
+     "id": "S5-P3",
+     "titulo": {
+      "es": "Las Tres Gracias y la Novena",
+      "gl": "As Tres Grazas e a Novena"
+     },
+     "texto": {
+      "es": "El primer viernes de marzo es la jornada de las Tres Gracias, descrita en los Estatutos como una concurrida manifestación de devoción. La Novena de septiembre forma parte de los cultos propios. Cirios, exvotos y oración expresan peticiones y agradecimientos que el museo explica con respeto, sin registrar las intenciones personales de los fieles.",
+      "gl": "O primeiro venres de marzo é a xornada das Tres Grazas, descrita nos Estatutos como unha concorrida manifestación de devoción. A Novena de setembro forma parte dos cultos propios. Cirios, exvotos e oración expresan peticións e agradecementos que o museo explica con respecto, sen rexistrar as intencións persoais dos fieis."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S5-P4",
+     "titulo": {
+      "es": "Relatos que se transmiten",
+      "gl": "Relatos que se transmiten"
+     },
+     "texto": {
+      "es": "La llegada de la imagen por el mar pertenece a la leyenda devocional. Los Estatutos recogen también los relatos de una niña caída de un balcón y de un soldado herido en el puente. Se presentan como favores atribuidos al Ecce-Homo por la tradición, sin convertirlos en hechos médicos demostrados. La referencia a un óleo conservado en la Capilla requiere una fotografía y ficha de conservación antes de exponer la obra.",
+      "gl": "A chegada da imaxe polo mar pertence á lenda devocional. Os Estatutos recollen tamén os relatos dunha nena caída dun balcón e dun soldado ferido na ponte. Preséntanse como favores atribuídos ao Ecce-Homo pola tradición, sen convertelos en feitos médicos demostrados. A referencia a un óleo conservado na Capela require unha fotografía e ficha de conservación antes de expoñer a obra."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "relato_devocional"
+    },
+    {
+     "id": "S5-P5",
+     "titulo": {
+      "es": "Tres maneras de leer la memoria",
+      "gl": "Tres maneiras de ler a memoria"
+     },
+     "texto": {
+      "es": "Una escritura o un decreto documentan un acto; una tradición describe prácticas y recuerdos compartidos; un relato devocional expresa una experiencia de fe. El museo muestra estas categorías junto a cada contenido. Una fuente escrita puede recoger una tradición sin demostrar todos los acontecimientos narrados.",
+      "gl": "Unha escritura ou un decreto documentan un acto; unha tradición describe prácticas e lembranzas compartidas; un relato devocional expresa unha experiencia de fe. O museo mostra estas categorías xunto a cada contido. Unha fonte escrita pode recoller unha tradición sen demostrar todos os acontecementos narrados."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "criterio_curatorial"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "RRI",
+    "WEB"
+   ],
+   "piezas": [
+    "M-020",
+    "M-021",
+    "M-022",
+    "M-023"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S6",
+   "numero": 6,
+   "titulo": {
+    "es": "Una noche por las calles de Viveiro",
+    "gl": "Unha noite polas rúas de Viveiro"
+   },
+   "subtitulo": {
+    "es": "Historia y sentido del cortejo",
+    "gl": "Historia e sentido do cortexo"
+   },
+   "slug": "procesion",
+   "paneles": [
+    {
+     "id": "S6-P1",
+     "titulo": {
+      "es": "Antes de 2006",
+      "gl": "Antes de 2006"
+     },
+     "texto": {
+      "es": "Los Estatutos, citando prensa local, sitúan una salida del Ecce-Homo en 1899 y otras en 1900 y 1901. Recogen también su participación con la Hermandad del Prendimiento en 1997, llevado por marineros. Se trata de la historia de la imagen; no de actividades de una Cofradía todavía no fundada. Los ejemplares originales de la hemeroteca siguen siendo una línea de cotejo.",
+      "gl": "Os Estatutos, citando prensa local, sitúan unha saída do Ecce-Homo en 1899 e outras en 1900 e 1901. Recollen tamén a súa participación coa Irmandade do Prendemento en 1997, levado por mariñeiros. Trátase da historia da imaxe; non de actividades dunha Confraría aínda non fundada. Os exemplares orixinais da hemeroteca seguen a ser unha liña de cotexo."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "documentado_en_fuente_secundaria"
+    },
+    {
+     "id": "S6-P2",
+     "titulo": {
+      "es": "De acompañar a organizar",
+      "gl": "De acompañar a organizar"
+     },
+     "texto": {
+      "es": "La participación de 2007 en la Procesión de la Pasión y la procesión propia de 2011 marcan dos etapas. Desde esta última, la salida de los titulares en la noche del Jueves Santo adquiere un marco propio. La cronología permite seguir esa evolución sin trasladar horarios o disposiciones actuales a los primeros años.",
+      "gl": "A participación de 2007 na Procesión da Paixón e a procesión propia de 2011 marcan dúas etapas. Desde esta última, a saída dos titulares na noite do Xoves Santo adquire un marco propio. A cronoloxía permite seguir esa evolución sen trasladar horarios ou disposicións actuais aos primeiros anos."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "verificado_documental"
+    },
+    {
+     "id": "S6-P3",
+     "titulo": {
+      "es": "Los grupos del cortejo",
+      "gl": "Os grupos do cortexo"
+     },
+     "texto": {
+      "es": "La web presenta tres grandes referencias: Cruz de Guía, Ecce-Homo y Clemencia. Llevadores, nazarenos, mantillas y responsables hacen posible la procesión. El esquema del museo explica esos grupos y su función; no pretende fijar todos los puestos ni el orden operativo de una edición futura. Las normas de vestimenta se consultan en la sección de participación vigente.",
+      "gl": "A web presenta tres grandes referencias: Cruz de Guía, Ecce-Homo e Clemencia. Portadores, nazarenos, mantillas e responsables fan posible a procesión. O esquema do museo explica eses grupos e a súa función; non pretende fixar todos os postos nin a orde operativa dunha edición futura. As normas de vestimenta consúltanse na sección de participación vixente."
+     },
+     "fuentes": [
+      "WEB",
+      "RRI"
+     ],
+     "estado": "revision_institucional"
+    },
+    {
+     "id": "S6-P4",
+     "titulo": {
+      "es": "Un recorrido con memoria",
+      "gl": "Un percorrido con memoria"
+     },
+     "texto": {
+      "es": "El trazado de referencia cruza el Puente de la Misericordia, recorre la Travesía da Mariña y la avenida Cervantes, llega a la Plaza Mayor y a la calle María Sarmiento, sale por la Puerta de Carlos V y regresa a la Capilla. Es el recorrido esquemático de la web. La denominación de algunos tramos y su vigencia anual deben contrastarse con el programa aprobado.",
+      "gl": "O trazado de referencia cruza a Ponte da Misericordia, percorre a Travesía da Mariña e a avenida Cervantes, chega á Praza Maior e á rúa María Sarmiento, sae pola Porta de Carlos V e volve á Capela. É o percorrido esquemático da web. A denominación dalgúns tramos e a súa vixencia anual deben contrastarse co programa aprobado."
+     },
+     "fuentes": [
+      "RUTA"
+     ],
+     "estado": "referencia_historica_no_programa_futuro"
+    },
+    {
+     "id": "S6-P5",
+     "titulo": {
+      "es": "El trabajo que precede a la salida",
+      "gl": "O traballo que precede á saída"
+     },
+     "texto": {
+      "es": "La conservación, el montaje y la recogida de enseres forman parte de la vida procesional. El archivo de mayo de 2011 recuerda tareas de desmontaje y almacenaje. Se propone documentar ese trabajo mediante una secuencia fotográfica autorizada, sin convertir el museo en un manual de manipulación de imágenes o de cargas.",
+      "gl": "A conservación, a montaxe e a recollida de enseres forman parte da vida procesional. O arquivo de maio de 2011 lembra tarefas de desmontaxe e almacenaxe. Proponse documentar ese traballo mediante unha secuencia fotográfica autorizada, sen converter o museo nun manual de manipulación de imaxes ou de cargas."
+     },
+     "fuentes": [
+      "B11P"
+     ],
+     "estado": "verificado_documental"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "WEB",
+    "RUTA",
+    "B11P"
+   ],
+   "piezas": [
+    "M-024",
+    "M-025",
+    "M-026"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  },
+  {
+   "id": "S7",
+   "numero": 7,
+   "titulo": {
+    "es": "La memoria que conservamos",
+    "gl": "A memoria que conservamos"
+   },
+   "subtitulo": {
+    "es": "Documentos, fotografías y futuro",
+    "gl": "Documentos, fotografías e futuro"
+   },
+   "slug": "memoria-documental",
+   "paneles": [
+    {
+     "id": "S7-P1",
+     "titulo": {
+      "es": "Leer el archivo",
+      "gl": "Ler o arquivo"
+     },
+     "texto": {
+      "es": "Los Estatutos, las noticias del blog y los Libros Pregón permiten reconstruir etapas de la hermandad. Cada documento exige distinguir autor, fecha de publicación, fecha del acontecimiento y contexto. La exposición ofrece referencias y paráfrasis; la consulta pública de una obra no implica permiso para reproducirla íntegramente.",
+      "gl": "Os Estatutos, as novas do blog e os Libros Pregón permiten reconstruír etapas da irmandade. Cada documento esixe distinguir autor, data de publicación, data do acontecemento e contexto. A exposición ofrece referencias e paráfrases; a consulta pública dunha obra non implica permiso para reproducila integramente."
+     },
+     "fuentes": [
+      "EST",
+      "INV"
+     ],
+     "estado": "criterio_curatorial"
+    },
+    {
+     "id": "S7-P2",
+     "titulo": {
+      "es": "Fotografías con identidad",
+      "gl": "Fotografías con identidade"
+     },
+     "texto": {
+      "es": "La galería de la web reúne veinticinco fotografías. Veinte acreditan a María Simón y cinco carecen de autor en sus metadatos. La investigación anterior recoge que la Cofradía compró fotografías de María Simón, pero no aporta el alcance contractual por archivo. El museo conserva créditos y referencias y mantiene bloqueada la reproducción hasta vincular cada imagen a su autorización.",
+      "gl": "A galería da web reúne vinte e cinco fotografías. Vinte acreditan a María Simón e cinco carecen de autor nos seus metadatos. A investigación anterior recolle que a Confraría comprou fotografías de María Simón, pero non achega o alcance contractual por arquivo. O museo conserva créditos e referencias e mantén bloqueada a reprodución ata vincular cada imaxe á súa autorización."
+     },
+     "fuentes": [
+      "GAL",
+      "INV"
+     ],
+     "estado": "verificado_metadatos"
+    },
+    {
+     "id": "S7-P3",
+     "titulo": {
+      "es": "Lo público y lo reservado",
+      "gl": "O público e o reservado"
+     },
+     "texto": {
+      "es": "El museo no incorpora listados de hermanos, firmas, cuentas bancarias ni formularios internos. Las actas fundacionales y circulares podrán representarse mediante una ficha o un extracto aprobado cuando exista una copia publicable. Un visor documental no debe cargar nunca el archivo íntegro confidencial para ocultar después sus datos en pantalla.",
+      "gl": "O museo non incorpora listaxes de irmáns, sinaturas, contas bancarias nin formularios internos. As actas fundacionais e circulares poderán representarse mediante unha ficha ou un extracto aprobado cando exista unha copia publicable. Un visor documental nunca debe cargar o arquivo íntegro confidencial para ocultar despois os seus datos na pantalla."
+     },
+     "fuentes": [
+      "EST",
+      "INV"
+     ],
+     "estado": "criterio_curatorial"
+    },
+    {
+     "id": "S7-P4",
+     "titulo": {
+      "es": "El Grupo Joven",
+      "gl": "O Grupo Mozo"
+     },
+     "texto": {
+      "es": "El registro de verificación sitúa la creación del Grupo Joven en 2026, por confirmación del responsable del proyecto. Todavía no se dispone aquí de una memoria de actividades ni de un documento fundacional publicable. Su espacio en el museo queda preparado para incorporar una historia contrastada, sin nombres ni imágenes de menores.",
+      "gl": "O rexistro de verificación sitúa a creación do Grupo Mozo en 2026, por confirmación do responsable do proxecto. Aínda non se dispón aquí dunha memoria de actividades nin dun documento fundacional publicable. O seu espazo no museo queda preparado para incorporar unha historia contrastada, sen nomes nin imaxes de menores."
+     },
+     "fuentes": [
+      "REG"
+     ],
+     "estado": "confirmacion_institucional_registrada"
+    },
+    {
+     "id": "S7-P5",
+     "titulo": {
+      "es": "Hacia 2031",
+      "gl": "Cara a 2031"
+     },
+     "texto": {
+      "es": "El 22 de abril de 2031 se cumplirán veinticinco años de la fecha fundacional recogida en los Estatutos. El museo propone llegar a esa cita con un inventario contrastado, un archivo fotográfico autorizado y testimonios documentados. Son líneas de trabajo de esta propuesta, no un programa de aniversario aprobado ni actividades ya celebradas.",
+      "gl": "O 22 de abril de 2031 cumpriranse vinte e cinco anos da data fundacional recollida nos Estatutos. O museo propón chegar a esa cita cun inventario contrastado, un arquivo fotográfico autorizado e testemuños documentados. Son liñas de traballo desta proposta, non un programa de aniversario aprobado nin actividades xa celebradas."
+     },
+     "fuentes": [
+      "EST"
+     ],
+     "estado": "propuesta_futura"
+    }
+   ],
+   "fuentes": [
+    "EST",
+    "INV",
+    "GAL",
+    "REG"
+   ],
+   "piezas": [
+    "M-017",
+    "M-018",
+    "M-027"
+   ],
+   "estado_editorial": "redactado_revision_institucional"
+  }
+ ],
+ "catalogo": [
+  {
+   "id": "M-001",
+   "titulo": {
+    "es": "Santísimo Ecce-Homo",
+    "gl": "Santísimo Ecce-Homo"
+   },
+   "sala": "S1",
+   "categoria": "escultura",
+   "descripcion_breve": {
+    "es": "Cristo flagelado junto a la columna.",
+    "gl": "Cristo flaxelado xunto á columna."
+   },
+   "descripcion_ampliada": {
+    "es": "Los Estatutos describen una talla anónima del siglo XVII, de madera de bulto redondo y policromada al óleo. Su historia devocional precede a la Cofradía.",
+    "gl": "Os Estatutos describen unha talla anónima do século XVII, de madeira de vulto redondo e policromada ao óleo. A súa historia devocional precede á Confraría."
+   },
+   "historia_documentada": {
+    "es": "Los Estatutos describen una talla anónima del siglo XVII, de madera de bulto redondo y policromada al óleo. Su historia devocional precede a la Cofradía.",
+    "gl": "Os Estatutos describen unha talla anónima do século XVII, de madeira de vulto redondo e policromada ao óleo. A súa historia devocional precede á Confraría."
+   },
+   "autoria": "Anónimo",
+   "fecha": "siglo XVII",
+   "procedencia": null,
+   "materiales": [
+    "madera; especie no documentada",
+    "policromía al óleo"
+   ],
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Dimensiones",
+    "Informes de conservación y restauración",
+    "Procedencia anterior a la Capilla"
+   ],
+   "relacionadas": [
+    "M-002",
+    "M-010"
+   ]
+  },
+  {
+   "id": "M-002",
+   "titulo": {
+    "es": "Nuestra Señora de la Clemencia",
+    "gl": "Nosa Señora da Clemencia"
+   },
+   "sala": "S1",
+   "categoria": "escultura",
+   "descripcion_breve": {
+    "es": "Titular mariana donada en 2009.",
+    "gl": "Titular mariana doada en 2009."
+   },
+   "descripcion_ampliada": {
+    "es": "Talla para vestir atribuida por los Estatutos a Francisco Gijón. Francisco Ramón Martín García le dio nueva policromía y cuerpo. Donación: 15-09-2009.",
+    "gl": "Talla para vestir atribuída polos Estatutos a Francisco Gijón. Francisco Ramón Martín García deulle nova policromía e corpo. Doazón: 15-09-2009."
+   },
+   "historia_documentada": {
+    "es": "Talla para vestir atribuida por los Estatutos a Francisco Gijón. Francisco Ramón Martín García le dio nueva policromía y cuerpo. Donación: 15-09-2009.",
+    "gl": "Talla para vestir atribuída polos Estatutos a Francisco Gijón. Francisco Ramón Martín García deulle nova policromía e corpo. Doazón: 15-09-2009."
+   },
+   "autoria": "Francisco Gijón, según Estatutos; intervención de Francisco Ramón Martín García",
+   "fecha": null,
+   "procedencia": null,
+   "materiales": [
+    "cedro real del Brasil, denominación estatutaria",
+    "policromía al óleo",
+    "candelero"
+   ],
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fecha de talla",
+    "Fecha y expediente de intervención",
+    "Dimensiones",
+    "Identificación biográfica del autor"
+   ],
+   "relacionadas": [
+    "M-001",
+    "M-011"
+   ]
+  },
+  {
+   "id": "M-003",
+   "titulo": {
+    "es": "Capilla de la Misericordia",
+    "gl": "Capela da Misericordia"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Edificio de culto de fundación documentada en 1603.",
+    "gl": "Edificio de culto de fundación documentada en 1603."
+   },
+   "descripcion_ampliada": {
+    "es": "Los Estatutos transcriben la fundación de 29-07-1603. La propiedad municipal y cesión para culto se describen en 2023.",
+    "gl": "Os Estatutos transcriben a fundación do 29-07-1603. A propiedade municipal e cesión para culto descríbense en 2023."
+   },
+   "historia_documentada": {
+    "es": "Los Estatutos transcriben la fundación de 29-07-1603. La propiedad municipal y cesión para culto se describen en 2023.",
+    "gl": "Os Estatutos transcriben a fundación do 29-07-1603. A propiedade municipal e cesión para culto descríbense en 2023."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-004",
+    "M-008",
+    "M-009"
+   ]
+  },
+  {
+   "id": "M-004",
+   "titulo": {
+    "es": "Fachada y espadaña",
+    "gl": "Fachada e espadana"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Dos puertas, ventana y espadaña.",
+    "gl": "Dúas portas, ventá e espadana."
+   },
+   "descripcion_ampliada": {
+    "es": "Descripción de la fachada renacentista en la reseña estatutaria; sin levantamiento métrico.",
+    "gl": "Descrición da fachada renacentista na reseña estatutaria; sen levantamento métrico."
+   },
+   "historia_documentada": {
+    "es": "Descripción de la fachada renacentista en la reseña estatutaria; sin levantamiento métrico.",
+    "gl": "Descrición da fachada renacentista na reseña estatutaria; sen levantamento métrico."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-005",
+   "titulo": {
+    "es": "Escudo de la fachada",
+    "gl": "Escudo da fachada"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Heráldica familiar del edificio.",
+    "gl": "Heráldica familiar do edificio."
+   },
+   "descripcion_ampliada": {
+    "es": "Escudo cuartelado de Posada, Pajares, Somoza y Alfeirán según los Estatutos. No es el escudo de la Cofradía.",
+    "gl": "Escudo cuartelado de Posada, Pajares, Somoza e Alfeirán segundo os Estatutos. Non é o escudo da Confraría."
+   },
+   "historia_documentada": {
+    "es": "Escudo cuartelado de Posada, Pajares, Somoza y Alfeirán según los Estatutos. No es el escudo de la Cofradía.",
+    "gl": "Escudo cuartelado de Posada, Pajares, Somoza e Alfeirán segundo os Estatutos. Non é o escudo da Confraría."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-006",
+   "titulo": {
+    "es": "Nave y bóveda",
+    "gl": "Nave e bóveda"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Bóveda de medio cañón y dos arcos torales.",
+    "gl": "Bóveda de medio canón e dous arcos torais."
+   },
+   "descripcion_ampliada": {
+    "es": "La descripción estatutaria identifica la nave y su articulación; no proporciona dimensiones ni fecha de cada fábrica.",
+    "gl": "A descrición estatutaria identifica a nave e a súa articulación; non proporciona dimensións nin data de cada fábrica."
+   },
+   "historia_documentada": {
+    "es": "La descripción estatutaria identifica la nave y su articulación; no proporciona dimensiones ni fecha de cada fábrica.",
+    "gl": "A descrición estatutaria identifica a nave e a súa articulación; non proporciona dimensións nin data de cada fábrica."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-007",
+   "titulo": {
+    "es": "Reja del presbiterio",
+    "gl": "Reixa do presbiterio"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Separación de nave y presbiterio.",
+    "gl": "Separación de nave e presbiterio."
+   },
+   "descripcion_ampliada": {
+    "es": "Elemento citado en los Estatutos; autoría, datación y composición material pendientes.",
+    "gl": "Elemento citado nos Estatutos; autoría, datación e composición material pendentes."
+   },
+   "historia_documentada": {
+    "es": "Elemento citado en los Estatutos; autoría, datación y composición material pendientes.",
+    "gl": "Elemento citado nos Estatutos; autoría, datación e composición material pendentes."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-008",
+   "titulo": {
+    "es": "Cúpula y pinturas",
+    "gl": "Cúpula e pinturas"
+   },
+   "sala": "S2",
+   "categoria": "pintura_mural",
+   "descripcion_breve": {
+    "es": "Pinturas de Camilo Díaz Baliño.",
+    "gl": "Pinturas de Camilo Díaz Baliño."
+   },
+   "descripcion_ampliada": {
+    "es": "Los Estatutos atribuyen los frescos a Camilo Díaz Baliño y mencionan una intervención en el presbiterio en 2006. No se identifica aquí el restaurador.",
+    "gl": "Os Estatutos atribúen os frescos a Camilo Díaz Baliño e mencionan unha intervención no presbiterio en 2006. Non se identifica aquí o restaurador."
+   },
+   "historia_documentada": {
+    "es": "Los Estatutos atribuyen los frescos a Camilo Díaz Baliño y mencionan una intervención en el presbiterio en 2006. No se identifica aquí el restaurador.",
+    "gl": "Os Estatutos atribúen os frescos a Camilo Díaz Baliño e mencionan unha intervención no presbiterio en 2006. Non se identifica aquí o restaurador."
+   },
+   "autoria": "Camilo Díaz Baliño (pinturas)",
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-009",
+   "titulo": {
+    "es": "Altar mayor de la Asunción",
+    "gl": "Altar maior da Asunción"
+   },
+   "sala": "S2",
+   "categoria": "arquitectura",
+   "descripcion_breve": {
+    "es": "Proyecto atribuido a Juan Sarmiento.",
+    "gl": "Proxecto atribuído a Juan Sarmiento."
+   },
+   "descripcion_ampliada": {
+    "es": "La reseña institucional identifica al proyectista y la dedicación; no establece autoría de cada imagen ni cronología de todas las piezas del altar.",
+    "gl": "A reseña institucional identifica o proxectista e a dedicación; non establece autoría de cada imaxe nin cronoloxía de todas as pezas do altar."
+   },
+   "historia_documentada": {
+    "es": "La reseña institucional identifica al proyectista y la dedicación; no establece autoría de cada imagen ni cronología de todas las piezas del altar.",
+    "gl": "A reseña institucional identifica o proxectista e a dedicación; non establece autoría de cada imaxe nin cronoloxía de todas as pezas do altar."
+   },
+   "autoria": "Juan Sarmiento (proyecto)",
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía autorizada",
+    "Ficha técnica y de conservación"
+   ],
+   "relacionadas": [
+    "M-003"
+   ]
+  },
+  {
+   "id": "M-010",
+   "titulo": {
+    "es": "Trono del Ecce-Homo",
+    "gl": "Trono do Ecce-Homo"
+   },
+   "sala": "S3",
+   "categoria": "trono",
+   "descripcion_breve": {
+    "es": "Obra atribuida a José Sanjuan.",
+    "gl": "Obra atribuída a José Sanjuan."
+   },
+   "descripcion_ampliada": {
+    "es": "La presentación de 2016 lo describe en cedro dorado y policromado, procedente de Jesús Nazareno de Alcalá de Guadaíra. Fue adaptado de trabajaderas a varales. 1964 en esa noticia; 1962 en el registro del proyecto.",
+    "gl": "A presentación de 2016 descríbeo en cedro dourado e policromado, procedente de Jesús Nazareno de Alcalá de Guadaíra. Foi adaptado de traballadeiras a varais. 1964 nesa nova; 1962 no rexistro do proxecto."
+   },
+   "historia_documentada": {
+    "es": "La presentación de 2016 lo describe en cedro dorado y policromado, procedente de Jesús Nazareno de Alcalá de Guadaíra. Fue adaptado de trabajaderas a varales. 1964 en esa noticia; 1962 en el registro del proyecto.",
+    "gl": "A presentación de 2016 descríbeo en cedro dourado e policromado, procedente de Jesús Nazareno de Alcalá de Guadaíra. Foi adaptado de traballadeiras a varais. 1964 nesa nova; 1962 no rexistro do proxecto."
+   },
+   "autoria": "José Sanjuan, atribución institucional",
+   "fecha": null,
+   "procedencia": "Alcalá de Guadaíra (Sevilla)",
+   "materiales": [
+    "cedro",
+    "dorado",
+    "policromía"
+   ],
+   "fuentes": [
+    "B16",
+    "REG"
+   ],
+   "estado_verificacion": "discrepancia_documentada",
+   "pendientes": [
+    "Resolver 1962/1964 con documento de taller",
+    "Informe de restauración de 2021"
+   ],
+   "relacionadas": [
+    "M-001",
+    "M-011"
+   ]
+  },
+  {
+   "id": "M-011",
+   "titulo": {
+    "es": "Trono de la Clemencia",
+    "gl": "Trono da Clemencia"
+   },
+   "sala": "S3",
+   "categoria": "trono",
+   "descripcion_breve": {
+    "es": "Conjunto procesional de orfebrería.",
+    "gl": "Conxunto procesional de ourivaría."
+   },
+   "descripcion_ampliada": {
+    "es": "La noticia de 2011 identifica su procedencia en la Cofradía de la Virgen de la Piedad de Cabra (Córdoba). El taller y año de fabricación no constan.",
+    "gl": "A nova de 2011 identifica a súa procedencia na Cofradía de la Virgen de la Piedad de Cabra (Córdoba). O obradoiro e ano de fabricación non constan."
+   },
+   "historia_documentada": {
+    "es": "La noticia de 2011 identifica su procedencia en la Cofradía de la Virgen de la Piedad de Cabra (Córdoba). El taller y año de fabricación no constan.",
+    "gl": "A nova de 2011 identifica a súa procedencia na Cofradía de la Virgen de la Piedad de Cabra (Córdoba). O obradoiro e ano de fabricación non constan."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": "Cabra (Córdoba)",
+   "materiales": null,
+   "fuentes": [
+    "B11O"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Taller",
+    "Año de fabricación",
+    "Material base",
+    "Fecha exacta de llegada de 2010"
+   ],
+   "relacionadas": [
+    "M-002",
+    "M-012",
+    "M-013",
+    "M-014"
+   ]
+  },
+  {
+   "id": "M-012",
+   "titulo": {
+    "es": "Candelabros de cola de la Clemencia",
+    "gl": "Candelabros de cola da Clemencia"
+   },
+   "sala": "S3",
+   "categoria": "orfebreria",
+   "descripcion_breve": {
+    "es": "Dos candelabros de diez luces citados en 2011.",
+    "gl": "Dous candelabros de dez luces citados en 2011."
+   },
+   "descripcion_ampliada": {
+    "es": "Dos candelabros de diez luces citados en 2011.",
+    "gl": "Dous candelabros de dez luces citados en 2011."
+   },
+   "historia_documentada": {
+    "es": "Dos candelabros de diez luces citados en 2011.",
+    "gl": "Dous candelabros de dez luces citados en 2011."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "B11O"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Inventario actual y correspondencia con el conjunto de 2011",
+    "Taller y composición"
+   ],
+   "relacionadas": [
+    "M-011"
+   ]
+  },
+  {
+   "id": "M-013",
+   "titulo": {
+    "es": "Candelería delantera de la Clemencia",
+    "gl": "Candeeiros dianteiros da Clemencia"
+   },
+   "sala": "S3",
+   "categoria": "orfebreria",
+   "descripcion_breve": {
+    "es": "Cuarenta candeleros citados en 2011.",
+    "gl": "Corenta candeeiros citados en 2011."
+   },
+   "descripcion_ampliada": {
+    "es": "Cuarenta candeleros citados en 2011.",
+    "gl": "Corenta candeeiros citados en 2011."
+   },
+   "historia_documentada": {
+    "es": "Cuarenta candeleros citados en 2011.",
+    "gl": "Corenta candeeiros citados en 2011."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "B11O"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Inventario actual y correspondencia con el conjunto de 2011",
+    "Taller y composición"
+   ],
+   "relacionadas": [
+    "M-011"
+   ]
+  },
+  {
+   "id": "M-014",
+   "titulo": {
+    "es": "Ánforas del trono de la Clemencia",
+    "gl": "Ánforas do trono da Clemencia"
+   },
+   "sala": "S3",
+   "categoria": "orfebreria",
+   "descripcion_breve": {
+    "es": "Dos ánforas para el exorno floral citadas en 2011.",
+    "gl": "Dúas ánforas para o exorno floral citadas en 2011."
+   },
+   "descripcion_ampliada": {
+    "es": "Dos ánforas para el exorno floral citadas en 2011.",
+    "gl": "Dúas ánforas para o exorno floral citadas en 2011."
+   },
+   "historia_documentada": {
+    "es": "Dos ánforas para el exorno floral citadas en 2011.",
+    "gl": "Dúas ánforas para o exorno floral citadas en 2011."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "B11O"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Inventario actual y correspondencia con el conjunto de 2011",
+    "Taller y composición"
+   ],
+   "relacionadas": [
+    "M-011"
+   ]
+  },
+  {
+   "id": "M-015",
+   "titulo": {
+    "es": "Libro de Reglas procesional",
+    "gl": "Libro de Regras procesional"
+   },
+   "sala": "S3",
+   "categoria": "enser_documental",
+   "descripcion_breve": {
+    "es": "Obra anunciada en marzo de 2024.",
+    "gl": "Obra anunciada en marzo de 2024."
+   },
+   "descripcion_ampliada": {
+    "es": "Orobio de la Torre, Ciudad Real: terciopelo granate y adornos de metal plateado y dorado cincelados a mano, según la presentación institucional.",
+    "gl": "Orobio de la Torre, Ciudad Real: veludo granate e adornos de metal prateado e dourado cicelados á man, segundo a presentación institucional."
+   },
+   "historia_documentada": {
+    "es": "Orobio de la Torre, Ciudad Real: terciopelo granate y adornos de metal plateado y dorado cincelados a mano, según la presentación institucional.",
+    "gl": "Orobio de la Torre, Ciudad Real: veludo granate e adornos de metal prateado e dourado cicelados á man, segundo a presentación institucional."
+   },
+   "autoria": "Orobio de la Torre",
+   "fecha": "2024 (anuncio)",
+   "procedencia": "Ciudad Real",
+   "materiales": [
+    "terciopelo granate",
+    "metal plateado y dorado; base no identificada"
+   ],
+   "fuentes": [
+    "B24"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Fotografía e inventario"
+   ],
+   "relacionadas": [
+    "M-017",
+    "M-018"
+   ]
+  },
+  {
+   "id": "M-016",
+   "titulo": {
+    "es": "Acompañamiento musical de 2026",
+    "gl": "Acompañamento musical de 2026"
+   },
+   "sala": "S3",
+   "categoria": "patrimonio_inmaterial",
+   "descripcion_breve": {
+    "es": "Tres formaciones anunciadas para 2026.",
+    "gl": "Tres formacións anunciadas para 2026."
+   },
+   "descripcion_ampliada": {
+    "es": "Ortegal en la apertura; Nuestra Señora de la Misericordia con el Ecce-Homo; CCTT Naval de Viveiro con la Clemencia. No es programación de 2027.",
+    "gl": "Ortegal na apertura; Nuestra Señora de la Misericordia co Ecce-Homo; CCTT Naval de Viveiro coa Clemencia. Non é programación de 2027."
+   },
+   "historia_documentada": {
+    "es": "Ortegal en la apertura; Nuestra Señora de la Misericordia con el Ecce-Homo; CCTT Naval de Viveiro con la Clemencia. No es programación de 2027.",
+    "gl": "Ortegal na apertura; Nuestra Señora de la Misericordia co Ecce-Homo; CCTT Naval de Viveiro coa Clemencia. Non é programación de 2027."
+   },
+   "autoria": null,
+   "fecha": "2026",
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "B26"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Archivo de repertorios y derechos de grabación"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-017",
+   "titulo": {
+    "es": "Estatutos de 2023",
+    "gl": "Estatutos de 2023"
+   },
+   "sala": "S7",
+   "categoria": "documento",
+   "descripcion_breve": {
+    "es": "Memoria histórica y norma institucional.",
+    "gl": "Memoria histórica e norma institucional."
+   },
+   "descripcion_ampliada": {
+    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se entrega ficha descriptiva y referencia, sin reproducir el archivo aportado por Edgar.",
+    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Entrégase ficha descritiva e referencia, sen reproducir o arquivo achegado por Edgar."
+   },
+   "historia_documentada": {
+    "es": "El preámbulo reúne historia de la Capilla, titulares y trayectoria. Se entrega ficha descriptiva y referencia, sin reproducir el archivo aportado por Edgar.",
+    "gl": "O preámbulo reúne historia da Capela, titulares e traxectoria. Entrégase ficha descritiva e referencia, sen reproducir o arquivo achegado por Edgar."
+   },
+   "autoria": null,
+   "fecha": "2023",
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Copia pública validada para visor"
+   ],
+   "relacionadas": [
+    "M-018"
+   ]
+  },
+  {
+   "id": "M-018",
+   "titulo": {
+    "es": "Decreto de erección canónica",
+    "gl": "Decreto de erección canónica"
+   },
+   "sala": "S7",
+   "categoria": "documento",
+   "descripcion_breve": {
+    "es": "Erección y aprobación de Estatutos.",
+    "gl": "Erección e aprobación de Estatutos."
+   },
+   "descripcion_ampliada": {
+    "es": "Firmado el 18 de octubre de 2023 y publicado en el boletín diocesano. Distingue el reconocimiento canónico de la fundación de 2006.",
+    "gl": "Asinado o 18 de outubro de 2023 e publicado no boletín diocesano. Distingue o recoñecemento canónico da fundación de 2006."
+   },
+   "historia_documentada": {
+    "es": "Firmado el 18 de octubre de 2023 y publicado en el boletín diocesano. Distingue el reconocimiento canónico de la fundación de 2006.",
+    "gl": "Asinado o 18 de outubro de 2023 e publicado no boletín diocesano. Distingue o recoñecemento canónico da fundación de 2006."
+   },
+   "autoria": null,
+   "fecha": "2023-10-18",
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "DIO"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Autorización y copia para facsímil"
+   ],
+   "relacionadas": [
+    "M-017"
+   ]
+  },
+  {
+   "id": "M-020",
+   "titulo": {
+    "es": "Tradición marinera de Celeiro",
+    "gl": "Tradición mariñeira de Celeiro"
+   },
+   "sala": "S5",
+   "categoria": "patrimonio_inmaterial",
+   "descripcion_breve": {
+    "es": "Los Estatutos recogen la orientación de la proa hacia la Capilla y la ofrenda al partir. Se cataloga como tradición, sin generalizar su práctica actual.",
+    "gl": "Os Estatutos recollen a orientación da proa cara á Capela e a ofrenda ao partir. Catalógase como tradición, sen xeneralizar a súa práctica actual."
+   },
+   "descripcion_ampliada": {
+    "es": "Los Estatutos recogen la orientación de la proa hacia la Capilla y la ofrenda al partir. Se cataloga como tradición, sin generalizar su práctica actual.",
+    "gl": "Os Estatutos recollen a orientación da proa cara á Capela e a ofrenda ao partir. Catalógase como tradición, sen xeneralizar a súa práctica actual."
+   },
+   "historia_documentada": {
+    "es": "Los Estatutos recogen la orientación de la proa hacia la Capilla y la ofrenda al partir. Se cataloga como tradición, sin generalizar su práctica actual.",
+    "gl": "Os Estatutos recollen a orientación da proa cara á Capela e a ofrenda ao partir. Catalógase como tradición, sen xeneralizar a súa práctica actual."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "tradicion_recogida_en_documento",
+   "pendientes": [
+    "Documentación audiovisual autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-021",
+   "titulo": {
+    "es": "Día de las Tres Gracias",
+    "gl": "Día das Tres Grazas"
+   },
+   "sala": "S5",
+   "categoria": "patrimonio_inmaterial",
+   "descripcion_breve": {
+    "es": "Jornada devocional del primer viernes de marzo según los Estatutos. No se fijan aquí horarios anuales.",
+    "gl": "Xornada devocional do primeiro venres de marzo segundo os Estatutos. Non se fixan aquí horarios anuais."
+   },
+   "descripcion_ampliada": {
+    "es": "Jornada devocional del primer viernes de marzo según los Estatutos. No se fijan aquí horarios anuales.",
+    "gl": "Xornada devocional do primeiro venres de marzo segundo os Estatutos. Non se fixan aquí horarios anuais."
+   },
+   "historia_documentada": {
+    "es": "Jornada devocional del primer viernes de marzo según los Estatutos. No se fijan aquí horarios anuales.",
+    "gl": "Xornada devocional do primeiro venres de marzo segundo os Estatutos. Non se fixan aquí horarios anuais."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Documentación audiovisual autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-022",
+   "titulo": {
+    "es": "Novena de septiembre",
+    "gl": "Novena de setembro"
+   },
+   "sala": "S5",
+   "categoria": "patrimonio_inmaterial",
+   "descripcion_breve": {
+    "es": "Culto propio recogido en el artículo 3 de los Estatutos. La programación anual determina fechas y horarios concretos.",
+    "gl": "Culto propio recollido no artigo 3 dos Estatutos. A programación anual determina datas e horarios concretos."
+   },
+   "descripcion_ampliada": {
+    "es": "Culto propio recogido en el artículo 3 de los Estatutos. La programación anual determina fechas y horarios concretos.",
+    "gl": "Culto propio recollido no artigo 3 dos Estatutos. A programación anual determina datas e horarios concretos."
+   },
+   "historia_documentada": {
+    "es": "Culto propio recogido en el artículo 3 de los Estatutos. La programación anual determina fechas y horarios concretos.",
+    "gl": "Culto propio recollido no artigo 3 dos Estatutos. A programación anual determina datas e horarios concretos."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Documentación audiovisual autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-023",
+   "titulo": {
+    "es": "Óleo del relato devocional de la niña",
+    "gl": "Óleo do relato devocional da nena"
+   },
+   "sala": "S5",
+   "categoria": "pintura",
+   "descripcion_breve": {
+    "es": "Los Estatutos citan un óleo del siglo XVII que representa un favor atribuido al Ecce-Homo. Obra pendiente de inspección y ficha de conservación.",
+    "gl": "Os Estatutos citan un óleo do século XVII que representa un favor atribuído ao Ecce-Homo. Obra pendente de inspección e ficha de conservación."
+   },
+   "descripcion_ampliada": {
+    "es": "Los Estatutos citan un óleo del siglo XVII que representa un favor atribuido al Ecce-Homo. Obra pendiente de inspección y ficha de conservación.",
+    "gl": "Os Estatutos citan un óleo do século XVII que representa un favor atribuído ao Ecce-Homo. Obra pendente de inspección e ficha de conservación."
+   },
+   "historia_documentada": {
+    "es": "Los Estatutos citan un óleo del siglo XVII que representa un favor atribuido al Ecce-Homo. Obra pendiente de inspección y ficha de conservación.",
+    "gl": "Os Estatutos citan un óleo do século XVII que representa un favor atribuído ao Ecce-Homo. Obra pendente de inspección e ficha de conservación."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "EST"
+   ],
+   "estado_verificacion": "verificado_documental",
+   "pendientes": [
+    "Inspección de la pieza",
+    "Autoría y técnica"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-024",
+   "titulo": {
+    "es": "Cruz de Guía",
+    "gl": "Cruz de Guía"
+   },
+   "sala": "S6",
+   "categoria": "enser",
+   "descripcion_breve": {
+    "es": "Presencia identificada en la galería. No confundir con otros crucifijos del cortejo.",
+    "gl": "Presenza identificada na galería. Non confundir con outros crucifixos do cortexo."
+   },
+   "descripcion_ampliada": {
+    "es": "Presencia identificada en la galería. No confundir con otros crucifijos del cortejo.",
+    "gl": "Presenza identificada na galería. Non confundir con outros crucifixos do cortexo."
+   },
+   "historia_documentada": {
+    "es": "Presencia identificada en la galería. No confundir con otros crucifijos del cortejo.",
+    "gl": "Presenza identificada na galería. Non confundir con outros crucifixos do cortexo."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "GAL"
+   ],
+   "estado_verificacion": "metadatos_revisar_imagen",
+   "pendientes": [
+    "Confirmación institucional",
+    "Fotografía autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-025",
+   "titulo": {
+    "es": "Hachones procesionales",
+    "gl": "Fachóns procesionais"
+   },
+   "sala": "S6",
+   "categoria": "enser",
+   "descripcion_breve": {
+    "es": "Elementos de iluminación identificados por los metadatos de varias fotografías. Material y adquisición no documentados.",
+    "gl": "Elementos de iluminación identificados polos metadatos de varias fotografías. Material e adquisición non documentados."
+   },
+   "descripcion_ampliada": {
+    "es": "Elementos de iluminación identificados por los metadatos de varias fotografías. Material y adquisición no documentados.",
+    "gl": "Elementos de iluminación identificados polos metadatos de varias fotografías. Material e adquisición non documentados."
+   },
+   "historia_documentada": {
+    "es": "Elementos de iluminación identificados por los metadatos de varias fotografías. Material y adquisición no documentados.",
+    "gl": "Elementos de iluminación identificados polos metadatos de varias fotografías. Material e adquisición non documentados."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "GAL"
+   ],
+   "estado_verificacion": "metadatos_revisar_imagen",
+   "pendientes": [
+    "Confirmación institucional",
+    "Fotografía autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-026",
+   "titulo": {
+    "es": "Itinerario esquemático de referencia",
+    "gl": "Itinerario esquemático de referencia"
+   },
+   "sala": "S6",
+   "categoria": "recorrido",
+   "descripcion_breve": {
+    "es": "Siete tramos de la Capilla a la ciudad y regreso; coordenadas de plano sin valor GPS. Vigencia de 2027 pendiente.",
+    "gl": "Sete tramos da Capela á cidade e volta; coordenadas de plano sen valor GPS. Vixencia de 2027 pendente."
+   },
+   "descripcion_ampliada": {
+    "es": "Siete tramos de la Capilla a la ciudad y regreso; coordenadas de plano sin valor GPS. Vigencia de 2027 pendiente.",
+    "gl": "Sete tramos da Capela á cidade e volta; coordenadas de plano sen valor GPS. Vixencia de 2027 pendente."
+   },
+   "historia_documentada": {
+    "es": "Siete tramos de la Capilla a la ciudad y regreso; coordenadas de plano sin valor GPS. Vigencia de 2027 pendiente.",
+    "gl": "Sete tramos da Capela á cidade e volta; coordenadas de plano sen valor GPS. Vixencia de 2027 pendente."
+   },
+   "autoria": null,
+   "fecha": null,
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "RUTA"
+   ],
+   "estado_verificacion": "referencia_historica",
+   "pendientes": [
+    "Confirmación institucional",
+    "Fotografía autorizada"
+   ],
+   "relacionadas": []
+  },
+  {
+   "id": "M-027",
+   "titulo": {
+    "es": "Grupo Joven",
+    "gl": "Grupo Mozo"
+   },
+   "sala": "S7",
+   "categoria": "memoria_institucional",
+   "descripcion_breve": {
+    "es": "Creación en 2026 registrada por el proyecto.",
+    "gl": "Creación en 2026 rexistrada polo proxecto."
+   },
+   "descripcion_ampliada": {
+    "es": "El registro de verificación recoge la confirmación del responsable del 7-12-2026. No se añade una fecha exacta ni una memoria de actividades no aportada.",
+    "gl": "O rexistro de verificación recolle a confirmación do responsable do 7-12-2026. Non se engade unha data exacta nin unha memoria de actividades non achegada."
+   },
+   "historia_documentada": {
+    "es": "El registro de verificación recoge la confirmación del responsable del 7-12-2026. No se añade una fecha exacta ni una memoria de actividades no aportada.",
+    "gl": "O rexistro de verificación recolle a confirmación do responsable do 7-12-2026. Non se engade unha data exacta nin unha memoria de actividades non achegada."
+   },
+   "autoria": null,
+   "fecha": "2026",
+   "procedencia": null,
+   "materiales": null,
+   "fuentes": [
+    "REG"
+   ],
+   "estado_verificacion": "confirmacion_institucional_registrada",
+   "pendientes": [
+    "Documento fundacional publicable",
+    "Memoria de actividades sin datos de menores"
+   ],
+   "relacionadas": []
+  }
+ ],
+ "cronologia": [
+  {
+   "id": "T-001",
+   "fecha": "1603-07-29",
+   "precision": "dia",
+   "titulo": {
+    "es": "Fundación de la Capilla",
+    "gl": "Fundación da Capela"
+   },
+   "descripcion": {
+    "es": "Escritura fundacional transcrita en los Estatutos; une culto y caridad.",
+    "gl": "Escritura fundacional transcrita nos Estatutos; une culto e caridade."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-003"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-002",
+   "fecha": "1648",
+   "precision": "anio",
+   "titulo": {
+    "es": "Reedificación",
+    "gl": "Reedificación"
+   },
+   "descripcion": {
+    "es": "El directorio diocesano sitúa una reedificación en este año.",
+    "gl": "O directorio diocesano sitúa unha reedificación neste ano."
+   },
+   "fuentes": [
+    "CAP"
+   ],
+   "tipo": "documentado",
+   "certeza": "institucional_indexada",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-003",
+   "fecha": "1744-10-10",
+   "precision": "dia",
+   "titulo": {
+    "es": "Visita pastoral",
+    "gl": "Visita pastoral"
+   },
+   "descripcion": {
+    "es": "Los Estatutos transcriben la orden relativa al Ecce-Homo del Libro I de Fábrica, folio 176. Original pendiente de cotejo.",
+    "gl": "Os Estatutos transcriben a orde relativa ao Ecce-Homo do Libro I de Fábrica, folio 176. Orixinal pendente de cotexo."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "transcripcion_institucional",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-004",
+   "fecha": "1750-09-24",
+   "precision": "dia",
+   "titulo": {
+    "es": "Breve pontificio",
+    "gl": "Breve pontificio"
+   },
+   "descripcion": {
+    "es": "Referencia a un breve de Benedicto XIV en la reseña estatutaria.",
+    "gl": "Referencia a un breve de Bieito XIV na reseña estatutaria."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-005",
+   "fecha": "1791",
+   "precision": "anio",
+   "titulo": {
+    "es": "Arreglos en la Capilla",
+    "gl": "Arranxos na Capela"
+   },
+   "descripcion": {
+    "es": "Fecha recogida por el directorio diocesano; alcance de obras pendiente.",
+    "gl": "Data recollida polo directorio diocesano; alcance das obras pendente."
+   },
+   "fuentes": [
+    "CAP"
+   ],
+   "tipo": "documentado",
+   "certeza": "institucional_indexada",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-006",
+   "fecha": "1800",
+   "precision": "anio",
+   "titulo": {
+    "es": "Arreglos en la Capilla",
+    "gl": "Arranxos na Capela"
+   },
+   "descripcion": {
+    "es": "Fecha recogida por el directorio diocesano; alcance de obras pendiente.",
+    "gl": "Data recollida polo directorio diocesano; alcance das obras pendente."
+   },
+   "fuentes": [
+    "CAP"
+   ],
+   "tipo": "documentado",
+   "certeza": "institucional_indexada",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-007",
+   "fecha": "1803",
+   "precision": "anio",
+   "titulo": {
+    "es": "Indulgencias",
+    "gl": "Indulxencias"
+   },
+   "descripcion": {
+    "es": "Los Estatutos recuerdan concesiones del obispo Andrés Aguiar.",
+    "gl": "Os Estatutos lembran concesións do bispo Andrés Aguiar."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-008",
+   "fecha": "1809",
+   "precision": "anio",
+   "titulo": {
+    "es": "Pérdida de documentación",
+    "gl": "Perda de documentación"
+   },
+   "descripcion": {
+    "es": "La reseña estatutaria refiere pérdidas de libros de la cofradía histórica durante la invasión francesa.",
+    "gl": "A reseña estatutaria refire perdas de libros da confraría histórica durante a invasión francesa."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-009",
+   "fecha": "1899",
+   "precision": "anio",
+   "titulo": {
+    "es": "Salida histórica del Ecce-Homo",
+    "gl": "Saída histórica do Ecce-Homo"
+   },
+   "descripcion": {
+    "es": "Salida recogida en los Estatutos con referencia a prensa local; no es una salida de la Cofradía actual.",
+    "gl": "Saída recollida nos Estatutos con referencia á prensa local; non é unha saída da Confraría actual."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "hemeroteca_citada_no_cotejada",
+   "piezas": [
+    "M-001"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-010",
+   "fecha": "1900",
+   "precision": "anio",
+   "titulo": {
+    "es": "Salida histórica del Ecce-Homo",
+    "gl": "Saída histórica do Ecce-Homo"
+   },
+   "descripcion": {
+    "es": "Salida recogida en los Estatutos con referencia a prensa local; no es una salida de la Cofradía actual.",
+    "gl": "Saída recollida nos Estatutos con referencia á prensa local; non é unha saída da Confraría actual."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "hemeroteca_citada_no_cotejada",
+   "piezas": [
+    "M-001"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-011",
+   "fecha": "1901",
+   "precision": "anio",
+   "titulo": {
+    "es": "Salida histórica del Ecce-Homo",
+    "gl": "Saída histórica do Ecce-Homo"
+   },
+   "descripcion": {
+    "es": "Salida recogida en los Estatutos con referencia a prensa local; no es una salida de la Cofradía actual.",
+    "gl": "Saída recollida nos Estatutos con referencia á prensa local; non é unha saída da Confraría actual."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "hemeroteca_citada_no_cotejada",
+   "piezas": [
+    "M-001"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-012",
+   "fecha": "1997",
+   "precision": "anio",
+   "titulo": {
+    "es": "Con el Prendimiento",
+    "gl": "Co Prendemento"
+   },
+   "descripcion": {
+    "es": "El Ecce-Homo participa con la Hermandad del Prendimiento, llevado por marineros, según los Estatutos.",
+    "gl": "O Ecce-Homo participa coa Irmandade do Prendemento, levado por mariñeiros, segundo os Estatutos."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-013",
+   "fecha": "2005",
+   "precision": "anio",
+   "titulo": {
+    "es": "La iniciativa",
+    "gl": "A iniciativa"
+   },
+   "descripcion": {
+    "es": "La investigación anterior sitúa el origen de la idea en 2005; falta cotejo completo del Pregón.",
+    "gl": "A investigación anterior sitúa a orixe da idea en 2005; falta cotexo completo do Pregón."
+   },
+   "fuentes": [
+    "INV",
+    "P07"
+   ],
+   "tipo": "documentado",
+   "certeza": "revision_original_pendiente",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-014",
+   "fecha": "2006",
+   "precision": "anio",
+   "titulo": {
+    "es": "Intervención en el presbiterio",
+    "gl": "Intervención no presbiterio"
+   },
+   "descripcion": {
+    "es": "Intervención de 2006 mencionada en la reseña estatutaria.",
+    "gl": "Intervención de 2006 mencionada na reseña estatutaria."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-008"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-015",
+   "fecha": "2006-04-22",
+   "precision": "dia",
+   "titulo": {
+    "es": "Fundación de la Cofradía",
+    "gl": "Fundación da Confraría"
+   },
+   "descripcion": {
+    "es": "Fecha asumida por los Estatutos: cinco estudiantes universitarios en Santiago de Compostela.",
+    "gl": "Data asumida polos Estatutos: cinco estudantes universitarios en Santiago de Compostela."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-016",
+   "fecha": "2006-09-22",
+   "precision": "dia",
+   "titulo": {
+    "es": "Junta Constitutiva",
+    "gl": "Xunta Constitutiva"
+   },
+   "descripcion": {
+    "es": "La investigación del Pregón recoge una Junta Constitutiva con cuarenta firmantes; acta no recuperada.",
+    "gl": "A investigación do Pregón recolle unha Xunta Constitutiva con corenta asinantes; acta non recuperada."
+   },
+   "fuentes": [
+    "INV",
+    "P07"
+   ],
+   "tipo": "documentado",
+   "certeza": "revision_original_pendiente",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-017",
+   "fecha": "2006-12-30",
+   "precision": "dia",
+   "titulo": {
+    "es": "Primera Asamblea",
+    "gl": "Primeira Asemblea"
+   },
+   "descripcion": {
+    "es": "Hito recuperado en la investigación previa del Pregón; no se incluye el acta.",
+    "gl": "Fito recuperado na investigación previa do Pregón; non se inclúe a acta."
+   },
+   "fuentes": [
+    "INV",
+    "P07"
+   ],
+   "tipo": "documentado",
+   "certeza": "revision_original_pendiente",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-018",
+   "fecha": "2007-04-06",
+   "precision": "dia",
+   "titulo": {
+    "es": "Primera participación de la Cofradía",
+    "gl": "Primeira participación da Confraría"
+   },
+   "descripcion": {
+    "es": "Participación del Ecce-Homo en la Procesión de la Pasión de la Cofradía de la Piedad.",
+    "gl": "Participación do Ecce-Homo na Procesión da Paixón da Confraría da Piedade."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-019",
+   "fecha": "2008-03-14",
+   "precision": "dia",
+   "titulo": {
+    "es": "Primer trono",
+    "gl": "Primeiro trono"
+   },
+   "descripcion": {
+    "es": "Fecha y procedencia de Morón de la Frontera recuperadas del informe anterior; Pregón 2009 pendiente de cotejo.",
+    "gl": "Data e procedencia de Morón de la Frontera recuperadas do informe anterior; Pregón 2009 pendente de cotexo."
+   },
+   "fuentes": [
+    "INV",
+    "P09"
+   ],
+   "tipo": "documentado",
+   "certeza": "revision_original_pendiente",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-020",
+   "fecha": "2009-09-15",
+   "precision": "dia",
+   "titulo": {
+    "es": "Donación de la Clemencia",
+    "gl": "Doazón da Clemencia"
+   },
+   "descripcion": {
+    "es": "Donación documentada por los Estatutos; no se publica identidad del donante.",
+    "gl": "Doazón documentada polos Estatutos; non se publica a identidade do doante."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-002"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-022",
+   "fecha": "2010",
+   "precision": "anio",
+   "titulo": {
+    "es": "Traslado de la Clemencia",
+    "gl": "Traslado da Clemencia"
+   },
+   "descripcion": {
+    "es": "El archivo del blog refiere el traslado desde las Concepcionistas a la Capilla en Jueves Santo.",
+    "gl": "O arquivo do blog refire o traslado desde as Concepcionistas á Capela no Xoves Santo."
+   },
+   "fuentes": [
+    "EST",
+    "B10T"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental_y_indexada",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-023",
+   "fecha": "2010",
+   "precision": "anio",
+   "titulo": {
+    "es": "Llegada del trono de la Clemencia",
+    "gl": "Chegada do trono da Clemencia"
+   },
+   "descripcion": {
+    "es": "Se conserva solo el año: el encabezado del blog y la frase sobre finales de julio no permiten fijar el día.",
+    "gl": "Consérvase só o ano: a cabeceira do blog e a frase sobre finais de xullo non permiten fixar o día."
+   },
+   "fuentes": [
+    "B10T"
+   ],
+   "tipo": "documentado",
+   "certeza": "discrepancia_documentada",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-021",
+   "fecha": "2010-02-27",
+   "precision": "dia",
+   "titulo": {
+    "es": "Bendición de la Clemencia",
+    "gl": "Bendición da Clemencia"
+   },
+   "descripcion": {
+    "es": "Fecha de la convocatoria, respaldada por una entrada posterior de la imagen en su bendición.",
+    "gl": "Data da convocatoria, apoiada por unha entrada posterior da imaxe na súa bendición."
+   },
+   "fuentes": [
+    "B10B",
+    "B10C"
+   ],
+   "tipo": "documentado",
+   "certeza": "convocatoria_y_testimonio_indexados",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-024",
+   "fecha": "2011",
+   "precision": "anio",
+   "titulo": {
+    "es": "Primera procesión propia",
+    "gl": "Primeira procesión propia"
+   },
+   "descripcion": {
+    "es": "Jueves Santo; el balance de mayo la llama Penitencial de la Redención.",
+    "gl": "Xoves Santo; o balance de maio chámaa Penitencial de la Redención."
+   },
+   "fuentes": [
+    "EST",
+    "B11P"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-025",
+   "fecha": "2014",
+   "precision": "anio",
+   "titulo": {
+    "es": "Nuevo estandarte",
+    "gl": "Novo estandarte"
+   },
+   "descripcion": {
+    "es": "El archivo de desarrollo recoge anuncio y presentación del nuevo estandarte; original pendiente.",
+    "gl": "O arquivo de desenvolvemento recolle anuncio e presentación do novo estandarte; orixinal pendente."
+   },
+   "fuentes": [
+    "A2014"
+   ],
+   "tipo": "documentado",
+   "certeza": "resumen_archivo",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-026",
+   "fecha": "2016-03-19",
+   "precision": "dia",
+   "titulo": {
+    "es": "Presentación del trono del Ecce-Homo",
+    "gl": "Presentación do trono do Ecce-Homo"
+   },
+   "descripcion": {
+    "es": "Publicación institucional sobre bendición y adaptación del trono. La fecha es de publicación.",
+    "gl": "Publicación institucional sobre bendición e adaptación do trono. A data é de publicación."
+   },
+   "fuentes": [
+    "B16"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-010"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-027",
+   "fecha": "2020-05-06",
+   "precision": "dia",
+   "titulo": {
+    "es": "El trono ya es propiedad de la Cofradía",
+    "gl": "O trono xa é propiedade da Confraría"
+   },
+   "descripcion": {
+    "es": "Fecha de publicación del anuncio según el índice histórico; título de propiedad no examinado.",
+    "gl": "Data de publicación do anuncio segundo o índice histórico; título de propiedade non examinado."
+   },
+   "fuentes": [
+    "A2020"
+   ],
+   "tipo": "documentado",
+   "certeza": "resumen_archivo",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-028",
+   "fecha": "2021-08-31",
+   "precision": "dia",
+   "titulo": {
+    "es": "Restauración del trono",
+    "gl": "Restauración do trono"
+   },
+   "descripcion": {
+    "es": "Fecha de publicación del anuncio de restauración, no fecha técnica de finalización.",
+    "gl": "Data de publicación do anuncio de restauración, non data técnica de finalización."
+   },
+   "fuentes": [
+    "A2021"
+   ],
+   "tipo": "documentado",
+   "certeza": "resumen_archivo",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-029",
+   "fecha": "2023-03-04",
+   "precision": "dia",
+   "titulo": {
+    "es": "Bendición anunciada de la corona",
+    "gl": "Bendición anunciada da coroa"
+   },
+   "descripcion": {
+    "es": "Convocatoria recogida en el archivo; no se convierte en acta de celebración.",
+    "gl": "Convocatoria recollida no arquivo; non se converte en acta de celebración."
+   },
+   "fuentes": [
+    "A2023"
+   ],
+   "tipo": "convocatoria",
+   "certeza": "resumen_archivo",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-030",
+   "fecha": "2023-10-18",
+   "precision": "dia",
+   "titulo": {
+    "es": "Erección canónica y Estatutos",
+    "gl": "Erección canónica e Estatutos"
+   },
+   "descripcion": {
+    "es": "Decreto de erección como asociación pública de fieles y aprobación de Estatutos.",
+    "gl": "Decreto de erección como asociación pública de fieis e aprobación de Estatutos."
+   },
+   "fuentes": [
+    "DIO"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-018"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-031",
+   "fecha": "2024-03-20",
+   "precision": "dia",
+   "titulo": {
+    "es": "Libro de Reglas",
+    "gl": "Libro de Regras"
+   },
+   "descripcion": {
+    "es": "Fecha de la presentación pública de la nueva pieza.",
+    "gl": "Data da presentación pública da nova peza."
+   },
+   "fuentes": [
+    "B24"
+   ],
+   "tipo": "documentado",
+   "certeza": "documental",
+   "piezas": [
+    "M-015"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-032",
+   "fecha": "2025-02-22",
+   "precision": "dia",
+   "titulo": {
+    "es": "Bendición anunciada de nuevas imágenes",
+    "gl": "Bendición anunciada de novas imaxes"
+   },
+   "descripcion": {
+    "es": "Convocatoria para San Juan y María Magdalena en el archivo institucional; crónica posterior pendiente.",
+    "gl": "Convocatoria para San Xoán e María Madanela no arquivo institucional; crónica posterior pendente."
+   },
+   "fuentes": [
+    "A2025"
+   ],
+   "tipo": "convocatoria",
+   "certeza": "resumen_archivo",
+   "piezas": [],
+   "futuro": false
+  },
+  {
+   "id": "T-033",
+   "fecha": "2026",
+   "precision": "anio",
+   "titulo": {
+    "es": "Grupo Joven",
+    "gl": "Grupo Mozo"
+   },
+   "descripcion": {
+    "es": "Creación registrada por confirmación del responsable; día y mes no aportados.",
+    "gl": "Creación rexistrada por confirmación do responsable; día e mes non achegados."
+   },
+   "fuentes": [
+    "REG"
+   ],
+   "tipo": "documentado",
+   "certeza": "confirmacion_institucional_registrada",
+   "piezas": [
+    "M-027"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-034",
+   "fecha": "2026-02-08",
+   "precision": "dia",
+   "titulo": {
+    "es": "Música procesional de 2026",
+    "gl": "Música procesional de 2026"
+   },
+   "descripcion": {
+    "es": "Publicación del acompañamiento musical para esa Semana Santa.",
+    "gl": "Publicación do acompañamento musical para esa Semana Santa."
+   },
+   "fuentes": [
+    "B26"
+   ],
+   "tipo": "documentado",
+   "certeza": "institucional_indexada",
+   "piezas": [
+    "M-016"
+   ],
+   "futuro": false
+  },
+  {
+   "id": "T-035",
+   "fecha": "2031-04-22",
+   "precision": "dia",
+   "titulo": {
+    "es": "25.º aniversario",
+    "gl": "25.º aniversario"
+   },
+   "descripcion": {
+    "es": "Fecha calculada desde la fundación de 2006. Programa conmemorativo no aprobado en este paquete.",
+    "gl": "Data calculada desde a fundación de 2006. Programa conmemorativo non aprobado neste paquete."
+   },
+   "fuentes": [
+    "EST"
+   ],
+   "tipo": "futuro",
+   "certeza": "calculo_calendario",
+   "piezas": [],
+   "futuro": true
+  }
+ ],
+ "exposiciones": [
+  {
+   "id": "E1",
+   "titulo": {
+    "es": "De los orígenes a la primera procesión",
+    "gl": "Das orixes á primeira procesión"
+   },
+   "subtitulo": {
+    "es": "Un recorrido del Museo de la Misericordia",
+    "gl": "Un percorrido do Museo da Misericordia"
+   },
+   "texto_curatorial": {
+    "es": "Entre 2005 y 2011, una iniciativa juvenil se convierte en una hermandad con procesión propia. El recorrido diferencia proyecto, fundación, primera participación y salida propia.",
+    "gl": "Entre 2005 e 2011, unha iniciativa xuvenil convértese nunha irmandade con procesión propia. O percorrido distingue proxecto, fundación, primeira participación e saída propia."
+   },
+   "piezas": [
+    "M-017",
+    "M-001",
+    "M-002"
+   ],
+   "etapas": [
+    {
+     "orden": 1,
+     "panel_ref": "S4-P1"
+    },
+    {
+     "orden": 2,
+     "panel_ref": "S4-P2"
+    },
+    {
+     "orden": 3,
+     "panel_ref": "S4-P3"
+    },
+    {
+     "orden": 4,
+     "panel_ref": "S4-P4"
+    }
+   ],
+   "recurso_visual": "cronologia",
+   "estado": "diseno_completo_medios_pendientes"
+  },
+  {
+   "id": "E2",
+   "titulo": {
+    "es": "Nuestra Señora de la Clemencia: historia de una advocación",
+    "gl": "Nosa Señora da Clemencia: historia dunha advocación"
+   },
+   "subtitulo": {
+    "es": "Un recorrido del Museo de la Misericordia",
+    "gl": "Un percorrido do Museo da Misericordia"
+   },
+   "texto_curatorial": {
+    "es": "La llegada de 2009 y los actos de 2010 abren una nueva etapa devocional. La imagen se estudia desde su descripción artística y su incorporación a la vida de la Cofradía, sin anticipar una antigüedad de talla no documentada.",
+    "gl": "A chegada de 2009 e os actos de 2010 abren unha nova etapa devocional. A imaxe estúdase desde a súa descrición artística e a súa incorporación á vida da Confraría, sen anticipar unha antigüidade de talla non documentada."
+   },
+   "piezas": [
+    "M-002",
+    "M-011",
+    "M-012",
+    "M-013"
+   ],
+   "etapas": [
+    {
+     "orden": 1,
+     "panel_ref": "S1-P3"
+    },
+    {
+     "orden": 2,
+     "panel_ref": "S1-P4"
+    },
+    {
+     "orden": 3,
+     "panel_ref": "S3-P2"
+    }
+   ],
+   "recurso_visual": "fichas-relacionadas",
+   "estado": "diseno_completo_medios_pendientes"
+  },
+  {
+   "id": "E3",
+   "titulo": {
+    "es": "Los tronos y el arte procesional",
+    "gl": "Os tronos e a arte procesional"
+   },
+   "subtitulo": {
+    "es": "Un recorrido del Museo de la Misericordia",
+    "gl": "Un percorrido do Museo da Misericordia"
+   },
+   "texto_curatorial": {
+    "es": "Los tronos muestran circulación de obras, adaptación a nuevos usos y trabajo colectivo. La exposición conserva las dudas de datación y diferencia una procedencia conocida de un taller todavía no identificado.",
+    "gl": "Os tronos mostran circulación de obras, adaptación a novos usos e traballo colectivo. A exposición conserva as dúbidas de datación e distingue unha procedencia coñecida dun obradoiro aínda non identificado."
+   },
+   "piezas": [
+    "M-010",
+    "M-011",
+    "M-012",
+    "M-014",
+    "M-015"
+   ],
+   "etapas": [
+    {
+     "orden": 1,
+     "panel_ref": "S3-P1"
+    },
+    {
+     "orden": 2,
+     "panel_ref": "S3-P2"
+    },
+    {
+     "orden": 3,
+     "panel_ref": "S3-P4"
+    },
+    {
+     "orden": 4,
+     "panel_ref": "S6-P5"
+    }
+   ],
+   "recurso_visual": "fichas-relacionadas",
+   "estado": "diseno_completo_medios_pendientes"
+  },
+  {
+   "id": "E4",
+   "titulo": {
+    "es": "La Misericordia y el mar",
+    "gl": "A Misericordia e o mar"
+   },
+   "subtitulo": {
+    "es": "Un recorrido del Museo de la Misericordia",
+    "gl": "Un percorrido do Museo da Misericordia"
+   },
+   "texto_curatorial": {
+    "es": "La ría, la Capilla y las gentes de Celeiro forman un paisaje de devoción. Tradiciones y relatos se explican con su categoría propia y con respeto a la experiencia religiosa que transmiten.",
+    "gl": "A ría, a Capela e as xentes de Celeiro forman unha paisaxe de devoción. Tradicións e relatos explícanse coa súa categoría propia e con respecto á experiencia relixiosa que transmiten."
+   },
+   "piezas": [
+    "M-003",
+    "M-020",
+    "M-021",
+    "M-023"
+   ],
+   "etapas": [
+    {
+     "orden": 1,
+     "panel_ref": "S5-P1"
+    },
+    {
+     "orden": 2,
+     "panel_ref": "S5-P2"
+    },
+    {
+     "orden": 3,
+     "panel_ref": "S5-P3"
+    },
+    {
+     "orden": 4,
+     "panel_ref": "S5-P4"
+    }
+   ],
+   "recurso_visual": "mapa-conceptual",
+   "estado": "diseno_completo_medios_pendientes"
+  },
+  {
+   "id": "E5",
+   "titulo": {
+    "es": "Camino hacia el 25.º aniversario",
+    "gl": "Camiño cara ao 25.º aniversario"
+   },
+   "subtitulo": {
+    "es": "Un recorrido del Museo de la Misericordia",
+    "gl": "Un percorrido do Museo da Misericordia"
+   },
+   "texto_curatorial": {
+    "es": "Conservar es preparar el futuro: describir las piezas, identificar fotografías y custodiar los testimonios. Esta exposición plantea una agenda documental para 2031; no anuncia actos aprobados.",
+    "gl": "Conservar é preparar o futuro: describir as pezas, identificar fotografías e custodiar os testemuños. Esta exposición propón unha axenda documental para 2031; non anuncia actos aprobados."
+   },
+   "piezas": [
+    "M-017",
+    "M-018",
+    "M-027"
+   ],
+   "etapas": [
+    {
+     "orden": 1,
+     "panel_ref": "S7-P1"
+    },
+    {
+     "orden": 2,
+     "panel_ref": "S7-P2"
+    },
+    {
+     "orden": 3,
+     "panel_ref": "S7-P4"
+    },
+    {
+     "orden": 4,
+     "panel_ref": "S7-P5"
+    }
+   ],
+   "recurso_visual": "cronologia",
+   "estado": "diseno_completo_medios_pendientes"
+  }
+ ],
+ "fuentes": {
+  "EST": {
+   "titulo": "Estatutos de 2023",
+   "tipo": "documento_institucional",
+   "acceso": "leida",
+   "url": "https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22"
+  },
+  "DIO": {
+   "titulo": "Decreto de erección y aprobación de Estatutos",
+   "tipo": "primaria_publica",
+   "acceso": "leida",
+   "url": "https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22"
+  },
+  "INV": {
+   "titulo": "Investigación avanzada anterior",
+   "tipo": "investigacion_previa",
+   "acceso": "leida",
+   "url": null
+  },
+  "REG": {
+   "titulo": "Registro de verificación del desarrollo",
+   "tipo": "registro_institucional_secundario",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/verificacion.json"
+  },
+  "WEB": {
+   "titulo": "Historia y patrimonio preparados en desarrollo",
+   "tipo": "contenido_reutilizable",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/secciones/historia.html"
+  },
+  "GAL": {
+   "titulo": "Galería y créditos de main",
+   "tipo": "metadatos_fotograficos",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/bcd75de47814487775f4ec219bec6da0561c07d3/datos/galeria.json"
+  },
+  "RUTA": {
+   "titulo": "Recorrido esquemático de main",
+   "tipo": "datos_institucionales",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/bcd75de47814487775f4ec219bec6da0561c07d3/datos/recorrido.json"
+  },
+  "P07": {
+   "titulo": "A xénese da Confraría da Misericordia, Iván Arias Balsa",
+   "tipo": "publicacion_contemporanea",
+   "acceso": "parcial_indexado",
+   "url": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2007.pdf#page=28"
+  },
+  "P09": {
+   "titulo": "Libro Pregón 2009, crónica de 2008",
+   "tipo": "publicacion_contemporanea",
+   "acceso": "referencia_previa",
+   "url": null
+  },
+  "CAP": {
+   "titulo": "Directorio diocesano: Viveiro, San Pedro",
+   "tipo": "institucional",
+   "acceso": "indexado",
+   "url": "https://mondonedoferrol.org/parroquias/directory/viveiro-san-pedro/"
+  },
+  "B10B": {
+   "titulo": "Convocatoria de bendición de la Clemencia",
+   "tipo": "blog_institucional",
+   "acceso": "indexado",
+   "url": "https://misericordiaviveiro.blogspot.com/2010/02/"
+  },
+  "B10C": {
+   "titulo": "Nuestra Señora de la Clemencia en su Bendición",
+   "tipo": "blog_institucional",
+   "acceso": "indexado",
+   "url": "https://misericordiaviveiro.blogspot.com/2010/03/"
+  },
+  "B10T": {
+   "titulo": "Llegada del trono de la Clemencia",
+   "tipo": "blog_institucional",
+   "acceso": "indexado",
+   "url": "https://misericordiaviveiro.blogspot.com/2010/07/el-trono-de-nuestra-senora-de-la.html"
+  },
+  "B11O": {
+   "titulo": "Presentación de orfebrería del trono",
+   "tipo": "blog_institucional",
+   "acceso": "leida",
+   "url": "https://misericordiaviveiro.blogspot.com/2011/03/presentacion-de-parte-de-la-orfebreria.html"
+  },
+  "B11P": {
+   "titulo": "Balance de la primera procesión propia",
+   "tipo": "blog_institucional",
+   "acceso": "leida",
+   "url": "https://misericordiaviveiro.blogspot.com/2011/05/"
+  },
+  "B16": {
+   "titulo": "Presentación del nuevo trono del Ecce-Homo",
+   "tipo": "blog_institucional",
+   "acceso": "leida",
+   "url": "https://misericordiaviveiro.blogspot.com/2016/03/presentacion-del-nueveo-trono.html"
+  },
+  "B24": {
+   "titulo": "Estrenamos Libro de Reglas",
+   "tipo": "blog_institucional",
+   "acceso": "leida",
+   "url": "https://misericordiaviveiro.blogspot.com/2024/03/"
+  },
+  "B26": {
+   "titulo": "Acompañamiento musical 2026",
+   "tipo": "blog_institucional",
+   "acceso": "indexado",
+   "url": "https://misericordiaviveiro.blogspot.com/2026/02/"
+  },
+  "A2014": {
+   "titulo": "Índice del archivo 2014",
+   "tipo": "resumen_archivo",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/archivo/2014.json"
+  },
+  "A2020": {
+   "titulo": "Índice del archivo 2020",
+   "tipo": "resumen_archivo",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/archivo/2020.json"
+  },
+  "A2021": {
+   "titulo": "Índice del archivo 2021",
+   "tipo": "resumen_archivo",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/archivo/2021.json"
+  },
+  "A2023": {
+   "titulo": "Índice del archivo 2023",
+   "tipo": "resumen_archivo",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/archivo/2023.json"
+  },
+  "A2025": {
+   "titulo": "Índice del archivo 2025",
+   "tipo": "resumen_archivo",
+   "acceso": "leida",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/datos/archivo/2025.json"
+  },
+  "RRI": {
+   "titulo": "Reglamento de Régimen Interno de 2007",
+   "tipo": "reglamento",
+   "acceso": "transcripcion_web",
+   "url": "https://github.com/edgaarfdez/misericordia-viveiro/blob/1ca6cb2c34ce74ec7429443c4b6177675313f55c/documentos/reglamento-regimen-interno-2007.pdf"
+  }
+ },
+ "capilla": [
+  "M-004",
+  "M-005",
+  "M-006",
+  "M-007",
+  "M-008",
+  "M-009"
+ ],
+ "cortejo": {
+  "fuentes": [
+   "WEB",
+   "B26"
+  ],
+  "grupos": [
+   {
+    "id": "g1",
+    "titulo": {
+     "es": "Cruz de Guía",
+     "gl": "Cruz de Guía"
+    },
+    "banda_2026": "Banda de Gaitas de Ortegal"
+   },
+   {
+    "id": "g2",
+    "titulo": {
+     "es": "Santísimo Ecce-Homo",
+     "gl": "Santísimo Ecce-Homo"
+    },
+    "banda_2026": "Banda Nuestra Señora de la Misericordia"
+   },
+   {
+    "id": "g3",
+    "titulo": {
+     "es": "Nuestra Señora de la Clemencia",
+     "gl": "Nosa Señora da Clemencia"
+    },
+    "banda_2026": "Banda CCTT Naval de Viveiro"
+   }
+  ],
+  "nota": {
+   "es": "Esquema de grandes grupos; orden completo de participantes pendiente.",
+   "gl": "Esquema de grandes grupos; orde completa de participantes pendente."
+  }
+ },
+ "puntos": [
+  {
+   "pieza": "M-001",
+   "puntos": [
+    {
+     "id": "h1-1",
+     "titulo": {
+      "es": "La columna",
+      "gl": "A columna"
+     },
+     "texto": {
+      "es": "Los Estatutos describen a Cristo atado a la columna.",
+      "gl": "Os Estatutos describen a Cristo atado á columna."
+     }
+    },
+    {
+     "id": "h1-2",
+     "titulo": {
+      "es": "La policromía",
+      "gl": "A policromía"
+     },
+     "texto": {
+      "es": "Policromía al óleo según los Estatutos; no se identifican aquí estratos o repintes.",
+      "gl": "Policromía ao óleo segundo os Estatutos; non se identifican aquí estratos ou repintes."
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "M-002",
+   "puntos": [
+    {
+     "id": "h2-1",
+     "titulo": {
+      "es": "Una imagen para vestir",
+      "gl": "Unha imaxe para vestir"
+     },
+     "texto": {
+      "es": "Los Estatutos describen un candelero para vestir.",
+      "gl": "Os Estatutos describen un candeeiro para vestir."
+     }
+    },
+    {
+     "id": "h2-2",
+     "titulo": {
+      "es": "Nueva policromía",
+      "gl": "Nova policromía"
+     },
+     "texto": {
+      "es": "Intervención atribuida a Francisco Ramón Martín García.",
+      "gl": "Intervención atribuída a Francisco Ramón Martín García."
+     }
+    }
+   ]
+  }
+ ],
+ "lugares": [
+  {
+   "id": "L1",
+   "nombre": {
+    "es": "Capilla de la Misericordia",
+    "gl": "Capela da Misericordia"
+   },
+   "tipo": "lugar",
+   "fuentes": [
+    "EST"
+   ]
+  },
+  {
+   "id": "L2",
+   "nombre": {
+    "es": "Celeiro",
+    "gl": "Celeiro"
+   },
+   "tipo": "devocion",
+   "fuentes": [
+    "EST"
+   ]
+  },
+  {
+   "id": "L3",
+   "nombre": {
+    "es": "Santiago de Compostela",
+    "gl": "Santiago de Compostela"
+   },
+   "tipo": "fundacion",
+   "fuentes": [
+    "EST"
+   ]
+  },
+  {
+   "id": "L4",
+   "nombre": {
+    "es": "Alcalá de Guadaíra",
+    "gl": "Alcalá de Guadaíra"
+   },
+   "tipo": "procedencia_trono",
+   "fuentes": [
+    "B16"
+   ]
+  },
+  {
+   "id": "L5",
+   "nombre": {
+    "es": "Cabra (Córdoba)",
+    "gl": "Cabra (Córdoba)"
+   },
+   "tipo": "procedencia_trono",
+   "fuentes": [
+    "B11O"
+   ]
+  },
+  {
+   "id": "L6",
+   "nombre": {
+    "es": "Ciudad Real",
+    "gl": "Ciudad Real"
+   },
+   "tipo": "taller",
+   "fuentes": [
+    "B24"
+   ]
+  }
+ ],
+ "comparador_motivo": {
+  "es": "No se ha identificado una pareja antigua/actual autorizada y comparable.",
+  "gl": "Non se identificou unha parella antiga/actual autorizada e comparable."
+ },
+ "seo": {
+  "S1": {
+   "title": {
+    "es": "Los Sagrados Titulares | Museo de la Misericordia",
+    "gl": "Os Sagrados Titulares | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Dos imágenes, una comunidad de fe. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Dúas imaxes, unha comunidade de fe. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S2": {
+   "title": {
+    "es": "La Capilla de la Misericordia | Museo de la Misericordia",
+    "gl": "A Capela da Misericordia | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Un lugar de culto desde 1603. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Un lugar de culto desde 1603. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S3": {
+   "title": {
+    "es": "El arte que sale a la calle | Museo de la Misericordia",
+    "gl": "A arte que sae á rúa | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Patrimonio procesional y trabajo compartido. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Patrimonio procesional e traballo compartido. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S4": {
+   "title": {
+    "es": "De la iniciativa a la Cofradía | Museo de la Misericordia",
+    "gl": "Da iniciativa á Confraría | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Los años 2005–2011. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Os anos 2005–2011. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S5": {
+   "title": {
+    "es": "La Misericordia y el mar | Museo de la Misericordia",
+    "gl": "A Misericordia e o mar | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Devoción, memoria y tradición marinera. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Devoción, memoria e tradición mariñeira. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S6": {
+   "title": {
+    "es": "Una noche por las calles de Viveiro | Museo de la Misericordia",
+    "gl": "Unha noite polas rúas de Viveiro | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Historia y sentido del cortejo. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Historia e sentido do cortexo. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  },
+  "S7": {
+   "title": {
+    "es": "La memoria que conservamos | Museo de la Misericordia",
+    "gl": "A memoria que conservamos | Museo da Misericordia"
+   },
+   "description": {
+    "es": "Documentos, fotografías y futuro. Historia y patrimonio de la Misericordia de Viveiro, con fuentes documentales y catálogo.",
+    "gl": "Documentos, fotografías e futuro. Historia e patrimonio da Misericordia de Viveiro, con fontes documentais e catálogo."
+   }
+  }
+ }
+}

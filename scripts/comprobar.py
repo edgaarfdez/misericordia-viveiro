@@ -247,7 +247,8 @@ def canonical(c):
         can = a.head["canonical"]
         c.debe(len(can) == 1, f"{r}: {len(can)} canonical (debe haber uno)")
         if can: c.debe(can[0] == url_de(r), f"{r}: canonical {can[0]} ≠ {url_de(r)}")
-        c.debe("noindex" not in a.head["robots"], f"{r}: lleva noindex")
+        if museo_en_revision(r): c.debe("noindex" in a.head["robots"], f"{r}: museo sin aprobar y sin noindex")
+        else: c.debe("noindex" not in a.head["robots"], f"{r}: lleva noindex")
 
 @prueba("SEO-03", "hreflang recíproco: cada página enlaza su equivalente es/gl y x-default, y la otra le devuelve el enlace", motores=E, grupo="Buscadores")
 def hreflang(c):
@@ -271,6 +272,43 @@ def titulos(c):
         vistos_t[t] = r; vistos_d[d] = r
         c.debe(len(t) <= 70, f"{r}: título de {len(t)} caracteres (Google corta hacia 60-70)")
         c.debe(70 <= len(d) <= 170, f"{r}: descripción de {len(d)} caracteres (mejor entre 70 y 170)")
+
+
+# ---------- Museo Digital (docs/museo.md) ----------
+def museo_en_revision(r):
+    return bool(re.match(r"(gl/)?museo/", r)) and leer("museo/estado.json").get("aprobado") is not True
+
+def _museo():
+    return {r: x for r, x in paginas().items() if re.match(r"(gl/)?museo/", r)}
+
+@prueba("MUS-01", "Museo: una página por portada, sala, catálogo, cronología, ficha publicable y exposición, en los dos idiomas", motores=E, grupo="Museo")
+def museo_paginas(c):
+    d = leer("museo/museo.json")
+    base = ["museo/", "museo/catalogo/", "museo/cronologia/"] + [f"museo/{s['slug']}/" for s in d["salas"]] \
+         + [f"museo/pieza/{f['id']}/" for f in d["catalogo"]] + [f"museo/exposicion/{e['id']}/" for e in d["exposiciones"]]
+    esperadas = {p + b + "index.html" for b in base for p in ("", "gl/")}
+    hay = set(_museo())
+    c.debe(hay == esperadas, f"faltan {sorted(esperadas - hay)[:4]} · sobran {sorted(hay - esperadas)[:4]}")
+    for r, (h, a) in _museo().items():
+        c.debe(len(re.findall(r"<h1[ >]", h)) == 1, f"{r}: debe tener un solo h1")
+        niveles = [int(x) for x in re.findall(r"<h([1-6])[ >]", re.search(r"<main[\s\S]*</main>", h).group(0))]
+        c.debe(all(b - x <= 1 for x, b in zip(niveles, niveles[1:])), f"{r}: salto de nivel en los encabezados {niveles[:12]}")
+        c.debe('"Museum"' not in h, f"{r}: no se declara «Museum» (no es un establecimiento físico)")
+    c.nota(f"{len(hay)} páginas")
+
+@prueba("MUS-02", "Museo: ni fotografías, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos", motores=E, grupo="Museo", norma="derechos de imagen")
+def museo_bloqueo(c):
+    datos = (RAIZ / "datos/museo/museo.json").read_text(encoding="utf-8")
+    prohibido = [(r"chatgpt\.com|libfile_", "enlace privado"), (r"img/galeria/", "foto de la galería"), (r"\bF-0\d\d\b", "referencia fotográfica bloqueada"),
+                 (r"aportados por", "nota interna de una fuente")]
+    for nombre, texto in [("datos/museo/museo.json", datos)] + [(r, h) for r, (h, a) in _museo().items()]:
+        for patron, que in prohibido:
+            c.debe(not re.search(patron, texto), f"{nombre}: contiene {que}")
+        if nombre.endswith(".html"):
+            c.debe(not re.search(r"<(img|picture|source|video|iframe)\b", texto), f"{nombre}: lleva un elemento multimedia")
+            c.debe(not re.search(r"url\(\s*[\"']?(\.\./)*img/", texto), f"{nombre}: pide una imagen de fondo")
+            og = re.findall(r'property="og:image" content="([^"]+)"', texto)
+            c.debe(og == [PUBLICA + "img/og/museo.png"], f"{nombre}: la imagen para redes debe ser la composición propia, no una foto ({og})")
 
 
 # ---------- Contenido ----------

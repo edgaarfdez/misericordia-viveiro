@@ -104,6 +104,10 @@ En GitHub, la tarea **Publicar web** (`.github/workflows/publicar.yml`) ejecuta 
 
 Ver `docs/seguridad.md`: qué protege la web (CSP estricta, Trusted Types, validación de datos, verificación pública), las pruebas de seguridad (`scripts/pruebas_seguridad.py`, bloqueantes en cada publicación), las reglas al cambiar el código, lo que GitHub Pages no permite y qué hacer ante una modificación no autorizada.
 
+## Museo Digital
+
+Ver `docs/museo.md`: qué páginas genera, cómo se importan los textos, por qué no lleva fotografías y qué falta para darlo por aprobado.
+
 ## Dos idiomas y buscadores
 
 La web tiene una dirección por idioma: castellano en la raíz y galego bajo `gl/`. `node scripts/paginas.mjs` genera las dos versiones de cada página desde la misma plantilla. Ver `docs/seo.md`: cómo funciona, qué tener en cuenta al añadir textos o noticias y qué limita GitHub Pages.
