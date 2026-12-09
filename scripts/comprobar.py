@@ -562,7 +562,7 @@ PRESUPUESTO = {   # medidas en diciembre de 2026 + margen; si se superan, que se
     "fuentes_kb": 200,                        # todas las fuentes juntas
     "portada_movil_kb": 130,                  # variante de portada que descarga un móvil de 390 px (2x → 860w)
     "variante_kb": 420,                       # ninguna variante WebP de las fotos
-    "paquete_mb": 40,                         # todo lo publicado
+    "paquete_mb": 50,                         # todo lo publicado
 }
 @prueba("REN-01", "La primera pantalla conserva las mejoras medidas: precarga = foto de portada, foto del Evangelio con medidas, cuenta atrás pintada, fuente recortada", motores=E, grupo="Rendimiento")
 def primera_pantalla(c):

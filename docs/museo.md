@@ -41,3 +41,11 @@ El importador se detiene si el paquete trae fotografías autorizadas, facsímile
 - Ficha M-019 sin publicar (original pendiente de cotejo).
 - Fotografías, visor, comparador, puntos sobre imagen, facsímiles y 360.
 - Lectores de pantalla reales (VoiceOver, NVDA), iPhone y Safari reales.
+
+## Vista previa en un solo archivo
+
+`python3 scripts/museo/previa.py _site previa/index.html` (después de `node scripts/paginas.mjs` y `python3 scripts/empaquetar.py _site`) reúne las 82 páginas ES/GL del museo en un único `index.html` con rutas `#es-titulares`, `#gl-pieza-M-002`… Funciona abriéndolo con `file://` y dentro de un visor, sin red. Lleva `noindex` y no es la web publicada: los enlaces al resto de la web se muestran como texto.
+
+## Fotografías retenidas
+
+Las 22 fotografías «Archivo de la Cofradía» (2007 y 2008) quedan fuera de la web hasta comprobar su autorización: sus archivos están en `reservado/` (no se publica) y sus fichas en `reservado/galeria-retenida.json`. Las cifras de la sala VII salen de `datos/galeria.json` en cada generación. Para devolverlas: ver `_ayuda` de ese JSON.
