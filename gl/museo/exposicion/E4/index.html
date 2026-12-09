@@ -2,7 +2,7 @@
 <html lang="gl" data-lang="gl" data-raiz="../../../../" data-rutas="gl/" data-alt-es="../../../../museo/exposicion/E4/" data-alt-gl="../../../../gl/museo/exposicion/E4/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3eGzvRN1uge8il/zL2shxuICZv7K/nb1EvFpwfbB0j8=' 'sha256-VJPrXc1bcPuVFBZXVBCGQOQIl//n46uGZ44n7EvwuTY=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-mVIcrZpQW2K38IOQ7eCmkT3UCh41gf/Hwwu+/Tzibj8=' 'sha256-2kjA9fJH1oxi9QicsvA9vOdoh74pTfLD7t0AqvejI2E=' 'sha256-MyJOjaLcVKshLN6k/2xu8mNWswDcDKULc1NAoqLeMu0=' 'sha256-0+zPdZ9PPvhL24yElNN3X/iBQug0vEZFRCXHTQ3ID1I=' 'sha256-BkDaLMdNEFxqSj7apZjKUyUK/ri+PPwwnrknUK160AA='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3eGzvRN1uge8il/zL2shxuICZv7K/nb1EvFpwfbB0j8=' 'sha256-O8y98vlMYLrrjDw1EpMf9sr/ADBKqmCwkIPHpn/SCuE=' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'sha256-VhCTaIELPQxqK+Pa+w2rhfxpu0mphTHaJ1eE6voQJz8=' 'sha256-rJJf+J35XnYcQTiBOeTpmz4exCslHcTc40s+x12uCtg=' 'sha256-J95YhOZOCABrXAQXn/OQkKonsJ/CPumsGtTknGTWZeA=' 'sha256-3B4DS5d68gEnDVXihhF5muQ1TKeT8Ry1r1lORFzZisc=' 'sha256-cTAf2W2bq5MkbmIHRkoo8EqbjIBhctNTsEYcmZDeKZY=' 'sha256-JN/jJDfyD+HhSSsD7zdX/tlfQyfCImRUvVuX4OJGWA8=' 'sha256-NtLjnJFL8vy54N/bTrye8/QSFxj6fggQXyhzY9IVZPc=' 'sha256-fXQRYopQQe3iqvt8irMg8AZ5NmEowhF77J/0ZY8LqqQ=' 'sha256-0+zPdZ9PPvhL24yElNN3X/iBQug0vEZFRCXHTQ3ID1I=' 'sha256-HMYvivcbEUMEsEDckj+lD/Nk9S5kR1g0w2kU1/nYBr0='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js");addEventListener("DOMContentLoaded",function(){if(!window.__web)document.documentElement.classList.remove("js")});(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q!=="es"&&q!=="gl")q=null;if(r.dataset.altEs){if(q&&q!==r.dataset.lang){var s=new URLSearchParams(location.search);s.delete("lang");s=s.toString();location.replace(new URL(r.getAttribute("data-alt-"+q),location.href).pathname+(s?"?"+s:"")+location.hash)}}else{var l=q||(location.pathname.indexOf((r.dataset.raiz||"/")+"gl/")===0?"gl":"es");r.dataset.lang=l;r.lang=l;r.dataset.rutas=l==="gl"?"gl/":""}})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
@@ -48,6 +48,7 @@ p{margin:0 0 1em;max-width:68ch}
 a{color:inherit}
 .in{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
 .sub{color:var(--soft)}
+.etq{font:600 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--hachon2)}
 picture{display:contents}
 html[data-lang=es] .gl,html[data-lang=gl] .es,[hidden]{display:none!important}
 .vista[hidden]{display:none}
@@ -62,85 +63,93 @@ main:focus{outline:none}
 .u-abs{position:absolute!important}
 </style>
 <style>
-/* Museo Digital (08_DISENO_VISUAL/tokens.json): penumbra con lectura clara. Solo tipografías locales o del sistema. */
-:root{color-scheme:dark}
-body.museo{--bg:#141010;--ink:#f4eee5;--soft:#c9bbb0;--linea:#57443e;--card:#1c1515;--acento:#e8c39b;--hachon2:#e8c39b;background:#141010;color:#f4eee5;font:18px/1.65 system-ui,sans-serif}
-.museo .banner .in{min-height:0}
-.mu{display:block}
-.mu-in{max-width:1280px;margin:0 auto;padding:28px 64px 96px}
-.mu h1,.mu h2,.mu h3{font-family:Georgia,serif;font-weight:400;line-height:1.13;overflow-wrap:break-word;hyphens:manual}
-.mu h1{font-size:clamp(36px,6.4vw,80px);margin:12px 0 24px;max-width:18ch}
-.mu h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 18px;max-width:28ch}
-.mu h3{font-size:25px;margin:0 0 10px}
-.mu p{max-width:65ch;margin:0 0 1em}
-.mu a{color:#f4eee5;text-underline-offset:5px}
-.mu section,.mu-paso{scroll-margin-top:90px}.mu [id]{scroll-margin-top:90px}
-.mu :focus-visible{outline:3px solid #f2ca88;outline-offset:4px}.mu h1:focus-visible{outline:none}
+/* Museo Digital: usa los componentes y variables de la web (cabpag, subnav, bloque, dos, tarjeta, cifras, linea, btn, etq, nota).
+   Aquí solo van las piezas propias del museo; colores y tipografías vienen de la plantilla. */
+.mu-lema{margin:14px 0 0;max-width:62ch;font-size:clamp(17px,1.8vw,20px);color:#e7d9d4}
+.mu-lema .etq{margin-right:8px}
+.subnav a[aria-current]{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}
+.cabpag .subnav a:hover{background:#ffffff14}
+.mu-cuerpo{padding-block:clamp(28px,4vw,48px)}
+.mu-cuerpo h2{margin-top:0}
+.mu-sec{margin:0 0 clamp(34px,4.5vw,52px)}
+.mu-cuerpo>.mu-sec:last-child,.mu-cuerpo>.mu-docs:last-child{margin-bottom:0}
+.mu-intro{margin-bottom:clamp(34px,4.5vw,52px)}
+.mu-intro .cifras{margin:0}
+.mu-acciones{display:flex;flex-wrap:wrap;gap:12px;max-width:none;margin:22px 0 0}
+.mu-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.mu-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.mu-g3{grid-template-columns:1fr}}
+.mu-g3 .tarjeta .txt{padding:20px 22px 22px}
+.mu-sala,.mu-pieza{margin-bottom:clamp(30px,4vw,48px);gap:clamp(24px,4vw,56px)}
+.mu-sala{grid-template-columns:minmax(0,1fr) minmax(220px,300px)}
+.mu-pieza{grid-template-columns:minmax(0,1fr) minmax(260px,380px)}
+@media(max-width:820px){.mu-sala,.mu-pieza{grid-template-columns:1fr}}
+.mu-panel{padding:0 0 clamp(20px,3vw,32px);margin:0 0 clamp(20px,3vw,32px);border-bottom:1px solid var(--linea)}
+.mu-panel:last-child{border:0;margin-bottom:0;padding-bottom:0}
+.mu-lead{font-size:19px}
+.mu-nivel{margin:0 0 6px}
+.mu-lado{position:sticky;top:76px;align-self:start;background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:16px 20px 12px}
+.mu-lado .etq{margin:0 0 6px}.mu-lado .etq:not(:first-child){margin-top:16px}
+.mu-lado ul,.mu-lado ol{list-style:none;margin:0;padding:0}
+.mu-lado ol{counter-reset:p}.mu-lado ol li{counter-increment:p}
+.mu-lado a{display:flex;align-items:center;min-height:40px;font:500 15px/1.3 Montserrat,sans-serif;text-decoration:none;border-bottom:1px solid var(--linea)}
+.mu-lado ol a::before{content:counter(p);color:var(--acento);font-weight:700;margin-right:10px}
+.mu-lado a:hover{color:var(--acento)}
+@media(max-width:820px){.mu-lado{position:static}}
+.mu-ficha{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:6px 20px}
+.mu-datos{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:0 16px;margin:0}
+.mu-datos dt,.mu-datos dd{padding:10px 0;border-bottom:1px solid var(--linea);margin:0}
+.mu-datos dt:nth-last-of-type(1),.mu-datos dd:last-of-type{border:0}
+.mu-datos dt{font:600 12.5px/1.5 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mu-datos dd{overflow-wrap:anywhere}
+.mu-cuerpo>h3,.mu-sec>h3{margin:22px 0 6px}
+.mu-sec .mu-datos{max-width:760px;background:var(--card);border:1px solid var(--linea);padding:4px 20px}
+.mu-lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.mu-lugares li{background:var(--card);border:1px solid var(--linea);padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.mu-lugares strong{font:600 22px/1.2 "Cormorant Garamond",serif}
+.mu-linea{max-width:860px}
+.mu-linea li{padding-bottom:26px}
+.mu-linea h3{font-size:clamp(22px,2.4vw,27px);margin:0 0 6px}
+.mu-linea h3 a{text-decoration:none}.mu-linea h3 a:hover{text-decoration:underline}
+.mu-linea .f{margin-bottom:6px}
+.mu-linea li:target{background:linear-gradient(90deg,color-mix(in srgb,var(--terciopelo) 9%,transparent),transparent 70%)}
+.mu-linea p{max-width:68ch}
+.mu-periodo{margin-bottom:clamp(28px,4vw,44px)}.mu-periodo h2{font-size:clamp(26px,3vw,34px);color:var(--acento)}
+.mu-det{margin:10px 0 0;font-size:15px}
+.mu-det summary{cursor:pointer;font:600 13px/1.4 Montserrat,sans-serif;letter-spacing:.04em;color:var(--acento);min-height:32px;display:flex;align-items:center}
+.mu-det[open] summary{margin-bottom:6px}
+.mu-docs{background:var(--card);border:1px solid var(--linea);padding:clamp(20px,3vw,32px);margin-top:clamp(30px,4vw,48px)}
+.mu-docs h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.mu-docs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px clamp(20px,3vw,40px);margin-top:18px}
+.mu-doc{font-size:15px;color:var(--soft);min-width:0}
+.mu-doc h3{font:700 15px/1.3 Cinzel,serif;letter-spacing:.04em;color:var(--ink);margin:0 0 6px}
+.mu-doc p{margin:0 0 6px;font-size:15px}
+.mu-sub-t{font:600 12px/1.2 Montserrat,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:10px 0 4px!important}
+.mu-notas,.mu-fuentes{margin:0 0 6px;padding-left:18px}
+.mu-notas li,.mu-fuentes li{padding:2px 0;overflow-wrap:anywhere}
+.mu-fuentes a{color:var(--acento)}
+.mu-paso{scroll-margin-top:90px}
+.mu-paso>.etq{margin:0 0 6px}
+.mu-pasar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:none;margin:14px 0 clamp(26px,3vw,40px)}
+.mu-pasar a{display:inline-flex;align-items:center;min-height:44px}
+nav.mu-pasar{margin:clamp(26px,3vw,40px) 0 0}
+.mu-plano{width:100%;height:auto;max-height:560px;background:var(--card);border:1px solid var(--linea)}
+.mu-plano polyline{fill:none;stroke:var(--soft);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.mu-plano circle{fill:var(--soft)}
+.mu-plano polyline.activo{stroke:var(--terciopelo);stroke-width:13}.mu-plano circle.activo{fill:var(--terciopelo)}
+.mu-tramos{list-style:none;margin:0;padding:0}.mu-tramos li{border-top:1px solid var(--linea)}
+.mu-tramo{display:flex;gap:12px;align-items:center;width:100%;min-height:50px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px}
+.mu-tramo:disabled{cursor:default}.mu-tramo .etq{min-width:1.4em;margin:0}
+.mu-tramo[aria-pressed=true]{background:var(--terciopelo);color:#fff}.mu-tramo[aria-pressed=true] .etq{color:#fff}
+.mu-filtros{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 12px;padding:18px 20px;background:var(--card);border:1px solid var(--linea);max-width:960px}
+.mu-filtros label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:min(100%,200px);font:600 14px Montserrat,sans-serif}
+.mu-filtros input,.mu-filtros select{min-height:48px;width:100%;padding:0 12px;border:1px solid var(--soft);background:var(--bg);color:inherit;font:400 17px "Serif Misericordia",Georgia,serif;border-radius:2px}
+.mu-vacio{margin:18px 0}
+.mu-resultados{margin-top:14px}
 .u-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:not(.js) .solo-js{display:none}
-.mu-miga ol,.mu-nav ul,.mu-rejilla,.mu-tiempo,.mu-etapas,.mu-lugares,.mu-tramos,.mu-breve,.mu-fuentes ul{list-style:none;margin:0;padding:0}
-.mu-miga ol{display:flex;flex-wrap:wrap;gap:0 10px;font-size:15px;color:#c9bbb0}
-.mu-miga li{display:flex;align-items:center;min-height:44px}.mu-miga li+li::before{content:"›";margin-right:10px}
-.mu-miga a,.mu-nav a,.mu-pasar a,.mu-indice a{display:inline-flex;align-items:center;min-height:44px}
-.mu-nav{border-block:1px solid #57443e;margin:6px 0 40px}
-.mu-nav ul{display:flex;flex-wrap:wrap;gap:0 28px}
-.mu-nav a{text-decoration:none;font-size:16px}.mu-nav a[aria-current]{border-bottom:3px solid #e8c39b}
-.mu-ojo,.mu-num{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:#d2bcb0;margin:0 0 8px}
-.mu-entrada{font-size:clamp(20px,2.2vw,23px);color:#e3d5ca;max-width:45ch}
-.mu-meta,.mu-nivel{font-size:15px;color:#cbb6a9}
-.mu-aviso{border-left:3px solid #d5ab7d;padding:10px 20px;color:#e5cdb9;font-size:16px;margin:28px 0;max-width:78ch}
-.mu-aviso p,.mu-aviso ul{margin:0}
-.mu-acciones{display:flex;flex-wrap:wrap;gap:14px;max-width:none;margin:28px 0}
-.mu-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 22px;background:#8e1d22;border:1px solid #bb7476;color:#fff4ea;text-decoration:none;font:inherit;cursor:pointer}
-.mu-btn.sec{background:transparent;border-color:#88736a}
-.mu a.mu-btn{color:#fff4ea}.mu-btn:hover{filter:brightness(1.15)}
-.mu-ico{width:22px;height:22px;flex:none;vertical-align:-4px}
-.mu-portada,.mu-dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
-.mu-portada{align-items:center}
-.mu-lamina{position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;border:1px solid #57443e;background:radial-gradient(ellipse at 65% 30%,#4a1f26 0,#251718 42%,#171212 80%)}
-.mu-lamina svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#c9a183;stroke-width:1;opacity:.45}
-.mu-lamina b{position:relative;font:400 68px/1 Georgia,serif;color:#e2c3a4}
-.mu-lamina span{position:relative;font:400 21px Georgia,serif;color:#ecdccd;margin-top:8px}
-.mu-lamina.ancha{min-height:200px;margin:0 0 12px;padding:24px 32px}
-.mu-portada,.mu-bloque,.mu-in>section{margin-bottom:64px}
-.mu-breve li{display:flex;gap:22px;align-items:center;border-top:1px solid #57443e;min-height:52px;max-width:760px}
-.mu-breve time{font:400 24px Georgia,serif;color:#d5b698;min-width:3.2em}
-.mu-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
-.mu-card{border-top:1px solid #755b50;padding:22px 12px 20px;position:relative}
-.mu-card:hover{background:#221719}
-.mu-card h3 a{text-decoration:none}.mu-card h3 a::after{content:"";position:absolute;inset:0}
-.mu-card p{font-size:16px;color:#d4c3b9}.mu-card .mu-num{font-size:12.5px}
-.mu-panel{padding:40px 0;border-top:1px solid #57443e}.mu-in>.mu-panel{margin-bottom:0}
-.mu-bloque{border-top:1px solid #57443e;padding-top:40px}
-.mu-etq{display:inline-block;border:1px solid #856e62;font-size:14px;padding:3px 10px}.mu-etq.futuro{border-color:#d5ab7d;color:#f1d7bd}
-.mu-fuentes{font-size:15px;color:#cbb6a9;margin-top:10px}.mu-fuentes-tit{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
-.mu-fuentes li{padding:3px 0;overflow-wrap:anywhere}.mu-fuentes a{display:inline-block;min-height:24px}
-.mu-datos{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 18px;max-width:75ch;margin:24px 0}
-.mu-datos dt{color:#ceb4a4}.mu-datos dd{margin:0;overflow-wrap:anywhere}
-.mu-etapas li,.mu-paso{border-left:2px solid #8e1d22;padding-left:26px;margin:36px 0}
-.mu-paso>.mu-panel{border:0;padding:0}
-.mu-indice ol{padding-left:22px;margin:0 0 20px}
-.mu-pasar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:none}
-.mu-lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:20px}
-.mu-lugares li{border:1px solid #57443e;padding:18px}.mu-lugares strong{font:400 22px Georgia,serif}
-.mu-plano{width:100%;height:auto;max-height:620px;background:#211718;border:1px solid #57443e}
-.mu-plano polyline{fill:none;stroke:#8f7566;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.mu-plano circle{fill:#8f7566}
-.mu-plano polyline.activo{stroke:#f2ca88;stroke-width:13}.mu-plano circle.activo{fill:#f2ca88}
-.mu-tramos li{border-top:1px solid #57443e}
-.mu-tramo{display:flex;gap:14px;align-items:center;width:100%;min-height:52px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px}
-.mu-tramo:disabled{cursor:default;color:inherit}.mu-tramo .mu-num{margin:0;min-width:1.4em}
-.mu-tramo[aria-pressed=true]{background:#e8c39b;color:#211a17}.mu-tramo[aria-pressed=true] .mu-num{color:#211a17}
-.mu-filtros{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 14px}
-.mu-filtros label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:min(100%,200px);font-size:15px;max-width:520px}
-.mu-filtros input,.mu-filtros select{min-height:48px;width:100%;background:#251b1b;color:#f4eee5;border:1px solid #917366;padding:8px 10px;font:inherit}
-.mu-tiempo{max-width:880px}
-.mu-tiempo li{border-left:1px solid #99705e;padding:0 0 40px 30px;position:relative}
-.mu-tiempo li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:#d7ac85}
-.mu-tiempo li:target{background:#221719}
-.mu-fecha{color:#d5b698;margin:0}
-@media (max-width:960px){.mu-in{padding:24px 32px 80px}}
-@media (max-width:760px){.mu-in{padding:18px 20px 64px}.mu-portada,.mu-dos{grid-template-columns:minmax(0,1fr);gap:24px}.mu-lamina{min-height:240px}.mu-lamina.ancha{min-height:150px;padding:18px 20px}.mu-datos{grid-template-columns:minmax(0,1fr);gap:2px}.mu-datos dd{margin-bottom:12px}.mu-nav ul{gap:0 18px}}
-@media print{.mu-nav,.mu-filtros{display:none}}
+.mu-cuerpo [id]{scroll-margin-top:90px}
+.mu-acceso{color:var(--soft)}
+@media print{.subnav,.mu-filtros,.mu-lado{display:none}}
 </style>
 </head>
 <body class="museo">
@@ -152,7 +161,7 @@ html:not(.js) .solo-js{display:none}
 
 <style>
 .banner{position:relative;overflow:hidden;background:var(--tunica);color:#f6ede2;border-bottom:1px solid #ffffff14}
-.banner .foto{position:absolute;top:0;right:0;bottom:0;width:min(64%,980px);background:none 60% 32%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.92}
+.banner .foto{position:absolute;top:0;right:0;bottom:0;width:min(64%,980px);background:url(../../../../img/cabecera-banner.jpg) 60% 32%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.92}
 .banner .in{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);min-height:clamp(150px,17vw,210px);padding-block:clamp(14px,2vw,22px)}
 .escudo{width:clamp(62px,8vw,100px);aspect-ratio:3/5;flex:none;color:var(--hachon);display:grid;place-items:center}
 .escudo img,.escudo svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 8px #000a)}
@@ -196,7 +205,7 @@ html:not(.js) .solo-js{display:none}
 @media(max-width:1020px){.burger{display:flex;margin-right:auto}
 html.menu-abierto{overflow:hidden}
 .cajon{display:flex;flex-direction:column;position:fixed;inset:0;z-index:80;background:#0b0808;color:#efe6dc;visibility:hidden;opacity:0;transform:translateX(6%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
-.cajon::before{content:"";position:absolute;inset:0;background:none center/cover;opacity:.22;filter:blur(2px) saturate(1.2)}
+.cajon::before{content:"";position:absolute;inset:0;background:url(../../../../img/galeria/hachones-calle.jpg) center/cover;opacity:.22;filter:blur(2px) saturate(1.2)}
 .cajon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0808f2 0,#0b0808b0 45%,#0b0808f5 100%)}
 .cajon>*{position:relative;z-index:1}
 .cajon.abierto{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -230,9 +239,9 @@ li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);bor
 </style>
 <a class="saltar" href="#contenido" id="saltar"><span class="gl">Saltar ao contido</span></a>
 <header class="banner">
-  
+  <div class="foto" aria-hidden="true"></div>
   <div class="in">
-    
+    <a class="escudo" href="../../../../gl/" aria-label="Inicio" data-es-label="Inicio · Cofradía de la Misericordia" data-gl-label="Inicio · Confraría da Misericordia"><picture><source type="image/webp" srcset="../../../../img/v/logo-96.webp 96w, ../../../../img/v/logo-160.webp 160w, ../../../../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img src="../../../../img/logo.png" alt="Escudo de la Cofradía de la Misericordia" data-fallo="emblema" width="311" height="520" decoding="async"></picture></a>
     <a class="nombre" href="../../../../gl/">
       <div class="l1"><span class="gl">Confraría da</span></div>
       <div class="l2">Misericordia</div>
@@ -244,13 +253,15 @@ li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);bor
   <div class="in">
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="cajon"><i aria-hidden="true"><b></b><b></b><b></b></i>Menú</button>
     <div class="cajon" id="cajon" data-es-label="Menú" data-gl-label="Menú">
-    <div class="cajon-cab"><div><div class="t1"><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
+    <div class="cajon-cab"><picture><source type="image/webp" srcset="../../../../img/v/logo-96.webp 96w, ../../../../img/v/logo-160.webp 160w, ../../../../img/v/logo-311.webp 311w" sizes="(max-width: 760px) 48px, 104px"><img src="../../../../img/logo.png" alt="" data-fallo="quitar" width="311" height="520" decoding="async"></picture><div><div class="t1"><span class="gl">Confraría da</span></div><div class="t2">Misericordia</div></div><button type="button" class="cerrar" id="cerrarMenu" aria-label="Cerrar menú" data-es-label="Cerrar menú" data-gl-label="Pechar menú">×</button></div>
     <ul class="nav" id="nav">
       <li><a href="../../../../gl/"><span class="gl">Inicio</span></a></li>
-      <li><a class="activo" href="../../../../gl/la-cofradia/"><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
+      <li><a href="../../../../gl/la-cofradia/"><span class="gl">A Confraría</span> <span class="flecha">▼</span></a>
         <ul><li><a href="../../../../gl/la-cofradia/#historia"><span class="gl">Historia</span></a></li><li><a href="../../../../gl/la-cofradia/#titulares">Titulares</a></li><li><a href="../../../../gl/la-cofradia/#identidad"><span class="gl">Escudo e símbolos</span></a></li><li><a href="../../../../gl/la-cofradia/#junta"><span class="gl">Xunta de Goberno</span></a></li><li><a href="../../../../gl/la-cofradia/#sede">Sede</a></li><li><a href="../../../../gl/historia/"><span class="gl">Historia e patrimonio</span></a></li><li><a href="../../../../gl/museo/"><span class="gl">Museo Dixital</span></a></li><li><a href="../../../../gl/documentacion/"><span class="gl">Documentación</span></a></li></ul></li>
       <li><a href="../../../../gl/procesion/"><span class="gl">Procesión</span> <span class="flecha">▼</span></a>
         <ul><li><a href="../../../../gl/procesion/#dia-hora"><span class="gl">Día e hora</span></a></li><li><a href="../../../../gl/procesion/#itinerario">Itinerario</a></li><li><a href="../../../../gl/procesion/#asistir"><span class="gl">Para asistir</span></a></li><li><a href="../../../../gl/procesion/#participar"><span class="gl">Participar</span></a></li><li><a href="../../../../gl/procesion/#bandas"><span class="gl">Cortexo e bandas</span></a></li></ul></li>
+      <li><a class="activo" href="../../../../gl/museo/"><span class="gl">Museo</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="../../../../gl/museo/#salas"><span class="gl">Salas</span></a></li><li><a href="../../../../gl/museo/catalogo/"><span class="gl">Catálogo</span></a></li><li><a href="../../../../gl/museo/cronologia/"><span class="gl">Cronoloxía</span></a></li><li><a href="../../../../gl/museo/#exposiciones"><span class="gl">Percorridos</span></a></li></ul></li>
       <li><a href="../../../../gl/noticias/"><span class="gl">Novas</span></a></li>
       <li><a href="../../../../gl/galeria/"><span class="gl">Galería</span></a></li>
       <li><a href="../../../../gl/hermandad/"><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
@@ -271,7 +282,137 @@ li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);bor
   </div>
 </nav>
 
-<main id="contenido" tabindex="-1" class="mu"><div class="mu-in"><nav class="mu-miga" aria-label="Ruta de navegación"><ol><li><a href="../../../../gl/">Inicio</a></li><li><a href="../../../../gl/museo/">Museo Dixital</a></li><li aria-current="page">A Misericordia e o mar</li></ol></nav><nav class="mu-nav" aria-label="Seccións do museo"><ul><li><a href="../../../../gl/museo/">Museo</a></li><li><a href="../../../../gl/museo/#salas">Salas</a></li><li><a href="../../../../gl/museo/catalogo/">Catálogo</a></li><li><a href="../../../../gl/museo/cronologia/">Cronoloxía</a></li><li><a href="../../../../gl/museo/#exposiciones" aria-current="page">Percorridos</a></li></ul></nav><header class="mu-cab"><p class="mu-ojo">Percorrido temático</p><h1 tabindex="-1">A Misericordia e o mar</h1><p class="mu-entrada">A ría, a Capela e as xentes de Celeiro forman unha paisaxe de devoción. Tradicións e relatos explícanse coa súa categoría propia e con respecto á experiencia relixiosa que transmiten.</p></header><nav class="mu-indice" aria-label="Etapas"><ol><li><a href="../../../../gl/museo/exposicion/E4/#etapa-1">A Capela desde a ría</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-2">Símbolos dunha comunidade mariñeira</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-3">As Tres Grazas e a Novena</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-4">Relatos que se transmiten</a></li></ol></nav><div class="mu-paso" id="etapa-1"><p class="mu-num">Etapa 1 / 4</p><section class="mu-panel" id="S5-P1" aria-labelledby="S5-P1-t"><h2 id="S5-P1-t">A Capela desde a ría</h2><p>Os Estatutos recollen a tradición dos barcos de Celeiro que orientan a proa cara á Capela e fan unha ofrenda ao partir. O museo presenta esta práctica como tradición devocional transmitida pola institución, sen afirmar que todos os barcos a realicen hoxe nin fixarlle unha antigüidade non demostrada.</p><p class="mu-nivel"><span class="mu-etq">Tradición</span></p><div class="mu-fuentes"><p class="mu-fuentes-tit">Fontes</p><ul><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></section><p class="mu-pasar"><span></span><a href="../../../../gl/museo/exposicion/E4/#etapa-2">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-2"><p class="mu-num">Etapa 2 / 4</p><section class="mu-panel" id="S5-P2" aria-labelledby="S5-P2-t"><h2 id="S5-P2-t">Símbolos dunha comunidade mariñeira</h2><p>A explicación do emblema na web da Confraría identifica ondas, áncora e Estrela dos Mares como elementos de tradición mariñeira. O significado mantense atribuído ao Regulamento, pendente do cotexo directo das súas figuras e regras. O escudo familiar da fachada da Capela pertence a outro contexto e non se utiliza como emblema da irmandade.</p><p class="mu-nivel"><span class="mu-etq">Pendente de cotexo</span></p><div class="mu-fuentes"><p class="mu-fuentes-tit">Fontes</p><ul><li><a href="../../../../gl/documentacion/"><span>Regulamento de Réxime Interno de 2007</span></a></li><li><a href="../../../../gl/historia/"><span>Páxina «Historia e patrimonio» da web</span></a></li><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-1">‹ Etapa anterior</a><a href="../../../../gl/museo/exposicion/E4/#etapa-3">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-3"><p class="mu-num">Etapa 3 / 4</p><section class="mu-panel" id="S5-P3" aria-labelledby="S5-P3-t"><h2 id="S5-P3-t">As Tres Grazas e a Novena</h2><p>O primeiro venres de marzo é a xornada das Tres Grazas, descrita nos Estatutos como unha concorrida manifestación de devoción. A Novena de setembro forma parte dos cultos propios. Cirios, exvotos e oración expresan peticións e agradecementos que o museo explica con respecto, sen rexistrar as intencións persoais dos fieis.</p><p class="mu-nivel"><span class="mu-etq">Documentado</span></p><div class="mu-fuentes"><p class="mu-fuentes-tit">Fontes</p><ul><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-2">‹ Etapa anterior</a><a href="../../../../gl/museo/exposicion/E4/#etapa-4">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-4"><p class="mu-num">Etapa 4 / 4</p><section class="mu-panel" id="S5-P4" aria-labelledby="S5-P4-t"><h2 id="S5-P4-t">Relatos que se transmiten</h2><p>A chegada da imaxe polo mar pertence á lenda devocional. Os Estatutos recollen tamén os relatos dunha nena caída dun balcón e dun soldado ferido na ponte. Preséntanse como favores atribuídos ao Ecce-Homo pola tradición, sen convertelos en feitos médicos demostrados. Os Estatutos citan ademais un óleo conservado na Capela, aínda sen estudo de conservación.</p><p class="mu-nivel"><span class="mu-etq">Relato devocional</span></p><div class="mu-fuentes"><p class="mu-fuentes-tit">Fontes</p><ul><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-3">‹ Etapa anterior</a><a href="../../../../gl/museo/devocion-marinera/">Ir á sala ›</a></p></div><section class="mu-bloque" aria-labelledby="mu-lugares"><h2 id="mu-lugares">Lugares relacionados</h2><p class="mu-meta">Lugares que aparecen nesta historia.</p><ul class="mu-lugares"><li><span class="mu-num">Lugar</span><strong>Capela da Misericordia</strong></li><li><span class="mu-num">Devoción</span><strong>Celeiro</strong></li><li><span class="mu-num">Fundación</span><strong>Santiago de Compostela</strong></li></ul><div class="mu-fuentes"><p class="mu-fuentes-tit">Fontes</p><ul><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></section><section class="mu-bloque" aria-labelledby="mu-piezas"><h2 id="mu-piezas">Pezas do percorrido</h2><ul class="mu-rejilla "><li class="mu-card"><p class="mu-num">Arquitectura</p><h3><a href="../../../../gl/museo/pieza/M-003/">Capela da Misericordia</a></h3><p>Edificio de culto de fundación documentada en 1603.</p></li><li class="mu-card"><p class="mu-num">Patrimonio inmaterial</p><h3><a href="../../../../gl/museo/pieza/M-020/">Tradición mariñeira de Celeiro</a></h3><p>Os Estatutos recollen a orientación da proa cara á Capela e a ofrenda ao partir. Catalógase como tradición, sen xeneralizar a súa práctica actual.</p></li><li class="mu-card"><p class="mu-num">Patrimonio inmaterial</p><h3><a href="../../../../gl/museo/pieza/M-021/">Día das Tres Grazas</a></h3><p>Xornada devocional do primeiro venres de marzo segundo os Estatutos. Non se fixan aquí horarios anuais.</p></li><li class="mu-card"><p class="mu-num">Pintura</p><h3><a href="../../../../gl/museo/pieza/M-023/">Óleo do relato devocional da nena</a></h3><p>Os Estatutos citan un óleo do século XVII que representa un favor atribuído ao Ecce-Homo. Obra pendente de inspección e ficha de conservación.</p></li></ul></section></div>
+<main id="contenido" tabindex="-1">
+<style>
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 14px/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--hachon);color:inherit;background:none;cursor:pointer}
+.btn.lleno{background:var(--terciopelo);border-color:var(--terciopelo);color:#fff}
+.btn{border-color:var(--terciopelo)}
+.banner .btn,.pie .btn{border-color:#e0504a}
+.btn:hover{filter:brightness(1.08)}
+</style>
+<style>
+@media(orientation:landscape) and (max-height:500px){.banner .in{min-height:0;padding-block:6px}
+.escudo{width:34px}
+.nombre .l2{font-size:26px}
+.nombre .l1{font-size:10px}
+.nombre .l3{display:none}
+.menu .in{min-height:44px}
+.nav a{min-height:44px}
+}
+</style>
+<style>
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3.4vw,44px);padding-block:clamp(36px,5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tarjeta{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linea);text-decoration:none;transition:translate .2s,box-shadow .2s;box-shadow:0 2px 14px light-dark(#21110f14,#0006)}
+.tarjeta:hover{box-shadow:0 8px 26px light-dark(#21110f24,#000a)}
+.tarjeta:hover{translate:0 -2px}
+.tarjeta .txt{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.tarjeta h3{font:700 clamp(19px,1.9vw,22px)/1.3 Cinzel,serif;letter-spacing:.04em;margin:.45em 0 .55em;color:var(--ink)}
+.tarjeta p{font-size:16px;color:var(--soft);margin-bottom:12px}
+.leer{margin-top:auto;font:600 14px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.buscador{display:flex;gap:10px;margin:0 0 8px;max-width:960px}
+.buscador input{flex:1;min-width:0;min-height:56px;padding:0 20px;border:1px solid var(--linea);background:light-dark(#ebe6e3,#1d1616);color:inherit;font:500 18px Montserrat,sans-serif;border-radius:2px}
+.buscador input::placeholder{color:var(--soft)}
+.buscador .btn{min-height:56px}
+@media(max-width:640px){.buscador{flex-wrap:wrap}
+.buscador .btn{width:100%;justify-content:center}
+}
+@media(max-width:960px){.cuerpo{grid-template-columns:1fr}
+}
+@media(max-width:640px){.grid{grid-template-columns:1fr}
+}
+.redes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.redes a{display:grid;place-items:center;min-height:44px;background:var(--tunica);color:#fff;text-decoration:none;font:600 13px Montserrat,sans-serif}
+.wa{display:flex;gap:14px;align-items:center;text-decoration:none}
+.wa b{display:block;font-size:16px}
+.wa span{font-size:14px;color:var(--soft)}
+</style>
+<style>
+.cabpag{background:linear-gradient(90deg,#141010f2 35%,#141010b8),url(../../../../img/cabecera.jpg) center 40%/cover var(--tunica);color:#f3e9de;padding:clamp(30px,5vw,56px) 0 clamp(26px,4vw,44px);border-bottom:3px solid var(--hachon)}
+.cabpag h1{font-size:clamp(36px,5vw,58px);margin:6px 0 0;color:#fff}
+.cabpag .miga{font:500 13px Montserrat,sans-serif;color:#cdb9c6}
+.cabpag .miga a{text-decoration:none}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.subnav a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #ffffff33;text-decoration:none;font:500 14px Montserrat,sans-serif}
+.bloque{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--linea)}
+.bloque:last-child{border:0}
+.orn{display:block;width:110px;height:14px;color:var(--hachon);margin-bottom:16px}
+.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,64px);align-items:start}
+@media(max-width:820px){.dos{grid-template-columns:1fr}
+}
+.linea{list-style:none;margin:0;padding:0;border-left:1px solid var(--hachon);margin-left:8px}
+.linea li{position:relative;padding:0 0 24px 28px}
+.linea li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;rotate:45deg;background:var(--hachon)}
+.linea .a{font:600 30px/1 "Cormorant Garamond",serif;color:var(--acento);display:block;margin-bottom:4px}
+.linea .f{display:block;font:600 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
+.linea li+li .a{font-size:26px}
+.linea .futuro::before{background:none;border:1.5px solid var(--hachon)}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0}
+.cifras>div{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:14px 16px}
+.cifras dt{font:700 clamp(28px,3vw,36px)/1 Cinzel,serif;color:var(--acento)}
+.cifras dd{margin:6px 0 0;font:500 14px/1.35 Montserrat,sans-serif;color:var(--soft)}
+.junta{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:18px 0 12px}
+.junta>div{background:var(--card);border:1px solid var(--linea);border-left:3px solid var(--terciopelo);padding:12px 16px}
+.junta dt{font:600 12.5px/1.35 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.junta dd{margin:4px 0 0;font:600 20px/1.25 "Cormorant Garamond",serif}
+.participar li>span{display:block;font-size:16px;line-height:1.55}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+.participar .nota{margin:12px 0 0}
+#hazte-hermano .nota,#junta .nota,#participar .nota,#participar .pendiente,#identidad .nota,#documentacion .nota{font-size:16px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.docs{display:grid;gap:16px}
+.doc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--linea);border-left:3px solid var(--terciopelo);padding:20px 22px;max-width:960px;scroll-margin-top:90px}
+.doc h3{font:600 clamp(22px,2.4vw,26px)/1.2 "Cormorant Garamond",serif;margin:2px 0 6px}
+.doc p{margin:6px 0;font-size:16.5px}
+.u-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+@media (max-width:600px){.doc{grid-template-columns:1fr;padding:16px}
+}
+.dato{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--hachon);padding:24px 26px}
+.dato .g{font:600 clamp(30px,4vw,44px)/1.05 "Cormorant Garamond",serif}
+.dato .h{font:700 26px/1.2 Cinzel,serif;color:var(--acento);margin:6px 0 12px}
+.asistir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.asistir li{background:var(--card);border:1px solid var(--linea);border-top:3px solid var(--terciopelo);padding:18px 20px}
+.asistir b{display:block;margin-bottom:6px;font:600 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.nota{font-size:14.5px;color:var(--soft)}
+h2.h3{font-size:25px}
+.pendiente{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 12px;font:500 13px/1.4 Montserrat,sans-serif;color:var(--acento);border:1px dashed currentColor;border-radius:2px}
+.cortejo{list-style:none;margin:0;padding:0;position:relative}
+.cortejo::before{content:"";position:absolute;left:23px;top:14px;bottom:14px;border-left:2px dotted var(--hachon)}
+.cortejo li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:22px}
+.cortejo .m{width:48px;height:48px;border-radius:50%;background:var(--tunica);color:var(--hachon);display:grid;place-items:center;border:1px solid var(--hachon);z-index:1}
+.cortejo .m svg{width:28px;height:28px}
+.cortejo b{font:600 23px/1.2 "Cormorant Garamond",serif;display:block}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.galeria figure{margin:0;min-width:0}
+.galeria figcaption{font:500 13px/1.35 Montserrat,sans-serif;color:var(--soft);margin-top:7px;overflow-wrap:anywhere}
+.galeria a{aspect-ratio:1;display:block;overflow:hidden;background:var(--tunica2)}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:scale .3s}
+.galeria a:hover img{scale:1.04}
+.anio{font-size:30px;margin:8px 0 18px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+.anio:not(:first-child){margin-top:40px}
+html:not(.js) .solo-js{display:none!important}
+.pasos{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px}
+.pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.pasos .k{width:36px;height:36px;margin:2px;border:1px solid var(--hachon);color:var(--hachon2);display:grid;place-items:center;rotate:45deg;font:600 19px "Cormorant Garamond",serif}
+.pasos .k span{rotate:-45deg}
+</style>
+<style>
+.ficha{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:28px;padding:22px 0;border-top:1px solid var(--linea);max-width:960px;scroll-margin-top:90px}
+.ficha>*:not(time){grid-column:2}
+.ficha time{grid-row:1/span 9;padding-top:6px}
+.ficha h3{font:600 clamp(22px,2.4vw,27px)/1.2 "Cormorant Garamond",serif;margin:0 0 6px}
+.ficha h3 a{text-decoration:none}
+.ficha h3 a:hover{text-decoration:underline}
+.ficha p{margin:6px 0;font-size:17px;line-height:1.55}
+.ficha:target{background:linear-gradient(90deg,color-mix(in srgb,var(--terciopelo) 9%,transparent),transparent 70%)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+.cats li{font:500 12.5px/1 Montserrat,sans-serif;padding:6px 10px;border:1px solid var(--linea);border-radius:2px;color:var(--soft)}
+@media (max-width:760px){.ficha{grid-template-columns:1fr}
+.ficha>*:not(time){grid-column:1}
+.ficha time{grid-row:auto;padding-top:0}
+}
+</style>
+<div class="cabpag"><div class="in"><nav class="miga" aria-label="Ruta de navegación"><a href="../../../../gl/">Inicio</a> › <a href="../../../../gl/museo/">Museo Dixital</a> › <span aria-current="page">A Misericordia e o mar</span></nav><h1 tabindex="-1">A Misericordia e o mar</h1><p class="mu-lema">A ría, a Capela e as xentes de Celeiro forman unha paisaxe de devoción. Tradicións e relatos explícanse coa súa categoría propia e con respecto á experiencia relixiosa que transmiten.</p><nav class="subnav" aria-label="Seccións do museo"><a href="../../../../gl/museo/">Presentación</a><a href="../../../../gl/museo/#salas">Salas</a><a href="../../../../gl/museo/catalogo/">Catálogo</a><a href="../../../../gl/museo/cronologia/">Cronoloxía</a><a href="../../../../gl/museo/#exposiciones" aria-current="page">Percorridos</a></nav></div></div><div class="in bloque mu-cuerpo"><div class="dos mu-sala"><div class="mu-texto"><div class="mu-paso" id="etapa-1"><p class="etq">Etapa 1 / 4</p><section class="mu-panel" id="S5-P1" aria-labelledby="S5-P1-t"><h2 id="S5-P1-t">A Capela desde a ría</h2><p>Os Estatutos recollen a tradición dos barcos de Celeiro que orientan a proa cara á Capela e fan unha ofrenda ao partir. O museo presenta esta práctica como tradición devocional transmitida pola institución, sen afirmar que todos os barcos a realicen hoxe nin fixarlle unha antigüidade non demostrada.</p><p class="etq mu-nivel">Tradición</p></section><p class="mu-pasar"><span></span><a href="../../../../gl/museo/exposicion/E4/#etapa-2">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-2"><p class="etq">Etapa 2 / 4</p><section class="mu-panel" id="S5-P2" aria-labelledby="S5-P2-t"><h2 id="S5-P2-t">Símbolos dunha comunidade mariñeira</h2><p>A explicación do emblema na web da Confraría identifica ondas, áncora e Estrela dos Mares como elementos de tradición mariñeira. O significado atribúese ao Regulamento. O escudo familiar da fachada da Capela pertence a outro contexto e non se utiliza como emblema da irmandade.</p></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-1">‹ Etapa anterior</a><a href="../../../../gl/museo/exposicion/E4/#etapa-3">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-3"><p class="etq">Etapa 3 / 4</p><section class="mu-panel" id="S5-P3" aria-labelledby="S5-P3-t"><h2 id="S5-P3-t">As Tres Grazas e a Novena</h2><p>O primeiro venres de marzo é a xornada das Tres Grazas, descrita nos Estatutos como unha concorrida manifestación de devoción. A Novena de setembro forma parte dos cultos propios. Cirios, exvotos e oración expresan peticións e agradecementos que o museo explica con respecto, sen rexistrar as intencións persoais dos fieis.</p></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-2">‹ Etapa anterior</a><a href="../../../../gl/museo/exposicion/E4/#etapa-4">Etapa seguinte ›</a></p></div><div class="mu-paso" id="etapa-4"><p class="etq">Etapa 4 / 4</p><section class="mu-panel" id="S5-P4" aria-labelledby="S5-P4-t"><h2 id="S5-P4-t">Relatos que se transmiten</h2><p>A chegada da imaxe polo mar pertence á lenda devocional. Os Estatutos recollen tamén os relatos dunha nena caída dun balcón e dun soldado ferido na ponte. Preséntanse como favores atribuídos ao Ecce-Homo pola tradición, sen convertelos en feitos médicos demostrados. Os Estatutos citan ademais un óleo conservado na Capela, aínda sen estudo de conservación.</p><p class="etq mu-nivel">Relato devocional</p></section><p class="mu-pasar"><a href="../../../../gl/museo/exposicion/E4/#etapa-3">‹ Etapa anterior</a><a href="../../../../gl/museo/devocion-marinera/">Ir á sala ›</a></p></div></div><aside class="mu-lado" aria-label="Etapas"><p class="etq">Etapas</p><ol><li><a href="../../../../gl/museo/exposicion/E4/#etapa-1">A Capela desde a ría</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-2">Símbolos dunha comunidade mariñeira</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-3">As Tres Grazas e a Novena</a></li><li><a href="../../../../gl/museo/exposicion/E4/#etapa-4">Relatos que se transmiten</a></li></ol></aside></div><section class="mu-sec" id="lugares" aria-labelledby="lugares-t"><h2 id="lugares-t">Lugares desta historia</h2><ul class="mu-lugares"><li><span class="etq">Lugar</span><strong>Capela da Misericordia</strong></li><li><span class="etq">Devoción</span><strong>Celeiro</strong></li><li><span class="etq">Fundación</span><strong>Santiago de Compostela</strong></li></ul></section><section class="mu-sec" id="piezas" aria-labelledby="piezas-t"><h2 id="piezas-t">Pezas do percorrido</h2><div class="grid mu-g3 "><a class="tarjeta" href="../../../../gl/museo/pieza/M-003/"><div class="txt"><span class="etq">Arquitectura</span><h3>Capela da Misericordia</h3><p>Edificio de culto de fundación documentada en 1603.</p><span class="leer">Ver →</span></div></a><a class="tarjeta" href="../../../../gl/museo/pieza/M-020/"><div class="txt"><span class="etq">Patrimonio inmaterial</span><h3>Tradición mariñeira de Celeiro</h3><p>Os Estatutos recollen a orientación da proa cara á Capela e a ofrenda ao partir. Catalógase como tradición, sen xeneralizar a súa práctica actual.</p><span class="leer">Ver →</span></div></a><a class="tarjeta" href="../../../../gl/museo/pieza/M-021/"><div class="txt"><span class="etq">Patrimonio inmaterial</span><h3>Día das Tres Grazas</h3><p>Xornada devocional do primeiro venres de marzo segundo os Estatutos.</p><span class="leer">Ver →</span></div></a><a class="tarjeta" href="../../../../gl/museo/pieza/M-023/"><div class="txt"><span class="etq">Pintura</span><h3>Óleo do relato devocional da nena</h3><p>Os Estatutos citan un óleo do século XVII que representa un favor atribuído ao Ecce-Homo.</p><span class="leer">Ver →</span></div></a></div></section><section class="mu-docs" id="documentacion-y-fuentes" aria-labelledby="mu-docs-t"><h2 id="mu-docs-t">Documentación e fontes</h2><p class="nota">Notas de investigación, discrepancias entre fontes e datos pendentes de cada apartado.</p><div class="mu-docs-g"><div class="mu-doc"><h3>A Capela desde a ría</h3><p class="mu-meta">Nivel de evidencia: <strong>Tradición</strong></p><p class="mu-sub-t">Fontes</p><ul class="mu-fuentes"><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div><div class="mu-doc"><h3>Símbolos dunha comunidade mariñeira</h3><p class="mu-meta">Nivel de evidencia: <strong>Pendente de cotexo</strong></p><p class="mu-sub-t">Notas</p><ul class="mu-notas"><li>Pendente de cotexar directamente as figuras e regras do Regulamento.</li></ul><p class="mu-sub-t">Fontes</p><ul class="mu-fuentes"><li><a href="../../../../gl/documentacion/"><span>Regulamento de Réxime Interno de 2007</span></a></li><li><a href="../../../../gl/historia/"><span>Páxina «Historia e patrimonio» da web</span></a></li><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div><div class="mu-doc"><h3>As Tres Grazas e a Novena</h3><p class="mu-meta">Nivel de evidencia: <strong>Documentado</strong></p><p class="mu-sub-t">Fontes</p><ul class="mu-fuentes"><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div><div class="mu-doc"><h3>Relatos que se transmiten</h3><p class="mu-meta">Nivel de evidencia: <strong>Relato devocional</strong></p><p class="mu-sub-t">Fontes</p><ul class="mu-fuentes"><li><a href="https://mondonedoferrol.org/wp-content/uploads/bo/321.pdf#page=22" rel="noopener"><span>Estatutos de 2023</span></a></li></ul></div></div></section></div>
 </main>
 <style>
 .visor{position:fixed;inset:0;z-index:50;background:#070203f2;display:grid;place-items:center;padding:56px 12px}
@@ -323,12 +464,15 @@ li.desplegado>.sub-btn{transform:rotate(180deg);background:var(--terciopelo);bor
 .legal{justify-content:center;text-align:center}
 .legal-enl{justify-content:center}
 }
-.banner .foto{background-image:none type("image/jpeg"))}
-@media (max-width:700px){.banner .foto{background-image:none type("image/jpeg"))}
+.banner .foto{background-image:image-set(url(../../../../img/v/cabecera-banner-1600.webp) type("image/webp"),url(../../../../img/cabecera-banner.jpg) type("image/jpeg"))}
+@media (max-width:700px){.banner .foto{background-image:image-set(url(../../../../img/v/cabecera-banner-1080.webp) type("image/webp"),url(../../../../img/cabecera-banner.jpg) type("image/jpeg"))}
 }
-.cajon::before{background-image:none type("image/jpeg"))}
+.cajon::before{background-image:image-set(url(../../../../img/v/galeria/hachones-calle-400.webp) type("image/webp"),url(../../../../img/galeria/hachones-calle.jpg) type("image/jpeg"))}
+.cabpag{background-image:linear-gradient(90deg,#141010f2 35%,#141010b8),image-set(url(../../../../img/v/cabecera-1080.webp) type("image/webp"),url(../../../../img/cabecera.jpg) type("image/jpeg"))}
 :root{--t-meta:13px;--t-dato:14px}
+.cabpag .miga{font-size:var(--t-meta)}
 .legal{font-size:var(--t-dato)}
+.bloque p{line-height:1.7}
 @media (max-width:760px){.nombre .l1,.nombre .l3{font-size:12px;letter-spacing:.16em}
 }
 html:not(.js) .menu{position:relative;top:auto}
@@ -473,7 +617,7 @@ const direccion = valores => {
 const contar = n => { const r = $("muRes"), t = n + " " + r.dataset[n === 1 ? "uno" : "varios"]; if (r.textContent !== t) r.textContent = t; };
 
 if ($("muQ")) {
-  const q = $("muQ"), sala = $("muSala"), cat = $("muCat"), fichas = [...document.querySelectorAll(".mu-resultados > li")];
+  const q = $("muQ"), sala = $("muSala"), cat = $("muCat"), fichas = [...document.querySelectorAll(".mu-resultados > a")];
   const textos = fichas.map(f => norm(f.dataset.q));
   const filtrar = guardar => {
     const p = norm(q.value).split(/\s+/).filter(Boolean);
@@ -502,7 +646,7 @@ if ($("muPeriodo")) {
   const sel = $("muPeriodo"), bloques = [...document.querySelectorAll(".mu-periodo")];
   const filtrar = guardar => {
     let n = 0;
-    bloques.forEach(b => { b.hidden = !!sel.value && b.dataset.periodo !== sel.value; if (!b.hidden) n += b.querySelectorAll(".mu-tiempo > li").length; });
+    bloques.forEach(b => { b.hidden = !!sel.value && b.dataset.periodo !== sel.value; if (!b.hidden) n += b.querySelectorAll(".mu-linea > li").length; });
     contar(n);
     if (guardar) direccion({ periodo: sel.value });
   };

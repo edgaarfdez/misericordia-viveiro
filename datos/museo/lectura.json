@@ -1,0 +1,585 @@
+{
+ "_ayuda": "Texto de visitante: cada par [antes, después] se aplica sobre el texto importado; las notas pasan a «Documentación y fuentes». Cada par debe encontrarse.",
+ "lectura": {
+  "S1-P1": {
+   "es": [
+    [
+     " La denominación devocional Ecce-Homo convive aquí con",
+     " La denominación devocional Ecce-Homo convive con"
+    ],
+    [
+     " No se conoce en las fuentes consultadas un contrato de ejecución ni el nombre de su autor.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " A denominación devocional Ecce-Homo convive aquí con",
+     " A denominación devocional Ecce-Homo convive con"
+    ],
+    [
+     " Nas fontes consultadas non se coñece un contrato de execución nin o nome do seu autor.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "En las fuentes consultadas no consta un contrato de ejecución ni el nombre de su autor."
+    ],
+    "gl": [
+     "Nas fontes consultadas non consta un contrato de execución nin o nome do seu autor."
+    ]
+   }
+  },
+  "S2-P1": {
+   "es": [
+    [
+     " La forma del nombre del fundador varía en las fuentes: se mantiene aquí la de los Estatutos y se registra la variante Rodrigo Alonso en la documentación diocesana.",
+     " La documentación diocesana lo registra también como Rodrigo Alonso."
+    ]
+   ],
+   "gl": [
+    [
+     " A forma do nome do fundador varía nas fontes: mantense aquí a dos Estatutos e rexístrase a variante Rodrigo Alonso na documentación diocesana.",
+     " A documentación diocesana rexístrao tamén como Rodrigo Alonso."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "El nombre del fundador varía en las fuentes: se mantiene la forma de los Estatutos."
+    ],
+    "gl": [
+     "O nome do fundador varía nas fontes: mantense a forma dos Estatutos."
+    ]
+   }
+  },
+  "S3-P1": {
+   "es": [
+    [
+     "; otra referencia confirmada para esta web da 1962. Se muestran ambas referencias hasta cotejar documentación de taller.",
+     ", aunque otra referencia da 1962."
+    ]
+   ],
+   "gl": [
+    [
+     "; outra referencia confirmada para esta web dá 1962. Móstranse ambas as referencias ata cotexar documentación de obradoiro.",
+     ", aínda que outra referencia dá 1962."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Se muestran ambas fechas hasta cotejar la documentación del taller."
+    ],
+    "gl": [
+     "Móstranse ambas as datas ata cotexar a documentación do obradoiro."
+    ]
+   }
+  },
+  "S3-P4": {
+   "es": [
+    [
+     " No se identifica el metal de base ni se convierte el acabado dorado en oro macizo.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Non se identifica o metal de base nin se converte o acabado dourado en ouro macizo.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "No se identifica el metal de base; el acabado dorado no debe entenderse como oro macizo."
+    ],
+    "gl": [
+     "Non se identifica o metal de base; o acabado dourado non debe entenderse como ouro macizo."
+    ]
+   }
+  },
+  "S5-P2": {
+   "es": [
+    [
+     "El significado se mantiene atribuido al Reglamento, pendiente del cotejo directo de sus figuras y reglas.",
+     "El significado se atribuye al Reglamento."
+    ]
+   ],
+   "gl": [
+    [
+     "O significado mantense atribuído ao Regulamento, pendente do cotexo directo das súas figuras e regras.",
+     "O significado atribúese ao Regulamento."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Pendiente de cotejar directamente las figuras y reglas del Reglamento."
+    ],
+    "gl": [
+     "Pendente de cotexar directamente as figuras e regras do Regulamento."
+    ]
+   }
+  },
+  "S6-P1": {
+   "es": [
+    [
+     " Los ejemplares originales de la hemeroteca siguen siendo una línea de cotejo.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Os exemplares orixinais da hemeroteca seguen a ser unha liña de cotexo.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Los ejemplares originales de la hemeroteca siguen siendo una línea de cotejo."
+    ],
+    "gl": [
+     "Os exemplares orixinais da hemeroteca seguen a ser unha liña de cotexo."
+    ]
+   }
+  },
+  "S7-P2": {
+   "es": [
+    [
+     " Autoría y alcance de utilización pendientes de verificación para cada fotografía.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Autoría e alcance de utilización pendentes de verificación para cada fotografía.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Autoría y alcance de utilización pendientes de verificación para cada fotografía."
+    ],
+    "gl": [
+     "Autoría e alcance de utilización pendentes de verificación para cada fotografía."
+    ]
+   }
+  },
+  "M-007": {
+   "es": [
+    [
+     "; autoría, datación y composición material pendientes.",
+     "."
+    ]
+   ],
+   "gl": [
+    [
+     "; autoría, datación e composición material pendentes.",
+     "."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Autoría, datación y composición material pendientes."
+    ],
+    "gl": [
+     "Autoría, datación e composición material pendentes."
+    ]
+   }
+  },
+  "M-008": {
+   "es": [
+    [
+     " No se identifica aquí el restaurador.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Non se identifica aquí o restaurador.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "No se identifica al restaurador."
+    ],
+    "gl": [
+     "Non se identifica o restaurador."
+    ]
+   }
+  },
+  "M-011": {
+   "es": [
+    [
+     "La noticia de 2011 identifica su procedencia en la Cofradía de la Virgen de la Piedad de Cabra (Córdoba). El taller y año de fabricación no constan.",
+     "Según la noticia de 2011, procede de la Cofradía de la Virgen de la Piedad de Cabra (Córdoba)."
+    ]
+   ],
+   "gl": [
+    [
+     "A nova de 2011 identifica a súa procedencia na Cofradía de la Virgen de la Piedad de Cabra (Córdoba). O obradoiro e ano de fabricación non constan.",
+     "Segundo a nova de 2011, procede da Cofradía de la Virgen de la Piedad de Cabra (Córdoba)."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "No constan el taller ni el año de fabricación."
+    ],
+    "gl": [
+     "Non constan o obradoiro nin o ano de fabricación."
+    ]
+   }
+  },
+  "M-021": {
+   "es": [
+    [
+     " No se fijan aquí horarios anuales.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Non se fixan aquí horarios anuais.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "No se indican horarios anuales."
+    ],
+    "gl": [
+     "Non se indican horarios anuais."
+    ]
+   }
+  },
+  "M-023": {
+   "es": [
+    [
+     " Obra pendiente de inspección y ficha de conservación.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Obra pendente de inspección e ficha de conservación.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Obra pendiente de inspección y de ficha de conservación."
+    ],
+    "gl": [
+     "Obra pendente de inspección e de ficha de conservación."
+    ]
+   }
+  },
+  "M-026": {
+   "es": [
+    [
+     "Es una referencia; el recorrido de 2027 está por confirmar.",
+     "Es una referencia: el recorrido de 2027 aún no está confirmado."
+    ]
+   ],
+   "gl": [
+    [
+     "É unha referencia; o percorrido de 2027 está por confirmar.",
+     "É unha referencia: o percorrido de 2027 aínda non está confirmado."
+    ]
+   ],
+   "notas": {
+    "es": [],
+    "gl": []
+   }
+  },
+  "M-027": {
+   "es": [
+    [
+     "El año procede de la información confirmada para esta web. No constan todavía el día de creación ni una memoria de actividades.",
+     "Se creó en 2026."
+    ]
+   ],
+   "gl": [
+    [
+     "O ano procede da información confirmada para esta web. Non constan aínda o día de creación nin unha memoria de actividades.",
+     "Creouse en 2026."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "El año procede de la información confirmada para esta web; no constan todavía el día de creación ni una memoria de actividades."
+    ],
+    "gl": [
+     "O ano procede da información confirmada para esta web; non constan aínda o día de creación nin unha memoria de actividades."
+    ]
+   }
+  },
+  "T-003": {
+   "es": [
+    [
+     " Original pendiente de cotejo.",
+     ""
+    ]
+   ],
+   "gl": [
+    [
+     " Orixinal pendente de cotexo.",
+     ""
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Original pendiente de cotejo."
+    ],
+    "gl": [
+     "Orixinal pendente de cotexo."
+    ]
+   }
+  },
+  "T-005": {
+   "es": [
+    [
+     "; alcance de obras pendiente.",
+     "."
+    ]
+   ],
+   "gl": [
+    [
+     "; alcance das obras pendente.",
+     "."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Alcance de las obras pendiente."
+    ],
+    "gl": [
+     "Alcance das obras pendente."
+    ]
+   }
+  },
+  "T-006": {
+   "es": [
+    [
+     "; alcance de obras pendiente.",
+     "."
+    ]
+   ],
+   "gl": [
+    [
+     "; alcance das obras pendente.",
+     "."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Alcance de las obras pendiente."
+    ],
+    "gl": [
+     "Alcance das obras pendente."
+    ]
+   }
+  },
+  "T-013": {
+   "es": [
+    [
+     "; falta cotejo completo del Pregón.",
+     "."
+    ]
+   ],
+   "gl": [
+    [
+     "; falta cotexo completo do Pregón.",
+     "."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Falta cotejar completo el Pregón."
+    ],
+    "gl": [
+     "Falta cotexar completo o Pregón."
+    ]
+   }
+  },
+  "T-019": {
+   "es": [
+    [
+     "recuperadas del informe anterior; Pregón 2009 pendiente de cotejo.",
+     "según la investigación previa."
+    ]
+   ],
+   "gl": [
+    [
+     "recuperadas do informe anterior; Pregón 2009 pendente de cotexo.",
+     "segundo a investigación previa."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Datos recuperados de un informe anterior; Pregón de 2009 pendiente de cotejo."
+    ],
+    "gl": [
+     "Datos recuperados dun informe anterior; Pregón de 2009 pendente de cotexo."
+    ]
+   }
+  },
+  "T-025": {
+   "es": [
+    [
+     "recoge anuncio y presentación del nuevo estandarte; original pendiente.",
+     "recoge el anuncio y la presentación del nuevo estandarte."
+    ]
+   ],
+   "gl": [
+    [
+     "recolle anuncio e presentación do novo estandarte; orixinal pendente.",
+     "recolle o anuncio e a presentación do novo estandarte."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Original pendiente de consultar."
+    ],
+    "gl": [
+     "Orixinal pendente de consultar."
+    ]
+   }
+  },
+  "T-032": {
+   "es": [
+    [
+     "; crónica posterior pendiente.",
+     "."
+    ]
+   ],
+   "gl": [
+    [
+     "; crónica posterior pendente.",
+     "."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Crónica posterior pendiente."
+    ],
+    "gl": [
+     "Crónica posterior pendente."
+    ]
+   }
+  },
+  "T-033": {
+   "es": [
+    [
+     "Año confirmado para esta web; no constan el día ni el mes.",
+     "Solo consta el año."
+    ]
+   ],
+   "gl": [
+    [
+     "Ano confirmado para esta web; non constan o día nin o mes.",
+     "Só consta o ano."
+    ]
+   ],
+   "notas": {
+    "es": [],
+    "gl": []
+   }
+  },
+  "cortejo": {
+   "es": [
+    [
+     "Esquema de grandes grupos; orden completo de participantes pendiente.",
+     "Esquema de los grandes grupos del cortejo."
+    ]
+   ],
+   "gl": [
+    [
+     "Esquema de grandes grupos; orde completa de participantes pendente.",
+     "Esquema dos grandes grupos do cortexo."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Orden completo de participantes pendiente."
+    ],
+    "gl": [
+     "Orde completa de participantes pendente."
+    ]
+   }
+  },
+  "punto:0:1": {
+   "es": [
+    [
+     "Policromía al óleo según los Estatutos; no se identifican aquí estratos o repintes.",
+     "Policromía al óleo, según los Estatutos."
+    ]
+   ],
+   "gl": [
+    [
+     "Policromía ao óleo segundo os Estatutos; non se identifican aquí estratos ou repintes.",
+     "Policromía ao óleo, segundo os Estatutos."
+    ]
+   ],
+   "notas": {
+    "es": [
+     "No se identifican estratos ni repintes."
+    ],
+    "gl": [
+     "Non se identifican estratos nin repintes."
+    ]
+   }
+  },
+  "S7-P4": {
+   "es": [
+    [
+     ", según la información confirmada para esta web",
+     ""
+    ],
+    [
+     " y todavía no hay una memoria de actividades",
+     " y aún no hay memoria de actividades"
+    ]
+   ],
+   "gl": [
+    [
+     ", segundo a información confirmada para esta web",
+     ""
+    ],
+    [
+     " e aínda non hai unha memoria de actividades",
+     " e aínda non hai memoria de actividades"
+    ]
+   ],
+   "notas": {
+    "es": [
+     "El año procede de la información confirmada para esta web."
+    ],
+    "gl": [
+     "O ano procede da información confirmada para esta web."
+    ]
+   }
+  },
+  "M-010": {
+   "es": [
+    [
+     "otra referencia confirmada para esta web, 1962",
+     "otra referencia, 1962"
+    ]
+   ],
+   "gl": [
+    [
+     "outra referencia confirmada para esta web, 1962",
+     "outra referencia, 1962"
+    ]
+   ],
+   "notas": {
+    "es": [
+     "Se muestran ambas fechas hasta cotejar la documentación del taller."
+    ],
+    "gl": [
+     "Móstranse ambas as datas ata cotexar a documentación do obradoiro."
+    ]
+   }
+  }
+ }
+}

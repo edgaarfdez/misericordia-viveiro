@@ -296,17 +296,22 @@ def museo_paginas(c):
         c.debe('"Museum"' not in h, f"{r}: no se declara «Museum» (no es un establecimiento físico)")
     c.nota(f"{len(hay)} páginas")
 
-@prueba("MUS-02", "Museo: ni fotografías, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos", motores=E, grupo="Museo", norma="derechos de imagen")
+# Imágenes del marco común de la web (escudo, cabecera, fondo del menú móvil): ya publicadas en el resto del sitio. Cualquier otra, fuera del museo.
+MARCO_IMG = r"img/(?:v/)?(?:logo[\w.-]*|cabecera[\w.-]*|galeria/hachones-calle[\w.-]*|favicon[\w.-]*)"
+
+@prueba("MUS-02", "Museo: sin más imágenes que las del marco común de la web, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos", motores=E, grupo="Museo", norma="derechos de imagen")
 def museo_bloqueo(c):
     datos = (RAIZ / "datos/museo/museo.json").read_text(encoding="utf-8")
     prohibido = [(r"chatgpt\.com|libfile_", "enlace privado"), (r"img/galeria/", "foto de la galería"), (r"\bF-0\d\d\b", "referencia fotográfica bloqueada"),
                  (r"aportados por", "nota interna de una fuente")]
     for nombre, texto in [("datos/museo/museo.json", datos)] + [(r, h) for r, (h, a) in _museo().items()]:
+        marco = re.sub(MARCO_IMG, "", texto) if nombre.endswith(".html") else texto
         for patron, que in prohibido:
-            c.debe(not re.search(patron, texto), f"{nombre}: contiene {que}")
+            c.debe(not re.search(patron, marco), f"{nombre}: contiene {que}")
         if nombre.endswith(".html"):
-            c.debe(not re.search(r"<(img|picture|source|video|iframe)\b", texto), f"{nombre}: lleva un elemento multimedia")
-            c.debe(not re.search(r"url\(\s*[\"']?(\.\./)*img/", texto), f"{nombre}: pide una imagen de fondo")
+            principal = re.search(r"<main[\s\S]*</main>", texto).group(0)
+            c.debe(not re.search(r"<(img|picture|source|video|iframe)\b", principal), f"{nombre}: el contenido del museo lleva un elemento multimedia")
+            c.debe(not re.search(r"url\(\s*[\"']?(\.\./)*img/", re.sub(MARCO_IMG, "", texto)), f"{nombre}: pide una imagen de fondo que no es del marco común")
             og = re.findall(r'property="og:image" content="([^"]+)"', texto)
             c.debe(og == [PUBLICA + "img/og/museo.png"], f"{nombre}: la imagen para redes debe ser la composición propia, no una foto ({og})")
 

@@ -781,14 +781,14 @@ def museo_320(c, n):
     for r in MUSEO_TODAS:
         pedidas.clear(); n.ir(p, r); d = p.evaluate(DESBORDE_JS, 320)
         c.debe(d["scroll"] <= 321 and not d["fuera"], f"/{r} a 320 px: ancho {d['scroll']} px; se salen {d['fuera']}")
-        raras = [u for u in pedidas if not (u.startswith(n.B) and (u.split("?")[0].endswith(("/", ".woff2", "img/favicon.png"))))]
+        raras = [u for u in pedidas if not (u.startswith(n.B) and (u.split("?")[0].endswith(("/", ".woff2", "img/favicon.png")) or re.search(r"/img/(v/)?(logo|cabecera|galeria/hachones-calle)[\w.-]*$", u.split("?")[0])))]
         c.debe(not raras, f"/{r}: peticiones no esperadas {raras[:3]}")
     c.nota(f"{len(MUSEO_TODAS)} páginas")
 
 @nprueba("MUS-04", "Museo: buscador y filtros (tildes, varias palabras, sin resultados, dirección compartible, cambio de idioma), cronología y recorrido", grupo="Museo")
 def museo_filtros(c, n):
     p = n.nueva(ruta="museo/catalogo/")
-    visibles = lambda: p.locator(".mu-resultados > li:not([hidden])").count()
+    visibles = lambda: p.locator(".mu-resultados > a:not([hidden])").count()
     total = visibles()
     p.fill("#muQ", "clemencia"); p.wait_for_timeout(300); a = visibles()
     c.debe(0 < a < total and "q=clemencia" in p.url, f"buscar «clemencia»: {a} de {total}; {p.url}")
@@ -803,15 +803,15 @@ def museo_filtros(c, n):
     p.locator("#muLimpiar").press("Enter"); c.debe(visibles() == total and "?" not in p.url, "«Quitar filtros» no restablece")
     n.ir(p, "museo/catalogo/?q=candeleria&sala=S3"); c.debe(visibles() == 1, f"sin tildes y por dirección: {visibles()}")
     n.ir(p, "museo/cronologia/")
-    todos = p.locator(".mu-tiempo > li:visible").count(); c.debe(todos == 35, f"cronología: {todos} hitos")
+    todos = p.locator(".mu-linea > li:visible").count(); c.debe(todos == 35, f"cronología: {todos} hitos")
     p.select_option("#muPeriodo", "futuro")
-    c.debe(p.locator(".mu-tiempo > li:visible").count() == 1 and "Futuro" in p.locator(".mu-tiempo > li:visible").inner_text() and "periodo=futuro" in p.url, "filtro de futuro")
+    c.debe(p.locator(".mu-linea > li:visible").count() == 1 and "futuro" in p.locator(".mu-linea > li:visible").inner_text().lower() and "periodo=futuro" in p.url, "filtro de futuro")
     n.ir(p, "museo/procesion/")
     b = p.locator(".mu-tramo").nth(2); b.focus(); p.keyboard.press("Space")
     c.debe(b.get_attribute("aria-pressed") == "true" and p.locator(".mu-plano .activo").count() == 1, "el tramo no se marca con teclado")
     # Desde el resto de la web se entra con carga normal
     n.ir(p, ""); p.locator('footer a[href$="museo/"]').click(); p.wait_for_load_state("load")
-    c.debe("museo/" in p.url and p.locator("main h1").inner_text().startswith("Una memoria"), f"el enlace del pie no abre el museo: {p.url}")
+    c.debe("museo/" in p.url and p.locator("main h1").inner_text().startswith("Museo Digital"), f"el enlace del pie no abre el museo: {p.url}")
 
 @nprueba("MUS-05", "Museo sin JavaScript: textos, fuentes, enlaces y cambio de idioma disponibles; sin controles que no funcionen", motores=("chromium",), grupo="Museo")
 def museo_sin_js(c, n):
@@ -821,7 +821,7 @@ def museo_sin_js(c, n):
         c.debe(p.locator("main h1").count() == 1 and len(p.locator("main").inner_text()) > 300, f"/{r}: sin contenido")
         c.debe(p.locator(".idioma a:visible").count() == 2, f"/{r}: falta el selector de idioma")
         c.debe(p.locator("main input:visible, main select:visible, main button:enabled:visible").count() == 0, f"/{r}: hay controles que sin JavaScript no hacen nada")
-    p.goto(n.B + "museo/catalogo/"); c.debe(p.locator(".mu-resultados > li:visible").count() == 26, "el catálogo completo no se ve")
+    p.goto(n.B + "museo/catalogo/"); c.debe(p.locator(".mu-resultados > a:visible").count() == 26, "el catálogo completo no se ve")
 
 @nprueba("MUS-06", "Museo: axe-core sin infracciones WCAG 2.2 A/AA y recorrido completo con teclado (escritorio y 320 px)", motores=("chromium",), grupo="Museo", norma="WCAG 2.2 AA")
 def museo_accesible(c, n):

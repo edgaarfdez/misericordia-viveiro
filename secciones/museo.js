@@ -14,7 +14,7 @@ const direccion = valores => {
 const contar = n => { const r = $("muRes"), t = n + " " + r.dataset[n === 1 ? "uno" : "varios"]; if (r.textContent !== t) r.textContent = t; };
 
 if ($("muQ")) {
-  const q = $("muQ"), sala = $("muSala"), cat = $("muCat"), fichas = [...document.querySelectorAll(".mu-resultados > li")];
+  const q = $("muQ"), sala = $("muSala"), cat = $("muCat"), fichas = [...document.querySelectorAll(".mu-resultados > a")];
   const textos = fichas.map(f => norm(f.dataset.q));
   const filtrar = guardar => {
     const p = norm(q.value).split(/\s+/).filter(Boolean);
@@ -43,7 +43,7 @@ if ($("muPeriodo")) {
   const sel = $("muPeriodo"), bloques = [...document.querySelectorAll(".mu-periodo")];
   const filtrar = guardar => {
     let n = 0;
-    bloques.forEach(b => { b.hidden = !!sel.value && b.dataset.periodo !== sel.value; if (!b.hidden) n += b.querySelectorAll(".mu-tiempo > li").length; });
+    bloques.forEach(b => { b.hidden = !!sel.value && b.dataset.periodo !== sel.value; if (!b.hidden) n += b.querySelectorAll(".mu-linea > li").length; });
     contar(n);
     if (guardar) direccion({ periodo: sel.value });
   };

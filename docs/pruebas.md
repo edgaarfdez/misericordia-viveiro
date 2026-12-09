@@ -86,7 +86,7 @@ cuanto se corrige y nunca se añade una sin decisión expresa del responsable.
 | SEO-03 | hreflang recíproco: cada página enlaza su equivalente es/gl y x-default, y la otra le devuelve el enlace | bloqueante | sin navegador |  |
 | SEO-04 | Títulos y descripciones propios de cada página e idioma, de longitud útil en los resultados de búsqueda | aviso | sin navegador |  |
 | MUS-01 | Museo: una página por portada, sala, catálogo, cronología, ficha publicable y exposición, en los dos idiomas | bloqueante | sin navegador |  |
-| MUS-02 | Museo: ni fotografías, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos | bloqueante | sin navegador | derechos de imagen |
+| MUS-02 | Museo: sin más imágenes que las del marco común de la web, ni referencias bloqueadas, ni enlaces privados o datos internos en las páginas y sus datos | bloqueante | sin navegador | derechos de imagen |
 | CON-01 | Ningún dato sin confirmar se presenta como hecho: hora, recorrido, bandas y cuota llevan su aviso mientras no estén confirmados | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-01 | Registro de verificación (verificacion.json): entradas completas, sin datos personales, y ninguna bandera «confirmada» de sitio.json sin su entrada confirmada con fuente | bloqueante | sin navegador | veracidad (docs/verificacion-datos.md) |
 | VER-02 | Datos oficiales al día: ninguna revisión vencida, ninguna previsión caducada y ningún dato publicado sin respaldo | aviso | sin navegador | veracidad (docs/verificacion-datos.md) |
