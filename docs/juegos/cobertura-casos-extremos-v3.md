@@ -42,3 +42,10 @@ Las 270 carreras previstas NO se han ejecutado: faltan estrategias y catálogos 
 ## Pruebas añadidas con las reglas V3 y la interfaz (sin caso numerado propio)
 - Cuota una sola vez al inicio / sin cobro retroactivo: INT-06, INT-14, INT-21. Impago de préstamo con avance continuo: INT-17. Cesiones y préstamos ajenos idempotentes con guardar/cargar: INT-18. Mantenimiento sin duplicar ni tomar lo desconocido como 0: INT-19. Suspensión responsable sin penalización: INT-09, INT-20, V3D-07.
 - Interfaz: carrera normal sin FIXTURE y modo de pruebas separado con ranura propia (V3D-15); actividades sin catálogo → pendiente explicada (V3D-16); ES→GL→ES sin alterar el estado (V3D-09); importación dañada sin tocar la partida (V3D-10).
+
+## Añadidos 09/12/2026 (D7/D8)
+- Evento programado hacia un id excluido: el generador descarta el efecto y los encadenados huérfanos (INT-27).
+- Repetir una decisión con el mismo `operationId`: no reaplica efectos ni coste (INT-27).
+- Hito logrado cuya métrica baja después: persiste (INT-28). Reservas de caja sin ejercicio cerrado: no se reconocen (INT-28).
+- XP anual: repetir el cierre u otro `opId` del mismo ejercicio no duplica; valoración parcial no concede (INT-26).
+- Avance con decisión abierta: se detiene y la UI ofrece decidir o aplazar (V3D-21).
