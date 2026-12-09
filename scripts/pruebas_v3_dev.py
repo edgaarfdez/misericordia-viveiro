@@ -110,7 +110,7 @@ with sync_playwright() as pw:
     prueba("V3D-14", "Carlos V completo en la interfaz: Ecce-Homo, Clemencia, puente y capilla; reanudación exacta de subfase", t14)
     def t15():
         pg = abrir(b); nueva(pg, "normal"); ok(ev(pg, "careerId").startswith("carrera-dev") and pg.evaluate("window.__v3.modo") == "normal", "carrera normal")
-        ir(pg, "tienda"); tx = pg.inner_text("main"); ok("(71)" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in tx, "tienda normal con el catálogo EUR de 71 y sin FIXTURE")
+        ir(pg, "tienda"); tx = pg.inner_text("main"); ok("(76)" in tx and "71 adquisiciones" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in tx, "tienda normal: 71 del catálogo EUR + 5 mantos simulados, sin FIXTURE")
         ir(pg, "instalaciones"); ok(pg.query_selector("#btn-obra") is None and "FIXTURE" not in pg.inner_text("main") and pg.query_selector("#btn-obra-local") is not None, "obras normales de simulación y sin FIXTURE")
         pg.click("#nav-inicio"); pg.click("#herr summary"); ok(pg.query_selector("#btn-decision") is None, "sin decisión FIXTURE en carrera normal")
         pg.click("button:has-text('Portada')"); pg.click("#btn-nueva"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo'}).ok"), "respaldo al sustituir la carrera normal")

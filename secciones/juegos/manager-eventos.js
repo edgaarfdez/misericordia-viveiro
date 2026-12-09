@@ -30,6 +30,7 @@
     aplazo_invalido: { es: "Fecha de aplazamiento no válida.", gl: "Data de aprazamento non válida." },
     sin_diferidos: { es: "No hay efectos diferidos que aplicar hoy.", gl: "Non hai efectos diferidos que aplicar hoxe." },
     sin_hito_verificado: { es: "No hay un hito real verificado: no hay oferta extraordinaria.", gl: "Non hai un fito real verificado: non hai oferta extraordinaria." },
+    fuera_de_anio: { es: "La oportunidad solo existe en el año del aniversario.", gl: "A oportunidade só existe no ano do aniversario." },
     parametros_pendientes: { es: "Faltan parámetros de las extraordinarias: bloqueado.", gl: "Faltan parámetros das extraordinarias: bloqueado." },
     separacion_insuficiente: { es: "Falta separación temporal desde la última extraordinaria.", gl: "Falta separación temporal desde a última extraordinaria." },
     capacidad_insuficiente: { es: "Caja, participación u organización insuficientes para la extraordinaria.", gl: "Caixa, participación ou organización insuficientes para a extraordinaria." },
@@ -152,7 +153,9 @@
       validar: (e, c, ctx) => { const S = ev0(e); if (!("v" in e.eventos)) return no("eventos_no_iniciados"); if (!esObj(c) || !idOk(c.hito)) return no("carga_invalida"); const h = hito(ctx, c.hito); if (!h) return no("sin_hito_verificado"); if (S.extraordinario.invitaciones[c.hito]) return no("invitacion_abierta");
         const k = ctx && ctx.config && esObj(ctx.config.extraordinaria) ? ctx.config.extraordinaria : null; if (!k || !ENT(k.separacionTemporadas) || !ENT(k.cajaMinCents) || !ENT(k.cofradesMin) || !ENT(k.organizacionMin)) return no("parametros_pendientes");
         const ult = S.extraordinario.ultimaAnio; if (ult !== null && anioDe(e.calendario.gameDate) - ult < k.separacionTemporadas) return no("separacion_insuficiente");
-        const co = e.cofrades; if (!co || !ENT(co.total) || !esObj(co.grupos) || !ENT(co.grupos.organizacion)) return no("capacidad_desconocida"); return E().resumen(e).libre >= k.cajaMinCents && co.total >= k.cofradesMin && co.grupos.organizacion >= k.organizacionMin ? null : no("capacidad_insuficiente"); },
+        if (ENT(h.anio) && anioDe(e.calendario.gameDate) !== h.anio) return no("fuera_de_anio");
+        const co = e.cofrades, org = co && esObj(co.grupos) && ENT(co.grupos.organizacion) ? co.grupos.organizacion : global.ManagerIndicadores ? global.ManagerIndicadores.calcular(e, ctx).coordinacion.valor : null;   // capacidad organizativa: grupo de organización o, si no se conoce, el indicador de coordinación (D5)
+        if (!co || !ENT(co.total) || !ENT(org)) return no("capacidad_desconocida"); return E().resumen(e).libre >= k.cajaMinCents && co.total >= k.cofradesMin && org >= k.organizacionMin ? null : no("capacidad_insuficiente"); },
       calcular: (b, c, api, ctx) => { const S = b.eventos, h = hito(ctx, c.hito); S.extraordinario.invitaciones[h.id] = { estado: "ofrecida", ficticia: true, anio: h.anio, fecha: b.calendario.gameDate }; guardarHist(S, { fecha: b.calendario.gameDate, tipo: "invitacion", id: h.id, revision: b.revision + 1 }); return { cambios: { eventos: S }, resultado: { hito: h.id } }; } },
     // Rechazar no penaliza (no toca dinero, separación ni reputación); aceptar registra la preparación como otro proyecto, sin ingreso ni recompensa
     "responder-invitacion": { propietario: "despachador", escribe: ["eventos"],
@@ -161,7 +164,7 @@
   };
   function candidatosIniciales(e, ctx) { const libre = E().resumen(e).libre; return elegibles(e, ctx, "inicial").filter(id => evento(ctx, id).cost_cents <= libre); }
   const vencidos = (S, hoy) => Object.entries(S.pendientes).filter(([, p]) => p.estado === "pendiente" && p.fechaAplicar <= hoy).sort((a, b) => a[1].fechaAplicar < b[1].fechaAplicar ? -1 : a[1].fechaAplicar > b[1].fechaAplicar ? 1 : a[0] < b[0] ? -1 : 1);
-  function hito(ctx, id) { const h = ctx && esObj(ctx.hitos) && Array.isArray(ctx.hitos.items) ? ctx.hitos.items.find(x => x && x.id === id) : null; return h && ENT(h.anio) && typeof h.fuente === "string" && h.fuente.length > 0 && h.confirmacion === "verificada" && bil(h.nombre) ? h : null; }
+  function hito(ctx, id) { const h = ctx && esObj(ctx.hitosReales) && Array.isArray(ctx.hitosReales.items) ? ctx.hitosReales.items.find(x => x && x.id === id) : null; return h && ENT(h.anio) && typeof h.fuente === "string" && h.fuente.length > 0 && h.confirmacion === "verificada" && bil(h.nombre) ? h : null; }
 
   // ---------- Crónica Cofrade: plantillas locales, solo texto plano, hechos persistidos ----------
   const limpio = s => String(s === undefined || s === null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>&"'`\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 160);

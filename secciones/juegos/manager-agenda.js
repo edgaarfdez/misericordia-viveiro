@@ -20,6 +20,8 @@
     fecha_pasada: { es: "La fecha no puede ser anterior a la actual.", gl: "A data non pode ser anterior á actual." },
     actividad_futura: { es: "La actividad aún no ha llegado a su fecha.", gl: "A actividade aínda non chegou á súa data." },
     actividad_repetida: { es: "Esa actividad ya está programada para esa fecha.", gl: "Esa actividade xa está programada para esa data." },
+    sin_invitacion: { es: "Primero hay que aceptar la invitación extraordinaria de ese año.", gl: "Primeiro hai que aceptar a invitación extraordinaria dese ano." },
+    fecha_no_prevista: { es: "Este culto solo se puede programar en su fecha prevista.", gl: "Este culto só se pode programar na súa data prevista." },
     sin_programar: { es: "No hay una actividad programada con ese identificador.", gl: "Non hai unha actividade programada con ese identificador." },
     actividad_no_pendiente: { es: "La actividad ya no está programada.", gl: "A actividade xa non está programada." },
     documental_iniciado: { es: "El documental ya está registrado.", gl: "O documental xa está rexistrado." },
@@ -54,7 +56,9 @@
   function agendaAnio(anio, datos) {
     const lista = movibles(anio);
     if (esObj(datos) && Array.isArray(datos.entries)) for (const x of datos.entries) if (typeof x.date === "string" && Number(x.date.slice(0, 4)) === anio) lista.push({ id: x.id, fecha: x.date, hora: x.local_time || null, lugar: x.place || null, tipo: "historico", confirmacion: x.confirmation });
-    for (const id of PENDIENTES_FUENTE) lista.push({ id, fecha: null, tipo: "pendiente_fuente", confirmacion: "sin_regla_con_fuente" });
+    const C = global.ManagerCalendario, L0 = C ? C.liturgicas(anio) : null;
+    for (const id of PENDIENTES_FUENTE) { const k = id === "tres-gracias" ? "tresGracias" : id === "requiem" ? "requiem" : null;
+      if (k && L0 && L0[k]) lista.push({ id, fecha: L0[k], tipo: "prevista", confirmacion: "patron_documentado" }); else lista.push({ id, fecha: null, tipo: "pendiente_fuente", confirmacion: "sin_regla_con_fuente" }); }
     const futuro = !(esObj(datos) && datos.reference_year === anio) && anio > (esObj(datos) && ENT(datos.reference_year) ? datos.reference_year : 0) && !(esObj(datos) && datos.future_schedule_confirmed === true);
     return { anio, programa: futuro ? "futuro_pendiente" : "historico_documentado", entradas: lista.sort((a, b) => (a.fecha === null) - (b.fecha === null) || (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : a.id < b.id ? -1 : 1)) };
   }
@@ -67,6 +71,8 @@
   // Reglas de simulación (decisión del 09/12/2026, no datos históricos): límites por temporada (año natural de la fecha) y por mes, imagen disponible, conflictos de calendario, piezas y espacio compatible
   function reglas(e, a, c, ctx) {
     const A = ag(e), prog = Object.values(A.programadas), anio = c.fecha.slice(0, 4), mes = c.fecha.slice(0, 7), mismas = prog.filter(x => x.actividadId === a.id);
+    if (typeof a.requiereExtraordinaria === "string") { const inv = e.eventos && e.eventos.extraordinario && e.eventos.extraordinario.invitaciones ? e.eventos.extraordinario.invitaciones[a.requiereExtraordinaria] : null; if (!inv || inv.estado !== "aceptada" || String(inv.anio) !== anio) return "sin_invitacion"; }
+    if (typeof a.fechaRegla === "string") { const C = global.ManagerCalendario, f = C && C.liturgicas(Number(anio))[a.fechaRegla]; if (!f || f !== c.fecha) return "fecha_no_prevista"; }
     if (ENT(a.maxTemporada) && mismas.filter(x => x.fecha.slice(0, 4) === anio).length >= a.maxTemporada) return "limite_temporada";
     if (a.unaAlMes === true && mismas.some(x => x.fecha.slice(0, 7) === mes)) return "limite_mensual";
     if (a.requiereImagen === true) { if (!e.inventario.some(x => x.tipo === "imagen" && x.prestado !== true)) return "imagen_no_disponible";
@@ -92,7 +98,9 @@
     "realizar-actividad": { propietario: ["calendario", "cofrades"], escribe: ["calendario", "cofrades"],   // la ejecución no cobra otra vez: el coste ya se pagó al programar
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); const x = esObj(c) && typeof c.clave === "string" ? ag(e).programadas[c.clave] : null; if (!x) return no("sin_programar"); if (x.estado !== "programada") return no("actividad_no_pendiente"); return x.fecha > e.calendario.gameDate ? no("actividad_futura") : null; },
       calcular: (b, c) => { ag(b).programadas[c.clave].estado = "realizada"; const cambios = { calendario: b.calendario };
-        if (b.cofrades && b.cofrades.contadores && Array.isArray(b.cofrades.contadores.actividades)) { const id = ("act-" + c.clave.replace("@", "-")).slice(0, 40); if (!b.cofrades.contadores.actividades.includes(id)) b.cofrades.contadores.actividades.push(id); cambios.cofrades = b.cofrades; }   // cuenta para participación; el tope lo fija la fórmula de crecimiento
+        const x = ag(b).programadas[c.clave], K = b.cofrades && b.cofrades.contadores, maxC = 2;
+        if (x.tipo === "campana-captacion" && K && Array.isArray(K.campanas)) { const id = ("cam-" + c.clave.replace("@", "-")).slice(0, 40); if (!K.campanas.includes(id) && K.campanas.length < maxC) K.campanas.push(id); cambios.cofrades = b.cofrades; }   // término de campañas de la fórmula (máx. 2)
+        else if (b.cofrades && b.cofrades.contadores && Array.isArray(b.cofrades.contadores.actividades)) { const id = ("act-" + c.clave.replace("@", "-")).slice(0, 40); if (!b.cofrades.contadores.actividades.includes(id)) b.cofrades.contadores.actividades.push(id); cambios.cofrades = b.cofrades; }   // cuenta para participación; el tope lo fija la fórmula de crecimiento
         return { cambios, resultado: {} }; } },
     "registrar-documental": { propietario: "calendario", escribe: ["calendario"],   // conserva los ids de fase recibidos; no se inventan fases
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); if (ag(e).documental) return no("documental_iniciado"); return esObj(c) && Array.isArray(c.fases) && c.fases.length >= 1 && c.fases.length <= 40 && c.fases.every(idOk) && new Set(c.fases).size === c.fases.length ? null : no("fases_invalidas"); },

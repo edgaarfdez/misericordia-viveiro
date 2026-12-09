@@ -171,6 +171,8 @@
         r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { articuloId: p.articuloId }) : x);
         const hoyE = p.fechaEntrega, k = p.contrato || {};   // fecha de entrega pactada (no la de proceso): avance rápido y semanal dan el mismo estado
          r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { entregado: hoyE, caduca: ENT(k.vidaMeses) && k.vidaMeses > 0 ? sumarMeses(hoyE, k.vidaMeses) : null, efectoPersiste: k.efectoPersiste === true }) : x);
+        { const art = articuloDe(ctx, p.articuloId), pz = art && esObj(art.pieza) ? art.pieza : null;   // pieza vestible (mantos): llega al vestidor con su compatibilidad
+          if (pz && typeof pz.tipo === "string" && Array.isArray(pz.compatibleCon)) r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { tipo: pz.tipo, compatibleCon: pz.compatibleCon.slice(), nombre: copia(art.name) }) : x); }
         p.estado = "entregado"; T.adquiridos[p.articuloId] = (T.adquiridos[p.articuloId] || 0) + 1; r.cambios.tienda = T; return r; } },
     "cancelar-compra": { propietario: ["tienda", "economia"], escribe: ["tienda", "economia", "encargos"],
       validar: (e, c) => { if (!esObj(c) || !idOk(c.id) || !bilingue(c)) return no("carga_invalida"); const p = tie(e).pedidos[c.id]; if (!p) return no("no_existe"); if (p.estado !== "pendiente") return no("estado_pedido"); return F().COMANDOS["cancelar-pedido"].validar(e, c); },

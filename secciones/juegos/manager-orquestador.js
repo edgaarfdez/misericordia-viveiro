@@ -27,6 +27,7 @@
     cuotas_sin_poblacion_o_cuota: "Faltan población o cuota vigente para cobrar y cerrar el ejercicio de cofrades.",
     confianza_desconocida: "La confianza de los cofrades es desconocida: no se cierra el ejercicio.",
     cuota_ejercicio_sin_cobrar: "INCIDENCIA: el ejercicio no tiene la cuota cobrada (partida anterior o historial ambiguo). Se preserva el saldo, no se cobra con efecto retroactivo y el cierre queda bloqueado hasta decidirlo.",
+    gasto_ordinario_sin_caja: "No hubo dinero libre para algún gasto ordinario del año: revisa la economía.",
     procesion_sin_balance: "El Jueves Santo anterior no tiene balance cerrado: ciérralo para preparar el del año siguiente.",
     preparacion_parcial: "La preparación procesional es parcial: hay tareas pendientes o no evaluables; el balance no inventa una nota."
   });
@@ -226,6 +227,14 @@
         const dv = s.est.instalaciones.devengos || {};
         if (!dv[String(info.anio)]) { const r = s.run("devengar-mantenimiento", Object.assign({ anio: info.anio }, CONCEPTO("Mantenimiento del ejercicio " + info.anio, "Mantemento do exercicio " + info.anio, "")), "c.4"); if (!r.ok) return fallo(s, r.codigo, r.mensaje); if (r.resultado && r.resultado.desconocidos) s.falta("mantenimiento_importes_desconocidos"); if (r.resultado && r.resultado.pendiente) s.incidencias.push({ codigo: "mantenimiento_pendiente", anio: info.anio, importe: r.resultado.pendiente }); }
         for (const [y, d] of Object.entries(s.est.instalaciones.devengos || {})) if (d.pendiente > 0 && Number(y) < info.anio) { const r = s.run("pagar-mantenimiento", Object.assign({ anio: Number(y) }, CONCEPTO("Mantenimiento pendiente de " + y, "Mantemento pendente de " + y, "")), "c.5." + y); if (!r.ok && r.codigo !== "caja_libre_insuficiente") return fallo(s, r.codigo, r.mensaje); }
+      }
+      // 2b) Presupuesto ordinario del ejercicio (referencia §40, regla provisional y configurable por ctx.ordinario): una vez por año; ingresos antes que gastos
+      if (cerrado && ctx && esObj(ctx.ordinario) && Array.isArray(ctx.ordinario.gastos)) {
+        const O = ctx.ordinario, tag = "ordinario:" + info.anio, ya = s.est.libro.movimientos.some(m => m.proyecto === tag);
+        if (!ya) { const sub = ENT(O.subidaGastosBps) ? O.subidaGastosBps : 0, k = Math.max(0, ej - 1); let fac = 10000; for (let i = 0; i < k; i++) fac = Math.round(fac * (10000 + sub) / 10000);
+          let i = 0; for (const [cat, imp, es, gl] of O.ingresos || []) { const r = s.run("registrar-ingreso", { importe: imp, ambito: "ordinario", categoria: cat, proyecto: tag, conceptoEs: es + " " + info.anio, conceptoGl: gl + " " + info.anio }, "c.o" + (i++)); if (!r.ok) return fallo(s, r.codigo, r.mensaje); }
+          for (const [cat, imp, es, gl] of O.gastos) { const importe = Math.round(imp * fac / 10000), r = s.run("registrar-gasto", { importe, ambito: "ordinario", categoria: cat, proyecto: tag, conceptoEs: es + " " + info.anio, conceptoGl: gl + " " + info.anio }, "c.o" + (i++));
+            if (!r.ok) { if (r.codigo !== "caja_libre_insuficiente") return fallo(s, r.codigo, r.mensaje); s.incidencias.push({ codigo: "gasto_ordinario_sin_caja", anio: info.anio, categoria: cat, importe }); s.falta("gasto_ordinario_sin_caja"); } } }
       }
       // 3) Reputación: rúbrica candidata con las métricas derivables (evaluación parcial si faltan)
       if (cerrado) { const dm = derivarMetricas(s.est);

@@ -2,7 +2,7 @@
 <html lang="gl" data-lang="gl" data-rutas="gl/" data-raiz="../../../" data-alt-es="../../../juegos/manager/" data-alt-gl="../../../gl/juegos/manager/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-99r/vR25knnHEYZSwzQ861hN2mStKX933FEU/VZphsk='; style-src 'sha256-/GDReGB6tSwbrpxypktpf9q9hHC7nnQGvxDeQQ6E60o='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-79/5NrXAkRGp6pl8IIPx6GiC5ICed0r1SRRmglQ1ofw='; style-src 'sha256-/GDReGB6tSwbrpxypktpf9q9hHC7nnQGvxDeQQ6E60o='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cofradía Manager 3.0 · Confraría da Misericordia · Viveiro</title>
@@ -3092,6 +3092,8 @@ input,select,textarea{max-width:100%}
         r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { articuloId: p.articuloId }) : x);
         const hoyE = p.fechaEntrega, k = p.contrato || {};   // fecha de entrega pactada (no la de proceso): avance rápido y semanal dan el mismo estado
          r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { entregado: hoyE, caduca: ENT(k.vidaMeses) && k.vidaMeses > 0 ? sumarMeses(hoyE, k.vidaMeses) : null, efectoPersiste: k.efectoPersiste === true }) : x);
+        { const art = articuloDe(ctx, p.articuloId), pz = art && esObj(art.pieza) ? art.pieza : null;   // pieza vestible (mantos): llega al vestidor con su compatibilidad
+          if (pz && typeof pz.tipo === "string" && Array.isArray(pz.compatibleCon)) r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { tipo: pz.tipo, compatibleCon: pz.compatibleCon.slice(), nombre: copia(art.name) }) : x); }
         p.estado = "entregado"; T.adquiridos[p.articuloId] = (T.adquiridos[p.articuloId] || 0) + 1; r.cambios.tienda = T; return r; } },
     "cancelar-compra": { propietario: ["tienda", "economia"], escribe: ["tienda", "economia", "encargos"],
       validar: (e, c) => { if (!esObj(c) || !idOk(c.id) || !bilingue(c)) return no("carga_invalida"); const p = tie(e).pedidos[c.id]; if (!p) return no("no_existe"); if (p.estado !== "pendiente") return no("estado_pedido"); return F().COMANDOS["cancelar-pedido"].validar(e, c); },
@@ -3657,6 +3659,8 @@ input,select,textarea{max-width:100%}
     fecha_pasada: { es: "La fecha no puede ser anterior a la actual.", gl: "A data non pode ser anterior á actual." },
     actividad_futura: { es: "La actividad aún no ha llegado a su fecha.", gl: "A actividade aínda non chegou á súa data." },
     actividad_repetida: { es: "Esa actividad ya está programada para esa fecha.", gl: "Esa actividade xa está programada para esa data." },
+    sin_invitacion: { es: "Primero hay que aceptar la invitación extraordinaria de ese año.", gl: "Primeiro hai que aceptar a invitación extraordinaria dese ano." },
+    fecha_no_prevista: { es: "Este culto solo se puede programar en su fecha prevista.", gl: "Este culto só se pode programar na súa data prevista." },
     sin_programar: { es: "No hay una actividad programada con ese identificador.", gl: "Non hai unha actividade programada con ese identificador." },
     actividad_no_pendiente: { es: "La actividad ya no está programada.", gl: "A actividade xa non está programada." },
     documental_iniciado: { es: "El documental ya está registrado.", gl: "O documental xa está rexistrado." },
@@ -3691,7 +3695,9 @@ input,select,textarea{max-width:100%}
   function agendaAnio(anio, datos) {
     const lista = movibles(anio);
     if (esObj(datos) && Array.isArray(datos.entries)) for (const x of datos.entries) if (typeof x.date === "string" && Number(x.date.slice(0, 4)) === anio) lista.push({ id: x.id, fecha: x.date, hora: x.local_time || null, lugar: x.place || null, tipo: "historico", confirmacion: x.confirmation });
-    for (const id of PENDIENTES_FUENTE) lista.push({ id, fecha: null, tipo: "pendiente_fuente", confirmacion: "sin_regla_con_fuente" });
+    const C = global.ManagerCalendario, L0 = C ? C.liturgicas(anio) : null;
+    for (const id of PENDIENTES_FUENTE) { const k = id === "tres-gracias" ? "tresGracias" : id === "requiem" ? "requiem" : null;
+      if (k && L0 && L0[k]) lista.push({ id, fecha: L0[k], tipo: "prevista", confirmacion: "patron_documentado" }); else lista.push({ id, fecha: null, tipo: "pendiente_fuente", confirmacion: "sin_regla_con_fuente" }); }
     const futuro = !(esObj(datos) && datos.reference_year === anio) && anio > (esObj(datos) && ENT(datos.reference_year) ? datos.reference_year : 0) && !(esObj(datos) && datos.future_schedule_confirmed === true);
     return { anio, programa: futuro ? "futuro_pendiente" : "historico_documentado", entradas: lista.sort((a, b) => (a.fecha === null) - (b.fecha === null) || (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : a.id < b.id ? -1 : 1)) };
   }
@@ -3704,6 +3710,8 @@ input,select,textarea{max-width:100%}
   // Reglas de simulación (decisión del 09/12/2026, no datos históricos): límites por temporada (año natural de la fecha) y por mes, imagen disponible, conflictos de calendario, piezas y espacio compatible
   function reglas(e, a, c, ctx) {
     const A = ag(e), prog = Object.values(A.programadas), anio = c.fecha.slice(0, 4), mes = c.fecha.slice(0, 7), mismas = prog.filter(x => x.actividadId === a.id);
+    if (typeof a.requiereExtraordinaria === "string") { const inv = e.eventos && e.eventos.extraordinario && e.eventos.extraordinario.invitaciones ? e.eventos.extraordinario.invitaciones[a.requiereExtraordinaria] : null; if (!inv || inv.estado !== "aceptada" || String(inv.anio) !== anio) return "sin_invitacion"; }
+    if (typeof a.fechaRegla === "string") { const C = global.ManagerCalendario, f = C && C.liturgicas(Number(anio))[a.fechaRegla]; if (!f || f !== c.fecha) return "fecha_no_prevista"; }
     if (ENT(a.maxTemporada) && mismas.filter(x => x.fecha.slice(0, 4) === anio).length >= a.maxTemporada) return "limite_temporada";
     if (a.unaAlMes === true && mismas.some(x => x.fecha.slice(0, 7) === mes)) return "limite_mensual";
     if (a.requiereImagen === true) { if (!e.inventario.some(x => x.tipo === "imagen" && x.prestado !== true)) return "imagen_no_disponible";
@@ -3729,7 +3737,9 @@ input,select,textarea{max-width:100%}
     "realizar-actividad": { propietario: ["calendario", "cofrades"], escribe: ["calendario", "cofrades"],   // la ejecución no cobra otra vez: el coste ya se pagó al programar
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); const x = esObj(c) && typeof c.clave === "string" ? ag(e).programadas[c.clave] : null; if (!x) return no("sin_programar"); if (x.estado !== "programada") return no("actividad_no_pendiente"); return x.fecha > e.calendario.gameDate ? no("actividad_futura") : null; },
       calcular: (b, c) => { ag(b).programadas[c.clave].estado = "realizada"; const cambios = { calendario: b.calendario };
-        if (b.cofrades && b.cofrades.contadores && Array.isArray(b.cofrades.contadores.actividades)) { const id = ("act-" + c.clave.replace("@", "-")).slice(0, 40); if (!b.cofrades.contadores.actividades.includes(id)) b.cofrades.contadores.actividades.push(id); cambios.cofrades = b.cofrades; }   // cuenta para participación; el tope lo fija la fórmula de crecimiento
+        const x = ag(b).programadas[c.clave], K = b.cofrades && b.cofrades.contadores, maxC = 2;
+        if (x.tipo === "campana-captacion" && K && Array.isArray(K.campanas)) { const id = ("cam-" + c.clave.replace("@", "-")).slice(0, 40); if (!K.campanas.includes(id) && K.campanas.length < maxC) K.campanas.push(id); cambios.cofrades = b.cofrades; }   // término de campañas de la fórmula (máx. 2)
+        else if (b.cofrades && b.cofrades.contadores && Array.isArray(b.cofrades.contadores.actividades)) { const id = ("act-" + c.clave.replace("@", "-")).slice(0, 40); if (!b.cofrades.contadores.actividades.includes(id)) b.cofrades.contadores.actividades.push(id); cambios.cofrades = b.cofrades; }   // cuenta para participación; el tope lo fija la fórmula de crecimiento
         return { cambios, resultado: {} }; } },
     "registrar-documental": { propietario: "calendario", escribe: ["calendario"],   // conserva los ids de fase recibidos; no se inventan fases
       validar: (e, c) => { if (!ag(e)) return no("agenda_no_iniciada"); if (ag(e).documental) return no("documental_iniciado"); return esObj(c) && Array.isArray(c.fases) && c.fases.length >= 1 && c.fases.length <= 40 && c.fases.every(idOk) && new Set(c.fases).size === c.fases.length ? null : no("fases_invalidas"); },
@@ -3786,6 +3796,7 @@ input,select,textarea{max-width:100%}
     aplazo_invalido: { es: "Fecha de aplazamiento no válida.", gl: "Data de aprazamento non válida." },
     sin_diferidos: { es: "No hay efectos diferidos que aplicar hoy.", gl: "Non hai efectos diferidos que aplicar hoxe." },
     sin_hito_verificado: { es: "No hay un hito real verificado: no hay oferta extraordinaria.", gl: "Non hai un fito real verificado: non hai oferta extraordinaria." },
+    fuera_de_anio: { es: "La oportunidad solo existe en el año del aniversario.", gl: "A oportunidade só existe no ano do aniversario." },
     parametros_pendientes: { es: "Faltan parámetros de las extraordinarias: bloqueado.", gl: "Faltan parámetros das extraordinarias: bloqueado." },
     separacion_insuficiente: { es: "Falta separación temporal desde la última extraordinaria.", gl: "Falta separación temporal desde a última extraordinaria." },
     capacidad_insuficiente: { es: "Caja, participación u organización insuficientes para la extraordinaria.", gl: "Caixa, participación ou organización insuficientes para a extraordinaria." },
@@ -3908,7 +3919,9 @@ input,select,textarea{max-width:100%}
       validar: (e, c, ctx) => { const S = ev0(e); if (!("v" in e.eventos)) return no("eventos_no_iniciados"); if (!esObj(c) || !idOk(c.hito)) return no("carga_invalida"); const h = hito(ctx, c.hito); if (!h) return no("sin_hito_verificado"); if (S.extraordinario.invitaciones[c.hito]) return no("invitacion_abierta");
         const k = ctx && ctx.config && esObj(ctx.config.extraordinaria) ? ctx.config.extraordinaria : null; if (!k || !ENT(k.separacionTemporadas) || !ENT(k.cajaMinCents) || !ENT(k.cofradesMin) || !ENT(k.organizacionMin)) return no("parametros_pendientes");
         const ult = S.extraordinario.ultimaAnio; if (ult !== null && anioDe(e.calendario.gameDate) - ult < k.separacionTemporadas) return no("separacion_insuficiente");
-        const co = e.cofrades; if (!co || !ENT(co.total) || !esObj(co.grupos) || !ENT(co.grupos.organizacion)) return no("capacidad_desconocida"); return E().resumen(e).libre >= k.cajaMinCents && co.total >= k.cofradesMin && co.grupos.organizacion >= k.organizacionMin ? null : no("capacidad_insuficiente"); },
+        if (ENT(h.anio) && anioDe(e.calendario.gameDate) !== h.anio) return no("fuera_de_anio");
+        const co = e.cofrades, org = co && esObj(co.grupos) && ENT(co.grupos.organizacion) ? co.grupos.organizacion : global.ManagerIndicadores ? global.ManagerIndicadores.calcular(e, ctx).coordinacion.valor : null;   // capacidad organizativa: grupo de organización o, si no se conoce, el indicador de coordinación (D5)
+        if (!co || !ENT(co.total) || !ENT(org)) return no("capacidad_desconocida"); return E().resumen(e).libre >= k.cajaMinCents && co.total >= k.cofradesMin && org >= k.organizacionMin ? null : no("capacidad_insuficiente"); },
       calcular: (b, c, api, ctx) => { const S = b.eventos, h = hito(ctx, c.hito); S.extraordinario.invitaciones[h.id] = { estado: "ofrecida", ficticia: true, anio: h.anio, fecha: b.calendario.gameDate }; guardarHist(S, { fecha: b.calendario.gameDate, tipo: "invitacion", id: h.id, revision: b.revision + 1 }); return { cambios: { eventos: S }, resultado: { hito: h.id } }; } },
     // Rechazar no penaliza (no toca dinero, separación ni reputación); aceptar registra la preparación como otro proyecto, sin ingreso ni recompensa
     "responder-invitacion": { propietario: "despachador", escribe: ["eventos"],
@@ -3917,7 +3930,7 @@ input,select,textarea{max-width:100%}
   };
   function candidatosIniciales(e, ctx) { const libre = E().resumen(e).libre; return elegibles(e, ctx, "inicial").filter(id => evento(ctx, id).cost_cents <= libre); }
   const vencidos = (S, hoy) => Object.entries(S.pendientes).filter(([, p]) => p.estado === "pendiente" && p.fechaAplicar <= hoy).sort((a, b) => a[1].fechaAplicar < b[1].fechaAplicar ? -1 : a[1].fechaAplicar > b[1].fechaAplicar ? 1 : a[0] < b[0] ? -1 : 1);
-  function hito(ctx, id) { const h = ctx && esObj(ctx.hitos) && Array.isArray(ctx.hitos.items) ? ctx.hitos.items.find(x => x && x.id === id) : null; return h && ENT(h.anio) && typeof h.fuente === "string" && h.fuente.length > 0 && h.confirmacion === "verificada" && bil(h.nombre) ? h : null; }
+  function hito(ctx, id) { const h = ctx && esObj(ctx.hitosReales) && Array.isArray(ctx.hitosReales.items) ? ctx.hitosReales.items.find(x => x && x.id === id) : null; return h && ENT(h.anio) && typeof h.fuente === "string" && h.fuente.length > 0 && h.confirmacion === "verificada" && bil(h.nombre) ? h : null; }
 
   // ---------- Crónica Cofrade: plantillas locales, solo texto plano, hechos persistidos ----------
   const limpio = s => String(s === undefined || s === null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>&"'`\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
@@ -4662,6 +4675,7 @@ input,select,textarea{max-width:100%}
     cuotas_sin_poblacion_o_cuota: "Faltan población o cuota vigente para cobrar y cerrar el ejercicio de cofrades.",
     confianza_desconocida: "La confianza de los cofrades es desconocida: no se cierra el ejercicio.",
     cuota_ejercicio_sin_cobrar: "INCIDENCIA: el ejercicio no tiene la cuota cobrada (partida anterior o historial ambiguo). Se preserva el saldo, no se cobra con efecto retroactivo y el cierre queda bloqueado hasta decidirlo.",
+    gasto_ordinario_sin_caja: "No hubo dinero libre para algún gasto ordinario del año: revisa la economía.",
     procesion_sin_balance: "El Jueves Santo anterior no tiene balance cerrado: ciérralo para preparar el del año siguiente.",
     preparacion_parcial: "La preparación procesional es parcial: hay tareas pendientes o no evaluables; el balance no inventa una nota."
   });
@@ -4861,6 +4875,14 @@ input,select,textarea{max-width:100%}
         const dv = s.est.instalaciones.devengos || {};
         if (!dv[String(info.anio)]) { const r = s.run("devengar-mantenimiento", Object.assign({ anio: info.anio }, CONCEPTO("Mantenimiento del ejercicio " + info.anio, "Mantemento do exercicio " + info.anio, "")), "c.4"); if (!r.ok) return fallo(s, r.codigo, r.mensaje); if (r.resultado && r.resultado.desconocidos) s.falta("mantenimiento_importes_desconocidos"); if (r.resultado && r.resultado.pendiente) s.incidencias.push({ codigo: "mantenimiento_pendiente", anio: info.anio, importe: r.resultado.pendiente }); }
         for (const [y, d] of Object.entries(s.est.instalaciones.devengos || {})) if (d.pendiente > 0 && Number(y) < info.anio) { const r = s.run("pagar-mantenimiento", Object.assign({ anio: Number(y) }, CONCEPTO("Mantenimiento pendiente de " + y, "Mantemento pendente de " + y, "")), "c.5." + y); if (!r.ok && r.codigo !== "caja_libre_insuficiente") return fallo(s, r.codigo, r.mensaje); }
+      }
+      // 2b) Presupuesto ordinario del ejercicio (referencia §40, regla provisional y configurable por ctx.ordinario): una vez por año; ingresos antes que gastos
+      if (cerrado && ctx && esObj(ctx.ordinario) && Array.isArray(ctx.ordinario.gastos)) {
+        const O = ctx.ordinario, tag = "ordinario:" + info.anio, ya = s.est.libro.movimientos.some(m => m.proyecto === tag);
+        if (!ya) { const sub = ENT(O.subidaGastosBps) ? O.subidaGastosBps : 0, k = Math.max(0, ej - 1); let fac = 10000; for (let i = 0; i < k; i++) fac = Math.round(fac * (10000 + sub) / 10000);
+          let i = 0; for (const [cat, imp, es, gl] of O.ingresos || []) { const r = s.run("registrar-ingreso", { importe: imp, ambito: "ordinario", categoria: cat, proyecto: tag, conceptoEs: es + " " + info.anio, conceptoGl: gl + " " + info.anio }, "c.o" + (i++)); if (!r.ok) return fallo(s, r.codigo, r.mensaje); }
+          for (const [cat, imp, es, gl] of O.gastos) { const importe = Math.round(imp * fac / 10000), r = s.run("registrar-gasto", { importe, ambito: "ordinario", categoria: cat, proyecto: tag, conceptoEs: es + " " + info.anio, conceptoGl: gl + " " + info.anio }, "c.o" + (i++));
+            if (!r.ok) { if (r.codigo !== "caja_libre_insuficiente") return fallo(s, r.codigo, r.mensaje); s.incidencias.push({ codigo: "gasto_ordinario_sin_caja", anio: info.anio, categoria: cat, importe }); s.falta("gasto_ordinario_sin_caja"); } } }
       }
       // 3) Reputación: rúbrica candidata con las métricas derivables (evaluación parcial si faltan)
       if (cerrado) { const dm = derivarMetricas(s.est);
@@ -5153,11 +5175,45 @@ input,select,textarea{max-width:100%}
     ac("grupo-joven", "grupo-joven", 7500, 1, "grupo-joven", "Actividad del Grupo Joven", "Actividade do Grupo Xove", { maxTemporada: 4, unaAlMes: true }),
     ac("colaboracion-cultural", "colaboracion-cultural", 15000, 2, "cultos", "Colaboración cultural", "Colaboración cultural", { maxTemporada: 2 }),
     ac("exposicion-basica", "exposicion", 25000, 2, "patrimonio", "Exposición temporal básica", "Exposición temporal básica", { maxTemporada: 1, requierePiezas: true, capacidadMinima: 65 }),
-    ac("accion-social", "accion-social", null, 1, "accion-social", "Acción social", "Acción social", { costeVariable: { minCents: 5000, maxCents: 50000 }, unaAlMes: true })
+    ac("accion-social", "accion-social", null, 1, "accion-social", "Acción social", "Acción social", { costeVariable: { minCents: 5000, maxCents: 50000 }, unaAlMes: true }),
+    // Cultos ordinarios con patrón documentado (ya en el Manager 2.0): fecha PREVISTA, no programa oficial. Su edición básica no añade gasto (D2): la cubre el presupuesto ordinario de cultos.
+    ac("tres-gracias", "culto", 0, 1, "cultos", "Tres Gracias (primer viernes de marzo, fecha prevista)", "Tres Grazas (primeiro venres de marzo, data prevista)", { maxTemporada: 1, fechaRegla: "tresGracias", fuente: "Patrón documentado de años anteriores (Manager 2.0); fecha prevista" }),
+    ac("requiem", "culto", 0, 1, "cultos", "Misa de réquiem por los cofrades difuntos (primer sábado de noviembre, fecha prevista)", "Misa de réquiem polos confrades defuntos (primeiro sábado de novembro, data prevista)", { maxTemporada: 1, fechaRegla: "requiem", fuente: "Patrón documentado de años anteriores (Manager 2.0); fecha prevista" }),
+    // Captación: aprobada como concepto (fórmula de crecimiento, término de campañas, máx. 2); coste y acciones PROVISIONALES y configurables
+    ac("procesion-extraordinaria", "extraordinaria", 300000, 3, "procesion-bandas", "Procesión extraordinaria del 25.º aniversario (fecha simulada)", "Procesión extraordinaria do 25.º aniversario (data simulada)", { maxTemporada: 1, requiereExtraordinaria: "aniversario-25", provisional: "extraordinaria-provisional-1" }),
+    ac("campana-captacion", "campana-captacion", 20000, 2, "administracion", "Campaña de captación de cofrades", "Campaña de captación de confrades", { maxTemporada: 2, provisional: "captacion-provisional-1" })
   ] };
   // Configuración de la procesión simulada (decisión de simulación, NO medidas reales): secciones en orden de cabeza a cola y límites de separación/avance.
   const procesion = { nota: "Configuración de simulación; no son medidas reales de la procesión.", secciones: [{ id: "cruz", tipo: "cruz-guia", largo: 0, cabeza: 600 }, { id: "hachones", tipo: "hachones", largo: 80, cabeza: 500 }, { id: "cofrades", tipo: "cofrades", largo: 100, cabeza: 380 }, { id: "ecce-homo", tipo: "ecce-homo", largo: 40, cabeza: 250 }, { id: "clemencia", tipo: "clemencia", largo: 40, cabeza: 170 }, { id: "banda", tipo: "banda", largo: 60, cabeza: 60 }], limites: { separacionMin: 10, separacionMax: 150, avanceMax: 100 } };
-  global.CONTENIDO_V3 = Object.freeze({ edificios, actividades, procesion });
+  // Presupuesto ordinario anual: referencia §40 (escenario-equilibrio.json, «no garantizado»), regla PROVISIONAL y configurable.
+  // Se aplica una vez al cerrar cada ejercicio. Los gastos suben un 2 % por ejercicio desde el primero (dificultad progresiva provisional).
+  const ordinario = { regla: "ordinario-provisional-1", fuente: "Referencia §40 (no garantizada); parámetros de simulación",
+    ingresos: [["donaciones", 180000, "Donativos del año", "Donativos do ano"], ["recaudaciones", 140000, "Colectas y recaudaciones", "Colectas e recadacións"], ["colaboradores", 90000, "Colaboradores", "Colaboradores"], ["otros", 30000, "Otros ingresos", "Outros ingresos"]],
+    gastos: [["procesion-bandas", 350000, "Bandas de la procesión", "Bandas da procesión"], ["cultos", 100000, "Cultos del año", "Cultos do ano"], ["patrimonio", 120000, "Conservación ordinaria del patrimonio", "Conservación ordinaria do patrimonio"], ["administracion", 40000, "Administración", "Administración"]],
+    subidaGastosBps: 200 };
+  // Mantos SIMULADOS (§15: «cinco mantos simulados adquiribles», sin nombres ni precios de mantos históricos) y encargo personalizado
+  // (materiales, colores, bordado, presupuesto, adelanto y plazo). Precios y plazos PROVISIONALES de simulación, configurables. Compatibles con la Clemencia.
+  const contrato = { anticipoBps: 3000, reembolsoBps: 10000, reembolsoAntesBps: 10000, reembolsoDespuesBps: 0, fabricacionDias: 14 };
+  const manto = (id, es, gl, cents, semanas, extra) => Object.assign({ id, name: T(es, gl), description: T("Manto simulado para el vestidor (no es un manto histórico de la Cofradía). Cambiarlo después no cuesta dinero ni acciones.", "Manto simulado para o vestidor (non é un manto histórico da Confraría). Cambialo despois non custa diñeiro nin accións."),
+    category: "textil", price_cents: cents, recurring_cents: 0, requirements: { ninguno: true }, actions: 1, weeks: semanas, plazoMeses: Math.max(1, Math.round(semanas / 4)), capacity: 0, effects: [], unique: true, resalable: false, asset_id: "sin-imagen", status: "verificada",
+    espacio: 1, espacioClase: "pieza", contrato, tipo: "equipo", vidaMeses: null, efectoPersiste: true, pieza: { tipo: "manto", compatibleCon: ["clemencia"] }, procedencia: { paquete: "decision-v3", clase: "simulacion_provisional", regla: "textiles-provisional-1" } }, extra || {});
+  const MAT = { terciopelo: [240000, "terciopelo", "veludo"], raso: [180000, "raso", "raso"] }, COL = { negro: ["negro", "negro"], granate: ["granate", "granate"], morado: ["morado", "morado"] },
+    BOR = { liso: [0, 8, "liso", "liso"], sencillo: [400000, 20, "con bordado sencillo", "con bordado sinxelo"], realce: [1100000, 40, "con bordado en realce", "con bordado en realce"] };
+  const encargos = [];
+  for (const [m, [pm, ms, mg]] of Object.entries(MAT)) for (const [c, [cs, cg]] of Object.entries(COL)) for (const [b, [pb, sem, bs, bg]] of Object.entries(BOR))
+    encargos.push(manto("enc-manto-" + m + "-" + c + "-" + b, "Encargo: manto de " + ms + " " + cs + " " + bs, "Encargo: manto de " + mg + " " + cg + " " + bg, pm + pb, sem, { unique: false, encargo: { material: m, color: c, bordado: b } }));
+  const textiles = { regla: "textiles-provisional-1", opciones: { material: MAT, color: COL, bordado: BOR }, articulos: [
+    manto("manto-sim-1", "Manto liso de terciopelo negro (simulado)", "Manto liso de veludo negro (simulado)", 240000, 8),
+    manto("manto-sim-2", "Manto de raso granate (simulado)", "Manto de raso granate (simulado)", 180000, 8),
+    manto("manto-sim-3", "Manto de terciopelo morado con galón (simulado)", "Manto de veludo morado con galón (simulado)", 320000, 12),
+    manto("manto-sim-4", "Manto de terciopelo con bordado sencillo (simulado)", "Manto de veludo con bordado sinxelo (simulado)", 640000, 20),
+    manto("manto-sim-5", "Manto de terciopelo con bordado en realce (simulado)", "Manto de veludo con bordado en realce (simulado)", 1340000, 40)
+  ].concat(encargos) };
+  // Hitos REALES verificados para oportunidades extraordinarias (§18): solo con fuente, año y confirmación. La invitación del juego es ficticia.
+  const hitosReales = { items: [{ id: "aniversario-25", anio: 2031, nombre: T("25.º aniversario de la fundación de la Cofradía (2006)", "25.º aniversario da fundación da Confraría (2006)"), fuente: "Web oficial, «La Cofradía»: la fundó en 2006 un grupo de jóvenes de Viveiro", confirmacion: "verificada" }] };
+  // Requisitos estrictos PROVISIONALES y configurables (separación orientativa 5–10 temporadas)
+  const extraordinaria = { regla: "extraordinaria-provisional-1", separacionTemporadas: 5, cajaMinCents: 1500000, cofradesMin: 650, organizacionMin: 55 };
+  global.CONTENIDO_V3 = Object.freeze({ edificios, actividades, procesion, ordinario, textiles, hitosReales, extraordinaria });
 })(typeof window !== "undefined" ? window : globalThis);
 
 ;
@@ -5283,7 +5339,9 @@ input,select,textarea{max-width:100%}
 
   let modo = "normal";   // "normal" = carrera sin datos de prueba; "pruebas" = datos FIXTURE (ranura propia)
   const RANURA = () => (modo === "pruebas" ? "pruebas" : "carrera");
-  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : window.CATALOGO_V3_EUR; CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; CTX.procesion = { secciones: P ? F.secciones : window.CONTENIDO_V3.procesion.secciones }; if (P) { delete CTX.eventos; delete CTX.hitos; CTX.config.probEventoSemana = 0; } else { CTX.eventos = window.EVENTOS_V3_EUR; CTX.hitos = window.HITOS_V3_EUR; CTX.config.probEventoSemana = 0.15; CTX.config.contextualesPorSemana = 1; } };
+  // Catálogo de la carrera normal: paquete EUR + mantos simulados y encargos personalizados (misma versión de catálogo)
+  let catNormal = null; const CATALOGO_NORMAL = () => catNormal || (catNormal = Object.assign({}, window.CATALOGO_V3_EUR, { articulos: window.CATALOGO_V3_EUR.articulos.concat(window.CONTENIDO_V3.textiles.articulos) }));
+  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : CATALOGO_NORMAL(); CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; CTX.procesion = { secciones: P ? F.secciones : window.CONTENIDO_V3.procesion.secciones }; if (P) { delete CTX.ordinario; delete CTX.hitosReales; delete CTX.config.extraordinaria; } else { CTX.ordinario = window.CONTENIDO_V3.ordinario; CTX.hitosReales = window.CONTENIDO_V3.hitosReales; CTX.config.extraordinaria = window.CONTENIDO_V3.extraordinaria; } if (P) { delete CTX.eventos; delete CTX.hitos; CTX.config.probEventoSemana = 0; } else { CTX.eventos = window.EVENTOS_V3_EUR; CTX.hitos = window.HITOS_V3_EUR; CTX.config.probEventoSemana = 0.15; CTX.config.contextualesPorSemana = 1; } };
   // ---- Guardado y órdenes ----
   const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: RANURA(), reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
   function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
@@ -5385,12 +5443,20 @@ input,select,textarea{max-width:100%}
     return [tarjeta(t("tareas"), tareas.length ? h("ul", null, tareas) : vacio(t("ninguna"))), tarjeta(t("proximos"), venc.length ? h("ul", null, venc.map(v => h("li", null, v.fecha + " · " + v.tipo + " · " + v.id))) : vacio(t("ninguna")), btn(t("cuatro"), () => ejecutar("Avanzar 4 semanas", o => orq.avanzar(estado, { opId: o, semanas: 4 })), { id: "btn-cuatro" })),
       PUB ? null : h("details", { class: "card" }, h("summary", null, t("reglas")), h("ul", null, Object.values(O.REGLAS_AUSENTES).map(x => h("li", null, x))))];   // aviso técnico: solo en desarrollo
   }
+  // Previsión de la fórmula de crecimiento (referencia, no aprobada como dato real): cuánto cambiarían los cofrades en un año con la cuota indicada
+  function prevCuota(c, inp) {
+    const p = h("p", { id: "prev-cuota", role: "status" }); if (c.total === null || c.confianza === null) return p;
+    const act = Math.min((c.contadores.actividades || []).length, 4), cam = Math.min((c.contadores.campanas || []).length, 2);
+    const calc = () => { const q = Math.round(Number(inp.value) * 100); if (!(q >= 1000 && q <= 3000)) { p.textContent = ""; return; } const n = ManagerCofrades.simular({ N: c.total, c: c.confianza, qCents: q, a: act, p: cam, anios: 1 })[1], d = n - c.total;
+      p.textContent = L("Previsión al cierre con esta cuota y las actividades hechas este año: ", "Previsión ao peche con esta cota e as actividades feitas este ano: ") + (d >= 0 ? "+" : "") + d + L(" cofrades. Más cuota = más ingresos pero menos altas; actividades y campañas atraen cofrades.", " confrades. Máis cota = máis ingresos pero menos altas; actividades e campañas atraen confrades."); };
+    inp.addEventListener("input", calc); calc(); return p;
+  }
   function pCofradia() {
     const c = estado.cofrades, inp = h("input", { id: "in-cuota", type: "number", min: "10", max: "30", step: "0.5", value: c.cuota.proxima === null ? "" : String(c.cuota.proxima / 100) });
     return [tarjeta("Datos", h("div", { class: "datos" }, dato(t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), dato(t("confianza"), c.confianza === null ? t("desconocido") : String(c.confianza)), dato(t("ejercicio"), String(c.ejercicio)))),
       modo !== "pruebas" ? indicadoresTarjeta() : null,
       tarjeta(t("cuota"), h("p", null, c.cuota.ultimoCobrado === c.ejercicio ? L("La cuota del ejercicio " + c.ejercicio + " ya se cobró al inicio del ejercicio (una sola vez; no se vuelve a cobrar al cerrar el año).", "A cota do exercicio " + c.ejercicio + " cobrouse ao inicio do exercicio (unha soa vez; non se volve cobrar ao pechar o ano).") : L("Cuota del ejercicio " + c.ejercicio + " aún sin cobrar.", "Cota do exercicio " + c.ejercicio + " aínda sen cobrar.")), h("div", { class: "datos" }, dato(t("vigente"), eur(c.cuota.vigente)), dato(t("proxima"), eur(c.cuota.proxima)), dato(t("efectiva"), String(c.cuota.efectivaDesde))),
-        h("label", { for: "in-cuota" }, t("cuotaEuros")), inp, btn(t("cambiarCuota"), ev => { const cents = Math.round(Number(inp.value) * 100); confirmar(t("cambiarCuota"), [t("cuota") + ": " + eur(cents), "Sin cobro nuevo: el cambio rige en el siguiente ejercicio.", t("costeAcc") + ": 0"], () => ejecutar("Cambiar cuota", ordenar("cambiar-cuota", { cuota: cents })), ev.currentTarget); }, { id: "btn-cuota" }))];
+        h("label", { for: "in-cuota" }, t("cuotaEuros")), inp, prevCuota(c, inp), btn(t("cambiarCuota"), ev => { const cents = Math.round(Number(inp.value) * 100); confirmar(t("cambiarCuota"), [t("cuota") + ": " + eur(cents), "Sin cobro nuevo: el cambio rige en el siguiente ejercicio.", t("costeAcc") + ": 0"], () => ejecutar("Cambiar cuota", ordenar("cambiar-cuota", { cuota: cents })), ev.currentTarget); }, { id: "btn-cuota" }))];
   }
   function pEconomia() {
     const r = E.resumen(estado), mv = estado.libro.movimientos.slice(-15).reverse();
@@ -5403,7 +5469,7 @@ input,select,textarea{max-width:100%}
       tarjeta(t("movimientos"), mv.length ? h("table", null, h("tbody", null, mv.map(m => h("tr", null, h("td", null, m.fecha || ""), h("td", null, m.concepto || m.conceptoEs || m.categoria || ""), h("td", { class: "num" }, eur(m.importe)))))) : vacio(t("sinMov")))];
   }
   function pPatrimonio() {
-    const inv = estado.inventario, im = inv.filter(x => x.tipo === "imagen"), pz = inv.filter(x => !["imagen", "trono"].includes(x.tipo) && !x.protegido), s1 = h("select", { id: "sel-imagen" }, im.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id))), s2 = h("select", { id: "sel-pieza" }, pz.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id)));
+    const inv = estado.inventario, im = inv.filter(x => x.tipo === "imagen"), pz = inv.filter(x => !x.protegido && Array.isArray(x.compatibleCon) && ManagerPatrimonio.SLOTS.includes(x.tipo)), s1 = h("select", { id: "sel-imagen" }, im.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id))), s2 = h("select", { id: "sel-pieza" }, pz.map(x => h("option", { value: x.id }, x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id)));
     return [tarjeta("Inventario", h("ul", { class: "lista" }, inv.map(x => h("li", null, (x.nombre ? x.nombre[aj.idioma] || x.nombre.es : x.id) + " ", x.protegido ? h("span", { class: "etq" }, "🔒 " + t("protegido")) : null, x.ubicacion ? " · " + x.ubicacion : "")), ), h("p", null, t("noVenta"))),
       tarjeta(L("Cesiones y préstamos de piezas", "Cesións e préstamos de pezas"), (() => { const P = estado.patrimonio, pr = Object.entries(P.prestamos || {}), ce = Object.entries(P.donaciones || {}).filter(([, d]) => d.estado === "cesion"), it = [];
         for (const [id, x] of pr) it.push(h("li", null, id + " · " + (x.direccion === "entrada" ? L("pieza ajena recibida de ", "peza allea recibida de ") : L("pieza propia prestada a ", "peza propia prestada a ")) + x.entidad + " · " + L("retorno ", "retorno ") + x.retorno));
@@ -5440,10 +5506,22 @@ input,select,textarea{max-width:100%}
     if (recibido) return { clave: "recibido", txt: L("Recibido", "Recibido") }; if (ped) return { clave: "encargado", txt: L("Encargado · entrega " + (ped.entrega || ped.fechaEntrega || ""), "Encargado · entrega " + (ped.entrega || ped.fechaEntrega || "")), ped };
     const bl = Tn.ficha(estado, a, CTX).bloqueos; if (bl.length) return { clave: "bloqueado", txt: L("Bloqueado", "Bloqueado"), bl }; return { clave: "disponible", txt: L("Disponible", "Dispoñible"), bl: [] };
   }
+  // Encargo personalizado de manto: material, color y bordado → presupuesto, adelanto (30 %) y plazo antes de confirmar
+  function encargoTarjeta() {
+    const O = window.CONTENIDO_V3.textiles.opciones, sel = (id, lab, ops, nom) => [h("label", { for: id }, lab), h("select", { id }, Object.keys(ops).map(k => h("option", { value: k }, nom(k, ops[k]))))];
+    const [lm, sm] = sel("enc-mat", L("Material", "Material"), O.material, (k, v) => L(v[1], v[2])), [lc, sc] = sel("enc-col", L("Color", "Cor"), O.color, (k, v) => L(v[0], v[1])), [lb, sb] = sel("enc-bor", L("Bordado", "Bordado"), O.bordado, (k, v) => L(v[2], v[3]));
+    const res = h("p", { id: "enc-res", role: "status" }), boton = h("div");
+    const art = () => CTX.catalogo.articulos.find(a => a.id === "enc-manto-" + sm.value + "-" + sc.value + "-" + sb.value);
+    const calc = () => { const a = art(); if (!a) return; res.textContent = L("Presupuesto: ", "Orzamento: ") + eur(a.price_cents) + L(" · Adelanto ahora (30 %): ", " · Adianto agora (30 %): ") + eur(Math.floor(a.price_cents * 0.3)) + L(" · Plazo: ", " · Prazo: ") + a.weeks + " " + t("semanasU");
+      boton.replaceChildren(btn(L("Encargar este manto", "Encargar este manto"), ev => confirmar(L("Encargo personalizado", "Encargo personalizado") + ": " + a.name[aj.idioma], [t("coste") + ": " + eur(a.price_cents), L("Ahora (30 %): ", "Agora (30 %): ") + eur(Math.floor(a.price_cents * 0.3)) + " · " + L("A la entrega (70 %): ", "Na entrega (70 %): ") + eur(a.price_cents - Math.floor(a.price_cents * 0.3)), t("plazo") + ": " + a.weeks + " " + t("semanasU"), t("costeAcc") + ": " + a.actions, L("Cancelar antes de empezar la fabricación devuelve el adelanto.", "Cancelar antes de comezar a fabricación devolve o adianto."), L("Al recibirlo aparece en el vestidor de la Clemencia.", "Ao recibilo aparece no vestidor da Clemencia.")],
+        () => ejecutar("Encargar", o => { const id = "cot-" + o.slice(-10), r = orq.ordenar(estado, cmd(o + "a", "cotizar-articulo", { id, articuloId: a.id })); if (!r.ok) return r; return orq.ordenar(r.estado, { operationId: o + "b", careerId: estado.careerId, revisionEsperada: r.estado.revision, tipo: "confirmar-compra", carga: { cotizacionId: id, conceptoEs: a.name.es.slice(0, 80), conceptoGl: a.name.gl.slice(0, 80) } }); }), ev.currentTarget), { id: "btn-encargo" })); };
+    for (const x of [sm, sc, sb]) x.addEventListener("change", calc); calc();
+    return tarjeta(L("Encargo personalizado de manto", "Encargo personalizado de manto"), h("p", { class: "vacio" }, L("Elige material, color y bordado. Precios y plazos de simulación.", "Escolle material, cor e bordado. Prezos e prazos de simulación.")), h("div", { class: "fila" }, lm, sm, lc, sc, lb, sb), res, boton);
+  }
   function tiendaNormal() {
     const Tn = ManagerTienda, K = CTX.catalogo, G = K.grupos, nombre = id => { const a = K.articulos.find(x => x.id === id); return a ? a.name[aj.idioma] : id; };
     const reqTxt = r => !r || r.ninguno ? L("Sin requisitos", "Sen requisitos") : r.activo ? L("Requiere haber recibido: ", "Require ter recibido: ") + nombre(r.activo) : (r.all || []).map(x => nombre(x.activo)).join(", ");
-    const filas = K.articulos.filter(a => (filtroGrupo === "todos" || a.category === filtroGrupo) && (!soloAdq || estadoArticulo(a).clave === "disponible"));
+    const filas = K.articulos.filter(a => !a.encargo && (filtroGrupo === "todos" || a.category === filtroGrupo) && (!soloAdq || estadoArticulo(a).clave === "disponible"));
     const sel = h("select", { id: "sel-grupo", onchange: ev => { filtroGrupo = ev.target.value; pintar(); document.getElementById("sel-grupo").focus(); } }, h("option", { value: "todos" }, L("Todas las categorías", "Todas as categorías")), Object.entries(G).map(([k, v]) => h("option", { value: k, selected: k === filtroGrupo }, v[aj.idioma])));
     const chk = h("input", { type: "checkbox", id: "chk-adq", checked: soloAdq, onchange: ev => { soloAdq = ev.target.checked; pintar(); document.getElementById("chk-adq").focus(); } });
     const ped = Object.values((estado.tienda || {}).pedidos || {}).filter(p => p.estado === "pendiente");
@@ -5453,13 +5531,13 @@ input,select,textarea{max-width:100%}
       return h("details", { class: "art", id: "art-" + a.id }, h("summary", null, h("strong", null, nom), " · " + eur(a.price_cents) + " · ", h("span", { class: "etq", "data-estado": st.clave }, st.txt)),
         h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(a.price_cents)), dato(L("Mantenimiento anual", "Mantemento anual"), eur(a.recurring_cents)), dato(t("plazo"), a.plazoMeses + " " + L(a.plazoMeses === 1 ? "mes" : "meses", a.plazoMeses === 1 ? "mes" : "meses")), dato(t("costeAcc"), String(a.actions)), dato(L("Espacio", "Espazo"), String(a.espacio)), dato(L("Utilidad", "Utilidade"), ef || L("sin efecto", "sen efecto")), a.vidaMeses ? dato(L("Vigencia", "Vixencia"), a.vidaMeses + " " + L("meses", "meses") + (a.efectoPersiste ? " · " + L("el efecto se conserva", "o efecto consérvase") : "")) : null),
         h("p", null, reqTxt(a.requirements)), st.bl && st.bl.length ? h("p", { class: "aviso-b" }, st.bl.map(b => b.codigo === "requisito_no_cumplido" ? L("Falta cumplir un requisito.", "Falta cumprir un requisito.") : Tn.mensaje(b.codigo, aj.idioma)).join(" ")) : null, comprar); };
-    return [tarjeta(t("tienda"), h("p", { class: "vacio" }, L("Catálogo previo de " + K.articulos.length + " adquisiciones en euros (paquete EUR, revisión " + K.version + "). No son las 100 originales ni cuentas reales de la Cofradía. Los efectos (+N) son mejoras de preparación; tope +12 por indicador.", "Catálogo previo de " + K.articulos.length + " adquisicións en euros (paquete EUR, revisión " + K.version + "). Non son as 100 orixinais nin contas reais da Confraría. Os efectos (+N) son melloras de preparación; tope +12 por indicador.")),
+    return [tarjeta(t("tienda"), h("p", { class: "vacio" }, L("Catálogo previo de " + window.CATALOGO_V3_EUR.articulos.length + " adquisiciones en euros y 5 mantos simulados (paquete EUR, revisión " + K.version + "). No son las 100 originales ni cuentas reales de la Cofradía. Los efectos (+N) son mejoras de preparación; tope +12 por indicador.", "Catálogo previo de " + window.CATALOGO_V3_EUR.articulos.length + " adquisicións en euros e 5 mantos simulados (paquete EUR, revisión " + K.version + "). Non son as 100 orixinais nin contas reais da Confraría. Os efectos (+N) son melloras de preparación; tope +12 por indicador.")),
         h("div", { class: "fila" }, h("label", { for: "sel-grupo" }, L("Categoría", "Categoría")), sel, h("label", { for: "chk-adq" }, chk, " " + L("Solo las que puedo encargar ahora", "Só as que podo encargar agora")))),
       tarjeta(L("Pedidos en curso", "Pedidos en curso"), ped.length ? h("ul", { id: "lista-pedidos" }, Object.entries(estado.tienda.pedidos).filter(([, p]) => p.estado === "pendiente").map(([id, p]) => { const fase = ManagerTienda.faseDe(p, estado.calendario.gameDate); return h("li", { id: "ped-" + p.articuloId }, nombre(p.articuloId) + " · " + L("entrega ", "entrega ") + p.fechaEntrega + (fase ? " · " + (fase === "formalizado" ? L("formalizado (se puede cancelar con reembolso)", "formalizado (pódese cancelar con reembolso)") : L("en fabricación (sin reembolso)", "en fabricación (sen reembolso)")) : "") + " ", btn(L("Cancelar", "Cancelar"), ev => confirmar(L("Cancelar encargo", "Cancelar encargo") + ": " + nombre(p.articuloId), [fase === "formalizado" ? L("Se devuelve el adelanto y se libera el saldo.", "Devólvese o adiantamento e libérase o saldo.") : L("El adelanto no es reembolsable; se libera el saldo no ejecutado.", "O adiantamento non é reembolsable; libérase o saldo non executado.")], () => ejecutar("Cancelar encargo", ordenar("cancelar-compra", { id, conceptoEs: "Cancelación de encargo", conceptoGl: "Cancelación de encargo" })), ev.currentTarget), { id: "btn-cancelar-" + p.articuloId })); })) : vacio(L("Sin pedidos pendientes.", "Sen pedidos pendentes."))),
       tarjeta(L("Catálogo", "Catálogo") + " (" + filas.length + ")", filas.length ? h("div", { id: "lista-catalogo" }, filas.map(ficha)) : vacio(L("Ningún artículo cumple el filtro.", "Ningún artigo cumpre o filtro.")))];
   }
   function pTienda() {
-    if (modo !== "pruebas") return tiendaNormal();
+    if (modo !== "pruebas") return [].concat(tiendaNormal(), encargoTarjeta());
     const Tn = ManagerTienda, a = F.catalogo.articulos[0], f = Tn.ficha(estado, a, CTX), nom = a.name[aj.idioma], bl = f.bloqueos;
     return [tarjetaFx("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
       h("article", { class: "art" }, h("h3", null, nom), h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(f.precio)), dato(t("plazo"), f.plazoSemanas + " " + t("semanasU")), dato(t("costeAcc"), String(f.acciones))),
@@ -5495,9 +5573,21 @@ input,select,textarea{max-width:100%}
     return tarjeta("Carlos V", h("ul", { id: "lista-carlosv" }, filas), P.arco && P.arco.ocupadoPor ? h("p", null, L("Arco ocupado por: ", "Arco ocupado por: ") + PASOL(P.arco.ocupadoPor)) : null,
       h("p", { class: "vacio" }, P.estado === "maniobra" ? L("Cada subfase se guarda al confirmarse; al continuar la partida se retoma exactamente donde la dejaste. No hay relevos de llevadores, pruebas de velocidad ni premios por maniobras peligrosas; las dimensiones del arco no están verificadas.", "Cada subfase gárdase ao confirmarse; ao continuar a partida retómase exactamente onde a deixaches. Non hai relevos de levadores, probas de velocidade nin premios por manobras perigosas; as dimensións do arco non están verificadas.") : L("Entra en maniobra cuando el paso esté en la puerta de Carlos V.", "Entra en manobra cando o paso estea na porta de Carlos V.")));
   }
+  // Oportunidad extraordinaria: solo con hito real verificado, en su año y con requisitos estrictos; rechazar no penaliza
+  function extraordinariaTarjeta() {
+    const H = (CTX.hitosReales || {}).items || [], k = CTX.config.extraordinaria; if (!H.length || !k || !estado.eventos || !estado.eventos.extraordinario) return null;
+    const S = estado.eventos.extraordinario, anio = Number(estado.calendario.gameDate.slice(0, 4));
+    return tarjeta(L("Procesión extraordinaria", "Procesión extraordinaria"), ...H.map(x => { const inv = S.invitaciones[x.id];
+      const req = L("Requisitos: año " + x.anio + ", " + eur(k.cajaMinCents) + " libres, " + k.cofradesMin + " cofrades y coordinación ≥ " + k.organizacionMin + ".", "Requisitos: ano " + x.anio + ", " + eur(k.cajaMinCents) + " libres, " + k.cofradesMin + " confrades e coordinación ≥ " + k.organizacionMin + ".");
+      const acc = !inv ? btn(L("Solicitar la oportunidad", "Solicitar a oportunidade"), () => ejecutar("Extraordinaria", ordenar("solicitar-extraordinaria", { hito: x.id })), { id: "btn-extra-" + x.id, disabled: anio !== x.anio })
+        : inv.estado === "ofrecida" ? [btn(L("Aceptar", "Aceptar"), ev => confirmar(L("Aceptar la invitación", "Aceptar a invitación"), [L("Podrás programar la procesión extraordinaria en Agenda (coste y acciones a la vista).", "Poderás programar a procesión extraordinaria na Axenda (custo e accións á vista)."), L("Invitación ficticia del juego ligada a un aniversario real.", "Invitación ficticia do xogo ligada a un aniversario real.")], () => ejecutar("Aceptar", ordenar("responder-invitacion", { hito: x.id, aceptar: true })), ev.currentTarget), { id: "btn-extra-si" }), btn(L("Rechazar sin penalización", "Rexeitar sen penalización"), () => ejecutar("Rechazar", ordenar("responder-invitacion", { hito: x.id, aceptar: false })), { id: "btn-extra-no" })]
+        : h("p", null, inv.estado === "aceptada" ? L("Aceptada: prográmala en las actividades.", "Aceptada: prográmaa nas actividades.") : L("Rechazada.", "Rexeitada."));
+      return h("div", { id: "extra-" + x.id }, h("p", null, h("strong", null, x.nombre[aj.idioma])), h("p", { class: "etq" }, L("Fuente: ", "Fonte: ") + x.fuente), h("p", null, req), acc); }));
+  }
   function actividadesNormales(A, tit) {
     const hoy = estado.calendario.gameDate, prog = Object.entries(A.programadas || {}), anio = hoy.slice(0, 4), cuenta = id => Object.values(A.programadas).filter(x => x.actividadId === id && x.fecha.slice(0, 4) === anio).length;
-    const fila = a => { const nom = a.name[aj.idioma], f = h("input", { type: "date", id: "f-" + a.id, value: hoy, min: hoy }), v = a.costeVariable ? h("input", { type: "number", id: "c-" + a.id, min: a.costeVariable.minCents / 100, max: a.costeVariable.maxCents / 100, step: 1, value: a.costeVariable.minCents / 100 }) : null;
+    const prevista = a => { if (!a.fechaRegla) return hoy; const y = Number(hoy.slice(0, 4)); let x = ManagerCalendario.liturgicas(y)[a.fechaRegla]; if (x < hoy) x = ManagerCalendario.liturgicas(y + 1)[a.fechaRegla]; return x; };
+    const fila = a => { const nom = a.name[aj.idioma], f = h("input", { type: "date", id: "f-" + a.id, value: prevista(a), min: hoy, readonly: a.fechaRegla ? "readonly" : null }), v = a.costeVariable ? h("input", { type: "number", id: "c-" + a.id, min: a.costeVariable.minCents / 100, max: a.costeVariable.maxCents / 100, step: 1, value: a.costeVariable.minCents / 100 }) : null;
       const lim = [a.maxTemporada ? cuenta(a.id) + "/" + a.maxTemporada + " " + L("esta temporada", "esta tempada") : null, a.unaAlMes ? L("máx. una al mes", "máx. unha ao mes") : null].filter(Boolean).join(" · ");
       return h("li", { id: "act-" + a.id }, h("strong", null, nom), " · " + (a.costeVariable ? eur(a.costeVariable.minCents) + "–" + eur(a.costeVariable.maxCents) : eur(a.costeCents)) + " · " + a.acciones + " " + L("acción(es)", "acción(s)") + (lim ? " · " + lim : ""), h("br"),
         h("label", { for: "f-" + a.id }, L("Fecha", "Data")), f, v ? [h("label", { for: "c-" + a.id }, L("Aportación (€)", "Achega (€)")), v] : null,
@@ -5509,7 +5599,7 @@ input,select,textarea{max-width:100%}
   function tarjetaActividades() {
     const A = estado.calendario.agenda, tit = L("Actividades de la cofradía", "Actividades da confraría");
     if (!A) return tarjeta(tit, vacio(L("Agenda no iniciada en esta partida.", "Axenda non iniciada nesta partida.")));
-    if (modo !== "pruebas") return actividadesNormales(A, tit);
+    if (modo !== "pruebas") return [actividadesNormales(A, tit), extraordinariaTarjeta()];
     const hoy = estado.calendario.gameDate, cat = F.actividades ? F.actividades.items : [], prog = Object.entries(A.programadas || {});
     return tarjetaFx(tit,
       h("ul", { id: "lista-act" }, cat.map(a => h("li", null, a.name[aj.idioma] + " · " + eur(a.costeCents) + " · " + a.acciones + " " + L("acción", "acción") + " ", btn(L("Programar hoy", "Programar hoxe"), ev => confirmar(L("Programar actividad", "Programar actividade") + " · FIXTURE", [a.name[aj.idioma], L("Coste: ", "Custo: ") + eur(a.costeCents), t("costeAcc") + ": " + a.acciones, L("Fecha: ", "Data: ") + hoy, L("El coste se paga ahora; al realizarla no se cobra otra vez.", "O custo págase agora; ao realizala non se cobra outra vez.")], () => ejecutar("Programar actividad", ordenar("programar-actividad", { actividadId: a.id, fecha: hoy, conceptoEs: "Actividad (fixture)", conceptoGl: "Actividade (fixture)" })), ev.currentTarget), { id: "btn-prog-" + a.id })))),
@@ -5539,7 +5629,7 @@ input,select,textarea{max-width:100%}
         return [h("ul", { id: "lista-prep" }, pp.tareas.map(x => h("li", null, NT[x.id] + ": " + ET[x.estado]))), h("p", null, pp.porcentaje === null ? L("Evaluación parcial: no se inventa una nota.", "Avaliación parcial: non se inventa unha nota.") : L("Preparación ", "Preparación ") + pp.porcentaje + " %")]; })()),
       term && !P.balance ? tarjeta(t("balance"), btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar" })), { id: "btn-balance", disabled: false })) : null,
       P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · " + (P.balance.preparacion === null ? L("preparación parcial (sin nota)", "preparación parcial (sen nota)") : "preparación " + P.balance.preparacion)), P.balance.suspension || P.balance.estadoFinal === "suspendido" ? h("p", null, L("La suspensión no añade penalización; los gastos y obligaciones ya contraídos se conservan.", "A suspensión non engade penalización; os gastos e obrigas xa contraídos consérvanse.")) : null) : null,
-      tarjetaCarlosV(P), tarjetaActividades()].filter(Boolean);
+      tarjetaCarlosV(P)].concat(tarjetaActividades()).filter(Boolean);
   }
   function hitosTarjeta() {
     if (!CTX.hitos) return null; const hs = ManagerProgresion.estadoHitos(estado, CTX), ok = hs.filter(x => x.logrado).length, ev = hs.filter(x => x.evaluable).length;

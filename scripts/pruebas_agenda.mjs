@@ -31,7 +31,7 @@ prueba("AGE-A01", "Fechas móviles: Dolores Pascua−9, Jueves Santo Pascua−3,
   ok(f(2028, "pascua") === "2028-04-16" && f(2028, "domingo-misericordia") === "2028-04-23" && f(2031, "pascua") === "2031-04-13" && f(2031, "jueves-santo") === "2031-04-10", "2028 bisiesto y 2031");
   ok(f(2026, "viernes-dolores") === "2026-03-27" && f(2026, "viernes-santo") === "2026-04-03", "coincide con los horarios históricos 2026 documentados");
   for (let y = 2027; y <= 2060; y++) { const m = AG.movibles(y); ok(new Date(f(y, "pascua") + "T00:00:00Z").getUTCDay() === 0 && new Date(f(y, "jueves-santo") + "T00:00:00Z").getUTCDay() === 4 && new Date(f(y, "viernes-dolores") + "T00:00:00Z").getUTCDay() === 5 && m.every(x => x.tipo === "calculada"), "día de la semana en " + y); }
-  const a = AG.agendaAnio(2027, HIST); ok(a.entradas.filter(x => x.tipo === "pendiente_fuente").map(x => x.id).sort().join() === "cultos,novena,requiem,tres-gracias" && a.entradas.filter(x => x.tipo === "pendiente_fuente").every(x => x.fecha === null), "tres gracias, novena, réquiem y cultos sin fecha inventada");
+  const a = AG.agendaAnio(2027, HIST); ok(a.entradas.filter(x => x.tipo === "pendiente_fuente").map(x => x.id).sort().join() === "cultos,novena" && a.entradas.filter(x => x.tipo === "pendiente_fuente").every(x => x.fecha === null), "novena y cultos sin fecha inventada"); ok(a.entradas.some(x => x.id === "tres-gracias" && x.fecha === "2027-03-05" && x.tipo === "prevista") && a.entradas.some(x => x.id === "requiem" && x.fecha === "2027-11-06" && x.tipo === "prevista"), "Tres Gracias y réquiem: fecha prevista por su patrón documentado (no oficial)");
 });
 
 prueba("AGE-A02", "Agenda: horarios históricos 2026 documentados; no se trasladan a 2027; programa futuro pendiente", () => {

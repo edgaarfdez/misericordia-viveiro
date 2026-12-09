@@ -16,7 +16,7 @@ function partida(semilla) {
   const X = g.ManagerContratos, REG = g.ManagerProcesion.REGISTRO, C3 = g.CONTENIDO_V3;
   const mapa = new Map(); const alm = { getItem: k => (mapa.has(k) ? mapa.get(k) : null), setItem: (k, v) => mapa.set(k, String(v)), removeItem: k => mapa.delete(k), key: i => [...mapa.keys()][i], get length() { return mapa.size; } };
   const GU = g.ManagerGuardado.crear({ almacen: alm, ahora: () => 1 });
-  const CTX = { catalogo: g.CATALOGO_V3_EUR, edificios: C3.edificios, actividades: C3.actividades, eventos: g.EVENTOS_V3_EUR, hitos: g.HITOS_V3_EUR, procesion: { secciones: C3.procesion.secciones }, config: { fuentesXp: { "gestion-anual": { max: 500 } }, indicadorBase: 50, actividadesMax: 4, probEventoSemana: 0.15, contextualesPorSemana: 1 } };
+  const CTX = { catalogo: g.CATALOGO_V3_EUR, edificios: C3.edificios, actividades: C3.actividades, eventos: g.EVENTOS_V3_EUR, hitos: g.HITOS_V3_EUR, procesion: { secciones: C3.procesion.secciones }, ordinario: C3.ordinario, config: { fuentesXp: { "gestion-anual": { max: 500 } }, indicadorBase: 50, actividadesMax: 4, probEventoSemana: 0.15, contextualesPorSemana: 1 } };
   CTX.espacioLibre = e => g.ManagerInstalaciones.espacioLibre(e, CTX);
   let n = 0; const op = p => p + "-" + String(++n).padStart(5, "0");
   const orq = g.ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: "carrera", reemplazar: true }), notificar: () => {} });
@@ -75,6 +75,12 @@ function partida(semilla) {
       continue;
     }
     // Gestión: una compra asequible de vez en cuando y una actividad por trimestre
+    { const A = e.calendario.agenda || (e.agenda) || null, prog = A && A.programadas ? A.programadas : (e.calendario.agenda && e.calendario.agenda.programadas) || {};
+      for (const [k, x] of Object.entries(prog)) if (x.estado === "programada" && x.fecha <= hoy) { const r = ord("realizar-actividad", { clave: k }); if (r.ok) est.actividades++; }
+      const y = Number(hoy.slice(0, 4)), CAL = g.ManagerCalendario.liturgicas(y);
+      for (const [id, regla] of [["tres-gracias", "tresGracias"], ["requiem", "requiem"]]) { const f = CAL[regla]; if (f >= hoy && !Object.values(prog).some(x => x.actividadId === id && x.fecha === f)) { const r = ord("programar-actividad", { actividadId: id, fecha: f, conceptoEs: "Culto", conceptoGl: "Culto" }); if (r.ok) est.cultos = (est.cultos || 0) + 1; } }
+      if (est.semanas % 20 === 5) { const r = ord("programar-actividad", { actividadId: "campana-captacion", fecha: hoy, conceptoEs: "Campaña", conceptoGl: "Campaña" }); if (r.ok) est.campanas = (est.campanas || 0) + 1; }
+      if (est.semanas % 13 === 8) { const r = ord("programar-actividad", { actividadId: "grupo-joven", fecha: hoy, conceptoEs: "GJ", conceptoGl: "GJ" }); if (r.ok) est.gj = (est.gj || 0) + 1; } }
     if (est.semanas % 4 === 2) { const libre = g.ManagerEconomia.resumen(e).libre; const cands = CTX.catalogo.articulos.filter(x => x.price_cents > 0 && x.price_cents < libre / 3 && !(e.inventario || []).some(i => i.articuloId === x.id));
       const a = cands[(est.semanas * 7 + semilla) % Math.max(1, cands.length)];
       if (a) { const id = "cot-" + String(++n).padStart(5, "0"), q = ord("cotizar-articulo", { id, articuloId: a.id });
@@ -91,7 +97,7 @@ function partida(semilla) {
   ok(jornadas >= ANIOS - 1, `semilla ${semilla}: solo ${jornadas} Jueves Santo resueltos en ${ANIOS} años (debe haber uno por año)`);
   ok(e.calendario.gameDate >= fin, `semilla ${semilla}: la partida se detuvo en ${e.calendario.gameDate} (objetivo ${fin})`);
   for (const [k, v] of Object.entries(e.progresion && e.progresion.xpFuentes || {})) est.xpPorFuente[k.replace(/-\d+$/, "")] = (est.xpPorFuente[k.replace(/-\d+$/, "")] || 0) + 1;
-  est.fecha = e.calendario.gameDate; est.caja = e.libro.fondos.caja; est.cofrades = e.cofrades.total; est.xp = e.progresion && e.progresion.xp; est.nivel = e.progresion && e.progresion.nivel; est.hitos = Object.keys(e.progresion && e.progresion.hitos || {}).length;
+  est.cofradesSerie = (e.cofrades.historial || []).map(h => h.nFinal).join(">"); est.fecha = e.calendario.gameDate; est.caja = e.libro.fondos.caja; est.cofrades = e.cofrades.total; est.xp = e.progresion && e.progresion.xp; est.nivel = e.progresion && e.progresion.nivel; est.hitos = Object.keys(e.progresion && e.progresion.hitos || {}).length;
   est.valoraciones = (e.reputaciones.historial || []).map(h => h.global + (h.parcial ? "p" : ""));
   return est;
 }

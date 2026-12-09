@@ -17,16 +17,21 @@ Eres quien dirige la Cofradía de la Misericordia de Viveiro. Cada semana decide
 - Ingresas sobre todo con las **cuotas** de los cofrades, que se cobran al empezar cada año.
 - Gastas en compras, obras, actividades, mantenimiento y préstamos.
 - En **Economía** ves cada ingreso y cada gasto, uno por uno.
-- Si cambias la cuota, se nota el año siguiente, no antes.
+- Si cambias la cuota, se nota el año siguiente, no antes. Al escribirla, el juego te dice cuántos cofrades ganarías o perderías: **más cuota = más dinero pero menos altas**.
+- Cada fin de año se pagan los **gastos ordinarios** (bandas, cultos, conservación y administración) y entran donativos y colectas. Los gastos suben un poco cada año.
 
 ## 4. Comprar y mejorar
 - En **Tienda** eliges un artículo. Antes de pagar ves el **precio, las acciones y el plazo**.
 - Los encargos se pagan 30 % al encargar y 70 % al recibirlos.
 - Hace falta sitio en el almacén: en **Instalaciones** ves cuánto queda.
+- **Mantos:** hay 5 mantos simulados para la Clemencia. También puedes **encargar uno a medida**: eliges material, color y bordado, y ves el precio, el adelanto y el plazo antes de confirmar. Al recibirlo, en **Patrimonio → Vestidor** cambias de manto gratis.
 - El **patrimonio de la cofradía** (imágenes, tronos y el antiguo trono del Ecce-Homo, ya guardado en el almacén) no se compra ni se vende.
 
 ## 5. Actos y acontecimientos
 - En **Agenda** programas actividades como el besapiés o el besamanos. Cada una muestra su coste.
+- **Tres Gracias** (primer viernes de marzo) y **misa de réquiem** (primer sábado de noviembre) se programan en su fecha prevista y no cuestan dinero extra.
+- Las **campañas de captación** (hasta 2 al año) atraen cofrades. Las actividades realizadas también ayudan.
+- En 2031, por el **25.º aniversario** de la Cofradía, puede haber una **procesión extraordinaria** si tienes dinero, cofrades y buena organización. Puedes rechazarla sin penalización.
 - A veces aparece un **acontecimiento**: eliges una opción y ves su coste y su resultado antes de confirmar.
 
 ## 6. Jueves Santo
@@ -47,7 +52,9 @@ Eres quien dirige la Cofradía de la Misericordia de Viveiro. Cada semana decide
 - ¿Tienes una partida de Manager 2.0? Usa **Importar partida 2.0** en la portada. Se crea una partida nueva y tu partida 2.0 no se toca (1 unidad de la 2.0 = 100 €).
 
 ## Novedades de la 3.0
-- Calendario semana a semana, dinero en euros y cuentas detalladas.
+- Calendario semana a semana, dinero en euros, cuentas detalladas y gastos ordinarios.
+- Cuotas con efecto visible en los cofrades, campañas de captación, cultos del año y procesión extraordinaria del aniversario.
+- Mantos y encargos personalizados.
 - Tienda con encargos, plazos y almacén.
 - 70 acontecimientos con decisiones.
 - Procesión cada Jueves Santo por la ruta de Carlos V.
