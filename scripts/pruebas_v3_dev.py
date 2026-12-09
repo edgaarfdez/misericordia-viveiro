@@ -23,9 +23,10 @@ def abrir(b, ctx=None, ancho=1280, alto=800):
     pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"http://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
     pg.goto(URL); pg.wait_for_selector("body[data-listo]"); pg._errs = errs; pg._ext = ext; pg._ctx = ctx; return pg
-def nueva(pg, modo="pruebas"):
+def nueva(pg, modo="pruebas", eventos=False):
     b = "#btn-pruebas" if modo == "pruebas" else "#btn-nueva"
     pg.wait_for_function("!document.querySelector('%s').disabled" % b); pg.click(b); pg.wait_for_selector("#cab-avanzar-semana")
+    if not eventos: pg.evaluate("window.__v3.CTX.config.probEventoSemana = 0")   # los sorteos de acontecimientos se prueban aparte (V3D-21); aquí avanzar es determinista
 def ev(pg, k): return pg.evaluate("window.__v3.estado." + k)
 def ir(pg, d): pg.click("#nav-" + d)
 def espera_anuncio(pg): return pg.inner_text("#anuncio")
@@ -164,6 +165,18 @@ with sync_playwright() as pw:
         pg.click("#btn-prog-besapies"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 - 12300, "segundo besapiés rechazado, sin cobro")
         pg.click("#btn-real-besapies"); ok(ev(pg, "cofrades.contadores.actividades.length") == 1, "realizar cuenta como participación una vez")
     prueba("V3D-19", "obras y actividades de la carrera normal: 30/70, plazo, entrega, límites y participación", t19)
+    def t21():
+        pg = abrir(b); nueva(pg, "normal", True); n = 0
+        while pg.query_selector("li.evento") is None and n < 80:
+            pg.click("#cab-avanzar-semana"); n += 1
+            if pg.query_selector("li.evento") is None and "decisión" in pg.inner_text("#anuncio").lower(): pg.click("#nav-inicio")
+        pg.click("#nav-inicio"); li = pg.query_selector("li.evento"); ok(li is not None, "tras avanzar semanas aparece un acontecimiento adaptado (semanas: %d)" % n)
+        id = li.get_attribute("data-evento"); tx = li.inner_text(); ok("no el banco original" in tx and "undefined" not in tx, "avisa de que es una adaptación: " + tx[:120])
+        cost = pg.evaluate("(id) => { const it = window.EVENTOS_V3_EUR.items.find(x => x.id === id); return it.options[0].cost_cents; }", id); caja = ev(pg, "libro.fondos.caja")
+        li.query_selector("button.ev-op").click(); pg.locator("dialog button:has-text('Confirmar')").click()
+        ok(ev(pg, "libro.fondos.caja") == caja - cost, "coste de la opción cargado una vez: %d" % cost); ok(ev(pg, "eventos.usos['%s'].n" % id) == 1 and id not in pg.evaluate("Object.keys(window.__v3.estado.eventos.abiertos)"), "decisión registrada y evento cerrado")
+        pg.click("#nav-inicio"); ok(pg.query_selector("li.evento[data-evento='%s']" % id) is None, "no vuelve a aparecer")
+    prueba("V3D-21", "acontecimiento adaptado: aparece al avanzar, avisa de su procedencia, se decide una vez con su coste", t21)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")

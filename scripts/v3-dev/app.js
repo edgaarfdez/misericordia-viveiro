@@ -51,7 +51,7 @@
 
   let modo = "normal";   // "normal" = carrera sin datos de prueba; "pruebas" = datos FIXTURE (ranura propia)
   const RANURA = () => (modo === "pruebas" ? "pruebas" : "carrera");
-  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : window.CATALOGO_V3_EUR; CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; };
+  const aplicarModo = () => { const P = modo === "pruebas"; CTX.catalogo = P ? F.catalogo : window.CATALOGO_V3_EUR; CTX.edificios = P ? F.edificios : window.CONTENIDO_V3.edificios; CTX.actividades = P ? F.actividades : window.CONTENIDO_V3.actividades; if (P) { delete CTX.eventos; CTX.config.probEventoSemana = 0; } else { CTX.eventos = window.EVENTOS_V3_EUR; CTX.config.probEventoSemana = 0.15; CTX.config.contextualesPorSemana = 1; } };
   // ---- Guardado y órdenes ----
   const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: RANURA(), reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
   function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
@@ -103,7 +103,10 @@
 
   function pInicio() {
     const tareas = [], dec = orq.decisionesPendientes(estado), c = estado.cofrades, RE = estado.calendario.reloj;
-    for (const id of dec) tareas.push(h("li", null, "Decisión obligatoria: " + id + " ", btn("Aplazar una semana", () => ejecutar("Aplazar decisión", ordenar("aplazar-evento", { id, hasta: R.sumarDias(estado.calendario.gameDate, 8) })))));
+    for (const id of dec) { const ev = CTX.eventos && CTX.eventos.items.find(x => x.id === id); if (ev) { tareas.push(h("li", { class: "evento", "data-evento": id }, h("strong", null, L(ev.name.es, ev.name.gl)), h("p", null, L(ev.description.es, ev.description.gl)), h("p", { class: "etq" }, L("Acontecimiento adaptado del paquete EUR (propuesta de simulación, no el banco original). Sin imagen recuperada.", "Acontecemento adaptado do paquete EUR (proposta de simulación, non o banco orixinal). Sen imaxe recuperada.")),
+        ev.options.map(o => h("div", { class: "fila" }, btn(L(o.label.es, o.label.gl) + (o.cost_cents ? " · " + eur(o.cost_cents) : ""), op => confirmar(L("Decidir: ", "Decidir: ") + L(ev.name.es, ev.name.gl), [L(o.label.es, o.label.gl), L(o.result.es, o.result.gl), L("Coste: ", "Custo: ") + eur(o.cost_cents), L("Efectos: ", "Efectos: ") + (o.effects.map(f => f.tipo === "indicador" ? f.id + " " + (f.delta > 0 ? "+" : "") + f.delta : f.tipo === "programar" ? L("sigue en ", "segue en ") + f.meses + L(" mes(es)", " mes(es)") : null).filter(Boolean).join(", ") || L("ninguno", "ningún"))], () => ejecutar(L("Decidir acontecimiento", "Decidir acontecemento"), ordenar("elegir-opcion", { id, opcion: o.id, conceptoEs: ev.name.es.slice(0, 80), conceptoGl: ev.name.gl.slice(0, 80), fondo: "caja" })), op && op.currentTarget), { class: "ev-op" }))),
+        btn("Aplazar una semana", () => ejecutar("Aplazar decisión", ordenar("aplazar-evento", { id, hasta: R.sumarDias(estado.calendario.gameDate, 8) }))))); continue; }
+      tareas.push(h("li", null, "Decisión obligatoria: " + id + " ", btn("Aplazar una semana", () => ejecutar("Aplazar decisión", ordenar("aplazar-evento", { id, hasta: R.sumarDias(estado.calendario.gameDate, 8) }))))); }
     const anioEj = RE ? Number(RE.inicio.slice(0, 4)) + c.ejercicio - 1 : null;
     if (RE && RE.cierres[String(anioEj)]) tareas.push(h("li", null, t("cerrarAnio") + " " + c.ejercicio + " (" + anioEj + ") ", btn(t("cerrarAnio"), () => ejecutar("Cerrar ejercicio", o => orq.cerrarAnio(estado, { opId: o })), { id: "btn-cerrar-anio" })));
     const P = estado.procesion; if (P && P.estado === "listo") tareas.push(h("li", null, t("procesion") + ": " + t("jornada") + " " + P.jornada + (P.meteo.decision ? "" : " · pendiente de decidir"), " ", btn(t("ir"), () => { destino = "agenda"; pintar(); })));
@@ -305,7 +308,7 @@
     else { app.append(cabecera(), h("div", { class: "marco" }, nav(), h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t(destino)), PANELES[destino](), destino === "inicio" ? [ajustesUI(), herramientas()] : null))); }
     app.append(h("div", { id: "anuncio", role: "status", "aria-live": "polite", class: "anuncio" }, anuncio));
     if (foco) { const x = document.getElementById(foco); if (x && !x.disabled) x.focus(); }
-    window.__v3 = { get modo() { return modo; }, get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
+    window.__v3 = { CTX, get modo() { return modo; }, get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
     document.body.dataset.listo = "1";
   }
   ajustar();
