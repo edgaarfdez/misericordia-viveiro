@@ -102,12 +102,13 @@
     eventos: { propietario: "despachador", solicitan: ["calendario", "hechos"], emite: "decisión y consecuencias persistidas" },
     procesion: { propietario: "procesional", solicitan: ["calendario", "ui"], emite: "subfase/posiciones/balance único" },
     economia: { propietario: "economia", solicitan: ["tienda", "eventos", "prestamos", "proyectos", "ui"], emite: "sobres, fondos finalistas, compromisos y préstamos; el saldo sigue siendo del libro" },
+    cofrades: { propietario: "cofrades", solicitan: ["calendario", "actividades", "ui"], emite: "población agregada, cuota vigente/próxima, contadores del ejercicio y crecimiento con residuo" },
     activo: { propietario: "motor-legado", solicitan: ["ui"], emite: "estado del motor 2.0 hasta que cada parte tenga dueño" },
     // Persistencia y notificación no son porciones del estado: la UI no escribe saldo, fecha ni XP en ningún caso.
     persistencia: { propietario: "guardado", solicitan: ["motor tras commit"], emite: "última revisión válida y copia" },
     notificacion: { propietario: "presentacion", solicitan: ["hechos firmados"], emite: "mensaje accesible sin mutar estado" }
   });
-  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "activo"];
+  const PORCIONES = ["calendario", "libro", "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "activo"];
   const propietarioDe = porcion => PROPIETARIOS[porcion] ? PROPIETARIOS[porcion].propietario : null;
 
   // ---------- Envoltorio del estado persistido ----------
@@ -115,8 +116,8 @@
   const RE_FONDO = /^[a-z][a-z0-9-]{1,39}$/;
   const RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
   const CAMPOS = ["juego", "schemaVersion", "unidad", "catalogoVersion", "careerId", "revision", "createdAt", "calendario", "rng", "libro", "operaciones",
-    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "activo", "migraciones", "checksum"];
-  const OPCIONALES = ["economia"];   // estados guardados antes de CMV3-03 no la tienen: se leen como «sin sobres, fondos ni compromisos»
+    "acciones", "encargos", "inventario", "instalaciones", "progresion", "reputaciones", "eventos", "procesion", "economia", "cofrades", "activo", "migraciones", "checksum"];
+  const OPCIONALES = ["economia", "cofrades"];   // estados guardados antes de CMV3-03 no la tienen: se leen como «sin sobres, fondos ni compromisos»
   const LIM_MOVIMIENTOS = 200000, LIM_OPERACIONES = 200000;
 
   function estadoNuevo(op) {
@@ -178,6 +179,8 @@
     if ("economia" in e && !esObj(e.economia)) mal("economia");
     // Invariantes económicos (clasificación del libro, conciliación, fondos y préstamos) si el módulo está cargado
     else if (esObj(e.economia) && global.ManagerEconomia && typeof global.ManagerEconomia.problemas === "function") for (const m of global.ManagerEconomia.problemas(e)) mal("economía: " + m);
+    if ("cofrades" in e && !esObj(e.cofrades)) mal("cofrades");
+    else if (esObj(e.cofrades) && global.ManagerCofrades && typeof global.ManagerCofrades.problemas === "function") for (const m of global.ManagerCofrades.problemas(e)) mal("cofrades: " + m);
     if (typeof e.checksum !== "string" || e.checksum !== checksum(e)) mal("checksum de integridad");
     return err;
   }
