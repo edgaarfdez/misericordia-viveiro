@@ -3,11 +3,11 @@
  * Compras y obras usan FIXTURES identificados (fixtures-dev.js). Textos GL = propuesta pendiente de revisión humana. Sin innerHTML. */
 (function () {
   "use strict";
-  const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3;
+  const X = ManagerContratos, E = ManagerEconomia, O = ManagerOrquestador, R = ManagerReloj, REG = ManagerProcesion.REGISTRO, F = window.FIXTURES_V3 || {}, PUB = !window.FIXTURES_V3;   // PUB: compilación pública, sin datos de prueba ni gancho de depuración
   const CTX = { catalogo: F.catalogo, edificios: F.edificios, actividades: F.actividades, espacioLibre: e => ManagerInstalaciones.espacioLibre(e, CTX), config: { fuentesXp: { "gestion-anual": { max: 500 } }, indicadorBase: 50, actividadesMax: 4 } };   // el espacio libre se calcula sobre el estado vigente en cada orden
   const K = "cmv3dev:", DESTINOS = ["inicio", "cofradia", "economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"];
   const T = {
-    es: { aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
+    es: { avisoPub: "CANDIDATO de simulación. No es el juego publicado.", aviso: "VERSIÓN DE DESARROLLO — datos de prueba (FIXTURES). No es el juego publicado.", titulo: "Cofradía Manager V3", nueva: "Nueva carrera", continuar: "Continuar", ayuda: "Ayuda", ajustes: "Ajustes", sinGuardado: "No hay carrera guardada.", volver: "Portada",
       inicio: "Inicio", cofradia: "Cofradía", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalaciones", tienda: "Tienda", agenda: "Agenda", trayectoria: "Trayectoria",
       libre: "Dinero libre", cofrades: "Cofrades", fecha: "Fecha", acciones: "Acciones", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "desconocido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Cerrar",
       tareas: "Tareas pendientes", ninguna: "Nada pendiente ahora.", proximos: "Próximos vencimientos", cerrarAnio: "Cerrar ejercicio", reglas: "Reglas pendientes de definir", ir: "Ir",
@@ -22,7 +22,7 @@
       herramientas: "Herramientas de desarrollo", repetir: "Repetir última orden", decisionPrueba: "Abrir decisión de prueba (FIXTURE)", importar: "Importar partida del motor 2.0", importarTxt: "Pega aquí el contenido del archivo", importarBtn: "Importar sin tocar la partida actual",
       guardado: "Guardado.", respaldo: "Se ha guardado una copia de la carrera anterior.", sinMotorPantalla: "Faltan datos esenciales: no se simula.",
       ayudaTxt: "Gestiona la cofradía: cobra cuotas, encarga piezas, avanza semana a semana y decide si la procesión sale, se aplaza o se suspende. Tienes 5 acciones por semana. Esta versión es de desarrollo y usa datos de prueba.", costeAcc: "Acciones", dinero: "Importe" },
-    gl: { aviso: "VERSIÓN DE DESENVOLVEMENTO — datos de proba (FIXTURES). Non é o xogo publicado.", titulo: "Cofradía Manager V3", nueva: "Nova carreira", continuar: "Continuar", ayuda: "Axuda", ajustes: "Axustes", sinGuardado: "Non hai carreira gardada.", volver: "Portada",
+    gl: { avisoPub: "CANDIDATO de simulación. Non é o xogo publicado.", aviso: "VERSIÓN DE DESENVOLVEMENTO — datos de proba (FIXTURES). Non é o xogo publicado.", titulo: "Cofradía Manager V3", nueva: "Nova carreira", continuar: "Continuar", ayuda: "Axuda", ajustes: "Axustes", sinGuardado: "Non hai carreira gardada.", volver: "Portada",
       inicio: "Inicio", cofradia: "Confraría", economia: "Economía", patrimonio: "Patrimonio", instalaciones: "Instalacións", tienda: "Tenda", agenda: "Axenda", trayectoria: "Traxectoria",
       libre: "Diñeiro libre", cofrades: "Confrades", fecha: "Data", acciones: "Accións", semana: "Avanzar semana", cuatro: "Avanzar 4 semanas", desconocido: "descoñecido", cancelar: "Cancelar", confirmar: "Confirmar", cerrar: "Pechar",
       tareas: "Tarefas pendentes", ninguna: "Nada pendente agora.", proximos: "Próximos vencementos", cerrarAnio: "Pechar exercicio", reglas: "Regras pendentes de definir", ir: "Ir",
@@ -68,15 +68,15 @@
   const paso = (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: op("ini"), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTX); if (!r.ok) throw new Error(tipo + ": " + r.codigo); return r.estado; };
 
   function nuevaCarrera(m) {
-    modo = m === "pruebas" ? "pruebas" : "normal"; aplicarModo();
+    modo = m === "pruebas" && !PUB ? "pruebas" : "normal"; aplicarModo();
     const previo = GU.cargar({ ranura: RANURA() });
     if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: modo === "pruebas" ? "respaldo-pruebas" : "respaldo", reemplazar: true }); }
     let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: modo === "pruebas" ? F.catalogo.version : window.CATALOGO_V3_EUR.version, fondos: { caja: 1000000 } }));
-    const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
+    const INI = { recorrido, secciones: modo === "pruebas" ? F.secciones : window.CONTENIDO_V3.procesion.secciones, limites: modo === "pruebas" ? F.limites : window.CONTENIDO_V3.procesion.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
     for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-agenda", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
     estado = e; GU.guardar(e, { ranura: RANURA(), reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
   }
-  function continuar(m) { modo = m === "pruebas" ? "pruebas" : "normal"; aplicarModo(); const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
+  function continuar(m) { modo = m === "pruebas" && !PUB ? "pruebas" : "normal"; aplicarModo(); const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
 
   // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
   function confirmar(titulo, lineas, alOk, opener) {
@@ -151,7 +151,7 @@
     return tarjeta(L("Obras e instalaciones", "Obras e instalacións"), h("div", { class: "datos" }, dato(L("Edificio actual", "Edificio actual"), activo.capacidad + " " + L("unidades", "unidades")), dato(L("Ocupación", "Ocupación"), sp ? sp.ocupado + " + " + sp.reservaInicial + " " + L("(reserva histórica)", "(reserva histórica)") : "—"), dato(L("Libre", "Libre"), sp && sp.libre !== null ? String(sp.libre) : t("desconocido"))),
       h("p", { class: "vacio" }, L("Importes de referencia de simulación (no son cuentas reales). El nivel inicial ya existe y conserva sus gastos actuales.", "Importes de referencia de simulación (non son contas reais). O nivel inicial xa existe e conserva os seus gastos actuais.")), ...CTX.edificios.items.map(fila)); }
   function pInstalaciones() {
-    const ob = Object.entries(estado.instalaciones.obras || {}), en = estado.encargos, ed = F.edificios.items[0];
+    const ob = Object.entries(estado.instalaciones.obras || {}), en = estado.encargos, ed = F.edificios ? F.edificios.items[0] : null;
     return [tarjeta("Capacidad", h("div", { class: "datos" }, dato("Reserva inicial", String(estado.instalaciones.reserva === undefined ? t("desconocido") : estado.instalaciones.reserva)))),
       tarjeta(t("obras"), ob.length ? h("ul", null, ob.map(([id, o]) => h("li", null, id + " · " + o.estado + " · " + (o.fechaFin || "")))) : vacio(t("sinObras"))),
       modo !== "pruebas" ? obrasNormales() : tarjetaFx(L("Obras de prueba", "Obras de proba"), btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
@@ -239,7 +239,7 @@
     const A = estado.calendario.agenda, tit = L("Actividades de la cofradía", "Actividades da confraría");
     if (!A) return tarjeta(tit, vacio(L("Agenda no iniciada en esta partida.", "Axenda non iniciada nesta partida.")));
     if (modo !== "pruebas") return actividadesNormales(A, tit);
-    const hoy = estado.calendario.gameDate, cat = F.actividades.items, prog = Object.entries(A.programadas || {});
+    const hoy = estado.calendario.gameDate, cat = F.actividades ? F.actividades.items : [], prog = Object.entries(A.programadas || {});
     return tarjetaFx(tit,
       h("ul", { id: "lista-act" }, cat.map(a => h("li", null, a.name[aj.idioma] + " · " + eur(a.costeCents) + " · " + a.acciones + " " + L("acción", "acción") + " ", btn(L("Programar hoy", "Programar hoxe"), ev => confirmar(L("Programar actividad", "Programar actividade") + " · FIXTURE", [a.name[aj.idioma], L("Coste: ", "Custo: ") + eur(a.costeCents), t("costeAcc") + ": " + a.acciones, L("Fecha: ", "Data: ") + hoy, L("El coste se paga ahora; al realizarla no se cobra otra vez.", "O custo págase agora; ao realizala non se cobra outra vez.")], () => ejecutar("Programar actividad", ordenar("programar-actividad", { actividadId: a.id, fecha: hoy, conceptoEs: "Actividad (fixture)", conceptoGl: "Actividade (fixture)" })), ev.currentTarget), { id: "btn-prog-" + a.id })))),
       prog.length ? h("ul", { id: "lista-prog" }, prog.map(([k, x]) => h("li", null, k + " · " + x.estado + " ", x.estado === "programada" && x.fecha <= hoy ? btn(L("Realizar", "Realizar"), () => ejecutar("Realizar actividad", ordenar("realizar-actividad", { clave: k })), { id: "btn-real-" + x.actividadId }) : null))) : vacio(L("Sin actividades programadas.", "Sen actividades programadas.")));
@@ -301,22 +301,22 @@
     const hay = m => { const r = GU.cargar({ ranura: m === "pruebas" ? "pruebas" : "carrera" }); return !!(r.ok && r.estado); };
     return h("main", { id: "principal", class: "portada", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("titulo")), h("p", { class: "lema" }, "Hermandad de la Misericordia · Viveiro"),
       h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera("normal"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), () => continuar("normal"), { id: "btn-continuar", disabled: !hay("normal") }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay("normal") ? h("p", { class: "vacio" }, t("sinGuardado")) : null,
-      h("section", { class: "card fixture", "aria-labelledby": "h-pruebas" }, h("h2", { id: "h-pruebas" }, L("Modo de pruebas", "Modo de probas")), h("p", { class: "etq" }, L("Carrera aparte con artículos y obras FIXTURE para probar compras y obras. No son datos reales ni catálogo definitivo; no se mezcla con la carrera normal.", "Carreira á parte con artigos e obras FIXTURE para probar compras e obras. Non son datos reais nin catálogo definitivo; non se mestura coa carreira normal.")),
+      PUB ? null : h("section", { class: "card fixture", "aria-labelledby": "h-pruebas" }, h("h2", { id: "h-pruebas" }, L("Modo de pruebas", "Modo de probas")), h("p", { class: "etq" }, L("Carrera aparte con artículos y obras FIXTURE para probar compras y obras. No son datos reales ni catálogo definitivo; no se mezcla con la carrera normal.", "Carreira á parte con artigos e obras FIXTURE para probar compras e obras. Non son datos reais nin catálogo definitivo; non se mestura coa carreira normal.")),
         h("div", { class: "col" }, btn(L("Nueva carrera de pruebas", "Nova carreira de probas"), () => { try { nuevaCarrera("pruebas"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-pruebas", disabled: !recorrido }), btn(L("Continuar pruebas", "Continuar probas"), () => continuar("pruebas"), { id: "btn-continuar-pruebas", disabled: !hay("pruebas") }))));
   }
   function pintar() {
     const app = document.getElementById("app"), foco = document.activeElement && document.activeElement.id; app.replaceChildren();
-    app.append(h("aside", { class: "aviso", "aria-label": "Aviso" }, t("aviso")));
+    app.append(h("aside", { class: "aviso", "aria-label": "Aviso" }, t(PUB ? "avisoPub" : "aviso")));
     if (vista === "portada") app.append(portada());
     else if (vista === "ayuda") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ayuda")), h("p", null, t("ayudaTxt")), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
     else if (vista === "ajustes") app.append(h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("ajustes")), ajustesUI(), btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" })));
     else { app.append(cabecera(), h("div", { class: "marco" }, nav(), h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t(destino)), PANELES[destino](), destino === "inicio" ? [ajustesUI(), herramientas()] : null))); }
     app.append(h("div", { id: "anuncio", role: "status", "aria-live": "polite", class: "anuncio" }, anuncio));
     if (foco) { const x = document.getElementById(foco); if (x && !x.disabled) x.focus(); }
-    window.__v3 = { CTX, get modo() { return modo; }, get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
+    if (!PUB) window.__v3 = { CTX, get modo() { return modo; }, get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
     document.body.dataset.listo = "1";
   }
   ajustar();
-  fetch("../datos-prueba/procesion/recorrido-repositorio.json").then(r => r.json()).then(j => { recorrido = j; pintar(); }).catch(() => { anuncio = "No se pudo cargar el recorrido de pruebas."; pintar(); });
+  fetch(PUB ? "datos/recorrido.json" : "../datos-prueba/procesion/recorrido-repositorio.json").then(r => r.json()).then(j => { recorrido = j; pintar(); }).catch(() => { anuncio = "No se pudo cargar el recorrido de pruebas."; pintar(); });
   pintar();
 })();

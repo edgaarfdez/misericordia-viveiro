@@ -28,7 +28,7 @@ Componentes de la rúbrica sin dato real hoy: `economia.reserva`, `economia.resu
 1. Integración en la ruta real ES/GL del Manager (sección pública) sin ejecutar: la carrera V3 solo existe en `scripts/v3-dev`.
 2. Migración y copia de seguridad de partidas del Manager 2.0 sin implementar ni probar con guardados reales.
 3. Comparación funcional con Manager 2.0 («sin pérdida mayor») sin hacer.
-4. Artefacto público sin fixtures: la app de desarrollo contiene el modo pruebas; falta una compilación pública sin él.
+4. ~~Artefacto público sin fixtures~~ **Resuelto como candidato**: `scripts/construir_publico_v3.py` genera `dist/manager-v3-publico` (sin `fixtures-dev.js`, sin modo de pruebas, sin gancho `__v3`) y `scripts/pruebas_publico_v3.py` lo verifica (PUB-01..04). Hallazgo corregido: la procesión normal tomaba secciones y límites de los fixtures; ahora salen de `CONTENIDO_V3.procesion`, marcado como configuración de simulación (no medidas reales). El recorrido sigue siendo `recorrido-repositorio.json` (dato del repositorio).
 5. Aislar el diff del Manager del resto de secciones (museo, Trivial) y fijar referencia de retroceso.
 6. Verificación en la URL pública: imposible hasta publicar.
 7. Valoración anual parcial (D9) → XP anual inactivo.

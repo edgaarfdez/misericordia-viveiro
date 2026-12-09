@@ -23,5 +23,7 @@
     ac("exposicion-basica", "exposicion", 25000, 2, "patrimonio", "Exposición temporal básica", "Exposición temporal básica", { maxTemporada: 1, requierePiezas: true, capacidadMinima: 65 }),
     ac("accion-social", "accion-social", null, 1, "accion-social", "Acción social", "Acción social", { costeVariable: { minCents: 5000, maxCents: 50000 }, unaAlMes: true })
   ] };
-  global.CONTENIDO_V3 = Object.freeze({ edificios, actividades });
+  // Configuración de la procesión simulada (decisión de simulación, NO medidas reales): secciones en orden de cabeza a cola y límites de separación/avance.
+  const procesion = { nota: "Configuración de simulación; no son medidas reales de la procesión.", secciones: [{ id: "cruz", tipo: "cruz-guia", largo: 0, cabeza: 600 }, { id: "hachones", tipo: "hachones", largo: 80, cabeza: 500 }, { id: "cofrades", tipo: "cofrades", largo: 100, cabeza: 380 }, { id: "ecce-homo", tipo: "ecce-homo", largo: 40, cabeza: 250 }, { id: "clemencia", tipo: "clemencia", largo: 40, cabeza: 170 }, { id: "banda", tipo: "banda", largo: 60, cabeza: 60 }], limites: { separacionMin: 10, separacionMax: 150, avanceMax: 100 } };
+  global.CONTENIDO_V3 = Object.freeze({ edificios, actividades, procesion });
 })(typeof window !== "undefined" ? window : globalThis);
