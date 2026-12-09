@@ -4,7 +4,7 @@ Cubre portada, 8 destinos, órdenes reales, diálogos, guardar/continuar, ES/GL,
 Firefox/WebKit/dispositivos/lector de pantalla NO se prueban aquí. Uso: python3 scripts/pruebas_v3_dev.py"""
 import http.server, threading, socketserver, sys, os, functools, json
 from playwright.sync_api import sync_playwright
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.environ.get("V3_RAIZ") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
