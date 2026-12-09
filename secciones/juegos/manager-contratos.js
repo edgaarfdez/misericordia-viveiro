@@ -182,6 +182,7 @@
     else if (esObj(e.economia) && global.ManagerEconomia && typeof global.ManagerEconomia.problemas === "function") for (const m of global.ManagerEconomia.problemas(e)) mal("economía: " + m);
     if ("cofrades" in e && !esObj(e.cofrades)) mal("cofrades");
     else if (esObj(e.cofrades) && global.ManagerCofrades && typeof global.ManagerCofrades.problemas === "function") for (const m of global.ManagerCofrades.problemas(e)) mal("cofrades: " + m);
+    if (esObj(e.progresion) && "v" in e.progresion && global.ManagerProgresion && typeof global.ManagerProgresion.problemas === "function") for (const m of global.ManagerProgresion.problemas(e)) mal("progresión: " + m);
     if ("tienda" in e && !esObj(e.tienda)) mal("tienda");
     else if (esObj(e.tienda) && global.ManagerTienda && typeof global.ManagerTienda.problemas === "function") for (const m of global.ManagerTienda.problemas(e)) mal("tienda: " + m);
     if (typeof e.checksum !== "string" || e.checksum !== checksum(e)) mal("checksum de integridad");
