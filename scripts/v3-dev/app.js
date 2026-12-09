@@ -80,7 +80,7 @@
   function continuar(m) { modo = m === "pruebas" && !PUB ? "pruebas" : "normal"; aplicarModo(); const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
 
   // ---- Migración de partidas del Manager 2.0 (D: política 100 € por unidad; el original nunca se toca) ----
-  const mg = { res: [], msg: "", datos: null };
+  const mg = { res: [], msg: "", datos: null, copia: "", resumen: "" };
   const datosV2 = () => (mg.datos ? Promise.resolve(mg.datos) : fetch(PUB ? "datos/v2.json" : "../datos-prueba/datos-v2.json").then(r => r.json()).then(j => (mg.datos = j)));
   const guMig = () => ManagerGuardado.crear({ almacen: alm, D: mg.datos.D, C: mg.datos.C });
   function resumirRes(r, g) {
@@ -96,14 +96,16 @@
   function crearDesdeV2(r, opener) {
     const g = guMig(), c = g.cargar({ ranura: r.ranura, reparar: false }); if (!c.ok || !c.estado) { mg.msg = L("La partida migrada ya no está disponible.", "A partida migrada xa non está dispoñible."); pintar(); return; }
     confirmar(L("Crear carrera V3 desde la partida 2.0", "Crear carreira V3 desde a partida 2.0"), [
-      L("Se crea una carrera V3 NUEVA. La partida 2.0 y su copia migrada no se modifican.", "Créase unha carreira V3 NOVA. A partida 2.0 e a súa copia migrada non se modifican."),
+      L("Se crea una partida V3 NUEVA y aparte. No modifica tu partida del Manager 2.0 ni su copia migrada.", "Créase unha partida V3 NOVA e á parte. Non modifica a túa partida do Manager 2.0 nin a súa copia migrada."),
+      L("Conversión: 1 unidad del motor 2.0 = 100 €. Lo que no se puede convertir se conserva aparte, solo para consulta.", "Conversión: 1 unidade do motor 2.0 = 100 €. O que non se pode converter consérvase á parte, só para consulta."),
+      L("Recomendado: exporta antes una copia de la partida 2.0 (botón «Copia para exportar» de la lista).", "Recomendado: exporta antes unha copia da partida 2.0 (botón «Copia para exportar» da lista)."),
       L("Se trasladan: hermanos (", "Trasládanse: irmáns (") + r.hermanos + L("), semilla, año y dinero total de los fondos a 100 € por unidad.", "), semente, ano e diñeiro total dos fondos a 100 € por unidade."),
       L("No se trasladan: indicadores, patrimonio, historial, logros ni bandeja (siguen guardados dentro de la carrera, solo para consulta).", "Non se trasladan: indicadores, patrimonio, historial, logros nin bandexa (seguen gardados dentro da carreira, só para consulta)."),
       L("Cuota inicial (20 €) y confianza (60) son valores de simulación, no datos de tu partida.", "Cota inicial (20 €) e confianza (60) son valores de simulación, non datos da túa partida."),
       L("Si ya tienes una carrera normal, se guarda antes una copia de respaldo.", "Se xa tes unha carreira normal, gárdase antes unha copia de respaldo.")], () => {
         try { modo = "normal"; aplicarModo(); const previo = GU.cargar({ ranura: "carrera" }); if (previo.ok && previo.estado) GU.guardar(previo.estado, { ranura: "respaldo", reemplazar: true });
           const rs = ManagerMigracion.construir(c.estado, { X, catalogoVersion: window.CATALOGO_V3_EUR.version, recorrido, secciones: window.CONTENIDO_V3.procesion.secciones, limites: window.CONTENIDO_V3.procesion.limites, paso });
-          if (!rs.ok) { mg.msg = rs.codigo; pintar(); return; } estado = rs.estado; GU.guardar(estado, { ranura: "carrera", reemplazar: true }); anuncio = t("guardado"); vista = "juego"; destino = "inicio"; pintar();
+          if (!rs.ok) { mg.msg = rs.codigo; pintar(); return; } estado = rs.estado; GU.guardar(estado, { ranura: "carrera", reemplazar: true }); mg.resumen = L("Carrera V3 creada desde la partida 2.0: ", "Carreira V3 creada desde a partida 2.0: ") + r.hermanos + L(" hermanos, año ", " irmáns, ano ") + r.anio + L(", dinero total convertido a 100 € por unidad. Tu partida 2.0 sigue intacta.", ", diñeiro total convertido a 100 € por unidade. A túa partida 2.0 segue intacta."); anuncio = mg.resumen; vista = "juego"; destino = "inicio"; pintar();
         } catch (e) { mg.msg = String(e.message); pintar(); } }, opener);
   }
   function pMigrar() {
@@ -112,7 +114,8 @@
       h("p", null, L("Busca las partidas guardadas por el Manager 2.0 en este navegador. Se conserva siempre el original y se convierte con una política explícita: 1 unidad del motor 2.0 = 100 €.", "Busca as partidas gardadas polo Manager 2.0 neste navegador. Consérvase sempre o orixinal e convértese cunha política explícita: 1 unidade do motor 2.0 = 100 €.")),
       btn(L("Buscar partidas 2.0", "Buscar partidas 2.0"), () => buscarV2(null), { id: "btn-buscar-v2" }), h("h2", null, L("O pega una partida exportada", "Ou pega unha partida exportada")), ta, btn(L("Importar texto", "Importar texto"), () => buscarV2(ta.value), { id: "btn-importar-v2" }),
       mg.msg ? h("p", { id: "mig-msg", role: "status" }, mg.msg) : null,
-      h("ul", { id: "mig-lista" }, mg.res.map((r, i) => h("li", { "data-mig": String(i) }, r.ok ? [L("Partida 2.0", "Partida 2.0") + " (" + r.origen + ") · " + (r.anio || "?") + " · " + (r.hermanos || "?") + " " + L("hermanos", "irmáns") + (r.repetida ? " · " + L("ya importada", "xa importada") : "") + " ", btn(L("Crear carrera V3", "Crear carreira V3"), ev => crearDesdeV2(r, ev && ev.currentTarget), { class: "mig-crear" })] : L("No importada: ", "Non importada: ") + r.mensaje + (r.preservado ? " · " + L("el original se ha conservado", "o orixinal conservouse") : "")))),
+      mg.copia ? h("div", null, h("label", { for: "mig-copia" }, L("Copia del original (selecciona y copia este texto; no se modifica nada)", "Copia do orixinal (selecciona e copia este texto; non se modifica nada)")), h("textarea", { id: "mig-copia", rows: 5, readonly: "readonly" }, mg.copia)) : null,
+      h("ul", { id: "mig-lista" }, mg.res.map((r, i) => h("li", { "data-mig": String(i) }, r.ok ? [L("Partida 2.0", "Partida 2.0") + " (" + r.origen + ") · " + (r.anio || "?") + " · " + (r.hermanos || "?") + " " + L("hermanos", "irmáns") + (r.repetida ? " · " + L("ya importada", "xa importada") : "") + " ", btn(L("Copia para exportar", "Copia para exportar"), () => { let tx = ""; try { tx = r.origen && r.origen !== "texto" ? (alm.getItem(r.origen) || "") : (document.getElementById("mig-texto") || {}).value || ""; } catch (e) { tx = ""; } mg.copia = tx || L("No hay texto original disponible para esta partida; copia el contenido desde donde la exportaste.", "Non hai texto orixinal dispoñible para esta partida."); pintar(); }, { class: "mig-copia" }), " ", btn(L("Crear carrera V3", "Crear carreira V3"), ev => crearDesdeV2(r, ev && ev.currentTarget), { class: "mig-crear" })] : L("No importada: ", "Non importada: ") + r.mensaje + (r.preservado ? " · " + L("el original se ha conservado", "o orixinal conservouse") : "")))),
       btn(t("volver"), () => { vista = "portada"; pintar(); }, { id: "btn-volver" }));
   }
   // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
@@ -312,9 +315,16 @@
     return h("section", { class: "card", id: "hitos" }, h("h2", null, L("Hitos de la carrera", "Fitos da carreira") + " · " + ok + "/" + ev), h("p", { class: "etq" }, L("Adaptación del paquete EUR (propuesta de simulación): no son los logros originales; sin rareza, premio ni XP. Se registran una vez por carrera. Los indicadores solo cuentan con un efecto recibido.", "Adaptación do paquete EUR (proposta de simulación): non son os logros orixinais; sen raridade, premio nin XP. Rexístranse unha vez por carreira. Os indicadores só contan cun efecto recibido.")),
       h("ul", null, hs.map(x => h("li", { "data-hito": x.id, class: x.logrado ? "logrado" : "" }, L(x.nombre.es, x.nombre.gl) + " — " + (x.logrado ? L("conseguido el ", "conseguido o ") + x.fecha : x.evaluable ? (x.avanceBps === null ? L("pendiente", "pendente") : Math.round(x.avanceBps / 100) + " %") : L("no evaluable: ", "non avaliable: ") + x.motivo)))));
   }
+  const NMET = { "economia.pagos": ["Pagos", "Pagos"], "economia.conciliacion": ["Conciliación", "Conciliación"], "economia.reserva": ["Reserva de caja", "Reserva de caixa"], "economia.resultado": ["Resultado del ejercicio", "Resultado do exercicio"], "organizacion.preparacion": ["Preparación", "Preparación"], "organizacion.decision": ["Decisión meteorológica", "Decisión meteorolóxica"], "organizacion.coordinacion": ["Coordinación", "Coordinación"], "cofrades.confianza": ["Confianza", "Confianza"], "cofrades.participacion": ["Participación", "Participación"], "cofrades.captacion": ["Captación", "Captación"], "patrimonio.revisiones": ["Revisiones del patrimonio", "Revisións do patrimonio"], "patrimonio.conservacion": ["Conservación del patrimonio", "Conservación do patrimonio"], "actividades.plan": ["Plan de actividades", "Plan de actividades"], "actividades.participacion": ["Participación en actividades", "Participación en actividades"] };
+  function valoracionTarjeta() {
+    const hs = (estado.reputaciones && estado.reputaciones.historial) || []; if (!hs.length) return null; const u = hs[hs.length - 1], fal = (u.faltan || []).map(k => NMET[k] ? L(NMET[k][0], NMET[k][1]) : k);
+    return h("section", { class: "card", id: "valoracion" }, h("h2", null, L("Valoración anual · ejercicio ", "Valoración anual · exercicio ") + u.ejercicio), h("p", null, (u.global === null ? "—" : u.global + "/100") + (u.parcial ? " · " + L("valoración parcial", "valoración parcial") : "")),
+      u.parcial ? h("p", null, L("Se calcula solo con las métricas disponibles. Faltan: ", "Calcúlase só coas métricas dispoñibles. Faltan: ") + (fal.length ? fal.join(", ") : "—") + ". " + L("No se concede XP anual ni hay consecuencias irreversibles con una valoración parcial.", "Non se concede XP anual nin hai consecuencias irreversibles cunha valoración parcial.")) : null,
+      u.reglaValoracion ? h("p", { class: "etq" }, L("Regla de valoración: ", "Regra de valoración: ") + u.reglaValoracion + L(" (provisional y configurable)", " (provisional e configurable)")) : null);
+  }
   function pTrayectoria() {
     const p = estado.progresion || {};
-    return [tarjeta("Progreso", h("div", { class: "datos" }, dato(t("nivel"), p.nivel === undefined ? t("desconocido") : String(p.nivel)), dato(t("xp"), p.xp === undefined ? t("desconocido") : String(p.xp)))), hitosTarjeta(), tarjeta(t("logros"), vacio(t("sinLogros"))), tarjeta(t("objetivos"), vacio(t("sinObjetivos")))];
+    return [tarjeta("Progreso", h("div", { class: "datos" }, dato(t("nivel"), p.nivel === undefined ? t("desconocido") : String(p.nivel)), dato(t("xp"), p.xp === undefined ? t("desconocido") : String(p.xp)))), hitosTarjeta(), valoracionTarjeta(), tarjeta(t("logros"), vacio(t("sinLogros"))), tarjeta(t("objetivos"), vacio(t("sinObjetivos")))];
   }
   const PANELES = { inicio: pInicio, cofradia: pCofradia, economia: pEconomia, patrimonio: pPatrimonio, instalaciones: pInstalaciones, tienda: pTienda, agenda: pAgenda, trayectoria: pTrayectoria };
 

@@ -82,11 +82,12 @@
       calcular: (b, c) => { rep(b).suspensiones[c.ejercicio] = { motivo: c.motivo, preparacionCorrecta: c.preparacionCorrecta, fecha: fecha(b), responsable: c.preparacionCorrecta === true }; return { cambios: { reputaciones: rep(b) }, resultado: { responsable: c.preparacionCorrecta } }; } },
     "evaluar-ejercicio": { propietario: "evaluacion", escribe: ["reputaciones"],
       validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !ENT(c.ejercicio) || c.ejercicio < 1) return no("ejercicio_invalido"); if (rep(e).historial.some(i => i.ejercicio === c.ejercicio)) return no("ejercicio_ya_evaluado");
+        if (c.regla !== undefined && !idOk(c.regla)) return no("carga_invalida"); if (c.faltan !== undefined && (!Array.isArray(c.faltan) || c.faltan.length > 30 || c.faltan.some(x => typeof x !== "string" || x.length > 40 || !/^[a-z]+\.[a-z]+$/.test(x)))) return no("carga_invalida");
         const n = normaliza(c.componentes); if (!n) return no("metricas_invalidas"); if (c.ejes !== undefined && !ejesOk(c.ejes)) return no("ejes_invalidos");
         const s = rep(e).suspensiones[c.ejercicio], ev = evaluar(n, { suspensionResponsable: !!(s && s.responsable) }); return ev.global === null ? no("sin_datos_evaluables") : null; },
       calcular: (b, c) => { const R = rep(b), s = R.suspensiones[c.ejercicio], n = normaliza(c.componentes), ev = evaluar(n, { suspensionResponsable: !!(s && s.responsable) });
         if (c.ejes) for (const k of Object.keys(c.ejes)) R.ejes[k] = c.ejes[k].valor;
-        R.historial.push({ ejercicio: c.ejercicio, fecha: fecha(b), dificultad: R.dificultad, global: ev.global, parcial: ev.parcial, suspensionResponsable: !!(s && s.responsable), componentes: ev.componentes, ejes: copia(R.ejes), desgloseEjes: c.ejes ? copia(c.ejes) : null });
+        R.historial.push({ ejercicio: c.ejercicio, fecha: fecha(b), dificultad: R.dificultad, global: ev.global, parcial: ev.parcial, suspensionResponsable: !!(s && s.responsable), reglaValoracion: c.regla || null, faltan: Array.isArray(c.faltan) ? c.faltan.slice() : [], componentes: ev.componentes, ejes: copia(R.ejes), desgloseEjes: c.ejes ? copia(c.ejes) : null });
         return { cambios: { reputaciones: R }, resultado: { global: ev.global, parcial: ev.parcial } }; } },
     "convocar-asamblea": { propietario: "evaluacion", escribe: ["reputaciones"],
       validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !ENT(c.ejercicio) || c.ejercicio < 1 || !Array.isArray(c.cargos) || !c.cargos.length || c.cargos.length > 12 || !Array.isArray(c.compromisos) || c.compromisos.length > 40) return no("asamblea_invalida"); if (rep(e).asambleas[c.ejercicio]) return no("asamblea_ya_convocada");

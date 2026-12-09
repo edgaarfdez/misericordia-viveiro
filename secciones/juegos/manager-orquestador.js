@@ -166,6 +166,7 @@
       return { tareas, resueltas: res, pendientes: tareas.filter(t => t.estado === "pendiente").length, noEvaluables: tareas.length - ev.length, porcentaje: completa ? Math.round(100 * res / tareas.length) : null, parcial: !completa };
     }
     // Componentes de la rúbrica candidata (configurable) que SÍ se pueden derivar; el resto se omite (sin datos), nunca se rellena.
+    const REGLA_D9 = "d9-provisional-1";
     function derivarMetricas(e) {
       const comp = {}, proc = {}, R0 = e.calendario.reloj, anio = R0 ? anioDe(R0.inicio) + e.cofrades.ejercicio - 1 : null;
       const mv = e.libro.movimientos, pagos = mv.filter(m => m.categoria === "prestamo-amortizacion" && String(m.fecha || "").startsWith(String(anio))).length;
@@ -177,9 +178,18 @@
       { const hc = e.cofrades && Array.isArray(e.cofrades.historial) ? e.cofrades.historial[e.cofrades.historial.length - 1] : null, mx = ctx && ctx.config && ENT(ctx.config.actividadesMax) && ctx.config.actividadesMax > 0 ? ctx.config.actividadesMax : 4;
         if (hc && ENT(hc.actividades)) { (comp.actividades = comp.actividades || {}).participacion = { valor: Math.min(100, Math.round(100 * hc.actividades / mx)), bruto: hc.actividades }; proc["actividades.participacion"] = "actividades realizadas del ejercicio (tope de la fórmula de crecimiento) / máximo " + mx; } }   // D2: las actividades cuentan para la evaluación anual sin superar el límite
       if (global.ManagerIndicadores) { const ind = global.ManagerIndicadores.calcular(e, ctx); if (ind.coordinacion.fuentes.length) { (comp.organizacion = comp.organizacion || {}).coordinacion = { valor: ind.coordinacion.valor, bruto: ind.coordinacion.bonus }; proc["organizacion.coordinacion"] = "indicador de simulación 50/100 más mejoras activas de adquisiciones (tope +12)"; } }   // D5: solo con mejoras recibidas y activas
+      // D9 (regla provisional y configurable, versión REGLA_D9): solo con movimientos clasificados del ejercicio; si no hay datos, el componente falta y la valoración es parcial.
+      { const cfg = (ctx && ctx.config && ctx.config.reglaD9) || {}, objBps = ENT(cfg.reservaObjetivoBps) && cfg.reservaObjetivoBps > 0 ? cfg.reservaObjetivoBps : 2500;   // reserva objetivo = 25 % del gasto ordinario anual
+        if (anio !== null && cfg.activa !== false) {
+          let ing = 0, gas = 0; for (const m of mv) if (m.ambito === "ordinario" && String(m.fecha || "").startsWith(String(anio))) { if (m.importe > 0) ing += m.importe; else gas -= m.importe; }
+          if (gas > 0) {
+            (comp.economia = comp.economia || {}).resultado = { valor: ing >= gas ? 100 : Math.max(0, Math.round(100 * (ing * 1) / gas)), bruto: ing - gas }; proc["economia.resultado"] = "D9 provisional: ingresos ordinarios / gastos ordinarios del ejercicio (100 si cubren el gasto)";
+            const libre = global.ManagerEconomia && global.ManagerEconomia.resumen ? global.ManagerEconomia.resumen(e).libre : null;
+            if (ENT(libre)) { comp.economia.reserva = { valor: Math.max(0, Math.min(100, Math.round(10000 * libre / (gas * objBps / 100) ))), bruto: libre }; proc["economia.reserva"] = "D9 provisional: caja libre / (" + (objBps / 100) + " % del gasto ordinario anual)"; }
+          } } }
       if (ENT(e.cofrades.confianza)) { (comp.cofrades = comp.cofrades || {}).confianza = { valor: e.cofrades.confianza, bruto: e.cofrades.confianza }; proc["cofrades.confianza"] = "confianza registrada de los cofrades"; }
       if (ctx && typeof ctx.metricasExtra === "function") { const ex = ctx.metricasExtra(e) || {}; for (const [a, o] of Object.entries(ex)) for (const [b, v] of Object.entries(o || {})) { comp[a] = comp[a] || {}; if (!comp[a][b]) { comp[a][b] = v; proc[a + "." + b] = "métrica aportada por un módulo adicional"; } } }   // métricas de módulos aún no integrados: solo rellenan huecos
-      return { componentes: comp, procedencia: proc, faltan: ["economia.reserva", "economia.resultado", "organizacion.coordinacion", "cofrades.participacion", "cofrades.captacion", "patrimonio.revisiones", "patrimonio.conservacion", "actividades.plan", "actividades.participacion"].filter(k => { const [a, b] = k.split("."); return !(comp[a] && comp[a][b]); }) };
+      return { regla: REGLA_D9, componentes: comp, procedencia: proc, faltan: ["economia.reserva", "economia.resultado", "organizacion.coordinacion", "cofrades.participacion", "cofrades.captacion", "patrimonio.revisiones", "patrimonio.conservacion", "actividades.plan", "actividades.participacion"].filter(k => { const [a, b] = k.split("."); return !(comp[a] && comp[a][b]); }) };
     }
 
     // ---- Cuota al inicio del ejercicio (decisión V3): una sola vez; no se cobra al cerrar ----
@@ -218,7 +228,7 @@
       }
       // 3) Reputación: rúbrica candidata con las métricas derivables (evaluación parcial si faltan)
       if (cerrado) { const dm = derivarMetricas(s.est);
-        if (Object.keys(dm.componentes).length) { const r = s.run("evaluar-ejercicio", { ejercicio: ej, componentes: dm.componentes }, "c.3"); if (!r.ok && r.codigo !== "ejercicio_ya_evaluado") return fallo(s, r.codigo, r.mensaje); s.falta("reputacion_parcial"); } else s.falta("reputacion_sin_metricas"); }
+        if (Object.keys(dm.componentes).length) { const r = s.run("evaluar-ejercicio", { ejercicio: ej, componentes: dm.componentes, regla: REGLA_D9, faltan: dm.faltan }, "c.3"); if (!r.ok && r.codigo !== "ejercicio_ya_evaluado") return fallo(s, r.codigo, r.mensaje); s.falta("reputacion_parcial"); } else s.falta("reputacion_sin_metricas"); }
       // 3b) XP anual (D8, 09/12/2026): 5 × puntuación anual de gestión, máx. 500 por ejercicio, una sola concesión por carrera y ejercicio; nunca con valoración incompleta ni retroactiva
       if (cerrado && s.est.reputaciones && s.est.progresion && ctx && ctx.config && ctx.config.fuentesXp && ctx.config.fuentesXp["gestion-anual"]) {
         const ev = (s.est.reputaciones.historial || []).find(x => x.ejercicio === ej);
@@ -256,7 +266,7 @@
       return fallo(s, "paso_invalido", "paso de procesión no reconocido");
     }
 
-    return Object.freeze({ ordenar, avanzar, cerrarAnio, iniciarEjercicio, procesion, decisionesPendientes, preparacion, derivarMetricas });
+    return Object.freeze({ ordenar, avanzar, cerrarAnio, iniciarEjercicio, procesion, decisionesPendientes, preparacion, derivarMetricas, REGLA_D9 });
   }
 
   // Proyección de juego: lo que debe ser igual entre rutas equivalentes (sin registro de operaciones ni checksum).

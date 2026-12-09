@@ -353,6 +353,17 @@ prueba("INT-26", "D8 XP anual: 5 × valoración, tope 500, una vez por ejercicio
   ok(tabla[0][2] === 69 && tabla[0][3] === 49, "con valoración 100: " + tabla[0][2] + " años sin logros; " + tabla[0][3] + " con los 9.800 XP de logros; tabla " + JSON.stringify(tabla));
   console.log("  [simulación D8] valoración → XP/año → años a nivel 100 (sin logros / con 9.800 XP de logros): " + JSON.stringify(tabla));
 });
+prueba("INT-30", "D9 provisional: valoración parcial con lista de métricas que faltan, regla versionada guardada y sin consecuencias irreversibles ni XP", () => {
+  const cfg = Object.assign({}, CTXP.config || {}, { fuentesXp: { "gestion-anual": { max: 500 } } });
+  const cierre = (ctxX, op) => { const { orq } = entorno(11, null, ctxX); let e = nuevaCarrera(11); e = orq.avanzar(e, { opId: op + "-av", semanas: 48 }).estado; for (let i = 0; i < 60 && !e.calendario.reloj.cierres["2027"]; i++) e = orq.avanzar(e, { opId: op + "-sem-" + i, semanas: 1 }).estado; return { orq, r: orq.cerrarAnio(e, { opId: op + "-cierre" }) }; };
+  const { orq, r } = cierre(Object.assign({}, CTXP, { config: cfg }), "d9"), e = r.estado;
+  const dm = orq.derivarMetricas(e); ok(dm.regla === "d9-provisional-1" && orq.REGLA_D9 === dm.regla, "la regla D9 lleva versión");
+  ok(dm.faltan.includes("cofrades.captacion") && dm.faltan.includes("patrimonio.conservacion"), "lo que no tiene dato se enumera como falta (sin inventar)");
+  ok(r.ok, "el cierre no se bloquea por D9: " + r.codigo + " " + r.mensaje);
+  const h = (r.estado.reputaciones.historial || []).find(x => x.ejercicio === 1); ok(h && h.parcial === true && h.reglaValoracion === "d9-provisional-1" && Array.isArray(h.faltan) && h.faltan.length > 0, "queda registrada como valoración parcial con regla y faltantes");
+  ok((r.estado.progresion.xp || 0) === 0 && !r.estado.reputaciones.propuestaDestitucion, "sin XP anual ni consecuencias irreversibles por valoración parcial");
+  const r2 = orq.cerrarAnio(r.estado, { opId: "d9-cierre" }); ok(JSON.stringify(r2.estado.reputaciones.historial) === JSON.stringify(r.estado.reputaciones.historial), "repetir el cierre no duplica ni cambia la valoración");
+});
 prueba("INT-27", "D7 acontecimientos adaptados: contrato válido, exclusiones, EUR→céntimos una vez, cadenas, sorteo determinista, indicadores y banderas", () => {
   const B = c0.EVENTOS_V3_EUR, EV = c0.ManagerEventos; ok(B && B.items.length === 70 && B.excluidos.length === 10, "70 adaptados y 10 excluidos: " + (B && B.items.length) + "/" + (B && B.excluidos.length));
   ok(B.items.every(x => EV.faltantes(x).length === 0 && x.adaptado === true), "todas cumplen el contrato del motor: " + B.items.filter(x => EV.faltantes(x).length).map(x => x.id + ":" + EV.faltantes(x)).slice(0, 3));
@@ -401,6 +412,43 @@ prueba("INT-29", "Migración 2.0 → carrera V3: conserva el original, política
   const { orq } = entorno(51, null, Object.assign({}, CTXP)); const a = orq.avanzar(e, { opId: "mig-av-0001", semanas: 6 }); ok(a.ok && a.estado.calendario.gameDate > e.calendario.gameDate, "la carrera migrada avanza: " + a.estado.calendario.gameDate);
   const m2 = MG.construir(mig, dev); ok(m2.ok && m2.estado.careerId === e.careerId && m2.estado.checksum === e.checksum, "repetir da la misma carrera (determinista)");
   ok(!MG.viable({}).ok && !MG.construir({ migraciones: [] }, dev).ok, "origen no migrable rechazado");
+});
+prueba("INT-31", "Batería sintética de partidas 2.0: nueva, avanzada, fondos separados, decimales, saldo cero, negativo, año avanzado, sin opcionales, campos extra, duplicada, texto dañado y versión incompatible", () => {
+  const MG = c0.ManagerMigracion, base = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/carrera-2029-post.json"), "utf8")), dev = construirOpts();
+  const clon = f => { const x = copia(base); f(x.carrera, x); return JSON.stringify(x); };
+  const casos = {
+    avanzada: JSON.stringify(base),
+    nueva: clon(c => { c.anio = 2027; for (const k of Object.keys(c.economia.fondos)) c.economia.fondos[k] = 10; c.hermandad.hermanos = 300; }),
+    "fondos separados": clon(c => { c.economia.fondos = { funcionamiento: 1, conservacion: 2, formacion: 3, proyectos: 4, reserva: 5 }; }),
+    "saldo cero": clon(c => { for (const k of Object.keys(c.economia.fondos)) c.economia.fondos[k] = 0; }),
+    "anio avanzado": clon(c => { c.anio = 2031; }),
+    "sin opcionales": clon(c => { delete c.aniversario; delete c.final; }),
+    "faltan obligatorios": clon(c => { delete c.bandeja; }),
+    "campos extra": clon((c, x) => { c.campoDesconocido = { a: 1 }; x.extraRaiz = "hola"; }),
+    decimales: clon(c => { c.economia.fondos.reserva = 10.5; }),
+    negativo: clon(c => { c.economia.fondos.reserva = -3; })
+  };
+  const huecos = [];
+  let nr = 0; for (const [nombre, txt] of Object.entries(casos)) { const RA = "mig-b" + (nr++);
+    const alm = almacen(), gu = GU.crear({ almacen: alm, ahora: () => 1, D: datosManager(BASE), C: datosCarrera(BASE) });
+    const antesAlm = JSON.stringify([...Array(alm.length || 0)]);
+    const r = gu.importar(txt, { politica: MG.POLITICA, ranura: RA });
+    if (!r.ok) { ok(r.preservado || r.bloqueada, nombre + ": si no se convierte, se conserva aparte (" + (r.codigo || r.mensaje) + ")"); huecos.push(nombre + "→preservada:" + (r.codigo || "")); continue; }
+    const mig = gu.cargar({ ranura: RA }).estado, m = MG.construir(mig, dev);
+    ok(m.ok, nombre + ": construye carrera V3 (" + JSON.stringify(m).slice(0, 100) + ")");
+    const c = JSON.parse(txt).carrera, suma = Object.values(c.economia.fondos).reduce((x, y) => x + y, 0);
+    if (/decimales|negativo|saldo/.test(nombre)) huecos.push("[" + nombre + ": caja " + m.resumen.cajaCentimos + " cts]"); ok(Number.isSafeInteger(m.resumen.cajaCentimos) && (Number.isInteger(suma) ? m.resumen.cajaCentimos === suma * 10000 : true), nombre + ": dinero entero en céntimos (" + m.resumen.cajaCentimos + ")");
+    const m2 = MG.construir(mig, dev); ok(m2.ok && m2.estado.checksum === m.estado.checksum, nombre + ": idempotente");
+    const r2 = gu.importar(txt, { politica: MG.POLITICA, ranura: RA }); ok(r2.repetida || (r2.ok && JSON.stringify(gu.cargar({ ranura: RA }).estado) === JSON.stringify(mig)), nombre + ": reimportar no duplica ni cambia");
+    const carr = m.estado, g2 = GU.crear({ almacen: alm, ahora: () => 2 }); g2.guardar(carr, { ranura: "carrera", reemplazar: true }); const rec = g2.cargar({ ranura: "carrera" }); ok(rec.ok && rec.estado.checksum === carr.checksum, nombre + ": guardar y recargar idéntico");
+    const { orq } = entorno(51, null, Object.assign({}, CTXP)); const a = orq.avanzar(rec.estado, { opId: "bat-av-" + RA, semanas: 2 }); ok(a.ok, nombre + ": continúa jugando");
+    ok(carr.progresion === undefined || (carr.progresion.xp || 0) === 0, nombre + ": no concede XP al importar"); ok(carr.migraciones[0].tipoOrigen && carr.migraciones[0].huellaOrigen && carr.migraciones[0].esquemaDestino === 3, nombre + ": procedencia y esquema guardados");
+    huecos.push(nombre + "→ok");
+  }
+  const dup = GU.crear({ almacen: almacen(), ahora: () => 1, D: datosManager(BASE), C: datosCarrera(BASE) }); const d1 = dup.importar(casos.avanzada, { politica: MG.POLITICA }), d2 = dup.importar(casos.avanzada, { politica: MG.POLITICA }); ok(d1.ok && (d2.repetida || d2.ok), "duplicada: segunda importación reconocida");
+  const malos = { "texto dañado": "{no es json", "versión incompatible": JSON.stringify({ juego: "cofradia-manager", version: 99, carrera: {} }) };
+  for (const [n, txt] of Object.entries(malos)) { const alm = almacen(), gu = GU.crear({ almacen: alm, ahora: () => 1, D: datosManager(BASE), C: datosCarrera(BASE) }); const r = gu.importar(txt, { politica: MG.POLITICA }); ok(!r.ok && (r.preservado || r.bloqueada || r.codigo), n + ": no se importa y no se pierde el texto (" + (r.codigo || r.mensaje) + ")"); huecos.push(n + "→rechazada"); }
+  console.log("   batería:", huecos.join(" | "));
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
