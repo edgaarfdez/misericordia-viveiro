@@ -44,6 +44,8 @@
 
   // ---------- Fechas ISO sin reloj ----------
   function sumarDias(iso, n) { const [y, m, d] = iso.split("-").map(Number), t = new Date(Date.UTC(y, m - 1, d) + n * 86400000); return t.toISOString().slice(0, 10); }
+  // Meses de calendario (D6): el día se ajusta al último día del mes si hace falta (31/01 + 1 mes = 28/02)
+  function sumarMeses(iso, n) { const [y, m, d] = iso.split("-").map(Number), t = y * 12 + (m - 1) + n, nm = t % 12, ny = (t - nm) / 12, ult = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate(); return ny + "-" + String(nm + 1).padStart(2, "0") + "-" + String(Math.min(d, ult)).padStart(2, "0"); }
   const fechaOk = f => typeof f === "string" && RE_FECHA.test(f) && sumarDias(f, 0) === f;
 
   // ---------- Catálogo ----------
@@ -148,7 +150,7 @@
       calcular: (b, c, api, ctx) => { const T = tie(b), a = articuloDe(ctx, c.articuloId), hoy = b.calendario.gameDate, desc = c.ofertaId !== undefined ? T.ofertas[c.ofertaId].descuentoBps : 0;
         for (const [k, q] of Object.entries(T.cotizaciones)) if (q.vence < hoy) delete T.cotizaciones[k];   // las caducadas no se acumulan
         const precio = a.price_cents - DIN().porcentajeBps(a.price_cents, desc);
-        T.cotizaciones[c.id] = { articuloId: a.id, precio, descuentoBps: desc, ofertaId: c.ofertaId === undefined ? null : c.ofertaId, anticipoBps: a.contrato.anticipoBps, reembolsoBps: a.contrato.reembolsoBps, acciones: a.actions, semanas: a.weeks, espacio: a.espacio, recurrente: a.recurring_cents, version: ctx.catalogo.version, emitida: hoy, vence: sumarDias(hoy, cfg(ctx).cotizacionDias), estado: "abierta" };
+        T.cotizaciones[c.id] = { articuloId: a.id, precio, descuentoBps: desc, ofertaId: c.ofertaId === undefined ? null : c.ofertaId, anticipoBps: a.contrato.anticipoBps, reembolsoBps: a.contrato.reembolsoBps, acciones: a.actions, semanas: a.weeks, plazoMeses: ENT(a.plazoMeses) ? a.plazoMeses : null, fabricacionDias: ENT(a.contrato.fabricacionDias) ? a.contrato.fabricacionDias : null, reembolsoAntesBps: ENT(a.contrato.reembolsoAntesBps) ? a.contrato.reembolsoAntesBps : null, reembolsoDespuesBps: ENT(a.contrato.reembolsoDespuesBps) ? a.contrato.reembolsoDespuesBps : null, vidaMeses: ENT(a.vidaMeses) ? a.vidaMeses : null, efectoPersiste: a.efectoPersiste === true, espacio: a.espacio, recurrente: a.recurring_cents, version: ctx.catalogo.version, emitida: hoy, vence: sumarDias(hoy, cfg(ctx).cotizacionDias), estado: "abierta" };
         return { cambios: { tienda: T }, resultado: { precio, vence: T.cotizaciones[c.id].vence } }; } },
     "confirmar-compra": { propietario: ["tienda", "economia", "planificador"], escribe: ["tienda", "economia", "acciones", "encargos"],
       validar: (e, c, ctx) => { if (!esObj(c) || !idOk(c.cotizacionId) || !bilingue(c)) return no("carga_invalida"); const T = tie(e), q = T.cotizaciones[c.cotizacionId]; if (!q) return no("no_existe");
@@ -159,17 +161,22 @@
         return F().COMANDOS["formalizar-pedido"].validar(e, { id: c.cotizacionId, precio: q.precio, anticipoBps: q.anticipoBps, acciones: q.acciones, clausula: { reembolsoBps: q.reembolsoBps }, conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl, fondo: c.fondo }, ctx); },
       calcular: (b, c, api, ctx) => { const T = tie(b), q = T.cotizaciones[c.cotizacionId];
         const r = F().COMANDOS["formalizar-pedido"].calcular(b, { id: c.cotizacionId, precio: q.precio, anticipoBps: q.anticipoBps, acciones: q.acciones, clausula: { reembolsoBps: q.reembolsoBps }, conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl, fondo: c.fondo }, api, ctx);
-        q.estado = "usada"; T.pedidos[c.cotizacionId] = { articuloId: q.articuloId, estado: "pendiente", espacio: q.espacio, fechaEntrega: sumarDias(b.calendario.gameDate, q.semanas * 7), recurrente: q.recurrente };
+        q.estado = "usada"; T.pedidos[c.cotizacionId] = { articuloId: q.articuloId, estado: "pendiente", espacio: q.espacio, fechaEntrega: ENT(q.plazoMeses) ? sumarMeses(b.calendario.gameDate, q.plazoMeses) : sumarDias(b.calendario.gameDate, q.semanas * 7), recurrente: q.recurrente,
+          contrato: ENT(q.fabricacionDias) ? { anticipoBps: q.anticipoBps, fabricacionDias: q.fabricacionDias, inicioFabricacion: sumarDias(b.calendario.gameDate, q.fabricacionDias), reembolsoAntesBps: q.reembolsoAntesBps, reembolsoDespuesBps: q.reembolsoDespuesBps, vidaMeses: q.vidaMeses, efectoPersiste: q.efectoPersiste } : null };   // condiciones guardadas en el contrato: no cambian retroactivamente
         r.cambios.tienda = T; return r; } },
     "entregar-pedido": { propietario: ["tienda", "economia", "patrimonio"], escribe: ["tienda", "economia", "encargos", "inventario"],
       validar: (e, c) => { if (!esObj(c) || !idOk(c.id) || !bilingue(c)) return no("carga_invalida"); const p = tie(e).pedidos[c.id]; if (!p) return no("no_existe"); if (p.estado !== "pendiente") return no("estado_pedido");
         if (p.fechaEntrega > e.calendario.gameDate) return no("entrega_no_vencida"); return F().COMANDOS["liquidar-pedido"].validar(e, c); },
       calcular: (b, c, api, ctx) => { const T = tie(b), p = T.pedidos[c.id], r = F().COMANDOS["liquidar-pedido"].calcular(b, c, api, ctx);
         r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { articuloId: p.articuloId }) : x);
+        const hoyE = p.fechaEntrega, k = p.contrato || {};   // fecha de entrega pactada (no la de proceso): avance rápido y semanal dan el mismo estado
+         r.cambios.inventario = r.cambios.inventario.map(x => x.origen === "pedido:" + c.id ? Object.assign({}, x, { entregado: hoyE, caduca: ENT(k.vidaMeses) && k.vidaMeses > 0 ? sumarMeses(hoyE, k.vidaMeses) : null, efectoPersiste: k.efectoPersiste === true }) : x);
         p.estado = "entregado"; T.adquiridos[p.articuloId] = (T.adquiridos[p.articuloId] || 0) + 1; r.cambios.tienda = T; return r; } },
     "cancelar-compra": { propietario: ["tienda", "economia"], escribe: ["tienda", "economia", "encargos"],
       validar: (e, c) => { if (!esObj(c) || !idOk(c.id) || !bilingue(c)) return no("carga_invalida"); const p = tie(e).pedidos[c.id]; if (!p) return no("no_existe"); if (p.estado !== "pendiente") return no("estado_pedido"); return F().COMANDOS["cancelar-pedido"].validar(e, c); },
-      calcular: (b, c, api, ctx) => { const T = tie(b), r = F().COMANDOS["cancelar-pedido"].calcular(b, c, api, ctx); T.pedidos[c.id].estado = "cancelado"; r.cambios.tienda = T; return r; } },
+      calcular: (b, c, api, ctx) => { const T = tie(b), p = T.pedidos[c.id], k = p.contrato;
+        if (k && ENT(k.reembolsoAntesBps) && ENT(k.reembolsoDespuesBps)) { const antes = b.calendario.gameDate < k.inicioFabricacion; b.encargos = b.encargos.map(x => x.id === c.id ? Object.assign({}, x, { reembolsoBps: antes ? k.reembolsoAntesBps : k.reembolsoDespuesBps }) : x); p.faseAlCancelar = antes ? "formalizado" : "en-fabricacion"; }   // D4: antes de fabricar se devuelve el adelanto; después no, y se libera el saldo no ejecutado
+        const r = F().COMANDOS["cancelar-pedido"].calcular(b, c, api, ctx); p.estado = "cancelado"; r.cambios.tienda = T; return r; } },
     // Reventa de un artículo recibido: sobre el coste realmente pagado, con porcentaje configurado 40–70 %; el efecto se retira una sola vez
     "vender-articulo": { propietario: ["tienda", "economia", "patrimonio"], escribe: ["tienda", "economia", "inventario"],
       validar: (e, c, ctx) => { if (!esObj(c) || typeof c.id !== "string" || !bilingue(c)) return no("carga_invalida"); const bien = e.inventario.find(x => x.id === c.id); if (!bien || typeof bien.articuloId !== "string") return no("no_existe");
@@ -201,5 +208,5 @@
     return err;
   }
   const REGISTRO = Object.freeze(Object.assign({}, global.ManagerCofrades ? global.ManagerCofrades.REGISTRO : (global.ManagerExistencias ? global.ManagerExistencias.REGISTRO : {}), COMANDOS));
-  global.ManagerTienda = Object.freeze({ CONFIG_REFERENCIA, CATEGORIAS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, faltantes, ofertable, estadoCatalogo, costeTotal, requisitoValido, evaluar, bloqueos, ficha, presupuestarEncargo, sumarDias, problemas });
+  global.ManagerTienda = Object.freeze({ sumarMeses, faseDe: (p, hoy) => (p && p.contrato && p.contrato.inicioFabricacion ? (hoy < p.contrato.inicioFabricacion ? "formalizado" : "en-fabricacion") : null),  CONFIG_REFERENCIA, CATEGORIAS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, faltantes, ofertable, estadoCatalogo, costeTotal, requisitoValido, evaluar, bloqueos, ficha, presupuestarEncargo, sumarDias, problemas });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -232,6 +232,7 @@
    * Un rechazo devuelve el MISMO objeto de estado, sin tocar dinero, acciones, RNG ni reservas.
    * El saldo solo cambia por «movimientos»: nunca por «cambios». La fecha solo la cambia el calendario. */
   function ejecutar(estado, comando, registro, ctx) {
+    if (ctx && typeof ctx.espacioLibre === "function") ctx = Object.assign({}, ctx, { espacioLibre: ctx.espacioLibre(estado) });   // espacio libre calculado sobre el estado vigente (null = desconocido)
     const v = validarComando(comando);
     if (v) return rechazo(estado, "comando_invalido", v);
     if (comando.careerId !== estado.careerId) return rechazo(estado, "carrera_distinta", "el comando es de otra carrera");
