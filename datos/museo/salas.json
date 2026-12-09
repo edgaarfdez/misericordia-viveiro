@@ -1,0 +1,139 @@
+{
+  "_ayuda": "Textos de visitante de cada sala (cortos) y fotografías de datos/museo/fotos. Solo se dice lo que ya está en museo.json; los matices de investigación siguen en museo.json y lectura.json, sin mostrarse. 'foto' es el número de la fotografía de img/museo (m<número>.webp).",
+  "fotos": {
+    "03282": ["Paso de Nuestra Señora de la Clemencia entre cirios, junto a un muro de piedra.", "Paso de Nosa Señora da Clemencia entre cirios, xunto a un muro de pedra."],
+    "03151": ["El Santísimo Ecce-Homo con potencias doradas, apoyado en la columna.", "O Santísimo Ecce-Homo con potencias douradas, apoiado na columna."],
+    "03273": ["La Virgen entre los cirios del paso de la Clemencia.", "A Virxe entre os cirios do paso da Clemencia."],
+    "03573": ["El Ecce-Homo sobre su paso, ante un muro de piedra con escudo.", "O Ecce-Homo sobre o seu paso, ante un muro de pedra con escudo."],
+    "03651": ["Cofrades con capuchón rojo ante una capilla con espadaña, de noche.", "Confrades con capuz vermello ante unha capela con espadana, de noite."],
+    "03380": ["Hachones encendidos ante la Puerta de Carlos V.", "Facheiros acesos ante a Porta de Carlos V."],
+    "03481": ["El paso del Ecce-Homo asoma bajo el arco de la Puerta de Carlos V.", "O paso do Ecce-Homo asoma baixo o arco da Porta de Carlos V."],
+    "03208": ["Detalle dorado del trono, con ángeles y rosas, tras los cofrades de capa roja.", "Detalle dourado do trono, con anxos e rosas, tras os confrades de capa vermella."],
+    "03213": ["Medallón esmaltado del trono entre las molduras doradas.", "Medallón esmaltado do trono entre as molduras douradas."],
+    "03183": ["El paso del Ecce-Homo, con la columna y el trono dorado, por una calle de piedra.", "O paso do Ecce-Homo, coa columna e o trono dourado, por unha rúa de pedra."],
+    "03294": ["El paso de la Clemencia, con sus cirios, ante un muro de piedra.", "O paso da Clemencia, cos seus cirios, ante un muro de pedra."],
+    "03600": ["El paso de la Clemencia ante la Puerta de Carlos V, bajo la luna.", "O paso da Clemencia ante a Porta de Carlos V, baixo a lúa."],
+    "03296": ["Cofrades de capuchón rojo junto al trono de plata.", "Confrades de capuz vermello xunto ao trono de prata."],
+    "03211": ["Cofrades con capuchón rojo y escudo bordado ante el trono dorado.", "Confrades con capuz vermello e escudo bordado ante o trono dourado."],
+    "03337": ["El escudo bordado en el capuchón de un cofrade.", "O escudo bordado no capuz dun confrade."],
+    "03121": ["Cirios encendidos, desenfocados, en la noche.", "Cirios acesos, desenfocados, na noite."],
+    "03199": ["Cruz procesional con el crucificado ante los balcones de una calle.", "Cruz procesional co crucificado ante os balcóns dunha rúa."],
+    "03669": ["La Cruz de Guía y el farol abren el cortejo entre cofrades de capa roja.", "A Cruz de Guía e o farol abren o cortexo entre confrades de capa vermella."],
+    "03428": ["Dos filas de cofrades con hachones encendidos, calle abajo.", "Dúas filas de confrades con facheiros acesos, rúa abaixo."],
+    "03407": ["Dos filas de hachones encendidos hacia la Puerta de Carlos V.", "Dúas filas de facheiros acesos cara á Porta de Carlos V."],
+    "03655": ["Cofrades de capuchón rojo y hachones en una calle de Viveiro.", "Confrades de capuz vermello e facheiros nunha rúa de Viveiro."],
+    "03368": ["El cortejo asoma por el arco de una calle del casco antiguo.", "O cortexo asoma polo arco dunha rúa do casco antigo."],
+    "03027": ["El público espera al cortejo en una calle iluminada.", "O público agarda o cortexo nunha rúa iluminada."],
+    "03461": ["Un espectador fotografía el cortejo con el móvil.", "Un espectador fotografa o cortexo co móbil."],
+    "03030": ["Al fondo, el cortejo se acerca entre el público.", "Ao fondo, o cortexo achégase entre o público."],
+    "03081": ["Hachones encendidos en fila ante la Puerta de Carlos V.", "Facheiros acesos en fila ante a Porta de Carlos V."]
+  },
+  "piezas_foto": { "M-001": "03151", "M-002": "03273", "M-003": "03651", "M-010": "03183", "M-011": "03294", "M-012": "03600", "M-013": "03282", "M-024": "03669", "M-025": "03081", "M-026": "03368" },
+  "salas": {
+    "S1": {
+      "portada": "03282",
+      "es": { "intro": "Dos imágenes presiden la devoción de la Misericordia: el Santísimo Ecce-Homo, una talla anónima del siglo XVII, y Nuestra Señora de la Clemencia, donada en 2009.",
+        "bloques": [
+          { "foto": "03151", "titulo": "El Ecce-Homo", "texto": "Cristo flagelado y atado a la columna, tallado en madera y policromado al óleo. Su devoción es anterior a la Cofradía actual y no se conoce el nombre de su autor." },
+          { "foto": "03273", "titulo": "La Clemencia", "texto": "Talla de cedro real del Brasil para vestir, donada el 15 de septiembre de 2009. Los Estatutos atribuyen su autoría a Francisco Gijón; Francisco Ramón Martín García le dio nueva policromía y su cuerpo actual." },
+          { "foto": "03573", "titulo": "Un culto compartido", "texto": "En febrero de 2010 se convocó la bendición de la Clemencia en la iglesia de las Madres Concepcionistas. En 2011 los dos titulares participaron juntos en la procesión propia del Jueves Santo." }
+        ] },
+      "gl": { "intro": "Dúas imaxes presiden a devoción da Misericordia: o Santísimo Ecce-Homo, unha talla anónima do século XVII, e Nosa Señora da Clemencia, doada en 2009.",
+        "bloques": [
+          { "titulo": "O Ecce-Homo", "texto": "Cristo flaxelado e atado á columna, tallado en madeira e policromado ao óleo. A súa devoción é anterior á Confraría actual e non se coñece o nome do seu autor." },
+          { "titulo": "A Clemencia", "texto": "Talla de cedro real do Brasil para vestir, doada o 15 de setembro de 2009. Os Estatutos atribúen a súa autoría a Francisco Gijón; Francisco Ramón Martín García deulle nova policromía e o seu corpo actual." },
+          { "titulo": "Un culto compartido", "texto": "En febreiro de 2010 convocouse a bendición da Clemencia na igrexa das Nais Concepcionistas. En 2011 os dous titulares participaron xuntos na procesión propia do Xoves Santo." }
+        ] }
+    },
+    "S2": {
+      "portada": "03651",
+      "es": { "intro": "Al final del puente de Viveiro, la Capilla de la Misericordia nació de una escritura del 29 de julio de 1603: culto, memoria de los difuntos y ayuda a quienes lo necesitaban.",
+        "bloques": [
+          { "foto": "03380", "titulo": "La fachada", "texto": "Renacentista, con dos puertas, una ventana y espadaña. En lo alto, un escudo cuartelado que los Estatutos relacionan con los linajes Posada, Pajares, Somoza y Alfeirán." },
+          { "titulo": "Por dentro", "texto": "Nave con bóveda de medio cañón, reja ante el presbiterio y cúpula con pinturas de Camilo Díaz Baliño. El altar mayor, proyectado por Juan Sarmiento, está dedicado a la Asunción." },
+          { "titulo": "Un edificio vivo", "texto": "La Capilla se fundó por escritura de Rodrigo Alfonso Alfeirán. Hoy pertenece al Ayuntamiento y está cedida al Obispado para el culto." }
+        ] },
+      "gl": { "intro": "Ao final da ponte de Viveiro, a Capela da Misericordia naceu dunha escritura do 29 de xullo de 1603: culto, memoria dos defuntos e axuda a quen o necesitaba.",
+        "bloques": [
+          { "titulo": "A fachada", "texto": "Renacentista, con dúas portas, unha fiestra e espadana. En alto, un escudo cuartelado que os Estatutos relacionan cos liñaxes Posada, Pajares, Somoza e Alfeirán." },
+          { "titulo": "Por dentro", "texto": "Nave con bóveda de canón, reixa ante o presbiterio e cúpula con pinturas de Camilo Díaz Baliño. O altar maior, proxectado por Juan Sarmiento, está dedicado á Asunción." },
+          { "titulo": "Un edificio vivo", "texto": "A Capela fundouse por escritura de Rodrigo Alfonso Alfeirán. Hoxe pertence ao Concello e está cedida ao Bispado para o culto." }
+        ] }
+    },
+    "S3": {
+      "portada": "03208",
+      "es": { "intro": "Los tronos, las luces y la música convierten la calle en un templo en movimiento.",
+        "bloques": [
+          { "foto": "03183", "titulo": "El trono del Ecce-Homo", "texto": "Procede de Alcalá de Guadaíra y se atribuye a José Sanjuan. Su presentación de 2016 lo fecha en 1964; otra referencia, en 1962.", "nivel": "discrepancia_documentada" },
+          { "foto": "03294", "titulo": "El trono de la Clemencia", "texto": "Su conjunto de orfebrería procede de la Cofradía de la Virgen de la Piedad de Cabra, en Córdoba: candelabros de cola, candelería delantera y ánforas." },
+          { "foto": "03213", "titulo": "Libro y música", "texto": "El Libro de Reglas, obra de Orobio de la Torre, va encuadernado en terciopelo granate con adornos de metal cincelado. En 2026 acompañaron el cortejo tres formaciones musicales." }
+        ] },
+      "gl": { "intro": "Os tronos, as luces e a música converten a rúa nun templo en movemento.",
+        "bloques": [
+          { "titulo": "O trono do Ecce-Homo", "texto": "Procede de Alcalá de Guadaíra e atribúese a José Sanjuan. A súa presentación de 2016 data o en 1964; outra referencia, en 1962." },
+          { "titulo": "O trono da Clemencia", "texto": "O seu conxunto de ourivaría procede da Confraría da Virxe da Piedade de Cabra, en Córdoba: candelabros de cola, candelaría dianteira e ánforas." },
+          { "titulo": "Libro e música", "texto": "O Libro de Regras, obra de Orobio de la Torre, vai encadernado en veludo granate con adornos de metal cincelado. En 2026 acompañaron o cortexo tres formacións musicais." }
+        ] }
+    },
+    "S4": {
+      "portada": "03296",
+      "es": { "intro": "La Cofradía nace de una iniciativa de 2005 y se funda el 22 de abril de 2006, en Santiago de Compostela, por cinco estudiantes universitarios.",
+        "bloques": [
+          { "foto": "03211", "titulo": "Los primeros pasos", "texto": "El Viernes Santo de 2007 participó con el Ecce-Homo en la Procesión de la Pasión de la Cofradía del Santísimo Cristo de la Piedad." },
+          { "foto": "03337", "titulo": "Dos titulares, una procesión", "texto": "La Clemencia llegó en 2009 y se bendijo en 2010. En 2011 los dos titulares salieron juntos en la procesión propia del Jueves Santo." },
+          { "titulo": "Reconocimiento canónico", "texto": "El decreto del 18 de octubre de 2023 erigió la Cofradía como asociación pública de fieles y aprobó sus Estatutos. El aniversario de 2031 se cuenta desde la fundación de 2006." }
+        ] },
+      "gl": { "intro": "A Confraría nace dunha iniciativa de 2005 e fúndase o 22 de abril de 2006, en Santiago de Compostela, por cinco estudantes universitarios.",
+        "bloques": [
+          { "titulo": "Os primeiros pasos", "texto": "O Venres Santo de 2007 participou co Ecce-Homo na Procesión da Paixón da Confraría do Santísimo Cristo da Piedade." },
+          { "titulo": "Dous titulares, unha procesión", "texto": "A Clemencia chegou en 2009 e bendiciuse en 2010. En 2011 os dous titulares saíron xuntos na procesión propia do Xoves Santo." },
+          { "titulo": "Recoñecemento canónico", "texto": "O decreto do 18 de outubro de 2023 erixiu a Confraría como asociación pública de fieis e aprobou os seus Estatutos. O aniversario de 2031 cóntase desde a fundación de 2006." }
+        ] }
+    },
+    "S5": {
+      "portada": "03121",
+      "es": { "intro": "La Capilla se asoma a la ría, y la devoción de la Misericordia tiene sabor marinero.",
+        "bloques": [
+          { "titulo": "Los barcos de Celeiro", "texto": "Según los Estatutos, los barcos de Celeiro orientan la proa hacia la Capilla y hacen una ofrenda al partir. Es una tradición recogida por la institución.", "nivel": "tradicion_recogida_en_documento" },
+          { "foto": "03199", "titulo": "Tres Gracias y Novena", "texto": "El primer viernes de marzo es el día de las Tres Gracias; en septiembre se celebra la Novena. Cirios, exvotos y oraciones guardan peticiones y agradecimientos." },
+          { "titulo": "Relatos que se transmiten", "texto": "La tradición cuenta que la imagen llegó por el mar y recoge favores atribuidos al Ecce-Homo, como el de una niña caída de un balcón. Son relatos devocionales.", "nivel": "relato_devocional" }
+        ] },
+      "gl": { "intro": "A Capela asómase á ría, e a devoción da Misericordia ten sabor mariñeiro.",
+        "bloques": [
+          { "titulo": "Os barcos de Celeiro", "texto": "Segundo os Estatutos, os barcos de Celeiro orientan a proa cara á Capela e fan unha ofrenda ao partir. É unha tradición recollida pola institución." },
+          { "titulo": "Tres Gracias e Novena", "texto": "O primeiro venres de marzo é o día das Tres Gracias; en setembro celébrase a Novena. Cirios, exvotos e oracións gardan peticións e agradecementos." },
+          { "titulo": "Relatos que se transmiten", "texto": "A tradición conta que a imaxe chegou polo mar e recolle favores atribuídos ao Ecce-Homo, como o dunha nena caída dun balcón. Son relatos devocionais." }
+        ] }
+    },
+    "S6": {
+      "portada": "03669",
+      "es": { "intro": "Cada Jueves Santo los titulares salen en procesión desde la Capilla y recorren Viveiro hasta volver a ella.",
+        "bloques": [
+          { "foto": "03368", "titulo": "Una historia anterior", "texto": "Los Estatutos, citando prensa local, recuerdan salidas del Ecce-Homo en 1899, 1900 y 1901, y su participación en 1997 con la Hermandad del Prendimiento.", "nivel": "hemeroteca_citada_no_cotejada" },
+          { "foto": "03655", "titulo": "Un cortejo con tres referencias", "texto": "Cruz de Guía, Ecce-Homo y Clemencia. Llevadores, nazarenos, mantillas y responsables hacen posible la procesión." },
+          { "foto": "03428", "titulo": "Antes de la salida", "texto": "Conservar, montar y recoger los enseres es parte de la vida procesional: un trabajo discreto sin el que la noche del Jueves Santo no sería posible." }
+        ] },
+      "gl": { "intro": "Cada Xoves Santo os titulares saen en procesión desde a Capela e percorren Viveiro ata volver a ela.",
+        "bloques": [
+          { "titulo": "Unha historia anterior", "texto": "Os Estatutos, citando prensa local, lembran saídas do Ecce-Homo en 1899, 1900 e 1901, e a súa participación en 1997 coa Irmandade do Prendemento." },
+          { "titulo": "Un cortexo con tres referencias", "texto": "Cruz de Guía, Ecce-Homo e Clemencia. Levadores, nazarenos, mantillas e responsables fan posible a procesión." },
+          { "titulo": "Antes da saída", "texto": "Conservar, montar e recoller os aveños é parte da vida procesional: un traballo discreto sen o que a noite do Xoves Santo non sería posible." }
+        ] }
+    },
+    "S7": {
+      "portada": "03027",
+      "es": { "intro": "Estatutos, decretos, noticias y fotografías guardan la memoria de la Cofradía.",
+        "bloques": [
+          { "foto": "03461", "titulo": "Documentos", "texto": "Los Estatutos de 2023 reúnen la historia de la Capilla y de los titulares. El decreto del 18 de octubre de 2023 reconoce canónicamente la Cofradía." },
+          { "titulo": "El Grupo Joven", "texto": "Creado en 2026, está empezando su historia." },
+          { "foto": "03030", "titulo": "Hacia 2031", "texto": "El 22 de abril de 2031 se cumplirán veinticinco años de la fundación. El museo propone llegar a esa fecha con un inventario contrastado, un archivo fotográfico autorizado y testimonios documentados.", "nivel": "propuesta_futura" }
+        ] },
+      "gl": { "intro": "Estatutos, decretos, novas e fotografías gardan a memoria da Confraría.",
+        "bloques": [
+          { "titulo": "Documentos", "texto": "Os Estatutos de 2023 reúnen a historia da Capela e dos titulares. O decreto do 18 de outubro de 2023 recoñece canonicamente a Confraría." },
+          { "titulo": "O Grupo Xove", "texto": "Creado en 2026, está comezando a súa historia." },
+          { "titulo": "Cara a 2031", "texto": "O 22 de abril de 2031 cumpriranse vinte e cinco anos da fundación. O museo propón chegar a esa data cun inventario contrastado, un arquivo fotográfico autorizado e testemuños documentados." }
+        ] }
+    }
+  }
+}

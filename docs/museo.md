@@ -1,6 +1,6 @@
 # Museo Digital
 
-Direcciones: `/museo/`, las siete salas `/museo/<sala>/`, `/museo/catalogo/`, `/museo/cronologia/`, `/museo/pieza/<id>/` y `/museo/exposicion/<id>/`, con espejo en `/gl/`. Todo el contenido va en el HTML; JavaScript solo añade filtros y el resaltado del recorrido.
+Direcciones: `/museo/`, las siete salas `/museo/<sala>/` y las fichas `/museo/pieza/<id>/`, con espejo en `/gl/`. Todo el contenido va en el HTML; no hay JavaScript propio del museo. Menú: «Museo» despliega las siete salas.
 
 ## Piezas
 
@@ -9,11 +9,13 @@ Direcciones: `/museo/`, las siete salas `/museo/<sala>/`, `/museo/catalogo/`, `/
 | `datos/museo/museo.json` | Textos y fichas publicables (generado) |
 | `datos/museo/estado.json` | `aprobado`: ver abajo |
 | `scripts/museo/importar.py` | Importa el paquete de preproducción y deja fuera lo no publicable |
-| `datos/museo/lectura.json` | Texto de visitante: pares antes/después sobre el texto importado y notas que pasan a «Documentación y fuentes» |
+| `datos/museo/lectura.json` | Texto de ficha de visitante (pares antes/después). Las notas de investigación se conservan en los datos y no se muestran |
+| `datos/museo/salas.json` | Texto corto de cada sala (entrada y tres bloques, ES/GL), textos alternativos de las fotografías y foto de cada ficha |
+| `img/museo/` | 29 fotografías del cortejo de 2026 en WebP (1400 px y miniatura de 640 px) |
 | `scripts/museo.mjs` | Genera las páginas (lo llama `scripts/paginas.mjs`) |
 | `secciones/museo.css`, `secciones/museo.js` | Estilos e interacciones |
 
-Las páginas son una sección más de la web: usan la cabecera, el menú (con «Museo» y sus apartados), el selector de idioma y el pie de `plantilla.html`, y sus componentes (`cabpag`, `subnav`, `bloque`, `dos`, `tarjeta`, `cifras`, `linea`, `btn`, `etq`, `nota`). `secciones/museo.css` solo añade piezas propias con las variables del sitio (claro/oscuro incluidos). **El contenido del museo no lleva fotografías ni láminas**; solo el marco común conserva sus imágenes de siempre.
+Las páginas son una sección más de la web: usan la cabecera, el menú, el selector de idioma y el pie de `plantilla.html`. Cada página lleva una fotografía grande, una frase de entrada y tres bloques cortos; las fichas muestran foto (si existe) y sus datos conocidos. No hay catálogo, cronología ni «Documentación y fuentes» a la vista: esa información sigue en `museo.json`/`lectura.json` para quien deba revisarla.
 
 ## Publicación en dos pasos
 
@@ -45,12 +47,16 @@ El importador se detiene si el paquete trae fotografías autorizadas, facsímile
 
 ## Vista previa en un solo archivo
 
-`python3 scripts/museo/previa.py _site previa/index.html` (después de `node scripts/paginas.mjs` y `python3 scripts/empaquetar.py _site`) reúne las 82 páginas ES/GL del museo y las 10 páginas habituales de la web (con su cabecera, menú y pie reales, imágenes y tipografías incrustadas) en un único `index.html` con rutas `#es-inicio`, `#es-museo-catalogo`, `#gl-museo-pieza-M-002`… Funciona abriéndolo con `file://` y dentro de un visor, sin red. Lleva `noindex` y no es la web publicada: los enlaces al resto de la web se muestran como texto.
+`python3 scripts/museo/previa.py _site previa/index.html` (después de `node scripts/paginas.mjs` y `python3 scripts/empaquetar.py _site`) reúne las páginas ES/GL del museo y las 10 páginas habituales de la web en un solo archivo navegable.
 
 ## Fotografías retenidas
 
 Las 22 fotografías «Archivo de la Cofradía» (2007 y 2008) quedan fuera de la web hasta comprobar su autorización: sus archivos están en `reservado/` (no se publica) y sus fichas en `reservado/galeria-retenida.json`. Las cifras de la sala VII salen de `datos/galeria.json` en cada generación. Para devolverlas: ver `_ayuda` de ese JSON.
 
-## Texto de visitante y «Documentación y fuentes»
+## Fotografías de 2026
 
-El texto principal cuenta lo que se sabe. Fuentes, nivel de evidencia, notas de investigación y datos pendientes van en «Documentación y fuentes» (final de cada sala, ficha y recorrido; desplegable en cada hito de la cronología). Siguen visibles junto al texto los niveles que afectan a una atribución, una fecha o a si algo es tradición o proyecto (`VISIBLE` en `scripts/museo.mjs`). Para cambiar un texto: `datos/museo/lectura.json` (cada par debe encontrarse en el texto importado o la generación se detiene).
+Las 29 fotografías de `img/museo/` proceden de la carpeta compartida de fotos de este año (carpeta «FOTOS MISE maria»). **Autoría pendiente de confirmar:** las páginas no llevan crédito. Las fotos del álbum de 2017 de terceros (Pedro Michelena) no se usan. Se evitaron primeros planos de personas reconocibles. Pendiente: fotos de la Capilla por dentro (nave, bóveda, reja, cúpula, altar), de la ría/Celeiro y de documentos.
+
+## Texto de visitante
+
+El texto de sala está en `datos/museo/salas.json` y solo dice lo que ya figura en los datos. Se muestran en línea solo los matices que afectan a una atribución, una fecha o a si algo es tradición o proyecto.
