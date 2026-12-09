@@ -123,6 +123,18 @@ with sync_playwright() as pw:
         pg.click("#btn-prog-culto-prueba"); pg.locator("dialog button:has-text('Confirmar')").click(); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1, "coste y acción al programar")
         pg.click("#btn-real-culto-prueba"); ok(ev(pg, "libro.fondos.caja") == caja - 15000 and ev(pg, "acciones.disponibles") == ac - 1 and "realizada" in pg.inner_text("#lista-prog"), "realizar no cobra otra vez")
     prueba("V3D-16", "actividades: sin datos explicadas; con datos de prueba se programan y realizan sin doble cobro", t16)
+    def t17():
+        if not os.path.exists(AXE): raise AssertionError("axe-core no disponible: NO EJECUTADO")
+        axe = open(AXE).read(); total = []
+        for tema in ("claro", "oscuro"):
+            pg = abrir(b); pg.evaluate("document.documentElement.dataset.tema=%s" % json.dumps("claro" if tema == "claro" else "oscuro"))
+            pg.evaluate(axe); r = pg.evaluate("axe.run().then(r=>r.violations.map(v=>v.id+':'+v.nodes[0].target.join(' ')))"); total += ["portada/%s: %s" % (tema, x) for x in r]
+            nueva(pg, "normal"); ir(pg, "agenda"); pg.click("#btn-pron"); pg.click("#btn-salir"); pg.locator("dialog button:has-text('Confirmar')").click(); pg.click("#btn-tr-iniciar-marcha"); pg.click("#btn-hasta-paso"); pg.click("#btn-tr-entrar-maniobra")
+            for d in ("tienda", "instalaciones", "agenda", "patrimonio", "economia"):
+                pg.click("#nav-" + d); pg.evaluate("document.documentElement.dataset.tema=%s" % json.dumps(tema if tema == "claro" else "oscuro")); pg.evaluate(axe)
+                r = pg.evaluate("axe.run().then(r=>r.violations.map(v=>v.id+':'+v.nodes[0].target.join(' ')))"); total += ["%s/%s: %s" % (d, tema, x) for x in r]
+        ok(not total, "violaciones axe: " + " | ".join(total[:5]))
+    prueba("V3D-17", "axe-core (Chromium): portada y carrera normal (tienda, instalaciones, agenda con Carlos V en maniobra, patrimonio, economía), claro/oscuro", t17)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")
