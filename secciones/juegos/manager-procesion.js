@@ -40,6 +40,18 @@
     no_en_puerta: { es: "La cabeza aún no ha llegado al tramo de vuelta.", gl: "A cabeza aínda non chegou ao tramo de volta." },
     no_en_capilla: { es: "La cabeza aún no ha llegado a la capilla.", gl: "A cabeza aínda non chegou á capela." },
     minutos_invalidos: { es: "Minutos no válidos.", gl: "Minutos non válidos." },
+    sin_pronostico: { es: "Primero hay que consultar el pronóstico simulado.", gl: "Primeiro hai que consultar o pronóstico simulado." },
+    pronostico_existente: { es: "Ya hay un pronóstico para esta jornada.", gl: "Xa hai un pronóstico para esta xornada." },
+    decision_pendiente: { es: "Falta decidir: salir, aplazar o suspender.", gl: "Falta decidir: saír, aprazar ou suspender." },
+    decision_tomada: { es: "La decisión ya está tomada.", gl: "A decisión xa está tomada." },
+    decision_invalida: { es: "Decisión no válida.", gl: "Decisión non válida." },
+    confirmacion_riesgo: { es: "Con riesgo alto hay que confirmar expresamente la salida (y no es una decisión premiada).", gl: "Con risco alto hai que confirmar expresamente a saída (e non é unha decisión premiada)." },
+    jornada_aplazada_invalida: { es: "La nueva jornada debe ser posterior.", gl: "A nova xornada debe ser posterior." },
+    catalogo_incidencias_ausente: { es: "No hay catálogo de incidencias: no se inventa ninguna.", gl: "Non hai catálogo de incidencias: non se inventa ningunha." },
+    tramo_ya_comprobado: { es: "Ese tramo ya se comprobó.", gl: "Ese tramo xa se comprobou." },
+    incidencia_inexistente: { es: "No existe esa incidencia.", gl: "Non existe esa incidencia." },
+    incidencia_estado: { es: "La incidencia no está en un estado que lo permita.", gl: "A incidencia non está nun estado que o permita." },
+    opcion_invalida: { es: "Opción de resolución no válida.", gl: "Opción de resolución non válida." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
   });
   const no = (c, extra) => ({ codigo: c, mensaje: (MENSAJES[c] || E().MENSAJES[c] || MENSAJES.carga_invalida).es + (extra ? " (" + extra + ")" : "") });
@@ -86,7 +98,7 @@
         if (!RE_FECHA.test(c.jornada || "") || !esObj(c.inicio) || !relojOk(c.inicio) || (c.inicio.fecha !== c.jornada && c.inicio.fecha !== sumarDias(c.jornada, 1))) return no("jornada_invalida"); if (!Array.isArray(c.secciones) || !c.secciones.length || c.secciones.length > 40) return no("secciones_invalidas");
         const ids = new Set(); for (const s of c.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) return no("secciones_invalidas"); ids.add(s.id); } const f = revisar(c.secciones, g.longitud, c.limites, false); return f ? no(f) : null; },
       calcular: (b, c) => { b.procesion = { v: 1, estado: "listo", jornada: c.jornada, inicio: copia(c.inicio), reloj: copia(c.inicio), grafo: crearGrafo(c.recorrido), limites: copia(c.limites), ordenVerificado: c.ordenVerificado === true, discrepancias: copia(DISCREPANCIAS),
-        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
+        secciones: c.secciones.map(s => ({ id: s.id, tipo: s.tipo, largo: s.largo, cabeza: s.cabeza })), hitos: {}, meteo: { pronostico: null, decision: null, aplazamientos: 0 }, incidencias: [], incidenciaAbierta: null, chequeos: {}, historial: [{ estado: "listo", minuto: c.inicio.minuto, fecha: c.inicio.fecha }] }; return { cambios: { procesion: b.procesion }, resultado: { longitud: pr(b).grafo.longitud } }; } },
     avanzar: { propietario: "procesional", escribe: ["procesion"],   // `todos` = misma distancia para todo el cortejo; `avances` = distancias por sección
       validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!["en-marcha", "retorno"].includes(P.estado)) return no("transicion_invalida", P.estado); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia"); if (!esObj(c) || ((c.todos === undefined) === (c.avances === undefined))) return no("avance_invalido");
         const mov = {}; if (c.todos !== undefined) { if (!ENT(c.todos) || c.todos < 1) return no("avance_invalido"); for (const s of P.secciones) mov[s.id] = c.todos; } else { if (!esObj(c.avances) || !Object.keys(c.avances).length) return no("avance_invalido"); for (const [k, v] of Object.entries(c.avances)) { if (!P.secciones.some(s => s.id === k)) return no("seccion_inexistente"); if (!ENT(v) || v < 0) return no("avance_invalido"); mov[k] = v; } }
@@ -97,22 +109,64 @@
       calcular: (b, c) => { const R = pr(b).reloj, t = R.minuto + c.minutos; R.fecha = sumarDias(R.fecha, Math.floor(t / 1440)); R.minuto = t % 1440; return { cambios: { procesion: pr(b) }, resultado: { fecha: R.fecha, minuto: R.minuto, jornada: pr(b).jornada } }; } }
   };
   for (const [nombre, [desde, hacia]] of Object.entries(TRANS)) COMANDOS[nombre] = { propietario: "procesional", escribe: ["procesion"],
-    validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!desde.includes(P.estado)) return no("transicion_invalida", P.estado + "→" + hacia); if (nombre !== "reanudar" && P.incidenciaAbierta) return no("transicion_invalida", "incidencia");
+    validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (!desde.includes(P.estado)) return no("transicion_invalida", P.estado + "→" + hacia); if (nombre === "iniciar-marcha" && P.meteo.pronostico !== null && !(P.meteo.decision && P.meteo.decision.opcion === "salir")) return no("decision_pendiente"); if (P.incidenciaAbierta) return no("transicion_invalida", "incidencia");
       if (nombre === "iniciar-retorno") { const ini = P.grafo.aristas.find(a => a.id === "puente-vuelta").inicio; if (P.secciones[0].cabeza < ini) return no("no_en_puerta"); } if (nombre === "finalizar" && P.secciones[0].cabeza < P.grafo.longitud) return no("no_en_capilla"); return null; },
     calcular: b => { const P = pr(b); P.estado = hacia; P.historial.push({ estado: hacia, minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: hacia } }; } };
   COMANDOS.suspender = { propietario: "procesional", escribe: ["procesion"], validar: e => base(e), calcular: b => { const P = pr(b); P.estado = "suspendido"; P.historial.push({ estado: "suspendido", minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: "suspendido", penalizacion: false } }; } };
   // Reabrir una procesión terminal no la reinicia: solo se ofrece el balance
   COMANDOS["reabrir-procesion"] = { propietario: "procesional", escribe: ["procesion"], validar: e => (!hay(e) ? no("procesion_no_iniciada") : no(TERMINALES.includes(pr(e).estado) ? "procesion_terminal" : "transicion_invalida")), calcular: b => ({ cambios: {}, resultado: {} }) };
-  /*@@B*/
+  // ---------- B · Meteorología simulada, decisión e incidencias ----------
+  // Umbrales de riesgo ORIGINALES pendientes: propuesta técnica no aprobada, sustituible por ctx.config.meteo
+  const METEO_REFERENCIA = Object.freeze({ estado: "propuesta_no_aprobada", medio: 30, alto: 55, grave: 80 });
+  const meteoCfg = ctx => Object.assign({}, METEO_REFERENCIA, (ctx && ctx.config && ctx.config.meteo) || {});
+  const riesgoDe = (pct, k) => (pct >= k.grave ? "grave" : pct >= k.alto ? "alto" : pct >= k.medio ? "medio" : "bajo");
+  const probIncidencia = prep => Math.max(0, 40 - Math.floor(prep * 40 / 100));   // propuesta: con preparación 100 no hay incidencia inevitable
+  const incOpc = o => esObj(o) && idOk(o.id) && ENT(o.costeCents) && o.costeCents >= 0;
+  const catalogoInc = ctx => (ctx && esObj(ctx.incidencias) && Array.isArray(ctx.incidencias.tipos) && ctx.incidencias.tipos.length && ctx.incidencias.tipos.every(t => esObj(t) && idOk(t.id) && Array.isArray(t.opciones) && t.opciones.length && t.opciones.every(incOpc)) ? ctx.incidencias.tipos : null);
+  const incDe = (P, id) => P.incidencias.find(i => i.id === id) || null;
+  Object.assign(COMANDOS, {
+    "generar-pronostico": { propietario: "procesional", escribe: ["procesion"],
+      validar: e => { const r = base(e); if (r) return r; const P = pr(e); if (P.estado !== "listo") return no("transicion_invalida", P.estado); return P.meteo.pronostico ? no("pronostico_existente") : null; },
+      calcular: (b, c, api, ctx) => { const P = pr(b), k = meteoCfg(ctx), pct = Math.floor(api.rng() * 101), inc = 5 + Math.floor(api.rng() * 16), riesgo = riesgoDe(pct, k);
+        P.meteo.pronostico = { simulado: true, fuente: "simulacion", probabilidadPct: pct, incertidumbrePct: inc, riesgo, costeOportunidad: { aplazar: "fecha_alternativa_sin_garantia", suspender: "sin_procesion_este_ejercicio", salir: "riesgo_" + riesgo } };
+        return { cambios: { procesion: P }, resultado: copia(P.meteo.pronostico) }; } },
+    decidir: { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; const P = pr(e); if (P.estado !== "listo") return no("transicion_invalida", P.estado); if (!P.meteo.pronostico) return no("sin_pronostico"); if (P.meteo.decision) return no("decision_tomada"); if (!esObj(c) || !["salir", "aplazar", "suspender"].includes(c.opcion)) return no("decision_invalida");
+        if (c.opcion === "salir" && ["alto", "grave"].includes(P.meteo.pronostico.riesgo) && c.confirmarRiesgo !== true) return no("confirmacion_riesgo"); if (c.opcion === "aplazar" && !(RE_FECHA.test(c.nuevaJornada || "") && c.nuevaJornada > P.jornada)) return no("jornada_aplazada_invalida"); return null; },
+      calcular: (b, c) => { const P = pr(b), pron = P.meteo.pronostico, riesgo = pron.riesgo, insegura = c.opcion === "salir" && ["alto", "grave"].includes(riesgo);
+        if (c.opcion === "aplazar") { P.jornada = c.nuevaJornada; P.inicio.fecha = c.nuevaJornada; P.reloj = { fecha: c.nuevaJornada, minuto: P.inicio.minuto }; P.meteo.aplazamientos += 1; P.meteo.pronostico = null; P.meteo.decision = null; P.historial.push({ estado: "aplazada", minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { opcion: "aplazar", jornada: c.nuevaJornada } }; }
+        P.meteo.decision = { opcion: c.opcion, riesgo, premiable: !insegura, responsable: c.opcion === "suspender" && ["alto", "grave"].includes(riesgo) };
+        if (c.opcion === "suspender") { P.estado = "suspendido"; P.historial.push({ estado: "suspendido", minuto: P.reloj.minuto, fecha: P.reloj.fecha }); }
+        return { cambios: { procesion: P }, resultado: copia(P.meteo.decision) }; } },
+    "comprobar-incidencia": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c, ctx) => { const r = base(e); if (r) return r; const P = pr(e); if (!["en-marcha", "retorno"].includes(P.estado) || P.incidenciaAbierta) return no("transicion_invalida", P.estado); if (!esObj(c) || !ORDEN_ARISTAS.includes(c.arista) || !ENT(c.preparacion) || c.preparacion < 0 || c.preparacion > 100) return no("carga_invalida"); if (P.chequeos[c.arista]) return no("tramo_ya_comprobado"); return catalogoInc(ctx) ? null : no("catalogo_incidencias_ausente"); },
+      calcular: (b, c, api, ctx) => { const P = pr(b), cat = catalogoInc(ctx); P.chequeos[c.arista] = true; const hay = Math.floor(api.rng() * 100) < probIncidencia(c.preparacion);
+        if (!hay) return { cambios: { procesion: P }, resultado: { incidencia: null } };
+        const t = cat[Math.min(cat.length - 1, Math.floor(api.rng() * cat.length))], id = "inc-" + (P.incidencias.length + 1);
+        P.incidencias.push({ id, arista: c.arista, tipo: t.id, estado: "abierta", opciones: copia(t.opciones), previo: P.estado, opcion: null, costeCents: 0 }); P.incidenciaAbierta = id; P.estado = "pausa"; P.historial.push({ estado: "incidencia", minuto: P.reloj.minuto, fecha: P.reloj.fecha });
+        return { cambios: { procesion: P }, resultado: { incidencia: id, tipo: t.id } }; } },
+    "reconocer-incidencia": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !idOk(c.id)) return no("carga_invalida"); const i = incDe(pr(e), c.id); return !i ? no("incidencia_inexistente") : i.estado !== "abierta" ? no("incidencia_estado") : null; },
+      calcular: (b, c) => { incDe(pr(b), c.id).estado = "reconocida"; return { cambios: { procesion: pr(b) }, resultado: {} }; } },
+    "resolver-incidencia": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !idOk(c.id) || !idOk(c.opcion)) return no("carga_invalida"); const i = incDe(pr(e), c.id); if (!i) return no("incidencia_inexistente"); if (i.estado !== "reconocida") return no("incidencia_estado"); const o = i.opciones.find(x => x.id === c.opcion); if (!o) return no("opcion_invalida"); return o.costeCents > 0 && E().resumen(e).libre < o.costeCents ? no("caja_libre_insuficiente") : null; },
+      calcular: (b, c) => { const i = incDe(pr(b), c.id), o = i.opciones.find(x => x.id === c.opcion); i.estado = "resuelta"; i.opcion = o.id; i.costeCents = o.costeCents;
+        const mov = o.costeCents > 0 ? [Object.assign({ fondo: E().fondoDe(c), importe: -o.costeCents }, E().meta({ ambito: "ordinario", categoria: "procesion-bandas", proyecto: "procesion:" + c.id, conceptoEs: "Resolución de incidencia en la procesión", conceptoGl: "Resolución de incidencia na procesión" }))] : [];
+        return { cambios: { procesion: pr(b) }, movimientos: mov, resultado: { costeCents: o.costeCents } }; } },
+    "volver-marcha": { propietario: "procesional", escribe: ["procesion"],
+      validar: (e, c) => { const r = base(e); if (r) return r; if (!esObj(c) || !idOk(c.id)) return no("carga_invalida"); const i = incDe(pr(e), c.id); return !i ? no("incidencia_inexistente") : i.estado !== "resuelta" || pr(e).incidenciaAbierta !== i.id ? no("incidencia_estado") : null; },
+      calcular: (b, c) => { const P = pr(b), i = incDe(P, c.id); P.incidenciaAbierta = null; P.estado = i.previo; P.historial.push({ estado: i.previo, minuto: P.reloj.minuto, fecha: P.reloj.fecha }); return { cambios: { procesion: P }, resultado: { estado: i.previo } }; } }
+  });
   /*@@C*/
   /*@@D*/
   // ---------- Lectura pura ----------
   const balance = e => (hay(e) && pr(e).balance ? copia(pr(e).balance) : null);
   function problemas(e) {
-    if (!hay(e)) return []; const P = pr(e), err = []; if (!ESTADOS.includes(P.estado)) err.push("estado"); const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito })) : [] });
+    if (!hay(e)) return []; const P = pr(e), err = []; if (!ESTADOS.includes(P.estado)) err.push("estado"); if (P.incidenciaAbierta !== null && !(incDe(P, P.incidenciaAbierta) && ["abierta", "reconocida", "resuelta"].includes(incDe(P, P.incidenciaAbierta).estado))) err.push("incidencia abierta"); if (P.incidencias.filter(i => i.estado !== "resuelta").length > 1) err.push("varias incidencias abiertas"); if (P.meteo.decision && !P.meteo.pronostico) err.push("decisión sin pronóstico");
+    const g = crearGrafo({ tramos: P.grafo && P.grafo.aristas ? P.grafo.aristas.map(a => ({ id: Object.keys(ARISTAS).find(k => ARISTAS[k].id === a.id), es: a.es, gl: a.gl, puntos: a.puntos, hito: a.hito })) : [] });
     if (!g || g.longitud !== P.grafo.longitud || g.aristas.some((a, i) => a.longitud !== P.grafo.aristas[i].longitud || a.inicio !== P.grafo.aristas[i].inicio)) return ["grafo"]; if (!limOk(P.limites)) err.push("límites"); if (!relojOk(P.reloj) || !relojOk(P.inicio) || P.reloj.fecha < P.inicio.fecha || (P.reloj.fecha === P.inicio.fecha && P.reloj.minuto < P.inicio.minuto)) err.push("reloj");
     const ids = new Set(); for (const s of P.secciones) { if (!secOk(s, g.longitud) || ids.has(s.id)) err.push("sección " + s.id); ids.add(s.id); } if (!err.length) { const f = revisar(P.secciones, g.longitud, P.limites, false); if (f) err.push("secciones: " + f); }
     if (P.estado === "finalizado" && P.secciones[0].cabeza < g.longitud) err.push("finalizada sin llegar"); if (P.balance && !TERMINALES.includes(P.estado)) err.push("balance sin terminar"); return err; }
   const REGISTRO = Object.freeze(Object.assign({}, (global.ManagerReputacion || global.ManagerPlano || global.ManagerInstalaciones || {}).REGISTRO || {}, COMANDOS));
-  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
+  global.ManagerProcesion = Object.freeze({ TIPOS, ESTADOS, TERMINALES, ORDEN_ARISTAS, DISCREPANCIAS, METEO_REFERENCIA, probIncidencia, MENSAJES, COMANDOS: Object.freeze(COMANDOS), REGISTRO, crearGrafo, posicion, posiciones, revisar, balance, problemas });
 })(typeof window !== "undefined" ? window : globalThis);
