@@ -136,8 +136,10 @@ casos = {
 for nombre, cuerpo in casos.items():
     servir(D7, n=0)
     RESPUESTAS[ruta(date(2026, 12, 14))] = (200, "text/html", cuerpo)
-    c, e, d, err = ejecutar("2026-12-08T00:20:00+01:00", real)
-    ok = c == 0 and "2026-12-14" in e["fallidos"] and "2026-12-14" not in d["dias"] and all(d["dias"][k] == real["dias"][k] for k in real["dias"] if k >= "2026-12-05")
+    # El archivo real avanza cada día: se parte de lo que existía el 08/12 (si no, el 14/12 ya estaría «obtenido» y no se probaría su rechazo)
+    real_8 = dict(real, dias={k: v for k, v in real["dias"].items() if k <= "2026-12-08"})
+    c, e, d, err = ejecutar("2026-12-08T00:20:00+01:00", real_8)
+    ok = c == 0 and "2026-12-14" in e["fallidos"] and "2026-12-14" not in d["dias"] and all(d["dias"][k] == real_8["dias"][k] for k in real_8["dias"] if k >= "2026-12-05")
     prueba(f"manipulada ({nombre}): rechazada", ok, (e or {}).get("fallidos", {}).get("2026-12-14", err[-150:]))
 servir(D7, n=0)
 RESPUESTAS[ruta(date(2026, 12, 14))] = (200, "application/json", "{}")
