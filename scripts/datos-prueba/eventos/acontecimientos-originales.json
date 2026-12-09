@@ -1,0 +1,27 @@
+{
+  "status": "no_recuperado",
+  "expected_count": 44,
+  "entries": [],
+  "categories": [
+    {
+      "id": "inicial",
+      "expected_count": 8,
+      "recovered_count": 0
+    },
+    {
+      "id": "inesperado",
+      "expected_count": 24,
+      "recovered_count": 0
+    },
+    {
+      "id": "contextual",
+      "expected_count": 8,
+      "recovered_count": 0
+    },
+    {
+      "id": "extraordinario",
+      "expected_count": 4,
+      "recovered_count": 0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T10-01",
+    "case": "Cooldown",
+    "initial": "Dos eventos importantes usados",
+    "operation": "Intentar tercerimportante",
+    "expected": "No elegible",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "10_ACONTECIMIENTOS",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T10-02",
+    "case": "Extraordinaria",
+    "initial": "Sinhito verificado",
+    "operation": "Solicitar salidaextraordinaria",
+    "expected": "No elegible,niinvitación inventada",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "10_ACONTECIMIENTOS",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T10-03",
+    "case": "Persistencia",
+    "initial": "Consecuencia diferidaviva",
+    "operation": "Avanzar4semanasyrecargar",
+    "expected": "Una aplicación enfecha correcta",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "10_ACONTECIMIENTOS",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]

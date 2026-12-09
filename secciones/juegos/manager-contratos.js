@@ -184,6 +184,7 @@
     if ("cofrades" in e && !esObj(e.cofrades)) mal("cofrades");
     else if (esObj(e.cofrades) && global.ManagerCofrades && typeof global.ManagerCofrades.problemas === "function") for (const m of global.ManagerCofrades.problemas(e)) mal("cofrades: " + m);
     if (esObj(e.progresion) && "v" in e.progresion && global.ManagerProgresion && typeof global.ManagerProgresion.problemas === "function") for (const m of global.ManagerProgresion.problemas(e)) mal("progresión: " + m);
+    if (esObj(e.eventos) && "v" in e.eventos && global.ManagerEventos && typeof global.ManagerEventos.problemas === "function") for (const m of global.ManagerEventos.problemas(e)) mal("eventos: " + m);
     if (esObj(e.calendario) && "agenda" in e.calendario && global.ManagerAgenda && typeof global.ManagerAgenda.problemas === "function") for (const m of global.ManagerAgenda.problemas(e)) mal("agenda: " + m);
     if (esObj(e.calendario) && "reloj" in e.calendario && global.ManagerReloj && typeof global.ManagerReloj.problemas === "function") for (const m of global.ManagerReloj.problemas(e)) mal("reloj: " + m);
     if ("patrimonio" in e && !esObj(e.patrimonio)) mal("patrimonio");

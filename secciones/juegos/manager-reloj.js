@@ -29,7 +29,7 @@
   const anio = f => Number(f.slice(0, 4));
   const rel = e => e.calendario.reloj;
   const accMax = ctx => (ctx && ctx.config && ENT(ctx.config.accionesSemana) && ctx.config.accionesSemana > 0 ? ctx.config.accionesSemana : ACCIONES_SEMANA);
-  const ORDEN = Object.freeze(["entrega", "restauracion", "tercer-paso", "retorno-prestamo", "retorno-cesion"]);
+  const ORDEN = Object.freeze(["entrega", "restauracion", "tercer-paso", "retorno-prestamo", "retorno-cesion", "evento-diferido"]);
   // Cola de vencimientos con fecha (lectura pura); ordenada por fecha, tipo e id
   function vencimientos(e) {
     const v = [], T = e.tienda, P = e.patrimonio;
@@ -40,6 +40,7 @@
       for (const [id, p] of Object.entries(P.prestamos || {})) if (real(p.retorno)) v.push({ fecha: p.retorno, tipo: "retorno-prestamo", id });
       for (const [id, d] of Object.entries(P.donaciones || {})) if (d.estado === "cesion" && d.cesion && real(d.cesion.retorno)) v.push({ fecha: d.cesion.retorno, tipo: "retorno-cesion", id });
     }
+    if (esObj(e.eventos) && esObj(e.eventos.pendientes)) for (const [id, p] of Object.entries(e.eventos.pendientes)) if (p.estado === "pendiente" && real(p.fechaAplicar)) v.push({ fecha: p.fechaAplicar, tipo: "evento-diferido", id });
     return v.sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : ORDEN.indexOf(a.tipo) - ORDEN.indexOf(b.tipo) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
   // Fecha destino (sin aplicar paradas) según el modo
