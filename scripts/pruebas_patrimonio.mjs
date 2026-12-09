@@ -110,5 +110,51 @@ prueba("PAT-A06", "Revisión por lote, determinismo, guardado/carga y estados an
   const viejo = nuevo(); delete viejo.patrimonio; ok(X.validarEstado(X.sellar(viejo)).length === 0, "estado antiguo sin porción patrimonio");
 });
 
+// ===== Subtrabajo B =====
+const TPC = { miembros: 650, organizacion: 80, costeRecurrenteCents: 1000, espacioNecesario: 10, financiacionAprobada: true, participacion: 1, semanasFase: { TP_01: 2, TP_02: 4, TP_03: 6, TP_04: 3, TP_05: 2, TP_06: 1 } };   // FIXTURE: parámetros de prueba, no datos del proyecto
+const cof = (N, org, caja) => { let e = bien(bien(nuevo(caja), "iniciar-patrimonio", {}), "establecer-poblacion", { total: N }); return bien(e, "establecer-grupos", { grupos: { organizacion: org } }); };
+const DON = { id: "don-manto", nombre: { es: "Manto donado", gl: "Manto doado" }, tipo: "manto", espacio: 4, compatibleCon: ["ecce-homo"] };
+
+prueba("PAT-B01", "Donación: cabe → se recibe; no cabe → diferida, nunca desaparece; cesión temporal documentada; sin espacio conocido → rechazo", () => {
+  const e = base(); mal(e, "recibir-donacion", DON, "sin_espacio_conocido"); mal(e, "recibir-donacion", DON, "sin_espacio_conocido", { espacioLibre: null }); mal(e, "recibir-donacion", Object.assign({}, DON, { tipo: "imagen" }), "donacion_invalida", { espacioLibre: 10 }); mal(nuevo(), "recibir-donacion", DON, "patrimonio_no_iniciado", { espacioLibre: 10 });
+  const caja = e.libro.fondos.caja, a = bien(e, "recibir-donacion", DON, { espacioLibre: 10 }); ok(a.inventario.some(x => x.id === "don-manto" && x.costePagado === 0 && x.origen === "donacion") && a.libro.fondos.caja === caja && a.libro.movimientos.length === 0 && a.patrimonio.donaciones["don-manto"].estado === "recibida", "recibida sin coste");
+  mal(a, "recibir-donacion", DON, "donacion_invalida", { espacioLibre: 10 });
+  let d = bien(e, "recibir-donacion", DON, { espacioLibre: 3 }); ok(d.patrimonio.donaciones["don-manto"].estado === "diferida" && !d.inventario.some(x => x.id === "don-manto") && d.patrimonio.donaciones["don-manto"].nombre.es === "Manto donado", "diferida con sus datos conservados");
+  mal(d, "aceptar-donacion", { id: "don-manto" }, "sin_hueco", { espacioLibre: 3 }); mal(d, "aceptar-donacion", { id: "don-manto" }, "sin_espacio_conocido"); mal(d, "aceptar-donacion", { id: "otra" }, "donacion_inexistente", { espacioLibre: 9 });
+  const c = bien(d, "ceder-donacion", { id: "don-manto", entidad: "museo-uno", retorno: "2027-12-01" }); ok(c.patrimonio.donaciones["don-manto"].estado === "cesion" && c.patrimonio.donaciones["don-manto"].cesion.retorno === "2027-12-01", "cesión documentada"); mal(d, "ceder-donacion", { id: "don-manto", entidad: "museo-uno", retorno: "2027-04-01" }, "fecha_invalida");
+  const f = bien(c, "aceptar-donacion", { id: "don-manto" }, { espacioLibre: 4 }); ok(f.inventario.some(x => x.id === "don-manto") && f.patrimonio.donaciones["don-manto"].estado === "recibida" && !("cesion" in f.patrimonio.donaciones["don-manto"]), "aceptada cuando hay hueco");
+  ok(X.validarEstado(a).length === 0 && X.validarEstado(d).length === 0 && X.validarEstado(c).length === 0 && X.validarEstado(f).length === 0, "estados válidos");
+  const g = bien(bien(f, "catalogar-pieza", { id: "don-manto", tipo: "manto", compatibleCon: ["ecce-homo"] }), "vestir-imagen", { imagen: "ecce-homo", pieza: "don-manto" }); ok(g.patrimonio.vestidor["ecce-homo"].manto === "don-manto", "la donación se puede vestir");
+});
+
+prueba("PAT-B02", "Entrega aplazada: el pedido sigue pendiente con aviso, sin segunda obligación", () => {
+  const Cs = { catalogo: cat([art("manto-a", { weeks: 3 })]) }; let e = bien(bien(base(), "cotizar-articulo", { id: "cot-uno", articuloId: "manto-a" }, Cs), "confirmar-compra", Object.assign({ cotizacionId: "cot-uno" }, CB), Cs);
+  const comp = JSON.stringify(e.economia.compromisos), enc = JSON.stringify(e.encargos); const a = bien(e, "aplazar-entrega", { id: "cot-uno", motivo: "Sin espacio en el almacén" }); ok(a.patrimonio.avisos["cot-uno"].motivo.length > 0 && JSON.stringify(a.economia.compromisos) === comp && JSON.stringify(a.encargos) === enc && a.libro.movimientos.length === e.libro.movimientos.length, "aviso sin tocar compromisos ni encargos");
+  mal(e, "aplazar-entrega", { id: "nada", motivo: "x" }, "entrega_no_pendiente"); mal(e, "aplazar-entrega", { id: "cot-uno" }, "carga_invalida"); const lleg = bien(conFecha(a, "2027-05-01"), "entregar-pedido", Object.assign({ id: "cot-uno" }, CB), Cs); ok(lleg.inventario.some(x => x.id === "bien-cot-uno") && X.validarEstado(lleg).length === 0, "después se entrega con normalidad");
+  mal(lleg, "aplazar-entrega", { id: "cot-uno", motivo: "x" }, "entrega_no_pendiente");
+});
+
+prueba("PAT-B03", "Tercer paso: sin parámetros pendientes se bloquea; con ellos, fases secuenciales con coste y plazos de datos", () => {
+  const e = cof(650, 80, 6000000), K = c => ({ config: { tercerPaso: c } });
+  mal(e, "iniciar-tercer-paso", {}, "tercer_paso_bloqueado"); for (const q of ["miembros", "organizacion", "costeRecurrenteCents", "espacioNecesario", "financiacionAprobada", "participacion"]) { const c = Object.assign({}, TPC); delete c[q]; mal(e, "iniciar-tercer-paso", {}, "tercer_paso_bloqueado", K(c)); }
+  mal(cof(649, 80), "iniciar-tercer-paso", {}, "requisito_no_cumplido", K(TPC)); mal(cof(650, 79), "iniciar-tercer-paso", {}, "requisito_no_cumplido", K(TPC)); mal(e, "iniciar-tercer-paso", {}, "requisito_no_cumplido", K(Object.assign({}, TPC, { financiacionAprobada: false }))); mal(nuevo(), "iniciar-tercer-paso", {}, "patrimonio_no_iniciado", K(TPC));
+  let s = bien(e, "iniciar-tercer-paso", {}, K(TPC)); mal(s, "iniciar-tercer-paso", {}, "tercer_paso_iniciado", K(TPC)); mal(e, "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_01" }, CB), "tercer_paso_no_iniciado", K(TPC));
+  mal(s, "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_02" }, CB), "fase_no_secuencial", K(TPC)); mal(s, "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_01" }, CB), "semanas_desconocidas", K(Object.assign({}, TPC, { semanasFase: {} })));
+  const caja = s.libro.fondos.caja; let total = 0;
+  for (const f of PA.TERCER_PASO) { const k = TPC.semanasFase[f.id]; s = bien(s, "avanzar-fase-tercer-paso", Object.assign({ fase: f.id }, CB), K(TPC)); total += f.costeCents; ok(s.libro.fondos.caja === caja - total, "pago de " + f.id);
+    const sig = PA.TERCER_PASO[PA.TERCER_PASO.indexOf(f) + 1]; if (sig) { mal(s, "avanzar-fase-tercer-paso", Object.assign({ fase: sig.id }, CB), "fase_en_curso", K(TPC)); }
+    mal(s, "cerrar-fase-tercer-paso", { fase: f.id }, "fase_en_curso"); s = bien(conFecha(s, PA.sumarDias(s.patrimonio.tercerPaso.fases[f.id].fin, 0)), "cerrar-fase-tercer-paso", { fase: f.id }); ok(k > 0 && X.validarEstado(s).length === 0 && E.conciliar(s).ok, "estado válido tras " + f.id); }
+  ok(total === 4500000 && s.patrimonio.tercerPaso.estado === "terminado" && s.inventario.some(x => x.id === "tercer-paso-ficticio") && s.libro.movimientos.every(m => m.ambito === "inversion"), "seis fases, 45.000 € de las referencias y pieza ficticia al terminar");
+  ok(s.inventario.filter(x => x.protegido).length === 5, "los hitos históricos protegidos no se tocan"); mal(s, "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_01" }, CB), "fase_no_secuencial", K(TPC));
+});
+
+prueba("PAT-B04", "Tercer paso: sin caja libre no se paga; antiguo trono solo en estudio sin ahorro; coherencia con libro", () => {
+  const K = { config: { tercerPaso: TPC } }; let s = bien(cof(650, 80), "iniciar-tercer-paso", {}, K); const pobre = copia(s); pobre.libro.fondos.caja = 50000; pobre.libro.apertura.caja = 50000 - pobre.libro.movimientos.reduce((q, m) => q + m.importe, 0);
+  mal(X.sellar(pobre), "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_01" }, CB), "caja_libre_insuficiente", K);
+  const k = cmd(s, "avanzar-fase-tercer-paso", Object.assign({ fase: "TP_01" }, CB)), a = X.ejecutar(s, k, REG, K), b = X.ejecutar(a.estado, k, REG, K); ok(b.repetida && b.estado.libro.fondos.caja === s.libro.fondos.caja - 100000, "doble clic: un solo cargo");
+  const t = copia(a.estado); t.libro.movimientos = t.libro.movimientos.slice(0, 0); ok(X.validarEstado(X.sellar(t)).length > 0, "alterar el libro rompe la coherencia");
+  const st = bien(s, "estudiar-antiguo-trono", { notaEs: "Estudio de compatibilidad", notaGl: "Estudo de compatibilidade" }); const ev = PA.fichaHistorica(st, "trono-antiguo-ecce").eventos.find(x => x.tipo === "estudio"); ok(ev.ahorro === null && ev.compatibilidad === null && st.libro.fondos.caja === s.libro.fondos.caja, "estudio: ahorro y compatibilidad siguen desconocidos"); mal(s, "estudiar-antiguo-trono", { notaEs: "x" }, "carga_invalida");
+});
+
 console.log(`\n${total - fallos}/${total} pruebas correctas`);
 process.exit(fallos ? 1 : 0);

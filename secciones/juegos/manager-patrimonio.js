@@ -41,6 +41,18 @@
     sin_prestamo: { es: "La pieza no está en préstamo.", gl: "A peza non está en préstamo." },
     fecha_invalida: { es: "Fecha no válida.", gl: "Data non válida." },
     lote_invalido: { es: "El lote de revisión no es válido.", gl: "O lote de revisión non é válido." },
+    entrega_no_pendiente: { es: "No hay un pedido pendiente con ese identificador.", gl: "Non hai un pedido pendente con ese identificador." },
+    sin_espacio_conocido: { es: "Se desconoce el espacio libre: no se puede decidir la recepción.", gl: "Descóñecese o espazo libre: non se pode decidir a recepción." },
+    donacion_invalida: { es: "Donación no válida.", gl: "Doazón non válida." },
+    donacion_inexistente: { es: "No existe esa donación pendiente.", gl: "Non existe esa doazón pendente." },
+    sin_hueco: { es: "No hay espacio para recibir la donación ahora.", gl: "Non hai espazo para recibir a doazón agora." },
+    tercer_paso_bloqueado: { es: "El tercer paso está bloqueado: faltan parámetros del proyecto.", gl: "O terceiro paso está bloqueado: faltan parámetros do proxecto." },
+    tercer_paso_iniciado: { es: "El tercer paso ya está iniciado.", gl: "O terceiro paso xa está iniciado." },
+    tercer_paso_no_iniciado: { es: "El tercer paso no está iniciado.", gl: "O terceiro paso non está iniciado." },
+    requisito_no_cumplido: { es: "No se cumplen los requisitos del tercer paso.", gl: "Non se cumpren os requisitos do terceiro paso." },
+    fase_no_secuencial: { es: "La fase no es la siguiente en el orden.", gl: "A fase non é a seguinte na orde." },
+    fase_en_curso: { es: "La fase aún no ha terminado.", gl: "A fase aínda non rematou." },
+    semanas_desconocidas: { es: "Se desconoce la duración de la fase: no se inventa un calendario.", gl: "Descóñecese a duración da fase: non se inventa un calendario." },
     carga_invalida: { es: "Datos de la operación no válidos.", gl: "Datos da operación non válidos." }
   });
   const msg = (c, i) => (MENSAJES[c] || (E() && E().MENSAJES[c]) || MENSAJES.carga_invalida)[i === "gl" ? "gl" : "es"];
@@ -123,6 +135,60 @@
     calcular: (b, c) => { const P = pat(b); evento(P, c.id, b, "alta", { clase: c.tipo, origen: pieza(b, c.id).origen || null }); if (c.procedencia !== undefined && typeof c.procedencia === "string") evento(P, c.id, b, "procedencia", { fuente: c.procedencia.slice(0, 120) });
       return { cambios: { patrimonio: P, inventario: b.inventario.map(x => x.id === c.id ? Object.assign({}, x, { tipo: c.tipo, compatibleCon: c.compatibleCon.slice() }) : x) }, resultado: {} }; } };
 
+
+  // ===== Subtrabajo B: entregas aplazadas, donaciones y tercer paso =====
+  const TP = Object.freeze(tercerPasoFases());
+  function tercerPasoFases() { return [
+    { id: "TP_01", nombre: { es: "Diseño y planificación", gl: "Deseño e planificación" }, costeCents: 100000 }, { id: "TP_02", nombre: { es: "Encargo de la imagen", gl: "Encarga da imaxe" }, costeCents: 1200000 },
+    { id: "TP_03", nombre: { es: "Construcción del trono", gl: "Construción do trono" }, costeCents: 1500000 }, { id: "TP_04", nombre: { es: "Ornamentación", gl: "Ornamentación" }, costeCents: 700000 },
+    { id: "TP_05", nombre: { es: "Equipamiento y vestimenta", gl: "Equipamento e vestimenta" }, costeCents: 500000 }, { id: "TP_06", nombre: { es: "Preparación del cortejo", gl: "Preparación do cortexo" }, costeCents: 500000 }]; }
+  const tpCfg = ctx => (ctx && ctx.config && esObj(ctx.config.tercerPaso) ? ctx.config.tercerPaso : null);
+  // Parámetros que el kit deja pendientes: sin ellos el proyecto se bloquea (no se inventan)
+  const tpFaltan = (c, e) => { if (!c) return ["config.tercerPaso"]; const f = []; if (!ENT(c.miembros) || c.miembros < 1) f.push("miembros"); if (!ENT(c.organizacion) || c.organizacion < 1) f.push("organizacion"); if (!ENT(c.costeRecurrenteCents) || c.costeRecurrenteCents < 0) f.push("costeRecurrenteCents");
+    if (!ENT(c.espacioNecesario) || c.espacioNecesario < 0) f.push("espacioNecesario"); if (typeof c.financiacionAprobada !== "boolean") f.push("financiacionAprobada"); if (!ENT(c.participacion) || c.participacion < 0) f.push("participacion"); return f; };
+  const tp = e => pat(e).tercerPaso;
+  const tpTotal = TP.reduce((s, f) => s + f.costeCents, 0);
+  Object.assign(COMANDOS, {
+    // Un pedido que no se puede recibir (caja o espacio insuficientes) queda pendiente con aviso; no crea una segunda obligación
+    "aplazar-entrega": { propietario: "patrimonio", escribe: ["patrimonio"],
+      validar: (e, c) => { if (!esObj(c) || typeof c.id !== "string" || !E().texto(c.motivo, 80)) return no("carga_invalida"); const pd = e.tienda && esObj(e.tienda.pedidos) ? e.tienda.pedidos[c.id] : null; return pd && pd.estado === "pendiente" ? null : no("entrega_no_pendiente"); },
+      calcular: (b, c) => { const P = pat(b); P.avisos[c.id] = { fecha: b.calendario.gameDate, motivo: c.motivo }; return { cambios: { patrimonio: P }, resultado: {} }; } },
+    // Donación: si cabe se recibe; si no, queda diferida (nunca desaparece) o en cesión temporal documentada
+    "recibir-donacion": { propietario: "patrimonio", escribe: ["patrimonio", "inventario"],
+      validar: (e, c, ctx) => { const P = pat(e); if (!P.iniciado) return no("patrimonio_no_iniciado"); if (!esObj(c) || !idOk(c.id) || !esObj(c.nombre) || !E().texto(c.nombre.es, 80) || !E().texto(c.nombre.gl, 80) || !TIPOS.includes(c.tipo) || c.tipo === "imagen" || !ENT(c.espacio) || c.espacio < 0 || !Array.isArray(c.compatibleCon) || !c.compatibleCon.every(i => IMAGENES.includes(i))) return no("donacion_invalida");
+        if (pieza(e, c.id) || P.donaciones[c.id]) return no("donacion_invalida"); return ctx && ENT(ctx.espacioLibre) ? null : no("sin_espacio_conocido"); },
+      calcular: (b, c, api, ctx) => { const P = pat(b), hoy = b.calendario.gameDate, d = { nombre: copia(c.nombre), tipo: c.tipo, espacio: c.espacio, compatibleCon: c.compatibleCon.slice(), recibida: hoy };
+        if (ctx.espacioLibre >= c.espacio) { P.donaciones[c.id] = Object.assign(d, { estado: "recibida" }); evento(P, c.id, b, "donacion", { fase: "recibida" }); evento(P, c.id, b, "alta", { clase: c.tipo, origen: "donacion" });
+          return { cambios: { patrimonio: P, inventario: b.inventario.concat([{ id: c.id, nombre: copia(c.nombre), tipo: c.tipo, origen: "donacion", costePagado: 0, compatibleCon: c.compatibleCon.slice(), espacio: c.espacio }]) }, resultado: { estado: "recibida" } }; }
+        P.donaciones[c.id] = Object.assign(d, { estado: "diferida" }); evento(P, c.id, b, "donacion", { fase: "diferida" }); return { cambios: { patrimonio: P }, resultado: { estado: "diferida" } }; } },
+    "aceptar-donacion": { propietario: "patrimonio", escribe: ["patrimonio", "inventario"],
+      validar: (e, c, ctx) => { const d = esObj(c) && typeof c.id === "string" ? pat(e).donaciones[c.id] : null; if (!d || d.estado === "recibida") return no("donacion_inexistente"); if (!ctx || !ENT(ctx.espacioLibre)) return no("sin_espacio_conocido"); return ctx.espacioLibre >= d.espacio ? null : no("sin_hueco"); },
+      calcular: (b, c) => { const P = pat(b), d = P.donaciones[c.id]; d.estado = "recibida"; delete d.cesion; evento(P, c.id, b, "donacion", { fase: "recibida" }); evento(P, c.id, b, "alta", { clase: d.tipo, origen: "donacion" });
+        return { cambios: { patrimonio: P, inventario: b.inventario.concat([{ id: c.id, nombre: copia(d.nombre), tipo: d.tipo, origen: "donacion", costePagado: 0, compatibleCon: d.compatibleCon.slice(), espacio: d.espacio }]) }, resultado: {} }; } },
+    "ceder-donacion": { propietario: "patrimonio", escribe: ["patrimonio"],   // cesión temporal documentada: sigue siendo de la cofradía y se registra la fecha de retorno
+      validar: (e, c) => { const d = esObj(c) && typeof c.id === "string" ? pat(e).donaciones[c.id] : null; if (!d || d.estado === "recibida") return no("donacion_inexistente"); return idOk(c.entidad) && fechaReal(c.retorno) && c.retorno > e.calendario.gameDate ? null : no("fecha_invalida"); },
+      calcular: (b, c) => { const P = pat(b); P.donaciones[c.id].estado = "cesion"; P.donaciones[c.id].cesion = { entidad: c.entidad, retorno: c.retorno }; evento(P, c.id, b, "donacion", { fase: "cesion", entidad: c.entidad, retorno: c.retorno }); return { cambios: { patrimonio: P }, resultado: {} }; } },
+    // Estudio del antiguo trono: solo anota; ahorro y compatibilidad quedan desconocidos hasta tener datos
+    "estudiar-antiguo-trono": { propietario: "patrimonio", escribe: ["patrimonio"],
+      validar: (e, c) => (pat(e).iniciado ? (esObj(c) && E().texto(c.notaEs, 200) && E().texto(c.notaGl, 200) ? null : no("carga_invalida")) : no("patrimonio_no_iniciado")),
+      calcular: (b, c) => { const P = pat(b); evento(P, "trono-antiguo-ecce", b, "estudio", { notaEs: c.notaEs, notaGl: c.notaGl, ahorro: null, compatibilidad: null }); return { cambios: { patrimonio: P }, resultado: {} }; } },
+    "iniciar-tercer-paso": { propietario: "patrimonio", escribe: ["patrimonio"],
+      validar: (e, c, ctx) => { const P = pat(e); if (!P.iniciado) return no("patrimonio_no_iniciado"); if (P.tercerPaso) return no("tercer_paso_iniciado"); const k = tpCfg(ctx); if (tpFaltan(k, e).length) return no("tercer_paso_bloqueado");
+        const o = e.cofrades; if (!o || o.total === null || o.total < k.miembros || ((o.grupos || {}).organizacion || 0) < k.organizacion) return no("requisito_no_cumplido"); return k.financiacionAprobada === true && k.participacion >= 1 ? null : no("requisito_no_cumplido"); },
+      calcular: (b, c, api, ctx) => { const P = pat(b), k = tpCfg(ctx); P.tercerPaso = { estado: "en-marcha", inicio: b.calendario.gameDate, fases: {}, costeRecurrenteCents: k.costeRecurrenteCents }; return { cambios: { patrimonio: P }, resultado: { total: tpTotal } }; } },
+    "avanzar-fase-tercer-paso": { propietario: ["patrimonio", "economia"], escribe: ["patrimonio"],
+      validar: (e, c, ctx) => { const t = tp(e); if (!t) return no("tercer_paso_no_iniciado"); if (!esObj(c) || !bilingue(c)) return no(esObj(c) ? "concepto_invalido" : "carga_invalida"); const sig = TP.find(f => !t.fases[f.id]); if (!sig || c.fase !== sig.id) return no("fase_no_secuencial");
+        const prev = TP[TP.indexOf(sig) - 1]; if (prev && t.fases[prev.id].estado !== "terminada") return no("fase_en_curso"); const k = tpCfg(ctx), w = k && k.semanasFase ? k.semanasFase[sig.id] : null; if (!ENT(w) || w < 1) return no("semanas_desconocidas");
+        if (!fondoOk(e, c)) return no("fondo_inexistente"); return E().resumen(e).libre < sig.costeCents ? no("caja_libre_insuficiente") : null; },
+      calcular: (b, c, api, ctx) => { const P = pat(b), f = TP.find(x => x.id === c.fase), w = tpCfg(ctx).semanasFase[f.id]; P.tercerPaso.fases[f.id] = { estado: "en-curso", inicio: b.calendario.gameDate, fin: sumarDias(b.calendario.gameDate, w * 7), pagado: f.costeCents };
+        return { cambios: { patrimonio: P }, movimientos: [Object.assign({ fondo: E().fondoDe(c), importe: -f.costeCents }, E().meta({ ambito: "inversion", categoria: "compra-bien", proyecto: "tercer-paso:" + f.id, conceptoEs: c.conceptoEs, conceptoGl: c.conceptoGl }))], resultado: { fin: P.tercerPaso.fases[f.id].fin } }; } },
+    "cerrar-fase-tercer-paso": { propietario: "patrimonio", escribe: ["patrimonio", "inventario"],
+      validar: (e, c) => { const t = tp(e); if (!t) return no("tercer_paso_no_iniciado"); const f = esObj(c) && t.fases[c.fase]; if (!f || f.estado !== "en-curso") return no("fase_no_secuencial"); return f.fin > e.calendario.gameDate ? no("fase_en_curso") : null; },
+      calcular: (b, c) => { const P = pat(b), t = P.tercerPaso; t.fases[c.fase].estado = "terminada"; let inv = b.inventario;
+        if (c.fase === "TP_06") { t.estado = "terminado"; inv = inv.concat([{ id: "tercer-paso-ficticio", nombre: { es: "Tercer paso (proyecto ficticio)", gl: "Terceiro paso (proxecto ficticio)" }, tipo: "otro", origen: "proyecto", costePagado: tpTotal }]); evento(P, "tercer-paso-ficticio", b, "alta", { origen: "proyecto" }); }
+        return { cambios: { patrimonio: P, inventario: inv }, resultado: { terminado: c.fase === "TP_06" } }; } }
+  });
+
   // Vista de solo lectura: lo protegido y su estado; no genera cargos ni cambia nada
   function verPatrimonio(e) { const P = pat(e); return { iniciado: P.iniciado, protegido: e.inventario.filter(x => x.protegido === true).map(x => ({ id: x.id, nombre: x.nombre, tipo: x.tipo, ubicacion: x.ubicacion === undefined ? null : x.ubicacion, estado: x.estado === undefined ? null : x.estado, dimensiones: x.dimensiones === undefined ? null : x.dimensiones, valor: x.valor === undefined ? null : x.valor, vendible: false, comprable: false })), vestidor: copia(P.vestidor) }; }
   const fichaHistorica = (e, id) => (pat(e).fichas[id] ? copia(pat(e).fichas[id]) : null);
@@ -143,9 +209,12 @@
     for (const id of Object.keys(P.prestamos)) { const p = pieza(e, id), r = P.prestamos[id]; if (!p || p.prestado !== true || !fechaOk(r.retorno) || !["salida", "entrada"].includes(r.direccion)) err.push("préstamo " + id); }
     for (const p of e.inventario) { const en = [P.prestamos[p.id] ? 1 : 0, P.exposiciones[p.id] ? 1 : 0, P.restauraciones[p.id] && P.restauraciones[p.id].estado === "en-curso" ? 1 : 0, usadas.has(p.id) ? 1 : 0].reduce((s, v) => s + v, 0);
       if (en > 1) err.push("la pieza " + p.id + " está a la vez en varios usos (préstamo, exposición, restauración o vestidor)"); if (p.prestado === true && !P.prestamos[p.id]) err.push("pieza prestada sin préstamo " + p.id); if (p.expuesto === true && !P.exposiciones[p.id]) err.push("pieza expuesta sin exposición " + p.id); }
+    for (const [id, d] of Object.entries(P.donaciones)) { if (!["recibida", "diferida", "cesion"].includes(d.estado)) err.push("donación " + id); if ((d.estado === "recibida") !== !!pieza(e, id) && !(d.estado === "recibida" && !pieza(e, id) && e.tienda && (e.tienda.vendidos || []).some(v => v.id === id || v.bienId === id))) err.push("donación " + id + " sin pieza o pieza sin donación"); }
+    if (P.tercerPaso) { const t = P.tercerPaso; let siguiente = true; for (const f of TP) { const x = t.fases[f.id]; if (!x) { siguiente = false; continue; } if (!siguiente) err.push("fases del tercer paso fuera de orden"); if (x.pagado !== f.costeCents) err.push("coste de la fase " + f.id);
+        const pagos = e.libro.movimientos.filter(m => m.proyecto === "tercer-paso:" + f.id).reduce((s, m) => s - m.importe, 0); if (pagos !== x.pagado) err.push("pago de " + f.id + " no coincide con el libro"); if (x.estado === "en-curso" && TP.some(g => t.fases[g.id] && TP.indexOf(g) > TP.indexOf(f))) err.push("fase siguiente iniciada con la anterior en curso"); } }
     if (!esObj(P.revisiones) || !esObj(P.revisiones.porPieza)) err.push("revisiones");
     return err;
   }
   const REGISTRO = Object.freeze(Object.assign({}, global.ManagerProgresion ? global.ManagerProgresion.REGISTRO : (global.ManagerTienda ? global.ManagerTienda.REGISTRO : {}), COMANDOS));
-  global.ManagerPatrimonio = Object.freeze({ PATRIMONIO_INICIAL, IMAGENES, TIPOS, SLOTS, EVENTOS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, verPatrimonio, fichaHistorica, revisionesPendientes, sumarDias, problemas });
+  global.ManagerPatrimonio = Object.freeze({ PATRIMONIO_INICIAL, TERCER_PASO: TP, IMAGENES, TIPOS, SLOTS, EVENTOS, MENSAJES, mensaje: msg, COMANDOS: Object.freeze(COMANDOS), REGISTRO, verPatrimonio, fichaHistorica, revisionesPendientes, sumarDias, problemas });
 })(typeof window !== "undefined" ? window : globalThis);
