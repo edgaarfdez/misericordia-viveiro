@@ -49,8 +49,10 @@
   const h = (tag, a, ...kids) => { const x = document.createElement(tag); for (const k of Object.keys(a || {})) { const v = a[k]; if (v === false || v === null || v === undefined) continue; if (k === "class") x.className = v; else if (k.startsWith("on")) x.addEventListener(k.slice(2), v); else x.setAttribute(k, v === true ? "" : v); } for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) x.append(c.nodeType ? c : document.createTextNode(String(c))); return x; };
   const btn = (txt, fn, a) => h("button", Object.assign({ type: "button", onclick: fn }, a || {}), txt);
 
+  let modo = "normal";   // "normal" = carrera sin datos de prueba; "pruebas" = datos FIXTURE (ranura propia)
+  const RANURA = () => (modo === "pruebas" ? "pruebas" : "carrera");
   // ---- Guardado y órdenes ----
-  const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: "carrera", reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
+  const orq = ManagerOrquestador.crear({ ctx: CTX, guardar: e => GU.guardar(e, { ranura: RANURA(), reemplazar: true }), notificar: () => { anuncio = t("guardado"); } });
   function ajustar() { try { alm.setItem(K + "ajustes", JSON.stringify(aj)); } catch (e) { /* sin almacenamiento */ } document.documentElement.lang = aj.idioma; document.documentElement.dataset.tema = aj.tema; document.documentElement.style.fontSize = aj.texto + "%"; document.documentElement.dataset.reducido = aj.reducido ? "1" : "0"; }
   function resultado(r, titulo) {
     if (r.estado) estado = r.estado;
@@ -64,15 +66,16 @@
   const ordenar = (tipo, carga) => o => orq.ordenar(estado, cmd(o, tipo, carga));
   const paso = (e, tipo, carga) => { const r = X.ejecutar(e, { operationId: op("ini"), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga }, REG, CTX); if (!r.ok) throw new Error(tipo + ": " + r.codigo); return r.estado; };
 
-  function nuevaCarrera() {
-    const previo = GU.cargar({ ranura: "carrera" });
-    if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: "respaldo", reemplazar: true }); }
-    let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: F.catalogo.version, fondos: { caja: 1000000 } }));
+  function nuevaCarrera(m) {
+    modo = m === "pruebas" ? "pruebas" : "normal";
+    const previo = GU.cargar({ ranura: RANURA() });
+    if (previo.ok && previo.estado) { GU.guardar(previo.estado, { ranura: modo === "pruebas" ? "respaldo-pruebas" : "respaldo", reemplazar: true }); }
+    let e = X.sellar(X.estadoNuevo({ careerId: "carrera-dev-" + sesion, gameDate: "2027-02-01", semilla: 2027, catalogoVersion: modo === "pruebas" ? F.catalogo.version : "v3-sin-catalogo", fondos: { caja: 1000000 } }));
     const INI = { recorrido, secciones: F.secciones, limites: F.limites, jornada: "2027-03-25", inicio: { fecha: "2027-03-25", minuto: 1260 } };
     for (const [tp, c] of [["iniciar-reloj", {}], ["iniciar-patrimonio", {}], ["iniciar-instalaciones", { reservaInicial: 25 }], ["iniciar-eventos", {}], ["iniciar-reputacion", { dificultad: "normal" }], ["establecer-poblacion", { total: 600 }], ["establecer-cuota-inicial", { cuota: 2000 }], ["establecer-confianza", { valor: 60 }], ["iniciar-procesion", INI], ["cobrar-cuotas", { conceptoEs: "Cuotas del ejercicio 1 (inicio de carrera)", conceptoGl: "Cotas do exercicio 1 (inicio de carreira)" }]]) e = paso(e, tp, c);
-    estado = e; GU.guardar(e, { ranura: "carrera", reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
+    estado = e; GU.guardar(e, { ranura: RANURA(), reemplazar: true }); anuncio = (previo.ok && previo.estado ? t("respaldo") + " " : "") + t("guardado"); vista = "juego"; destino = "inicio"; pintar();
   }
-  function continuar() { const r = GU.cargar({ ranura: "carrera" }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
+  function continuar(m) { modo = m === "pruebas" ? "pruebas" : "normal"; const r = GU.cargar({ ranura: RANURA() }); if (r.ok && r.estado) { estado = r.estado; vista = "juego"; destino = "inicio"; anuncio = ""; } else anuncio = t("sinGuardado"); pintar(); }
 
   // ---- Diálogo de confirmación con coste, acciones, requisitos y resultado ----
   function confirmar(titulo, lineas, alOk, opener) {
@@ -86,7 +89,7 @@
   function cabecera() {
     const r = E.resumen(estado), c = estado.cofrades, bloq = !estado.calendario.reloj;
     const cel = (id, et, v) => h("div", { id: "cab-" + id }, h("small", null, et), h("strong", null, v));
-    return h("header", { class: "cab", role: "banner" }, h("button", { type: "button", class: "mini", onclick: () => { vista = "portada"; pintar(); } }, "☰ " + t("volver")),
+    return h("header", { class: "cab", role: "banner" }, h("button", { type: "button", class: "mini", onclick: () => { vista = "portada"; pintar(); } }, "☰ " + t("volver")), modo === "pruebas" ? h("strong", { id: "cab-modo", class: "etq" }, L("MODO DE PRUEBAS", "MODO DE PROBAS")) : null,
       cel("dinero", t("libre"), eur(r.libre)), cel("cofrades", t("cofrades"), c.total === null ? t("desconocido") : String(c.total)), cel("fecha", t("fecha"), estado.calendario.gameDate), cel("acciones", t("acciones"), estado.acciones.disponibles + " / 5"),
       btn(t("semana"), () => ejecutar("Avanzar semana", o => orq.avanzar(estado, { opId: o, semanas: 1 })), { id: "cab-avanzar-semana", disabled: bloq || procesando }));
   }
@@ -132,18 +135,49 @@
     const ob = Object.entries(estado.instalaciones.obras || {}), en = estado.encargos, ed = F.edificios.items[0];
     return [tarjeta("Capacidad", h("div", { class: "datos" }, dato("Reserva inicial", String(estado.instalaciones.reserva === undefined ? t("desconocido") : estado.instalaciones.reserva)))),
       tarjeta(t("obras"), ob.length ? h("ul", null, ob.map(([id, o]) => h("li", null, id + " · " + o.estado + " · " + (o.fechaFin || "")))) : vacio(t("sinObras"))),
-      tarjetaFx(L("Obras de prueba", "Obras de proba"), btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
+      modo !== "pruebas" ? tarjeta(L("Contratar obras", "Contratar obras"), vacio(L("Pendiente de datos: el catálogo original de obras e instalaciones no está definido, así que no se ofrece ninguna obra en la carrera normal. Para probar el flujo usa el modo de pruebas (Portada).", "Pendente de datos: o catálogo orixinal de obras e instalacións non está definido, así que non se ofrece ningunha obra na carreira normal. Para probar o fluxo usa o modo de probas (Portada)."))) : tarjetaFx(L("Obras de prueba", "Obras de proba"), btn(t("contratar") + " (FIXTURE: " + ed.id + ")", ev => confirmar(t("contratar") + " · FIXTURE", [t("coste") + ": " + eur(ed.precioCents), t("plazo") + ": " + ed.semanas + " " + t("semanasU"), t("costeAcc") + ": ver motor"], () => ejecutar("Contratar obra", ordenar("contratar-obra", { edificio: ed.id, conceptoEs: "Obra (fixture)", conceptoGl: "Obra (fixture)" })), ev.currentTarget), { id: "btn-obra", class: "fix" })),
       tarjeta(t("encargos"), en.length ? h("ul", null, en.map(x => h("li", null, (x.articuloId || x.id) + " · " + (x.estado || "") + " · " + (x.fechaEntrega || "")))) : vacio(t("sinEncargos")))];
   }
   function pTienda() {
+    if (modo !== "pruebas") return [tarjeta(t("tienda"), vacio(L("Pendiente de datos: el catálogo original (100 adquisiciones) aún no está definido, por eso no hay compras disponibles en la carrera normal. No se inventan artículos ni precios.", "Pendente de datos: o catálogo orixinal (100 adquisicións) aínda non está definido, por iso non hai compras dispoñibles na carreira normal. Non se inventan artigos nin prezos.")), vacio(L("Para probar compras con artículos FIXTURE, abre el modo de pruebas desde la Portada.", "Para probar compras con artigos FIXTURE, abre o modo de probas desde a Portada.")))];
     const Tn = ManagerTienda, a = F.catalogo.articulos[0], f = Tn.ficha(estado, a, CTX), nom = a.name[aj.idioma], bl = f.bloqueos;
     return [tarjetaFx("Catálogo de pruebas", h("p", { class: "vacio" }, t("fixtureNota")),
       h("article", { class: "art" }, h("h3", null, nom), h("p", null, a.description[aj.idioma]), h("div", { class: "datos" }, dato(t("coste"), eur(f.precio)), dato(t("plazo"), f.plazoSemanas + " " + t("semanasU")), dato(t("costeAcc"), String(f.acciones))),
         bl.length ? h("p", { class: "aviso-b" }, bl.map(b => b.codigo).join(", ")) : null,
         btn(t("comprar"), ev => confirmar(t("comprar") + ": " + nom, [t("coste") + ": " + eur(f.precio), t("costeAcc") + ": " + f.acciones, t("plazo") + ": " + f.plazoSemanas + " " + t("semanasU"), t("resultado") + ": encargo pendiente de entrega"], () => ejecutar("Encargar", o => { const id = "cot-" + o.slice(-10), r = orq.ordenar(estado, cmd(o + "a", "cotizar-articulo", { id, articuloId: a.id })); if (!r.ok) return r; return orq.ordenar(r.estado, { operationId: o + "b", careerId: estado.careerId, revisionEsperada: r.estado.revision, tipo: "confirmar-compra", carga: { cotizacionId: id, conceptoEs: "Encargo (fixture)", conceptoGl: "Encargo (fixture)" } }); }), ev.currentTarget), { id: "btn-comprar", class: "fix", disabled: bl.length > 0 }) ))];
   }
+  // ---- Carlos V: subfases de los pasos con comandos reales; sin relevos, velocidad ni geometría inventada ----
+  const SUBL = () => ({ "llegada-segura": L("Llegada segura", "Chegada segura"), ruedas: L("A ruedas", "A rodas"), "columna-bajada": L("Descenso de la segunda columna", "Descenso da segunda columna"), "cruce-arco": L("Cruce del arco", "Cruce do arco"), "salida-despejada": L("Salida despejada del arco", "Saída despexada do arco"), hombros: L("Regreso a hombros", "Regreso a ombros") });
+  const PASOL = id => ({ "ecce-homo": "Ecce-Homo", clemencia: L("Clemencia", "Clemencia") })[id] || id;
+  const arista = (P, id) => P.grafo.aristas.find(a => a.id === id);
+  function avanzarMetros(o, falta) {   // varias órdenes "avanzar" encadenadas con ids deterministas; se detiene en el primer fallo
+    let s = estado, r = null; const max = Math.min(50, estado.procesion.limites.avanceMax || 50);
+    for (let i = 0; falta > 0 && i < 60; i++) { const d = Math.min(falta, max); r = orq.ordenar(s, { operationId: o + "-" + String(i).padStart(2, "0"), careerId: s.careerId, revisionEsperada: s.revision, tipo: "avanzar", carga: { todos: d } }); if (!r.ok) return r; s = r.estado; falta -= d; }
+    return r || { ok: true, estado: s };
+  }
+  function metasCortejo(P) {
+    const pend = P.secciones.filter(x => ManagerProcesion.PASOS.includes(x.tipo) && !(P.pasos[x.tipo] && P.pasos[x.tipo].completado));
+    if (P.estado === "en-marcha" && pend.length) { const x = pend[0], pu = arista(P, "puerta"); return { id: "btn-hasta-paso", texto: L("Avanzar hasta la puerta de Carlos V (" + PASOL(x.tipo) + ")", "Avanzar ata a porta de Carlos V (" + PASOL(x.tipo) + ")"), falta: Math.max(0, pu.inicio - x.cabeza) }; }
+    if (P.estado === "en-marcha") { const pv = arista(P, "puente-vuelta"); return { id: "btn-hasta-puente", texto: L("Avanzar hasta el puente de vuelta", "Avanzar ata a ponte de volta"), falta: Math.max(0, pv.inicio - P.secciones[0].cabeza) }; }
+    if (P.estado === "retorno") return { id: "btn-hasta-capilla", texto: L("Avanzar hasta la capilla", "Avanzar ata a capela"), falta: Math.max(0, P.grafo.longitud - P.secciones[0].cabeza) };
+    return null;
+  }
+  function tarjetaCarlosV(P) {
+    const ps = P.secciones.filter(x => ManagerProcesion.PASOS.includes(x.tipo)); if (!ps.length) return null; const SL = SUBL();
+    const filas = ps.map(x => { const st = P.pasos[x.tipo] || { idx: -1, progreso: 0, completado: false }, lista = ManagerProcesion.SUBFASES[x.tipo], sig = lista[st.idx + 1];
+      const estadoTxt = st.completado ? L("completado", "completado") : st.idx < 0 ? L("sin iniciar", "sen iniciar") : SL[lista[st.idx]] + " · " + st.progreso + " %";
+      const acc = [];
+      if (P.estado === "maniobra" && !st.completado) {
+        if (st.idx >= 0 && st.progreso < 100) acc.push(btn(L("Completar animación", "Completar animación"), () => ejecutar("Animación " + x.tipo, ordenar("avanzar-animacion", { paso: x.tipo, progreso: 100 })), { id: "btn-anim-" + x.tipo }));
+        else if (sig) acc.push(btn(L("Siguiente: ", "Seguinte: ") + SL[sig], () => ejecutar("Subfase " + x.tipo, ordenar("avanzar-subfase", { paso: x.tipo, subfase: sig })), { id: "btn-sub-" + x.tipo }));
+      }
+      return h("li", { id: "paso-" + x.tipo }, h("strong", null, PASOL(x.tipo) + ": "), estadoTxt, " ", acc); });
+    return tarjeta("Carlos V", h("ul", { id: "lista-carlosv" }, filas), P.arco && P.arco.ocupadoPor ? h("p", null, L("Arco ocupado por: ", "Arco ocupado por: ") + PASOL(P.arco.ocupadoPor)) : null,
+      h("p", { class: "vacio" }, P.estado === "maniobra" ? L("Cada subfase se guarda al confirmarse; al continuar la partida se retoma exactamente donde la dejaste. No hay relevos de llevadores, pruebas de velocidad ni premios por maniobras peligrosas; las dimensiones del arco no están verificadas.", "Cada subfase gárdase ao confirmarse; ao continuar a partida retómase exactamente onde a deixaches. Non hai relevos de levadores, probas de velocidade nin premios por manobras perigosas; as dimensións do arco non están verificadas.") : L("Entra en maniobra cuando el paso esté en la puerta de Carlos V.", "Entra en manobra cando o paso estea na porta de Carlos V.")));
+  }
   function pAgenda() {
     const P = estado.procesion, pr = P.meteo.pronostico, dec = P.meteo.decision;
+    const ETQ = { "iniciar-marcha": L("Iniciar la marcha", "Iniciar a marcha"), pausar: L("Pausar", "Pausar"), reanudar: L("Reanudar", "Reanudar"), "entrar-maniobra": L("Entrar en maniobra (Carlos V)", "Entrar en manobra (Carlos V)"), "salir-maniobra": L("Salir de la maniobra", "Saír da manobra"), "iniciar-retorno": L("Iniciar el regreso por el puente", "Iniciar o regreso pola ponte"), finalizar: L("Finalizar en la capilla", "Finalizar na capela") };
     const TR = { "iniciar-marcha": ["listo"], pausar: ["en-marcha"], reanudar: ["pausa"], "entrar-maniobra": ["en-marcha"], "salir-maniobra": ["maniobra"], "iniciar-retorno": ["en-marcha"], finalizar: ["retorno"] };
     const proc = [dato(t("jornada"), P.jornada), dato("Estado", P.estado), dato("Cabeza", String(P.secciones[0].cabeza))];
     const ctrl = [];
@@ -156,7 +190,8 @@
           btn(t("suspender"), ev => confirmar(t("suspender"), ["Una suspensión responsable (riesgo alto o grave) no penaliza.", "Se registra una sola vez."], () => ejecutar("Suspender", o => orq.procesion(estado, { opId: o, paso: "decidir", opcion: "suspender" })), ev.currentTarget), { id: "btn-suspender" }));
       }
     }
-    for (const [nombre, desde] of Object.entries(TR)) if (desde.includes(P.estado) && !(P.estado === "listo" && !dec)) ctrl.push(btn(nombre, () => ejecutar(nombre, ordenar(nombre, {}))));
+    const meta = metasCortejo(P); if (meta && meta.falta > 0) ctrl.push(btn(meta.texto, () => ejecutar(meta.texto, o => avanzarMetros(o, meta.falta)), { id: meta.id }));
+    for (const [nombre, desde] of Object.entries(TR)) if (desde.includes(P.estado) && !(P.estado === "listo" && !dec)) ctrl.push(btn(ETQ[nombre] || nombre, () => ejecutar(nombre, ordenar(nombre, {})), { id: "btn-tr-" + nombre }));
     if (["en-marcha", "retorno"].includes(P.estado)) ctrl.push(btn(t("avanzarCortejo"), () => ejecutar("Avanzar cortejo", ordenar("avanzar", { todos: 50 })), { id: "btn-cortejo" }));
     const term = ["suspendido", "finalizado"].includes(P.estado);
     return [tarjeta(t("procesion"), h("div", { class: "datos" }, proc), pr ? h("p", null, "Pronóstico (simulado): riesgo " + pr.riesgo + " · " + pr.probabilidadPct + " %") : null, dec ? h("p", null, "Decisión: " + dec.opcion) : null, h("div", { class: "fila" }, ctrl)),
@@ -164,7 +199,7 @@
         return [h("ul", { id: "lista-prep" }, pp.tareas.map(x => h("li", null, NT[x.id] + ": " + ET[x.estado]))), h("p", null, pp.porcentaje === null ? L("Evaluación parcial: no se inventa una nota.", "Avaliación parcial: non se inventa unha nota.") : L("Preparación ", "Preparación ") + pp.porcentaje + " %")]; })()),
       term && !P.balance ? tarjeta(t("balance"), btn(t("balance"), () => ejecutar("Cerrar balance", o => orq.procesion(estado, { opId: o, paso: "finalizar" })), { id: "btn-balance", disabled: false })) : null,
       P.balance ? tarjeta(t("balance"), h("p", null, "Estado final: " + P.balance.estadoFinal + " · " + (P.balance.preparacion === null ? L("preparación parcial (sin nota)", "preparación parcial (sen nota)") : "preparación " + P.balance.preparacion)), P.balance.suspension || P.balance.estadoFinal === "suspendido" ? h("p", null, L("La suspensión no añade penalización; los gastos y obligaciones ya contraídos se conservan.", "A suspensión non engade penalización; os gastos e obrigas xa contraídos consérvanse.")) : null) : null,
-      h("p", { class: "vacio" }, "Carlos V: los comandos de pasos y subfases existen en el motor, pero esta interfaz aún no los expone; no se simulan.")];
+      tarjetaCarlosV(P)].filter(Boolean);
   }
   function pTrayectoria() {
     const p = estado.progresion || {};
@@ -184,14 +219,16 @@
     const ta = h("textarea", { id: "ta-import", rows: "3", "aria-label": t("importarTxt") }), res = h("p", { id: "res-import", role: "status" });
     return h("details", { class: "card", id: "herr" }, h("summary", null, t("herramientas")),
       btn(t("repetir"), () => { if (ultima) ejecutar(ultima.titulo, ultima.fn, true); }, { id: "btn-repetir" }),
-      btn(t("decisionPrueba"), () => { const s = JSON.parse(JSON.stringify(estado)); s.eventos.abiertos["decision-fixture"] = { desde: s.calendario.gameDate, aplazadoHasta: null }; estado = X.sellar(s); pintar(); }, { id: "btn-decision", class: "fix" }),
+      modo !== "pruebas" ? null : btn(t("decisionPrueba"), () => { const s = JSON.parse(JSON.stringify(estado)); s.eventos.abiertos["decision-fixture"] = { desde: s.calendario.gameDate, aplazadoHasta: null }; estado = X.sellar(s); pintar(); }, { id: "btn-decision", class: "fix" }),
       h("h3", null, t("importar")), ta, btn(t("importarBtn"), () => { const r = GU.importar(ta.value, { ranura: "importada" }); res.textContent = r.ok ? "Importada en una ranura aparte." : "Bloqueada: " + (r.mensaje || r.codigo) + ". La partida actual no se ha tocado."; }, { id: "btn-importar" }), res);
   }
 
   function portada() {
-    const hay = (() => { const r = GU.cargar({ ranura: "carrera" }); return r.ok && r.estado; })();
+    const hay = m => { const r = GU.cargar({ ranura: m === "pruebas" ? "pruebas" : "carrera" }); return !!(r.ok && r.estado); };
     return h("main", { id: "principal", class: "portada", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t("titulo")), h("p", { class: "lema" }, "Hermandad de la Misericordia · Viveiro"),
-      h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera(); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), continuar, { id: "btn-continuar", disabled: !hay }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay ? h("p", { class: "vacio" }, t("sinGuardado")) : null);
+      h("div", { class: "col" }, btn(t("nueva"), () => { try { nuevaCarrera("normal"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-nueva", disabled: !recorrido }), btn(t("continuar"), () => continuar("normal"), { id: "btn-continuar", disabled: !hay("normal") }), btn(t("ayuda"), () => { vista = "ayuda"; pintar(); }, { id: "btn-ayuda" }), btn(t("ajustes"), () => { vista = "ajustes"; pintar(); }, { id: "btn-ajustes" })), !hay("normal") ? h("p", { class: "vacio" }, t("sinGuardado")) : null,
+      h("section", { class: "card fixture", "aria-labelledby": "h-pruebas" }, h("h2", { id: "h-pruebas" }, L("Modo de pruebas", "Modo de probas")), h("p", { class: "etq" }, L("Carrera aparte con artículos y obras FIXTURE para probar compras y obras. No son datos reales ni catálogo definitivo; no se mezcla con la carrera normal.", "Carreira á parte con artigos e obras FIXTURE para probar compras e obras. Non son datos reais nin catálogo definitivo; non se mestura coa carreira normal.")),
+        h("div", { class: "col" }, btn(L("Nueva carrera de pruebas", "Nova carreira de probas"), () => { try { nuevaCarrera("pruebas"); } catch (e) { anuncio = String(e.message); pintar(); } }, { id: "btn-pruebas", disabled: !recorrido }), btn(L("Continuar pruebas", "Continuar probas"), () => continuar("pruebas"), { id: "btn-continuar-pruebas", disabled: !hay("pruebas") }))));
   }
   function pintar() {
     const app = document.getElementById("app"), foco = document.activeElement && document.activeElement.id; app.replaceChildren();
@@ -202,7 +239,7 @@
     else { app.append(cabecera(), h("div", { class: "marco" }, nav(), h("main", { id: "principal", tabindex: "-1" }, h("h1", { id: "titulo", tabindex: "-1" }, t(destino)), PANELES[destino](), destino === "inicio" ? [ajustesUI(), herramientas()] : null))); }
     app.append(h("div", { id: "anuncio", role: "status", "aria-live": "polite", class: "anuncio" }, anuncio));
     if (foco) { const x = document.getElementById(foco); if (x && !x.disabled) x.focus(); }
-    window.__v3 = { get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
+    window.__v3 = { get modo() { return modo; }, get estado() { return estado; }, get vista() { return vista; }, orq, GU, T };
     document.body.dataset.listo = "1";
   }
   ajustar();

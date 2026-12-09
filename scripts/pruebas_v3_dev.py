@@ -23,8 +23,9 @@ def abrir(b, ctx=None, ancho=1280, alto=800):
     pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"http://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
     pg.goto(URL); pg.wait_for_selector("body[data-listo]"); pg._errs = errs; pg._ext = ext; pg._ctx = ctx; return pg
-def nueva(pg):
-    pg.wait_for_function("!document.getElementById('btn-nueva').disabled"); pg.click("#btn-nueva"); pg.wait_for_selector("#cab-avanzar-semana")
+def nueva(pg, modo="pruebas"):
+    b = "#btn-pruebas" if modo == "pruebas" else "#btn-nueva"
+    pg.wait_for_function("!document.querySelector('%s').disabled" % b); pg.click(b); pg.wait_for_selector("#cab-avanzar-semana")
 def ev(pg, k): return pg.evaluate("window.__v3.estado." + k)
 def ir(pg, d): pg.click("#nav-" + d)
 def espera_anuncio(pg): return pg.inner_text("#anuncio")
@@ -44,8 +45,8 @@ with sync_playwright() as pw:
     prueba("V3D-02", "ocho destinos con datos reales, patrimonio protegido sin venta y limitaciones explicadas", t2)
     def t3():
         pg = abrir(b); nueva(pg); pg.click("#cab-avanzar-semana"); ok(ev(pg, "calendario.gameDate") == "2027-02-08", "avanza")
-        pg.click("#btn-ajustes") if False else pg.click("#nav-inicio"); pg.click("button:has-text('Portada')"); pg.click("#btn-nueva")
-        ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo'}).estado.calendario.gameDate") == "2027-02-08", "respaldo de la carrera anterior"); ok(ev(pg, "calendario.gameDate") == "2027-02-01", "nueva carrera")
+        pg.click("#btn-ajustes") if False else pg.click("#nav-inicio"); pg.click("button:has-text('Portada')"); pg.click("#btn-pruebas")
+        ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo-pruebas'}).estado.calendario.gameDate") == "2027-02-08", "respaldo de la carrera anterior"); ok(ev(pg, "calendario.gameDate") == "2027-02-01", "nueva carrera")
         ok("copia de la carrera anterior" in espera_anuncio(pg), "avisa del respaldo")
     prueba("V3D-03", "sustituir una carrera guarda un respaldo de la anterior", t3)
     def t4():
@@ -72,7 +73,7 @@ with sync_playwright() as pw:
         caja = ev(pg, "libro.fondos.caja"); pg.click("#btn-cerrar-anio"); ok(ev(pg, "cofrades.ejercicio") == 2 and ev(pg, "libro.fondos.caja") > caja, "cierre cobra cuotas una vez y avanza ejercicio")
         ok(pg.query_selector("#btn-cerrar-anio") is None, "no se ofrece cerrar otra vez")
         caja2 = ev(pg, "libro.fondos.caja"); pg.click("summary:has-text('Herramientas')"); pg.click("#btn-repetir"); ok(ev(pg, "libro.fondos.caja") == caja2 and ev(pg, "cofrades.ejercicio") == 2 and "no se repite" in espera_anuncio(pg), "repetir el cierre no duplica")
-        rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar"); ok(ev(pg, "revision") == rev and ev(pg, "cofrades.ejercicio") == 2, "continuar tras recargar")
+        rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar-pruebas"); ok(ev(pg, "revision") == rev and ev(pg, "cofrades.ejercicio") == 2, "continuar tras recargar")
         pg.click("#cab-avanzar-semana"); ok(ev(pg, "calendario.gameDate").startswith("2028-") and ev(pg, "acciones.disponibles") == 5, "temporada siguiente")
     prueba("V3D-06", "avance 4 semanas/entregas → cierre anual (una vez) → recargar → continuar → temporada siguiente", t6)
     def t7():
@@ -82,10 +83,40 @@ with sync_playwright() as pw:
     prueba("V3D-07", "suspensión: sin penalización ni coste, registrada una vez y balance único", t7)
     def t8():
         pg = abrir(b); nueva(pg); ir(pg, "agenda"); pg.click("#btn-pron"); pg.click("#btn-salir"); pg.locator("dialog button:has-text('Confirmar')").click()
-        ok(ev(pg, "procesion.meteo.decision.opcion") == "salir", "salida"); pg.click("button:has-text('iniciar-marcha')"); ok(ev(pg, "procesion.estado") == "en-marcha", "en marcha")
-        pg.click("#btn-cortejo"); cab = ev(pg, "procesion.secciones[0].cabeza"); rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar")
+        ok(ev(pg, "procesion.meteo.decision.opcion") == "salir", "salida"); pg.click("#btn-tr-iniciar-marcha"); ok(ev(pg, "procesion.estado") == "en-marcha", "en marcha")
+        pg.click("#btn-cortejo"); cab = ev(pg, "procesion.secciones[0].cabeza"); rev = ev(pg, "revision"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar-pruebas")
         ok(ev(pg, "procesion.secciones[0].cabeza") == cab and ev(pg, "procesion.estado") == "en-marcha" and ev(pg, "revision") == rev, "reanudación del tramo tras guardar/continuar")
     prueba("V3D-08", "salir → en marcha → avanzar cortejo → recargar → reanudar en el mismo tramo", t8)
+    def recorre(pg, paso, pasos_max=16, parar_en=None):
+        for i in range(pasos_max):
+            if parar_en is not None and i == parar_en: return
+            if pg.query_selector("#btn-anim-" + paso): pg.click("#btn-anim-" + paso)
+            elif pg.query_selector("#btn-sub-" + paso): pg.click("#btn-sub-" + paso)
+            else: return
+    def t14():
+        pg = abrir(b); nueva(pg, "normal"); ir(pg, "agenda"); pg.click("#btn-pron"); pg.click("#btn-salir"); pg.locator("dialog button:has-text('Confirmar')").click(); pg.click("#btn-tr-iniciar-marcha")
+        pg.click("#btn-hasta-paso"); pu = pg.evaluate("window.__v3.estado.procesion.grafo.aristas.find(a=>a.id==='puerta').inicio"); ok(ev(pg, "procesion.secciones[3].cabeza") >= pu, "Ecce-Homo en la puerta de Carlos V")
+        pg.click("#btn-tr-entrar-maniobra"); ok(ev(pg, "procesion.estado") == "maniobra", "maniobra")
+        ok(pg.is_disabled("#btn-tr-salir-maniobra") or pg.query_selector("#btn-tr-salir-maniobra") is not None, "salir existe"); 
+        recorre(pg, "ecce-homo", parar_en=5); sub = ev(pg, "procesion.pasos['ecce-homo'].idx"); prog = ev(pg, "procesion.pasos['ecce-homo'].progreso"); rev = ev(pg, "revision"); ok(0 <= sub < 5, "subfase intermedia " + str(sub))
+        pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar"); ir(pg, "agenda")
+        ok(ev(pg, "revision") == rev and ev(pg, "procesion.pasos['ecce-homo'].idx") == sub and ev(pg, "procesion.pasos['ecce-homo'].progreso") == prog and ev(pg, "procesion.estado") == "maniobra", "reanudación exacta de subfase")
+        recorre(pg, "ecce-homo"); ok(ev(pg, "procesion.pasos['ecce-homo'].completado") is True and ev(pg, "procesion.arco.ocupadoPor") is None, "Ecce-Homo completo (ruedas, columna, arco, hombros)")
+        pg.click("#btn-tr-salir-maniobra"); pg.click("#btn-hasta-paso"); pg.click("#btn-tr-entrar-maniobra"); recorre(pg, "clemencia"); ok(ev(pg, "procesion.pasos.clemencia.completado") is True, "Clemencia completa")
+        pg.click("#btn-tr-salir-maniobra"); pg.click("#btn-hasta-puente") if pg.query_selector("#btn-hasta-puente") else None; pg.click("#btn-tr-iniciar-retorno"); pg.click("#btn-hasta-capilla"); pg.click("#btn-tr-finalizar"); ok(ev(pg, "procesion.estado") == "finalizado", "puente → capilla")
+        pg.click("#btn-balance"); ok(ev(pg, "procesion.balance.estadoFinal") == "finalizado" and ev(pg, "procesion.balance.parcial") is True and ev(pg, "procesion.balance.preparacion") is None, "balance parcial sin nota inventada")
+        ok(ev(pg, "libro.fondos.caja") == 2200000, "Carlos V no cuesta dinero ni acciones: " + str(ev(pg, "libro.fondos.caja")))
+    prueba("V3D-14", "Carlos V completo en la interfaz: Ecce-Homo, Clemencia, puente y capilla; reanudación exacta de subfase", t14)
+    def t15():
+        pg = abrir(b); nueva(pg, "normal"); ok(ev(pg, "careerId").startswith("carrera-dev") and pg.evaluate("window.__v3.modo") == "normal", "carrera normal")
+        ir(pg, "tienda"); tx = pg.inner_text("main"); ok("Pendiente de datos" in tx and pg.query_selector("#btn-comprar") is None and "FIXTURE" not in pg.inner_text("main").replace("Para probar compras con artículos FIXTURE", ""), "tienda normal sin artículos FIXTURE")
+        ir(pg, "instalaciones"); ok(pg.query_selector("#btn-obra") is None and "Pendiente de datos" in pg.inner_text("main"), "sin obras FIXTURE en carrera normal")
+        pg.click("#nav-inicio"); pg.click("#herr summary"); ok(pg.query_selector("#btn-decision") is None, "sin decisión FIXTURE en carrera normal")
+        pg.click("button:has-text('Portada')"); pg.click("#btn-nueva"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'respaldo'}).ok"), "respaldo al sustituir la carrera normal")
+        ok(not pg.evaluate("window.__v3.GU.cargar({ranura:'pruebas'}).estado"), "la ranura de pruebas no se toca")
+        pg.click("button:has-text('Portada')"); pg.click("#btn-pruebas"); ok(pg.query_selector("#cab-modo") is not None and pg.evaluate("window.__v3.modo") == "pruebas", "modo de pruebas identificado")
+        ir(pg, "tienda"); ok(pg.query_selector("#btn-comprar") is not None, "compras FIXTURE solo en pruebas"); ok(pg.evaluate("window.__v3.GU.cargar({ranura:'carrera'}).ok"), "la carrera normal sigue guardada aparte")
+    prueba("V3D-15", "carrera normal sin artículos ni obras FIXTURE; modo de pruebas separado, identificado y con ranura propia", t15)
     def t9():
         pg = abrir(b); nueva(pg); chk = ev(pg, "checksum"); pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es"); ok(ev(pg, "checksum") == chk, "ES→GL→ES no cambia el estado")
         k = pg.evaluate("[Object.keys(window.__v3.T.es).sort().join(), Object.keys(window.__v3.T.gl).sort().join()]"); ok(k[0] == k[1], "claves ES/GL distintas")
@@ -96,7 +127,7 @@ with sync_playwright() as pw:
     prueba("V3D-09", "ES→GL→ES sin tocar el estado; claves completas; sin textos rotos", t9)
     def t10():
         pg = abrir(b); nueva(pg); rev = ev(pg, "revision"); pg.click("summary:has-text('Herramientas')"); pg.fill("#ta-import", "{esto no es una partida"); pg.click("#btn-importar"); ok("Bloqueada" in pg.inner_text("#res-import"), pg.inner_text("#res-import"))
-        ok(ev(pg, "revision") == rev, "estado intacto"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar"); ok(ev(pg, "revision") == rev, "la partida sigue cargando")
+        ok(ev(pg, "revision") == rev, "estado intacto"); pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.click("#btn-continuar-pruebas"); ok(ev(pg, "revision") == rev, "la partida sigue cargando")
     prueba("V3D-10", "importación dañada: bloqueada sin destruir la partida", t10)
     def t11():
         for ancho, texto in ((320, 100), (320, 200), (1280, 200)):
