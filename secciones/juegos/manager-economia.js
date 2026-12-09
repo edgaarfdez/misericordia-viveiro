@@ -18,7 +18,7 @@
   const CATEGORIAS = Object.freeze({
     ordinario: { ingreso: ["cuotas", "donaciones", "merchandising", "recaudaciones", "colaboradores", "otros"],
       gasto: ["procesion-bandas", "cultos", "patrimonio", "instalaciones", "merchandising-coste", "accion-social", "grupo-joven", "administracion", "mantenimiento", "intereses"] },
-    inversion: { ingreso: ["venta-bien"], gasto: ["compra-bien", "anticipo-encargo", "liquidacion-encargo"] },
+    inversion: { ingreso: ["venta-bien", "reembolso-encargo"], gasto: ["compra-bien", "anticipo-encargo", "liquidacion-encargo"] },
     financiacion: { ingreso: ["prestamo-desembolso"], gasto: ["prestamo-amortizacion"] },
     recompensa: { ingreso: ["premio-logro", "premio-nivel"], gasto: [] },
     transferencia: { ingreso: ["transferencia-interna"], gasto: ["transferencia-interna"] }
@@ -51,7 +51,7 @@
   const no = codigo => ({ codigo, mensaje: mensaje(codigo, "es") });
 
   // ---------- Porción economia ----------
-  const vacia = () => ({ v: 1, sobres: {}, finalistas: {}, compromisos: {}, prestamos: {} });
+  const vacia = () => ({ v: 1, sobres: {}, finalistas: {}, compromisos: {}, prestamos: {}, obligaciones: {} });
   const eco = e => Object.assign(vacia(), e.economia);
   const ENT = Number.isSafeInteger;
   const suma = a => a.reduce((s, v) => s + v, 0);
@@ -66,7 +66,20 @@
       if (!RE_ID.test(id) || !esObj(c) || !ENT(c.importe) || c.importe <= 0 || typeof c.ref !== "string" || c.ref.length > 80 || !AMBITOS.includes(c.ambito)) mal("compromiso " + id);
       else if (c.fondo !== undefined && c.fondo !== null && !E.finalistas[c.fondo]) mal("compromiso " + id + ": fondo finalista inexistente");
     }
+    if (!esObj(E.obligaciones) || Object.keys(E.obligaciones).length > LIM_ELEMENTOS) { mal("obligaciones no válido"); return p; }
+    for (const [id, o] of Object.entries(E.obligaciones)) if (!RE_ID.test(id) || !esObj(o) || !ENT(o.importe) || o.importe <= 0 || !ENT(o.principal) || o.principal < 0 || !ENT(o.interes) || o.interes < 0 || o.principal + o.interes !== o.importe || typeof o.tipo !== "string") mal("obligación " + id);
     for (const [id, l] of Object.entries(E.prestamos)) if (!RE_ID.test(id) || !esObj(l) || !ENT(l.principal) || l.principal <= 0 || !ENT(l.desembolsado) || !ENT(l.amortizado) || l.desembolsado < 0 || l.desembolsado > l.principal || l.amortizado < 0 || l.amortizado > l.desembolsado) mal("préstamo " + id);
+    // Calendario de los préstamos contratados: enteros, último saldo cero, principal = suma de cuotas, pagadas coherentes con lo amortizado
+    for (const [id, l] of Object.entries(E.prestamos)) {
+      if (l.calendario === undefined) continue;
+      const cal = l.calendario; let ok = Array.isArray(cal) && cal.length > 0 && cal.length <= 40 && ENT(l.pagadas) && l.pagadas >= 0 && l.pagadas <= cal.length;
+      if (ok) { let paid = 0, prev = l.principal; for (let i = 0; i < cal.length; i++) { const c = cal[i], ant = c && c.anticipada === undefined ? 0 : (c && c.anticipada);   // «anticipada»: amortización voluntaria al comienzo del periodo
+        if (!esObj(c) || c.cuota !== i + 1 || !ENT(c.principal) || c.principal < 0 || !ENT(ant) || ant < 0 || !ENT(c.interes) || c.interes < 0 || c.saldoFinal !== prev - ant - c.principal || c.saldoFinal < 0) { ok = false; break; }
+        prev = c.saldoFinal; paid += ant + (i < l.pagadas ? c.principal : 0); }
+        const enObl = suma(Object.values(E.obligaciones).filter(o => o.prestamo === id).map(o => o.principal));
+        if (ok && (prev !== 0 || (l.pagadas <= cal.length && l.amortizado + enObl < paid))) ok = false; }
+      if (!ok) mal("calendario del préstamo " + id);
+    }
     // Clasificación del libro (movimientos sin clasificar se admiten: no se cuentan como ordinarios; ver resumen)
     const L = e.libro, netoTransf = {};
     for (const m of L.movimientos) {
@@ -110,7 +123,7 @@
       ingresosOrdinarios: ing(), gastosOrdinarios: gas(), intereses: gas("intereses"), resultadoOrdinario: ing() - gas(),
       inversiones: -suma(M.filter(m => m.ambito === "inversion").map(m => m.importe)), principalRecibido, principalAmortizado, deuda,
       recompensas: suma(M.filter(m => m.ambito === "recompensa").map(m => m.importe)),
-      sobresAsignados: suma(Object.values(E.sobres)), movimientosSinClasificar: sinClasificar.length, importeSinClasificar: suma(sinClasificar.map(m => m.importe)),
+      sobresAsignados: suma(Object.values(E.sobres)), obligacionesTotales: suma(Object.values(E.obligaciones).map(o => o.importe)), obligacionesDevengadas: suma(Object.values(E.obligaciones).map(o => o.importe - o.principal)), movimientosSinClasificar: sinClasificar.length, importeSinClasificar: suma(sinClasificar.map(m => m.importe)),
       completo: sinClasificar.length === 0, patrimonioNeto: null, motivoPatrimonioNeto: "falta el valor simulado de los activos, las obligaciones devengadas y el criterio de valoración"
     };
     // Patrimonio neto simulado: solo con criterio declarado y datos explícitos; un dato desconocido no vale cero
@@ -233,7 +246,7 @@
     "amortizar-prestamo": { propietario: "economia", escribe: ["economia"],
       validar: (e, c) => {
         if (!esObj(c) || !RE_ID.test(c.id || "")) return no("identificador_invalido");
-        const l = eco(e).prestamos[c.id]; if (!l) return no("no_existe"); if (l.desembolsado === 0) return no("prestamo_estado");
+        const l = eco(e).prestamos[c.id]; if (!l) return no("no_existe"); if (l.desembolsado === 0 || l.calendario !== undefined) return no("prestamo_estado");
         if (!ENT(c.importe) || c.importe <= 0) return no("importe_invalido"); if (c.importe > l.desembolsado - l.amortizado) return no("exceso_amortizacion");
         if (c.intereses !== undefined && (!ENT(c.intereses) || c.intereses <= 0)) return no("importe_invalido");
         if (!Object.prototype.hasOwnProperty.call(e.libro.fondos, fondoDe(c))) return no("fondo_inexistente");
@@ -266,5 +279,5 @@
     return r;
   }
 
-  global.ManagerEconomia = Object.freeze({ AMBITOS, CATEGORIAS, MENSAJES, mensaje, COMANDOS: Object.freeze(COMANDOS), problemas: problemasEconomia, resumen, conciliar, reservas, escenario, auditarRecompensas, signoValido });
+  global.ManagerEconomia = Object.freeze({ ENT, suma, eco, no, RE_ID, texto, fondoDe, meta, AMBITOS, CATEGORIAS, MENSAJES, mensaje, COMANDOS: Object.freeze(COMANDOS), problemas: problemasEconomia, resumen, conciliar, reservas, escenario, auditarRecompensas, signoValido });
 })(typeof window !== "undefined" ? window : globalThis);
