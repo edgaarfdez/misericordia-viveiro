@@ -45,11 +45,12 @@
   const real = f => typeof f === "string" && RE_FECHA.test(f) && R().sumarDias(f, 0) === f;
   const anioDe = f => Number(f.slice(0, 4));
   const bil = o => esObj(o) && typeof o.es === "string" && o.es.length > 0 && o.es.length <= 160 && typeof o.gl === "string" && o.gl.length > 0 && o.gl.length <= 160;
-  const vacia = () => ({ v: 1, abiertos: {}, usos: {}, temporadas: {}, avisos: {}, pendientes: {}, banderas: {}, problemaInicial: null, extraordinario: { ultimaAnio: null, invitaciones: {} }, historial: [] });
+  const vacia = () => ({ v: 1, indicadores: {}, programados: {}, abiertos: {}, usos: {}, temporadas: {}, avisos: {}, pendientes: {}, banderas: {}, problemaInicial: null, extraordinario: { ultimaAnio: null, invitaciones: {} }, historial: [] });
   const ev0 = e => Object.assign(vacia(), e.eventos);
 
   // ---------- Contrato de datos ----------
-  const efectoValido = x => esObj(x) && ((x.tipo === "dinero" && ENT(x.importe) && x.importe !== 0 && (x.importe > 0 ? E().CATEGORIAS.ordinario.ingreso : E().CATEGORIAS.ordinario.gasto).includes(x.categoria)) || (x.tipo === "acciones" && ENT(x.delta) && x.delta !== 0 && Math.abs(x.delta) <= 3) || (x.tipo === "bandera" && idOk(x.id)));
+  const IND_IDS = ["memoria", "coordinacion", "seguridad", "comunicacion", "convivencia"];
+  const efectoValido = x => esObj(x) && ((x.tipo === "dinero" && ENT(x.importe) && x.importe !== 0 && (x.importe > 0 ? E().CATEGORIAS.ordinario.ingreso : E().CATEGORIAS.ordinario.gasto).includes(x.categoria)) || (x.tipo === "acciones" && ENT(x.delta) && x.delta !== 0 && Math.abs(x.delta) <= 3) || (x.tipo === "bandera" && idOk(x.id) && (x.valor === undefined || typeof x.valor === "boolean")) || (x.tipo === "indicador" && IND_IDS.includes(x.id) && ENT(x.delta) && x.delta !== 0 && Math.abs(x.delta) <= 10) || (x.tipo === "programar" && idOk(x.id) && ENT(x.meses) && x.meses >= 1 && x.meses <= 24));
   const efectosValidos = a => Array.isArray(a) && a.length <= 8 && a.every(efectoValido);
   const costeValido = (c, cat) => ENT(c) && c >= 0 && (c === 0 || E().CATEGORIAS.ordinario.gasto.includes(cat));
   const opcionValida = o => esObj(o) && opOk(o.id) && bil(o.label) && costeValido(o.cost_cents, o.cost_category) && efectosValidos(o.effects) && Array.isArray(o.deferred) && o.deferred.length <= 4 && o.deferred.every(d => esObj(d) && ENT(d.semanas) && d.semanas >= 1 && d.semanas <= 520 && efectosValidos(d.effects) && d.effects.length > 0);
@@ -61,14 +62,15 @@
     m(Array.isArray(ev.options) && ev.options.length >= 1 && ev.options.length <= 4 && ev.options.every(opcionValida) && new Set(ev.options.map(o => o.id)).size === ev.options.length, "options"); m(Array.isArray(ev.consequences), "consequences");
     m(esObj(ev.frequency) && typeof ev.frequency.importante === "boolean", "frequency"); m(ENT(ev.cooldown) && ev.cooldown >= 0, "cooldown"); m(typeof ev.unique === "boolean", "unique");
     m(Array.isArray(ev.links) && ev.links.length <= 10 && ev.links.every(l => esObj(l) && ["excluye", "requiere", "dispara"].includes(l.tipo) && idOk(l.id)), "links"); m(esObj(ev.persistence) && typeof ev.persistence.multianual === "boolean", "persistence");
+    m(ev.conditions === undefined || (Array.isArray(ev.conditions) && ev.conditions.length <= 4 && ev.conditions.every(c => esObj(c) && idOk(c.id) && typeof c.valor === "boolean")), "conditions"); m(ev.weight === undefined || (ENT(ev.weight) && ev.weight >= 0 && ev.weight <= 100), "weight");
     m(bil(ev.name), "name"); m(bil(ev.description), "description"); m(typeof ev.asset_id === "string" && ev.asset_id.length > 0, "asset_id"); return f;
   }
   const banco = ctx => (ctx && esObj(ctx.eventos) && Array.isArray(ctx.eventos.items) ? ctx.eventos.items : []);
   const evento = (ctx, id) => banco(ctx).find(x => x && x.id === id) || null;
   // Qué hay recuperado del banco (los fixtures no cuentan como banco público)
   function estadoBanco(ctx) {
-    const rec = { inicial: 0, inesperado: 0, contextual: 0, extraordinario: 0 }; for (const x of banco(ctx)) if (faltantes(x).length === 0 && x.fixture !== true) rec[x.category]++;
-    const faltan = CATEGORIAS.filter(c => rec[c] !== ESPERADOS[c]); return { esperados: ESPERADOS, recuperados: rec, completo: faltan.length === 0, faltan };
+    const rec = { inicial: 0, inesperado: 0, contextual: 0, extraordinario: 0 }; for (const x of banco(ctx)) if (faltantes(x).length === 0 && x.fixture !== true && x.adaptado !== true) rec[x.category]++;
+    const faltan = CATEGORIAS.filter(c => rec[c] !== ESPERADOS[c]); return { esperados: ESPERADOS, recuperados: rec, adaptados: banco(ctx).filter(x => x && x.adaptado === true && faltantes(x).length === 0).length, completo: faltan.length === 0, faltan };
   }
 
   // ---------- Elegibilidad ----------
@@ -82,6 +84,7 @@
     if (S.abiertos[ev.id]) b.push({ codigo: "ya_abierto" });
     if (!enVentana(MD(hoy), ev.period)) b.push({ codigo: "fuera_de_ventana" });
     const r = T().evaluar(ev.requirements, contexto(e, ctx)); if (r === false) b.push({ codigo: "requisito_no_cumplido" }); else if (r === null) b.push({ codigo: "requisito_desconocido" });
+    for (const c of ev.conditions || []) if ((S.banderas[c.id] === true) !== c.valor) b.push({ codigo: "condicion_no_cumplida", con: c.id });
     const u = S.usos[ev.id]; if (u) { if (ev.unique) b.push({ codigo: "unico_usado" }); else if ((Date.parse(hoy) - Date.parse(u.ultima)) / 86400000 < ev.cooldown * 7) b.push({ codigo: "cooldown" }); }
     if (esImportante(ev)) { const tope = ctx && ctx.config && ENT(ctx.config.importantesPorTemporada) && ctx.config.importantesPorTemporada >= 0 ? Math.min(ctx.config.importantesPorTemporada, MAX_IMPORTANTES) : MAX_IMPORTANTES; const t = S.temporadas[String(anioDe(hoy))]; if ((t ? t.importantes : 0) + Object.keys(S.abiertos).filter(k => { const o = evento(ctx, k); return o && esImportante(o); }).length >= tope) b.push({ codigo: "cupo_importantes" }); }
     if (ev.category === "contextual" && ctx && ctx.config && ENT(ctx.config.contextualesPorSemana)) { const sem = R().lunesDe(hoy); if ((S.avisos[sem] || 0) >= ctx.config.contextualesPorSemana) b.push({ codigo: "cupo_avisos" }); }
@@ -95,10 +98,12 @@
   // Aplica efectos a un borrador: devuelve movimientos y aplica acciones/banderas. null si no se puede (sin fondos o acciones)
   function aplicar(b, ev, efectos, c, libre) {
     const movs = []; let acc = b.acciones.disponibles, salida = 0;
-    for (const x of efectos) { if (x.tipo === "dinero") { if (x.importe < 0) salida -= x.importe; movs.push(Object.assign({ fondo: E().fondoDe(c), importe: x.importe }, metaDe(ev, c, x.categoria))); } else if (x.tipo === "acciones") acc += x.delta; else b.eventos.banderas[x.id] = true; }
+    for (const x of efectos) { if (x.tipo === "dinero") { if (x.importe < 0) salida -= x.importe; movs.push(Object.assign({ fondo: E().fondoDe(c), importe: x.importe }, metaDe(ev, c, x.categoria))); } else if (x.tipo === "acciones") acc += x.delta; else if (x.tipo === "indicador") { const S = b.eventos; S.indicadores[x.id] = Math.max(-12, Math.min(12, (S.indicadores[x.id] || 0) + x.delta)); } else if (x.tipo === "programar") { const S = b.eventos, f = global.ManagerTienda.sumarMeses(b.calendario.gameDate, x.meses); if (!S.programados[x.id] && !S.abiertos[x.id]) S.programados[x.id] = { fecha: f, origen: ev }; } else b.eventos.banderas[x.id] = x.valor !== false; }
     if (acc < 0 || salida > libre) return null; b.acciones.disponibles = acc; return movs;
   }
   const guardarHist = (S, fila) => { S.historial.push(fila); if (S.historial.length > MAX_HIST) S.historial.splice(0, S.historial.length - MAX_HIST); };
+  const debidos = (e, ctx) => { const S = ev0(e), hoy = e.calendario.gameDate; return Object.entries(S.programados).filter(([id, p]) => p.fecha <= hoy && !S.abiertos[id] && evento(ctx, id) && faltantes(evento(ctx, id)).length === 0).map(([id]) => id).sort(); };
+  const candidatosSorteo = (e, ctx) => banco(ctx).filter(x => x && x.category === "contextual" && ENT(x.weight) && x.weight > 0 && faltantes(x).length === 0 && bloqueos(e, x, ctx).length === 0).sort((a, b) => (a.id < b.id ? -1 : 1));
   const COMANDOS = {
     "iniciar-eventos": { propietario: "despachador", escribe: ["eventos"], validar: e => ("v" in e.eventos ? no("eventos_iniciados") : null), calcular: b => { b.eventos = vacia(); return { cambios: { eventos: b.eventos }, resultado: {} }; } },
     "activar-evento": { propietario: "despachador", escribe: ["eventos"],
@@ -109,6 +114,15 @@
     "elegir-problema-inicial": { propietario: "despachador", escribe: ["eventos"],
       validar: (e, c, ctx) => { if (!("v" in e.eventos)) return no("eventos_no_iniciados"); if (e.eventos.problemaInicial) return no("problema_ya_elegido"); return candidatosIniciales(e, ctx).length ? null : no("sin_candidatos"); },
       calcular: (b, c, api, ctx) => { const cand = candidatosIniciales(b, ctx), id = cand[Math.min(cand.length - 1, Math.floor(api.rng() * cand.length))], S = b.eventos; S.problemaInicial = id; S.abiertos[id] = { desde: b.calendario.gameDate, aplazadoHasta: null }; guardarHist(S, { fecha: b.calendario.gameDate, tipo: "problema-inicial", id, revision: b.revision + 1 }); return { cambios: { eventos: S }, resultado: { id } }; } },
+    // D7: abre los acontecimientos programados por una elección anterior cuya fecha ha llegado (cadenas); sin RNG
+    "abrir-programados": { propietario: "despachador", escribe: ["eventos"],
+      validar: (e, c, ctx) => { if (!("v" in e.eventos)) return no("eventos_no_iniciados"); return debidos(e, ctx).length ? null : no("sin_programados"); },
+      calcular: (b, c, api, ctx) => { const S = b.eventos, ids = debidos(b, ctx); for (const id of ids) { S.abiertos[id] = { desde: b.calendario.gameDate, aplazadoHasta: null }; delete S.programados[id]; guardarHist(S, { fecha: b.calendario.gameDate, tipo: "abierto-programado", id, revision: b.revision + 1 }); } return { cambios: { eventos: S }, resultado: { abiertos: ids } }; } },
+    // D7: sorteo determinista (RNG guardado) de una oportunidad entre las elegibles con peso; respeta el cupo semanal de avisos
+    "sortear-evento": { propietario: "despachador", escribe: ["eventos"],
+      validar: (e, c, ctx) => { if (!("v" in e.eventos)) return no("eventos_no_iniciados"); return candidatosSorteo(e, ctx).length ? null : no("sin_candidatos"); },
+      calcular: (b, c, api, ctx) => { if (esObj(c) && typeof c.prob === "number" && api.rng() >= c.prob) return { cambios: { eventos: b.eventos }, resultado: { id: null } }; const cand = candidatosSorteo(b, ctx), tot = cand.reduce((s, x) => s + x.weight, 0); let r = api.rng() * tot, el = cand[cand.length - 1]; for (const x of cand) { if (r < x.weight) { el = x; break; } r -= x.weight; }
+        const S = b.eventos, sem = R().lunesDe(b.calendario.gameDate); S.abiertos[el.id] = { desde: b.calendario.gameDate, aplazadoHasta: null }; S.avisos[sem] = (S.avisos[sem] || 0) + 1; guardarHist(S, { fecha: b.calendario.gameDate, tipo: "sorteado", id: el.id, revision: b.revision + 1 }); return { cambios: { eventos: S }, resultado: { id: el.id } }; } },
     "aplazar-evento": { propietario: "despachador", escribe: ["eventos"],   // aplazar no penaliza: sirve para no bloquear al jugador
       validar: (e, c) => { const S = ev0(e); if (!esObj(c) || !idOk(c.id)) return no("carga_invalida"); if (!S.abiertos[c.id]) return no("evento_cerrado"); if (!real(c.hasta) || c.hasta <= e.calendario.gameDate || (Date.parse(c.hasta) - Date.parse(e.calendario.gameDate)) / 86400000 > MAX_APLAZO) return no("aplazo_invalido"); return null; },
       calcular: (b, c) => { b.eventos.abiertos[c.id].aplazadoHasta = c.hasta; return { cambios: { eventos: b.eventos }, resultado: {} }; } },
@@ -174,6 +188,8 @@
     for (const [id, u] of Object.entries(S.usos)) { if (!ENT(u.n) || u.n < 1 || !Array.isArray(u.decisiones) || u.decisiones.length > Math.min(u.n, 50) || !real(u.ultima) || !ENT(u.neto)) { err.push("uso " + id); continue; }
       const neto = e.libro.movimientos.filter(m => m.proyecto === "evento:" + id).reduce((s, m) => s + m.importe, 0); if (neto !== u.neto) err.push("lo movido por " + id + " no coincide con el libro"); }
     for (const [k, p] of Object.entries(S.pendientes)) { if (!esObj(p) || !["pendiente", "aplicado"].includes(p.estado) || !real(p.fechaAplicar) || !efectosValidos(p.efectos) || (p.estado === "aplicado") !== real(p.fechaAplicada || "")) err.push("diferido " + k); else if (p.estado === "pendiente" && p.fechaAplicada !== null) err.push("diferido " + k); }
+    if (S.programados !== undefined) { if (!esObj(S.programados)) err.push("programados"); else for (const [id, p] of Object.entries(S.programados)) if (!idOk(id) || !esObj(p) || !real(p.fecha)) err.push("programado " + id); }
+    if (S.indicadores !== undefined) { if (!esObj(S.indicadores)) err.push("indicadores"); else for (const [id, v] of Object.entries(S.indicadores)) if (!IND_IDS.includes(id) || !ENT(v) || Math.abs(v) > 12) err.push("indicador " + id); }
     for (const [id, i] of Object.entries(S.extraordinario.invitaciones)) if (i.ficticia !== true || !["ofrecida", "aceptada", "rechazada"].includes(i.estado)) err.push("invitación " + id);
     for (const [a, t] of Object.entries(S.temporadas)) if (!ENT(t.importantes) || t.importantes < 0 || t.importantes > t.ids.length) err.push("temporada " + a); return err;
   }

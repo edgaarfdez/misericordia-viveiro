@@ -139,11 +139,19 @@
         }
         if (!parada) hechas++;
         if (!parada && hechas) logros(s, "entrega");
+        if (!parada) eventosSemana(s);
       }
       return fin(s, { semanasAvanzadas: hechas, parada });
     }
 
     // ---- Preparación procesional y métricas: derivadas de operaciones realmente registradas (decisión V3) ----
+    // D7: al cerrar cada semana se abren los acontecimientos programados y, si hay banco y probabilidad configurada, se sortea uno (RNG guardado → determinista). Nunca se decide por el jugador.
+    function eventosSemana(s) {
+      const S = s.est.eventos; if (!esObj(S) || !("v" in S) || !ctx || !ctx.eventos || !Array.isArray(ctx.eventos.items) || !ctx.eventos.items.length) return;
+      const p = ctx.config && typeof ctx.config.probEventoSemana === "number" ? ctx.config.probEventoSemana : 0;
+      const r1 = s.run("abrir-programados", {}); if (!r1.ok && r1.codigo !== "sin_programados") s.falta("abrir_programados_" + r1.codigo);
+      if (p > 0 && !decisionesPendientes(s.est).length) { const r2 = s.run("sortear-evento", { prob: p }); if (!r2.ok && r2.codigo !== "sin_candidatos") s.falta("sorteo_evento_" + r2.codigo); }
+    }
     function preparacion(e) {
       const P = e.procesion, c = e.cofrades, ped = e.tienda && esObj(e.tienda.pedidos) ? Object.values(e.tienda.pedidos) : [], tareas = [];
       const asign = c && esObj(c.asignaciones) ? Object.values(c.asignaciones).some(a => esObj(a) && Object.values(a).some(v => v > 0)) : false;

@@ -16,6 +16,8 @@
     for (const id of IDS) out[id] = { base, bruto: 0, bonus: 0, valor: base, fuentes: [], caducados: [] };
     for (const b of e.inventario) { if (typeof b.articuloId !== "string") continue; const a = cat.find(x => x.id === b.articuloId); if (!a || !Array.isArray(a.effects)) continue; const vivo = activa(b, hoy);
       for (const ef of a.effects) { if (!out[ef.indicador] || !ENT(ef.valor)) continue; (vivo ? out[ef.indicador].fuentes : out[ef.indicador].caducados).push({ articuloId: a.id, valor: ef.valor }); if (vivo) out[ef.indicador].bruto += ef.valor; } }
+    const ev = e.eventos && e.eventos.indicadores && typeof e.eventos.indicadores === "object" ? e.eventos.indicadores : {};   // D7: efecto de decisiones de acontecimientos, guardado una sola vez al decidir
+    for (const id of IDS) if (ENT(ev[id]) && ev[id] !== 0) { out[id].bruto += ev[id]; out[id].fuentes.push({ evento: true, valor: ev[id] }); }
     for (const id of IDS) { const o = out[id]; o.bonus = Math.min(TOPE, o.bruto); o.valor = Math.max(0, Math.min(100, base + o.bonus)); }
     return out;
   }

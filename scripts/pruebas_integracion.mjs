@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { cargarMotor, ARCHIVOS_MANAGER } from "./juegos_datos.mjs";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
+const c0 = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-catalogo-eur.js", "manager-contenido-v3.js", "manager-eventos-eur.js", "manager-indicadores.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-orquestador.js", "manager-guardado.js"]);
 const X = c0.ManagerContratos, P = c0.ManagerProcesion, O = c0.ManagerOrquestador, GU = c0.ManagerGuardado, REG = P.REGISTRO;
 const REC = JSON.parse(readFileSync(join(BASE, "scripts/datos-prueba/procesion/recorrido-repositorio.json"), "utf8"));
 const copia = x => JSON.parse(JSON.stringify(x));
@@ -352,6 +352,26 @@ prueba("INT-26", "D8 XP anual: 5 × valoración, tope 500, una vez por ejercicio
   ok(xpNivel(100) === 34155, "nivel 100 = 34.155 XP"); const tabla = [100, 90, 80, 70, 60].map(v => [v, Math.min(500, Math.round(5 * v)), anios(Math.min(500, Math.round(5 * v)), 0), anios(Math.min(500, Math.round(5 * v)), 9800)]);
   ok(tabla[0][2] === 69 && tabla[0][3] === 49, "con valoración 100: " + tabla[0][2] + " años sin logros; " + tabla[0][3] + " con los 9.800 XP de logros; tabla " + JSON.stringify(tabla));
   console.log("  [simulación D8] valoración → XP/año → años a nivel 100 (sin logros / con 9.800 XP de logros): " + JSON.stringify(tabla));
+});
+prueba("INT-27", "D7 acontecimientos adaptados: contrato válido, exclusiones, EUR→céntimos una vez, cadenas, sorteo determinista, indicadores y banderas", () => {
+  const B = c0.EVENTOS_V3_EUR, EV = c0.ManagerEventos; ok(B && B.items.length === 70 && B.excluidos.length === 10, "70 adaptados y 10 excluidos: " + (B && B.items.length) + "/" + (B && B.excluidos.length));
+  ok(B.items.every(x => EV.faltantes(x).length === 0 && x.adaptado === true), "todas cumplen el contrato del motor: " + B.items.filter(x => EV.faltantes(x).length).map(x => x.id + ":" + EV.faltantes(x)).slice(0, 3));
+  const ex = new Set(B.excluidos.map(x => x.id)); ok(["x-c03-cierre", "x-c03-inicio", "x-c09-inicio", "x-e012", "x-e029"].every(i => ex.has(i)), "relevos excluidos");
+  ok(B.items.every(x => x.options.every(o => o.effects.every(f => f.tipo !== "programar" || !ex.has(f.id)))), "ninguna cadena apunta a un evento excluido");
+  ok(B.items.flatMap(x => x.options).every(o => o.cost_cents % 10000 === 0 && o.cost_cents <= 60000), "importes = euros ×100 convertidos una sola vez (100–600 €)");
+  const eb = EV.estadoBanco({ eventos: B }); ok(eb.adaptados === 70 && eb.completo === false && eb.recuperados.contextual === 0, "no se presentan como el banco original: recuperados " + JSON.stringify(eb.recuperados));
+  const ctx = Object.assign({}, CTXP, { eventos: B, config: Object.assign({}, CTXP.config || {}, { contextualesPorSemana: 1, probEventoSemana: 1 }) }), { orq } = entorno(31, null, ctx);
+  let e = nuevaCarrera(31); e = X.ejecutar(e, { operationId: "ev-ini-000", careerId: e.careerId, revisionEsperada: e.revision, tipo: "iniciar-eventos", carga: {} }, REG, ctx).estado;
+  const a1 = orq.avanzar(e, { opId: "ev-av-0001", semanas: 4 }); ok(a1.ok && a1.parada && a1.parada.motivo === "decision-obligatoria" && a1.parada.eventos.length === 1, "el sorteo abre un acontecimiento que obliga a decidir: " + JSON.stringify(a1.parada));
+  const a2 = entorno(31, null, ctx).orq.avanzar(e, { opId: "ev-av-0001", semanas: 4 }); ok(JSON.stringify(a2.estado.eventos.abiertos) === JSON.stringify(a1.estado.eventos.abiertos), "misma semilla → mismo sorteo");
+  const id = a1.parada.eventos[0], it = B.items.find(x => x.id === id), cond = it.conditions.length === 0 || it.conditions.every(c => c.valor === false);
+  ok(it.clase === "oportunidad" && cond, "solo se sortean oportunidades con condiciones cumplidas: " + id);
+  const o = it.options[0], r = X.ejecutar(a1.estado, { operationId: "ev-el-00001", careerId: e.careerId, revisionEsperada: a1.estado.revision, tipo: "elegir-opcion", carga: { id, opcion: o.id, conceptoEs: "Decisión", conceptoGl: "Decisión", fondo: "caja" } }, REG, ctx);
+  ok(r.ok || r.codigo === "caja_libre_insuficiente" || r.codigo === "fondo_inexistente", "decidir: " + (r.ok ? "ok" : r.codigo));
+  if (r.ok) { const S = r.estado.eventos, ind = c0.ManagerIndicadores.calcular(r.estado, ctx); const dInd = o.effects.filter(f => f.tipo === "indicador"); for (const f of dInd) ok(S.indicadores[f.id] === f.delta && ind[f.id].bonus === Math.min(12, f.delta), "indicador " + f.id + " +" + f.delta + " aplicado una vez"); const pr = o.effects.filter(f => f.tipo === "programar"); for (const f of pr) ok(S.programados[f.id] && S.programados[f.id].fecha > r.estado.calendario.gameDate, "cadena programada " + f.id + " a " + f.meses + " mes(es)");
+    const rep = X.ejecutar(r.estado, { operationId: "ev-el-00001", careerId: e.careerId, revisionEsperada: r.estado.revision, tipo: "elegir-opcion", carga: { id, opcion: o.id, conceptoEs: "Decisión", conceptoGl: "Decisión", fondo: "caja" } }, REG, ctx); ok(rep.repetida || !rep.ok, "repetir la decisión no reaplica efectos");
+    ok(EV.problemas(r.estado).length === 0, "estado coherente: " + EV.problemas(r.estado)); }
+  const b2 = Object.assign({}, B.items.find(x => x.clase === "oportunidad"), { conditions: [{ id: "x-chain-busy", valor: false }] }); ok(EV.bloqueos(Object.assign({}, e, { eventos: Object.assign({}, e.eventos, { banderas: { "x-chain-busy": true } }) }), b2, ctx).some(b => b.codigo === "condicion_no_cumplida"), "condición de bandera bloquea mientras una cadena está activa");
 });
 
 console.log(`\n${total - fallos}/${total} pruebas de integración correctas`);
