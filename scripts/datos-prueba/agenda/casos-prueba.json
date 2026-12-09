@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T09-01",
+    "case": "Equivalencia",
+    "initial": "Misma semilla yestado",
+    "operation": "Avanzar4semanas vs4×1",
+    "expected": "Estado yRNGidénticos hastadecisión",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "09_CALENDARIO_Y_ACTIVIDADES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T09-02",
+    "case": "Acciones",
+    "initial": "SemanaSantacon2acciones",
+    "operation": "Avanzar día/hora",
+    "expected": "Sin reposición extra",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "09_CALENDARIO_Y_ACTIVIDADES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T09-03",
+    "case": "Cierre",
+    "initial": "31diciembreconproyectopagado",
+    "operation": "Cruzar año yrepetir cierre",
+    "expected": "Un solo cierre,sinrepagarproyecto",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "bloqueante",
+    "owner": "09_CALENDARIO_Y_ACTIVIDADES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]

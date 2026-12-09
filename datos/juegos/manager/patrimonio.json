@@ -1,0 +1,308 @@
+{
+ "_ayuda": "Patrimonio procesional. prob_mant: probabilidad de que la revisión descubra que necesita mantenimiento (×severidad); coste_mant: recursos ficticios por cada sesión de mantenimiento. grupo: qué preparación lo deja listo (grupos_prep, con su ventana de semanas). especial: las imágenes; nunca las repara el jugador, solo puede pedir una revisión profesional autorizada. foto: fotografías reales de la galería (María Simón).",
+ "patrimonio": [
+  {
+   "id": "trono-ecce",
+   "nombre": {
+    "es": "Trono del Santísimo Ecce-Homo",
+    "gl": "Trono do Santísimo Ecce-Homo"
+   },
+   "desc": {
+    "es": "Paso de cedro dorado y policromado de José Sanjuan, adaptado a varales en 2016.",
+    "gl": "Paso de cedro dourado e policromado de José Sanjuan, adaptado a varais en 2016."
+   },
+   "icono": "trono",
+   "equipo": "montaje",
+   "grupo": "trono-ecce",
+   "prob_mant": 0.35,
+   "coste_mant": 10,
+   "trono": true,
+   "paso": "ecce",
+   "foto": "galeria/ecce-homo-noche.jpg",
+   "trabajo": 2
+  },
+  {
+   "id": "trono-clemencia",
+   "nombre": {
+    "es": "Trono de Nuestra Señora de la Clemencia",
+    "gl": "Trono de Nosa Señora da Clemencia"
+   },
+   "desc": {
+    "es": "Trono llegado en 2010 desde una cofradía de la provincia de Córdoba.",
+    "gl": "Trono chegado en 2010 desde unha confraría da provincia de Córdoba."
+   },
+   "icono": "trono",
+   "equipo": "montaje",
+   "grupo": "trono-clemencia",
+   "prob_mant": 0.35,
+   "coste_mant": 10,
+   "trono": true,
+   "paso": "clemencia",
+   "foto": "galeria/clemencia-paso.jpg",
+   "trabajo": 2
+  },
+  {
+   "id": "candelabros",
+   "nombre": {
+    "es": "Candelabros y candelería",
+    "gl": "Candelabros e candearía"
+   },
+   "desc": {
+    "es": "Candelabros de cola, candeleros y cera de los pasos.",
+    "gl": "Candelabros de cola, candeeiros e cera dos pasos."
+   },
+   "icono": "vela",
+   "equipo": "colaboradores",
+   "grupo": "plateria",
+   "prob_mant": 0.3,
+   "coste_mant": 6,
+   "trabajo": 1
+  },
+  {
+   "id": "orfebreria",
+   "nombre": {
+    "es": "Orfebrería",
+    "gl": "Ourivaría"
+   },
+   "desc": {
+    "es": "Piezas de plata y metal de los pasos; limpieza y repaso.",
+    "gl": "Pezas de prata e metal dos pasos; limpeza e repaso."
+   },
+   "icono": "corona",
+   "equipo": "colaboradores",
+   "grupo": "plateria",
+   "prob_mant": 0.25,
+   "coste_mant": 8,
+   "trabajo": 1
+  },
+  {
+   "id": "mantos",
+   "nombre": {
+    "es": "Mantos y ajuar de la Clemencia",
+    "gl": "Mantos e axuar da Clemencia"
+   },
+   "desc": {
+    "es": "Mantos y prendas de la imagen, que preparan las camareras.",
+    "gl": "Mantos e roupas da imaxe, que preparan as camareiras."
+   },
+   "icono": "manto",
+   "equipo": "colaboradores",
+   "grupo": "mantos",
+   "prob_mant": 0.2,
+   "coste_mant": 6,
+   "trabajo": 1
+  },
+  {
+   "id": "enseres",
+   "nombre": {
+    "es": "Estandarte y faroles",
+    "gl": "Estandarte e farois"
+   },
+   "desc": {
+    "es": "Enseres procesionales del cortejo.",
+    "gl": "Enseres procesionais do cortexo."
+   },
+   "icono": "estandarte",
+   "equipo": "colaboradores",
+   "grupo": "enseres",
+   "prob_mant": 0.3,
+   "coste_mant": 5,
+   "trabajo": 1
+  },
+  {
+   "id": "cruz-guia",
+   "nombre": {
+    "es": "Cruz de guía",
+    "gl": "Cruz de guía"
+   },
+   "desc": {
+    "es": "Abre el cortejo.",
+    "gl": "Abre o cortexo."
+   },
+   "icono": "cruz",
+   "equipo": "colaboradores",
+   "grupo": "enseres",
+   "prob_mant": 0.2,
+   "coste_mant": 4,
+   "foto": "galeria/cruz-de-guia.jpg",
+   "trabajo": 1
+  },
+  {
+   "id": "hachones",
+   "nombre": {
+    "es": "Hachones",
+    "gl": "Hachóns"
+   },
+   "desc": {
+    "es": "Los hachones de los penitentes.",
+    "gl": "Os hachóns dos penitentes."
+   },
+   "icono": "hachon",
+   "equipo": "colaboradores",
+   "grupo": "enseres",
+   "prob_mant": 0.35,
+   "coste_mant": 4,
+   "foto": "galeria/hachon.jpg",
+   "trabajo": 1
+  },
+  {
+   "id": "tunicas",
+   "nombre": {
+    "es": "Túnicas y hábitos",
+    "gl": "Túnicas e hábitos"
+   },
+   "desc": {
+    "es": "Hábitos que proporciona la Cofradía: revisión, arreglos y reparto.",
+    "gl": "Hábitos que proporciona a Confraría: revisión, arranxos e reparto."
+   },
+   "icono": "tunica",
+   "equipo": "organizacion",
+   "grupo": "tunicas",
+   "prob_mant": 0.4,
+   "coste_mant": 6,
+   "trabajo": 1
+  },
+  {
+   "id": "material",
+   "nombre": {
+    "es": "Material de montaje",
+    "gl": "Material de montaxe"
+   },
+   "desc": {
+    "es": "Varales, herramientas, fundas de protección y material de los tronos.",
+    "gl": "Varais, ferramentas, fundas de protección e material dos tronos."
+   },
+   "icono": "llave",
+   "equipo": "montaje",
+   "grupo": "material",
+   "prob_mant": 0.4,
+   "coste_mant": 5,
+   "trabajo": 1
+  },
+  {
+   "id": "imagenes",
+   "nombre": {
+    "es": "Sagrados Titulares: conservación",
+    "gl": "Sagrados Titulares: conservación"
+   },
+   "desc": {
+    "es": "Cualquier intervención en las imágenes la hacen profesionales con autorización del Obispado. En el juego solo se puede solicitar una revisión especializada.",
+    "gl": "Calquera intervención nas imaxes fana profesionais con autorización do Bispado. No xogo só se pode solicitar unha revisión especializada."
+   },
+   "icono": "escudo",
+   "equipo": "organizacion",
+   "grupo": null,
+   "prob_mant": 0,
+   "coste_mant": 0,
+   "especial": true,
+   "trabajo": 1
+  }
+ ],
+ "grupos_prep": {
+  "trono-ecce": {
+   "nombre": {
+    "es": "Montaje del trono del Ecce-Homo",
+    "gl": "Montaxe do trono do Ecce-Homo"
+   },
+   "semanas": [
+    9,
+    12
+   ],
+   "equipo": "montaje",
+   "avance": 55,
+   "carga": 22,
+   "requiere": [
+    {
+     "t": "patrimonio",
+     "id": "material",
+     "estado": "listo"
+    }
+   ]
+  },
+  "trono-clemencia": {
+   "nombre": {
+    "es": "Montaje del trono de la Clemencia",
+    "gl": "Montaxe do trono da Clemencia"
+   },
+   "semanas": [
+    9,
+    12
+   ],
+   "equipo": "montaje",
+   "avance": 55,
+   "carga": 22,
+   "requiere": [
+    {
+     "t": "patrimonio",
+     "id": "material",
+     "estado": "listo"
+    }
+   ]
+  },
+  "plateria": {
+   "nombre": {
+    "es": "Limpieza de candelería y orfebrería",
+    "gl": "Limpeza de candearía e ourivaría"
+   },
+   "semanas": [
+    7,
+    12
+   ],
+   "equipo": "colaboradores",
+   "avance": 100,
+   "carga": 14
+  },
+  "enseres": {
+   "nombre": {
+    "es": "Preparar cruz de guía, hachones y enseres",
+    "gl": "Preparar cruz de guía, hachóns e enseres"
+   },
+   "semanas": [
+    7,
+    12
+   ],
+   "equipo": "colaboradores",
+   "avance": 100,
+   "carga": 12
+  },
+  "tunicas": {
+   "nombre": {
+    "es": "Reparto de túnicas",
+    "gl": "Reparto de túnicas"
+   },
+   "semanas": [
+    8,
+    12
+   ],
+   "equipo": "organizacion",
+   "avance": 100,
+   "carga": 15
+  },
+  "mantos": {
+   "nombre": {
+    "es": "Preparar los mantos de la Clemencia",
+    "gl": "Preparar os mantos da Clemencia"
+   },
+   "semanas": [
+    9,
+    12
+   ],
+   "equipo": "colaboradores",
+   "avance": 100,
+   "carga": 10
+  },
+  "material": {
+   "nombre": {
+    "es": "Preparar el material de montaje",
+    "gl": "Preparar o material de montaxe"
+   },
+   "semanas": [
+    5,
+    12
+   ],
+   "equipo": "montaje",
+   "avance": 100,
+   "carga": 10
+  }
+ }
+}

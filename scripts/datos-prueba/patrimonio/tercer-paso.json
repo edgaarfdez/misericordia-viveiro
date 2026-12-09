@@ -1,0 +1,88 @@
+{
+  "id": "PROJECT_tercer_paso_referencia",
+  "status": "parcial",
+  "fiction": true,
+  "price_ref": "REF_tercer-paso",
+  "total_weeks_param": "third_step_weeks",
+  "members_param": "third_step_members",
+  "organization_param": "third_step_organization",
+  "phases": [
+    {
+      "id": "TP_01",
+      "name": {
+        "es": "Diseño y planificación",
+        "gl": "Deseño e planificación"
+      },
+      "cost_cents": 100000,
+      "weeks": null,
+      "requires": []
+    },
+    {
+      "id": "TP_02",
+      "name": {
+        "es": "Encargo de la imagen",
+        "gl": "Encarga da imaxe"
+      },
+      "cost_cents": 1200000,
+      "weeks": null,
+      "requires": [
+        "TP_01"
+      ]
+    },
+    {
+      "id": "TP_03",
+      "name": {
+        "es": "Construcción del trono",
+        "gl": "Construción do trono"
+      },
+      "cost_cents": 1500000,
+      "weeks": null,
+      "requires": [
+        "TP_02"
+      ]
+    },
+    {
+      "id": "TP_04",
+      "name": {
+        "es": "Ornamentación",
+        "gl": "Ornamentación"
+      },
+      "cost_cents": 700000,
+      "weeks": null,
+      "requires": [
+        "TP_03"
+      ]
+    },
+    {
+      "id": "TP_05",
+      "name": {
+        "es": "Equipamiento y vestimenta",
+        "gl": "Equipamento e vestimenta"
+      },
+      "cost_cents": 500000,
+      "weeks": null,
+      "requires": [
+        "TP_04"
+      ]
+    },
+    {
+      "id": "TP_06",
+      "name": {
+        "es": "Preparación del cortejo",
+        "gl": "Preparación do cortexo"
+      },
+      "cost_cents": 500000,
+      "weeks": null,
+      "requires": [
+        "TP_05"
+      ]
+    }
+  ],
+  "additional_requirements_pending": [
+    "financiacion",
+    "almacenamiento",
+    "participacion",
+    "coste_recurrente"
+  ],
+  "old_throne_alternative": "Estudio de compatibilidad; ningún ahorro confirmado."
+}

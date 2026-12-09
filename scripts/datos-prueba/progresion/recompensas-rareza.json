@@ -1,0 +1,26 @@
+[
+  {
+    "id": "comun",
+    "count": 40,
+    "reward_cents": 10000,
+    "xp": 25
+  },
+  {
+    "id": "raro",
+    "count": 30,
+    "reward_cents": 25000,
+    "xp": 60
+  },
+  {
+    "id": "epico",
+    "count": 20,
+    "reward_cents": 50000,
+    "xp": 150
+  },
+  {
+    "id": "legendario",
+    "count": 10,
+    "reward_cents": 250000,
+    "xp": 400
+  }
+]

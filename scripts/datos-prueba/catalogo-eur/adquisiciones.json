@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "x-a001",
+    "nombre": {
+      "es": "Escáner cenital",
+      "gl": "Escáner cenital"
+    },
+    "desc": {
+      "es": "Digitalizar libros sin forzar su apertura. Adquisición exclusivamente virtual.",
+      "gl": "Dixitalizar libros sen forzar a súa apertura. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 199,
+    "mantenimiento_anual": 5.97,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a002",
+    "nombre": {
+      "es": "Mesa de reproducción",
+      "gl": "Mesa de reprodución"
+    },
+    "desc": {
+      "es": "Mantener el encuadre de documentos planos. Adquisición exclusivamente virtual.",
+      "gl": "Manter o encadre de documentos planos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a003",
+    "nombre": {
+      "es": "Cajas de conservación",
+      "gl": "Caixas de conservación"
+    },
+    "desc": {
+      "es": "Separar y proteger documentos ya identificados. Adquisición exclusivamente virtual.",
+      "gl": "Separar e protexer documentos xa identificados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 150,
+    "mantenimiento_anual": 4.5,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a004",
+    "nombre": {
+      "es": "Fundas fotográficas",
+      "gl": "Fundas fotográficas"
+    },
+    "desc": {
+      "es": "Guardar copias fotográficas en unidades individuales. Adquisición exclusivamente virtual.",
+      "gl": "Gardar copias fotográficas en unidades individuais. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 45,
+    "mantenimiento_anual": 1.35,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a005",
+    "nombre": {
+      "es": "Etiquetas de inventario",
+      "gl": "Etiquetas de inventario"
+    },
+    "desc": {
+      "es": "Relacionar cada caja con su ficha documental. Adquisición exclusivamente virtual.",
+      "gl": "Relacionar cada caixa coa súa ficha documental. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 25,
+    "mantenimiento_anual": 0.75,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a001"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a006",
+    "nombre": {
+      "es": "Disco de trabajo",
+      "gl": "Disco de traballo"
+    },
+    "desc": {
+      "es": "Separar el montaje del archivo de originales. Adquisición exclusivamente virtual.",
+      "gl": "Separar a montaxe do arquivo de orixinais. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 130,
+    "mantenimiento_anual": 3.9,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a001"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a007",
+    "nombre": {
+      "es": "Copia externa verificada",
+      "gl": "Copia externa verificada"
+    },
+    "desc": {
+      "es": "Comprobar una copia guardada en otra ubicación. Adquisición exclusivamente virtual.",
+      "gl": "Comprobar unha copia gardada noutra localización. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a001"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a008",
+    "nombre": {
+      "es": "Servicio de digitalización",
+      "gl": "Servizo de dixitalización"
+    },
+    "desc": {
+      "es": "Encargar a profesionales los soportes delicados. Adquisición exclusivamente virtual.",
+      "gl": "Encargar a profesionais os soportes delicados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "archivo",
+    "fondo": "proyectos",
+    "coste": 450,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a001"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/archivo.svg"
+  },
+  {
+    "id": "x-a009",
+    "nombre": {
+      "es": "Micrófono de solapa",
+      "gl": "Micrófono de gravata"
+    },
+    "desc": {
+      "es": "Registrar voz cercana en una entrevista. Adquisición exclusivamente virtual.",
+      "gl": "Rexistrar voz próxima nunha entrevista. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 60,
+    "mantenimiento_anual": 1.8,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a010",
+    "nombre": {
+      "es": "Grabadora de respaldo",
+      "gl": "Gravadora de respaldo"
+    },
+    "desc": {
+      "es": "Disponer de una segunda pista de audio. Adquisición exclusivamente virtual.",
+      "gl": "Dispoñer dunha segunda pista de son. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 105,
+    "mantenimiento_anual": 3.15,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a011",
+    "nombre": {
+      "es": "Trípode de vídeo",
+      "gl": "Trípode de vídeo"
+    },
+    "desc": {
+      "es": "Mantener entrevistas con encuadre estable. Adquisición exclusivamente virtual.",
+      "gl": "Manter entrevistas cun encadre estable. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 150,
+    "mantenimiento_anual": 4.5,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a012",
+    "nombre": {
+      "es": "Panel de luz difusa",
+      "gl": "Panel de luz difusa"
+    },
+    "desc": {
+      "es": "Iluminar sin deslumbrar a la persona entrevistada. Adquisición exclusivamente virtual.",
+      "gl": "Iluminar sen cegar a persoa entrevistada. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 120,
+    "mantenimiento_anual": 3.6,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a013",
+    "nombre": {
+      "es": "Auriculares de control",
+      "gl": "Auriculares de control"
+    },
+    "desc": {
+      "es": "Escuchar interferencias antes de grabar. Adquisición exclusivamente virtual.",
+      "gl": "Escoitar interferencias antes de gravar. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 80,
+    "mantenimiento_anual": 2.4,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a009"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a014",
+    "nombre": {
+      "es": "Kit de sincronización",
+      "gl": "Kit de sincronización"
+    },
+    "desc": {
+      "es": "Sincronizar cámaras y audio de una misma sesión. Adquisición exclusivamente virtual.",
+      "gl": "Sincronizar cámaras e son dunha mesma sesión. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 80,
+    "mantenimiento_anual": 2.4,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a009"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a015",
+    "nombre": {
+      "es": "Servicio de subtitulado",
+      "gl": "Servizo de subtitulado"
+    },
+    "desc": {
+      "es": "Preparar subtítulos revisados en ambos idiomas. Adquisición exclusivamente virtual.",
+      "gl": "Preparar subtítulos revisados nos dous idiomas. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 600,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a009"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a016",
+    "nombre": {
+      "es": "Mezcla profesional",
+      "gl": "Mestura profesional"
+    },
+    "desc": {
+      "es": "Uniformar voces y ambientes con un especialista. Adquisición exclusivamente virtual.",
+      "gl": "Uniformar voces e ambientes cun especialista. Adquisición exclusivamente virtual."
+    },
+    "categoria": "documental",
+    "fondo": "proyectos",
+    "coste": 900,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a009"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/documental.svg"
+  },
+  {
+    "id": "x-a017",
+    "nombre": {
+      "es": "Carro de transporte",
+      "gl": "Carro de transporte"
+    },
+    "desc": {
+      "es": "Mover cajas en recorridos internos despejados. Adquisición exclusivamente virtual.",
+      "gl": "Mover caixas en percorridos internos despexados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 120,
+    "mantenimiento_anual": 3.6,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a018",
+    "nombre": {
+      "es": "Estantería modular",
+      "gl": "Estante modular"
+    },
+    "desc": {
+      "es": "Asignar una ubicación estable a cada contenedor. Adquisición exclusivamente virtual.",
+      "gl": "Asignar unha localización estable a cada contedor. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 240,
+    "mantenimiento_anual": 7.2,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a019",
+    "nombre": {
+      "es": "Mesa de montaje",
+      "gl": "Mesa de montaxe"
+    },
+    "desc": {
+      "es": "Preparar material con una superficie ordenada. Adquisición exclusivamente virtual.",
+      "gl": "Preparar material cunha superficie ordenada. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a020",
+    "nombre": {
+      "es": "Panel de herramientas",
+      "gl": "Panel de ferramentas"
+    },
+    "desc": {
+      "es": "Detectar herramientas sin devolver al almacén. Adquisición exclusivamente virtual.",
+      "gl": "Detectar ferramentas sen devolver ao almacén. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 90,
+    "mantenimiento_anual": 2.7,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a021",
+    "nombre": {
+      "es": "Contenedores numerados",
+      "gl": "Contedores numerados"
+    },
+    "desc": {
+      "es": "Agrupar materiales por tramo de montaje. Adquisición exclusivamente virtual.",
+      "gl": "Agrupar materiais por tramo de montaxe. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 120,
+    "mantenimiento_anual": 3.6,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a017"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a022",
+    "nombre": {
+      "es": "Fundas de transporte",
+      "gl": "Fundas de transporte"
+    },
+    "desc": {
+      "es": "Evitar roces en enseres durante el traslado. Adquisición exclusivamente virtual.",
+      "gl": "Evitar rozamentos nos aveños durante o traslado. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a017"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a023",
+    "nombre": {
+      "es": "Carpeta de rutas",
+      "gl": "Cartafol de rutas"
+    },
+    "desc": {
+      "es": "Reunir accesos y puntos de entrega virtuales. Adquisición exclusivamente virtual.",
+      "gl": "Reunir accesos e puntos de entrega virtuais. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 45,
+    "mantenimiento_anual": 1.35,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a017"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a024",
+    "nombre": {
+      "es": "Servicio de transporte",
+      "gl": "Servizo de transporte"
+    },
+    "desc": {
+      "es": "Reservar un traslado con inventario de salida. Adquisición exclusivamente virtual.",
+      "gl": "Reservar un traslado con inventario de saída. Adquisición exclusivamente virtual."
+    },
+    "categoria": "logistica",
+    "fondo": "funcionamiento",
+    "coste": 350,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a017"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/logistica.svg"
+  },
+  {
+    "id": "x-a025",
+    "nombre": {
+      "es": "Balizas de ensayo",
+      "gl": "Balizas de ensaio"
+    },
+    "desc": {
+      "es": "Marcar un espacio de prácticas sin público. Adquisición exclusivamente virtual.",
+      "gl": "Marcar un espazo de prácticas sen público. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 60,
+    "mantenimiento_anual": 1.8,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a026",
+    "nombre": {
+      "es": "Linternas de inspección",
+      "gl": "Lanternas de inspección"
+    },
+    "desc": {
+      "es": "Revisar zonas de trabajo con iluminación auxiliar. Adquisición exclusivamente virtual.",
+      "gl": "Revisar zonas de traballo con iluminación auxiliar. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 80,
+    "mantenimiento_anual": 2.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a027",
+    "nombre": {
+      "es": "Protectores de cable",
+      "gl": "Protectores de cable"
+    },
+    "desc": {
+      "es": "Cubrir tendidos en espacios autorizados. Adquisición exclusivamente virtual.",
+      "gl": "Cubrir tendidos en espazos autorizados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a028",
+    "nombre": {
+      "es": "Chalecos de organización",
+      "gl": "Chalecos de organización"
+    },
+    "desc": {
+      "es": "Identificar a los responsables de apoyo. Adquisición exclusivamente virtual.",
+      "gl": "Identificar os responsables de apoio. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 100,
+    "mantenimiento_anual": 3.0,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a029",
+    "nombre": {
+      "es": "Señalización de almacén",
+      "gl": "Sinalización de almacén"
+    },
+    "desc": {
+      "es": "Distinguir circulación y zonas de depósito. Adquisición exclusivamente virtual.",
+      "gl": "Distinguir circulación e zonas de depósito. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 80,
+    "mantenimiento_anual": 2.4,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a025"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a030",
+    "nombre": {
+      "es": "Botiquín revisado",
+      "gl": "Botica de primeiros auxilios revisada"
+    },
+    "desc": {
+      "es": "Disponer de material con inventario de caducidades. Adquisición exclusivamente virtual.",
+      "gl": "Dispoñer de material cun inventario de caducidades. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 90,
+    "mantenimiento_anual": 2.7,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a025"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a031",
+    "nombre": {
+      "es": "Revisión de instalación",
+      "gl": "Revisión da instalación"
+    },
+    "desc": {
+      "es": "Encargar una inspección eléctrica profesional simulada. Adquisición exclusivamente virtual.",
+      "gl": "Encargar unha inspección eléctrica profesional simulada. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 300,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a025"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a032",
+    "nombre": {
+      "es": "Ensayo de evacuación",
+      "gl": "Ensaio de evacuación"
+    },
+    "desc": {
+      "es": "Practicar una respuesta coordinada en el simulador. Adquisición exclusivamente virtual.",
+      "gl": "Practicar unha resposta coordinada no simulador. Adquisición exclusivamente virtual."
+    },
+    "categoria": "seguridad",
+    "fondo": "funcionamiento",
+    "coste": 450,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a025"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "seguridad",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/seguridad.svg"
+  },
+  {
+    "id": "x-a033",
+    "nombre": {
+      "es": "Perchas acolchadas",
+      "gl": "Perchas acolchadas"
+    },
+    "desc": {
+      "es": "Guardar prendas con apoyo repartido. Adquisición exclusivamente virtual.",
+      "gl": "Gardar pezas de roupa con apoio repartido. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 90,
+    "mantenimiento_anual": 2.7,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a034",
+    "nombre": {
+      "es": "Armario ventilado",
+      "gl": "Armario ventilado"
+    },
+    "desc": {
+      "es": "Separar prendas listas y pendientes de revisión. Adquisición exclusivamente virtual.",
+      "gl": "Separar pezas listas e pendentes de revisión. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 450,
+    "mantenimiento_anual": 13.5,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a035",
+    "nombre": {
+      "es": "Fichas de préstamo",
+      "gl": "Fichas de préstamo"
+    },
+    "desc": {
+      "es": "Registrar entregas y devoluciones virtuales. Adquisición exclusivamente virtual.",
+      "gl": "Rexistrar entregas e devolucións virtuais. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 35,
+    "mantenimiento_anual": 1.05,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a036",
+    "nombre": {
+      "es": "Fundas de hábito",
+      "gl": "Fundas de hábito"
+    },
+    "desc": {
+      "es": "Proteger hábitos ya secos durante el almacenamiento. Adquisición exclusivamente virtual.",
+      "gl": "Protexer hábitos xa secos durante o almacenamento. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 160,
+    "mantenimiento_anual": 4.8,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a037",
+    "nombre": {
+      "es": "Mesa de revisión textil",
+      "gl": "Mesa de revisión téxtil"
+    },
+    "desc": {
+      "es": "Anotar necesidades sin intervenir sobre bordados. Adquisición exclusivamente virtual.",
+      "gl": "Anotar necesidades sen intervir sobre bordados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a033"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a038",
+    "nombre": {
+      "es": "Arreglos profesionales",
+      "gl": "Arranxos profesionais"
+    },
+    "desc": {
+      "es": "Encargar ajustes de talla en prendas de participación. Adquisición exclusivamente virtual.",
+      "gl": "Encargar axustes de talle en pezas de participación. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 250,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a033"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a039",
+    "nombre": {
+      "es": "Lote de cíngulos",
+      "gl": "Lote de cíngulos"
+    },
+    "desc": {
+      "es": "Completar el vestuario virtual de participación. Adquisición exclusivamente virtual.",
+      "gl": "Completar o vestiario virtual de participación. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 250,
+    "mantenimiento_anual": 7.5,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a033"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a040",
+    "nombre": {
+      "es": "Lote de hábitos",
+      "gl": "Lote de hábitos"
+    },
+    "desc": {
+      "es": "Ampliar la disponibilidad virtual de tallas. Adquisición exclusivamente virtual.",
+      "gl": "Ampliar a dispoñibilidade virtual de talles. Adquisición exclusivamente virtual."
+    },
+    "categoria": "textil",
+    "fondo": "conservacion",
+    "coste": 1800,
+    "mantenimiento_anual": 54.0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a033"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/textil.svg"
+  },
+  {
+    "id": "x-a041",
+    "nombre": {
+      "es": "Informe de conservación",
+      "gl": "Informe de conservación"
+    },
+    "desc": {
+      "es": "Solicitar un diagnóstico profesional sin intervenir. Adquisición exclusivamente virtual.",
+      "gl": "Solicitar un diagnóstico profesional sen intervir. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 600,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a042",
+    "nombre": {
+      "es": "Registro de estado",
+      "gl": "Rexistro de estado"
+    },
+    "desc": {
+      "es": "Documentar revisiones de enseres con fecha. Adquisición exclusivamente virtual.",
+      "gl": "Documentar revisións de aveños con data. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a043",
+    "nombre": {
+      "es": "Soportes de enseres",
+      "gl": "Soportes de aveños"
+    },
+    "desc": {
+      "es": "Guardar elementos auxiliares con apoyos estables. Adquisición exclusivamente virtual.",
+      "gl": "Gardar elementos auxiliares con apoios estables. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 300,
+    "mantenimiento_anual": 9.0,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a044",
+    "nombre": {
+      "es": "Funda de estandarte",
+      "gl": "Funda de estandarte"
+    },
+    "desc": {
+      "es": "Proteger el estandarte durante el almacenamiento. Adquisición exclusivamente virtual.",
+      "gl": "Protexer o estandarte durante o almacenamento. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a045",
+    "nombre": {
+      "es": "Informe de orfebrería",
+      "gl": "Informe de ourivaría"
+    },
+    "desc": {
+      "es": "Encargar identificación de materiales a un profesional. Adquisición exclusivamente virtual.",
+      "gl": "Encargar a identificación de materiais a un profesional. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 450,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a041"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a046",
+    "nombre": {
+      "es": "Encargo de faroles",
+      "gl": "Encargo de farois"
+    },
+    "desc": {
+      "es": "Ampliar el cortejo virtual con un diseño original. Adquisición exclusivamente virtual.",
+      "gl": "Ampliar o cortexo virtual cun deseño orixinal. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 4800,
+    "mantenimiento_anual": 144.0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a041"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a047",
+    "nombre": {
+      "es": "Encargo de ánforas",
+      "gl": "Encargo de ánforas"
+    },
+    "desc": {
+      "es": "Completar una composición ornamental virtual. Adquisición exclusivamente virtual.",
+      "gl": "Completar unha composición ornamental virtual. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 3600,
+    "mantenimiento_anual": 108.0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a041"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a048",
+    "nombre": {
+      "es": "Proyecto de peana",
+      "gl": "Proxecto de peaña"
+    },
+    "desc": {
+      "es": "Solicitar un diseño técnico profesional simulado. Adquisición exclusivamente virtual.",
+      "gl": "Solicitar un deseño técnico profesional simulado. Adquisición exclusivamente virtual."
+    },
+    "categoria": "patrimonio",
+    "fondo": "conservacion",
+    "coste": 1500,
+    "mantenimiento_anual": 45.0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a041"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "memoria",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/patrimonio.svg"
+  },
+  {
+    "id": "x-a049",
+    "nombre": {
+      "es": "Taller de acogida",
+      "gl": "Obradoiro de acollida"
+    },
+    "desc": {
+      "es": "Preparar a quienes reciben nuevos participantes. Adquisición exclusivamente virtual.",
+      "gl": "Preparar a quen recibe novos participantes. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 180,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a050",
+    "nombre": {
+      "es": "Manual de montaje",
+      "gl": "Manual de montaxe"
+    },
+    "desc": {
+      "es": "Ordenar secuencias de trabajo con fotografías propias. Adquisición exclusivamente virtual.",
+      "gl": "Ordenar secuencias de traballo con fotografías propias. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 240,
+    "mantenimiento_anual": 7.2,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a051",
+    "nombre": {
+      "es": "Curso de archivo",
+      "gl": "Curso de arquivo"
+    },
+    "desc": {
+      "es": "Aprender descripción y trazabilidad documental. Adquisición exclusivamente virtual.",
+      "gl": "Aprender descrición e trazabilidade documental. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 300,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a052",
+    "nombre": {
+      "es": "Práctica de sonido",
+      "gl": "Práctica de son"
+    },
+    "desc": {
+      "es": "Comprobar micrófonos en una entrevista de ensayo. Adquisición exclusivamente virtual.",
+      "gl": "Comprobar micrófonos nunha entrevista de ensaio. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 200,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a053",
+    "nombre": {
+      "es": "Taller de accesibilidad",
+      "gl": "Obradoiro de accesibilidade"
+    },
+    "desc": {
+      "es": "Preparar información legible para todos los públicos. Adquisición exclusivamente virtual.",
+      "gl": "Preparar información lexible para todos os públicos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 350,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a049"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a054",
+    "nombre": {
+      "es": "Ensayo de relevos",
+      "gl": "Ensaio de relevos"
+    },
+    "desc": {
+      "es": "Practicar cambios de equipo con descansos. Adquisición exclusivamente virtual.",
+      "gl": "Practicar cambios de equipo con descansos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 100,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a049"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a055",
+    "nombre": {
+      "es": "Formación de coordinación",
+      "gl": "Formación de coordinación"
+    },
+    "desc": {
+      "es": "Acordar señales entre responsables del cortejo. Adquisición exclusivamente virtual.",
+      "gl": "Acordar sinais entre responsables do cortexo. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 400,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a049"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a056",
+    "nombre": {
+      "es": "Sesión con conservador",
+      "gl": "Sesión cun conservador"
+    },
+    "desc": {
+      "es": "Aprender límites de manipulación con un especialista. Adquisición exclusivamente virtual.",
+      "gl": "Aprender límites de manipulación cun especialista. Adquisición exclusivamente virtual."
+    },
+    "categoria": "formacion",
+    "fondo": "formacion",
+    "coste": 300,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a049"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "coordinacion",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/formacion.svg"
+  },
+  {
+    "id": "x-a057",
+    "nombre": {
+      "es": "Cartelería de letra grande",
+      "gl": "Cartelaría de letra grande"
+    },
+    "desc": {
+      "es": "Publicar horarios legibles en espacios autorizados. Adquisición exclusivamente virtual.",
+      "gl": "Publicar horarios lexibles en espazos autorizados. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 90,
+    "mantenimiento_anual": 2.7,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a058",
+    "nombre": {
+      "es": "Programa bilingüe",
+      "gl": "Programa bilingüe"
+    },
+    "desc": {
+      "es": "Ofrecer información equivalente en castellano y gallego. Adquisición exclusivamente virtual.",
+      "gl": "Ofrecer información equivalente en castelán e galego. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 450,
+    "mantenimiento_anual": 13.5,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a059",
+    "nombre": {
+      "es": "Plano de orientación",
+      "gl": "Plano de orientación"
+    },
+    "desc": {
+      "es": "Mostrar referencias del recorrido con texto alternativo. Adquisición exclusivamente virtual.",
+      "gl": "Mostrar referencias do percorrido con texto alternativo. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 200,
+    "mantenimiento_anual": 6.0,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a060",
+    "nombre": {
+      "es": "Plantillas informativas",
+      "gl": "Modelos informativos"
+    },
+    "desc": {
+      "es": "Mantener una presentación coherente de los avisos. Adquisición exclusivamente virtual.",
+      "gl": "Manter unha presentación coherente dos avisos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 180,
+    "mantenimiento_anual": 5.4,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a061",
+    "nombre": {
+      "es": "Panel de novedades",
+      "gl": "Panel de novidades"
+    },
+    "desc": {
+      "es": "Separar avisos confirmados de propuestas. Adquisición exclusivamente virtual.",
+      "gl": "Separar avisos confirmados de propostas. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 150,
+    "mantenimiento_anual": 4.5,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a057"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a062",
+    "nombre": {
+      "es": "Grabación de audioguía",
+      "gl": "Gravación de audioguía"
+    },
+    "desc": {
+      "es": "Preparar una narración original del patrimonio. Adquisición exclusivamente virtual.",
+      "gl": "Preparar unha narración orixinal do patrimonio. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 700,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a057"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a063",
+    "nombre": {
+      "es": "Edición de memoria anual",
+      "gl": "Edición de memoria anual"
+    },
+    "desc": {
+      "es": "Resumir actividades con fuentes y créditos. Adquisición exclusivamente virtual.",
+      "gl": "Resumir actividades con fontes e créditos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 600,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a057"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a064",
+    "nombre": {
+      "es": "Impresión accesible",
+      "gl": "Impresión accesible"
+    },
+    "desc": {
+      "es": "Disponer de copias legibles para consulta presencial. Adquisición exclusivamente virtual.",
+      "gl": "Dispoñer de copias lexibles para consulta presencial. Adquisición exclusivamente virtual."
+    },
+    "categoria": "comunicacion",
+    "fondo": "funcionamiento",
+    "coste": 250,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a057"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "comunicacion",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/comunicacion.svg"
+  },
+  {
+    "id": "x-a065",
+    "nombre": {
+      "es": "Punto de bienvenida",
+      "gl": "Punto de benvida"
+    },
+    "desc": {
+      "es": "Orientar a quienes llegan por primera vez. Adquisición exclusivamente virtual.",
+      "gl": "Orientar a quen chega por primeira vez. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 220,
+    "mantenimiento_anual": 6.6,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 2
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a066",
+    "nombre": {
+      "es": "Sillas de descanso",
+      "gl": "Cadeiras de descanso"
+    },
+    "desc": {
+      "es": "Ofrecer pausas en actividades de preparación. Adquisición exclusivamente virtual.",
+      "gl": "Ofrecer pausas en actividades de preparación. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 240,
+    "mantenimiento_anual": 7.2,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a067",
+    "nombre": {
+      "es": "Material de reunión",
+      "gl": "Material de reunión"
+    },
+    "desc": {
+      "es": "Facilitar actas y propuestas en sesiones virtuales. Adquisición exclusivamente virtual.",
+      "gl": "Facilitar actas e propostas en sesións virtuais. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 80,
+    "mantenimiento_anual": 2.4,
+    "plazo_turnos": 1,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 3
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a068",
+    "nombre": {
+      "es": "Jornada intergeneracional",
+      "gl": "Xornada interxeracional"
+    },
+    "desc": {
+      "es": "Compartir conocimientos entre equipos de distintas edades. Adquisición exclusivamente virtual.",
+      "gl": "Compartir coñecementos entre equipos de distintas idades. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 400,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a069",
+    "nombre": {
+      "es": "Taller de historia local",
+      "gl": "Obradoiro de historia local"
+    },
+    "desc": {
+      "es": "Contrastar la memoria oral con documentos. Adquisición exclusivamente virtual.",
+      "gl": "Contrastar a memoria oral con documentos. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 250,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a065"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 4
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a070",
+    "nombre": {
+      "es": "Guía de participación",
+      "gl": "Guía de participación"
+    },
+    "desc": {
+      "es": "Explicar tareas y personas de referencia por su función. Adquisición exclusivamente virtual.",
+      "gl": "Explicar tarefas e persoas de referencia pola súa función. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 220,
+    "mantenimiento_anual": 6.6,
+    "plazo_turnos": 2,
+    "requiere": [
+      "x-a065"
+    ],
+    "max_unidades": 1,
+    "tipo": "equipo",
+    "vida_turnos": 0,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a071",
+    "nombre": {
+      "es": "Sesión de escucha",
+      "gl": "Sesión de escoita"
+    },
+    "desc": {
+      "es": "Recoger necesidades antes de planificar actividades. Adquisición exclusivamente virtual.",
+      "gl": "Recoller necesidades antes de planificar actividades. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 180,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a065"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 5
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  },
+  {
+    "id": "x-a072",
+    "nombre": {
+      "es": "Encuentro de equipos",
+      "gl": "Encontro de equipos"
+    },
+    "desc": {
+      "es": "Repartir tareas con compromisos y descansos claros. Adquisición exclusivamente virtual.",
+      "gl": "Repartir tarefas con compromisos e descansos claros. Adquisición exclusivamente virtual."
+    },
+    "categoria": "hermandad",
+    "fondo": "funcionamiento",
+    "coste": 350,
+    "mantenimiento_anual": 0,
+    "plazo_turnos": 3,
+    "requiere": [
+      "x-a065"
+    ],
+    "max_unidades": 1,
+    "tipo": "servicio",
+    "vida_turnos": 8,
+    "beneficios": [
+      {
+        "t": "ind",
+        "id": "convivencia",
+        "v": 6
+      }
+    ],
+    "efecto": "al_entregar",
+    "reventa": 0,
+    "ficcion": true,
+    "icono": "assets/hermandad.svg"
+  }
+]

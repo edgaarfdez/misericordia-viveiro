@@ -1,0 +1,33 @@
+{
+  "status": "escenario_no_garantizado",
+  "unit": "centimos",
+  "members": 300,
+  "income": {
+    "cuotas": 600000,
+    "donaciones": 180000,
+    "merchandising": 160000,
+    "recaudaciones": 140000,
+    "colaboradores": 90000,
+    "otros": 30000
+  },
+  "expense": {
+    "procesion_bandas": 350000,
+    "cultos": 100000,
+    "patrimonio": 120000,
+    "instalaciones": 110000,
+    "merchandising": 90000,
+    "accion_social": 50000,
+    "grupo_joven": 40000,
+    "administracion": 40000
+  },
+  "allocations": {
+    "procesion": 350000,
+    "patrimonio": 120000,
+    "cultos": 100000,
+    "instalaciones": 110000,
+    "accion_social": 50000,
+    "grupo_joven": 40000,
+    "reserva_proyectos": 230000
+  },
+  "source": "ENCARGO §40"
+}

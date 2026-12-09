@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Pruebas de la compilación PÚBLICA candidata (dist/manager-v3-publico): sin fixtures, sin modo de pruebas, sin gancho de depuración; carrera normal jugable, guardado y reanudación, ES/GL, sin red externa."""
+import http.server, threading, socketserver, sys, os, functools, re
+from playwright.sync_api import sync_playwright
+RAIZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist/manager-v3-publico")
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=RAIZ)); PORT = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f"http://127.0.0.1:{PORT}/index.html"; res = []
+def prueba(i, d, f):
+    try: f(); res.append((i, True)); print(f"✔ {i}  {d}")
+    except Exception as e: res.append((i, False)); print(f"✘ {i}  {d}\n    {str(e)[:400]}")
+def ok(c, m="falló"):
+    if not c: raise AssertionError(m)
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); ctx = b.new_context(viewport={"width": 1280, "height": 800}); pg = ctx.new_page(); errs = []; ext = []
+    pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("response", lambda r: print("   404:", r.url) if r.status == 404 else None); pg.on("request", lambda r: ext.append(r.url) if not r.url.startswith(f"http://127.0.0.1:{PORT}") and not r.url.startswith("data:") else None)
+    pg.goto(URL); pg.wait_for_selector("body[data-listo]")
+    def t1():
+        tx = pg.inner_text("body"); ok(pg.query_selector("#btn-pruebas") is None and "FIXTURE" not in tx and "pruebas" not in tx.lower(), "sin modo de pruebas en la portada: " + tx[:200])
+        ok(pg.evaluate("typeof window.FIXTURES_V3") == "undefined" and pg.evaluate("typeof window.__v3") == "undefined", "sin fixtures ni gancho de depuración")
+        ok(not [f for f in os.listdir(RAIZ) if "fixture" in f.lower()], "el artefacto no contiene archivos fixture")
+    prueba("PUB-01", "portada pública sin modo de pruebas, sin fixtures y sin depuración", t1)
+    def t2():
+        pg.wait_for_selector("#btn-nueva:not([disabled])"); pg.click("#btn-nueva"); pg.wait_for_selector("#cab-avanzar-semana")
+        for i in range(8):
+            pg.click("#cab-avanzar-semana")
+            if pg.query_selector("li.evento"): break
+        tx = pg.inner_text("body"); ok("FIXTURE" not in tx and "undefined" not in tx and "[object" not in tx, "carrera normal sin textos de prueba")
+        for d in ["economia", "patrimonio", "instalaciones", "tienda", "agenda", "trayectoria"]:
+            pg.click("#nav-" + d); t = pg.inner_text("body"); ok("FIXTURE" not in t and "undefined" not in t, d)
+        pg.click("#nav-instalaciones"); ok("Local" in pg.inner_text("main") or "local" in pg.inner_text("main"), "obras reales en la carrera normal")
+    prueba("PUB-02", "carrera normal jugable: avanza semanas y recorre los destinos sin datos de prueba", t2)
+    def t3():
+        pg.reload(); pg.wait_for_selector("body[data-listo]"); pg.wait_for_selector("#btn-continuar:not([disabled])"); pg.click("#btn-continuar"); pg.wait_for_selector("#cab-avanzar-semana"); ok(True)
+        pg.click("#nav-inicio"); pg.select_option("#aj-idioma", "gl"); ok("Confrades" in pg.inner_text("#cab-cofrades"), "GL"); pg.select_option("#aj-idioma", "es")
+    prueba("PUB-03", "guardado y reanudación tras recargar; ES/GL", t3)
+    def t4():
+        ok(not ext, "sin peticiones externas: " + str(ext[:3])); ok(not [e for e in errs if "favicon" not in e], "sin errores de consola: " + str(errs[:3]))
+    prueba("PUB-04", "sin red externa ni errores de consola", t4)
+    def t5():
+        orig = open(os.path.join(os.path.dirname(RAIZ), "..", "scripts/datos-prueba/carrera-2029-post.json"), encoding="utf-8").read(); pg2 = ctx.new_page(); pg2.goto(URL); pg2.wait_for_selector("body[data-listo]")
+        pg2.evaluate("(t) => { localStorage.removeItem('misericordia-manager-v3:carrera:actual'); localStorage.setItem('misericordia-manager-v2', JSON.stringify({ranuras:[{texto:t},null,null],auto:false})); }", orig)
+        pg2.click("#btn-migrar"); pg2.click("#btn-buscar-v2"); pg2.wait_for_selector("#mig-lista .mig-crear"); ok("633" in pg2.inner_text("#mig-lista"), "partida 2.0 detectada en la compilación pública")
+        pg2.click(".mig-crear"); pg2.locator("dialog button:has-text('Confirmar')").click(); pg2.wait_for_selector("#cab-avanzar-semana"); ok("633" in pg2.inner_text("#cab-cofrades"), "carrera V3 con los 633 hermanos")
+        for i in range(3): pg2.click("#cab-avanzar-semana")
+        ok("FIXTURE" not in pg2.inner_text("body"), "sin textos de prueba")
+    prueba("PUB-05", "migración desde el almacén 2.0 en la compilación pública", t5)
+    b.close()
+srv.shutdown(); f = [i for i, o in res if not o]; print(f"\n{len(res)-len(f)}/{len(res)} pruebas de compilación pública correctas"); sys.exit(1 if f else 0)

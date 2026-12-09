@@ -1,0 +1,502 @@
+[
+  {
+    "id": "x-l01",
+    "nombre": {
+      "es": "Primera entrega",
+      "gl": "Primeira entrega"
+    },
+    "condicion": {
+      "campo": "compras",
+      "op": "ge",
+      "valor": 1
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l02",
+    "nombre": {
+      "es": "Inventario pequeño",
+      "gl": "Inventario pequeno"
+    },
+    "condicion": {
+      "campo": "compras",
+      "op": "ge",
+      "valor": 3
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l03",
+    "nombre": {
+      "es": "Equipamiento estable",
+      "gl": "Equipamento estable"
+    },
+    "condicion": {
+      "campo": "compras",
+      "op": "ge",
+      "valor": 6
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l04",
+    "nombre": {
+      "es": "Diez entregas registradas",
+      "gl": "Dez entregas rexistradas"
+    },
+    "condicion": {
+      "campo": "compras",
+      "op": "ge",
+      "valor": 10
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l05",
+    "nombre": {
+      "es": "Reserva de diez",
+      "gl": "Reserva de dez"
+    },
+    "condicion": {
+      "campo": "cash",
+      "op": "ge",
+      "valor": 1000
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l06",
+    "nombre": {
+      "es": "Reserva de veinte",
+      "gl": "Reserva de vinte"
+    },
+    "condicion": {
+      "campo": "cash",
+      "op": "ge",
+      "valor": 2000
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l07",
+    "nombre": {
+      "es": "Reserva de cuarenta",
+      "gl": "Reserva de corenta"
+    },
+    "condicion": {
+      "campo": "cash",
+      "op": "ge",
+      "valor": 4000
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l08",
+    "nombre": {
+      "es": "Memoria inicial",
+      "gl": "Memoria inicial"
+    },
+    "condicion": {
+      "campo": "memoria",
+      "op": "ge",
+      "valor": 40
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l09",
+    "nombre": {
+      "es": "Memoria contrastada",
+      "gl": "Memoria contrastada"
+    },
+    "condicion": {
+      "campo": "memoria",
+      "op": "ge",
+      "valor": 60
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l10",
+    "nombre": {
+      "es": "Memoria conservada",
+      "gl": "Memoria conservada"
+    },
+    "condicion": {
+      "campo": "memoria",
+      "op": "ge",
+      "valor": 80
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l11",
+    "nombre": {
+      "es": "Coordinación inicial",
+      "gl": "Coordinación inicial"
+    },
+    "condicion": {
+      "campo": "coordinacion",
+      "op": "ge",
+      "valor": 40
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l12",
+    "nombre": {
+      "es": "Equipos coordinados",
+      "gl": "Equipos coordinados"
+    },
+    "condicion": {
+      "campo": "coordinacion",
+      "op": "ge",
+      "valor": 60
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l13",
+    "nombre": {
+      "es": "Coordinación consolidada",
+      "gl": "Coordinación consolidada"
+    },
+    "condicion": {
+      "campo": "coordinacion",
+      "op": "ge",
+      "valor": 80
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l14",
+    "nombre": {
+      "es": "Información clara",
+      "gl": "Información clara"
+    },
+    "condicion": {
+      "campo": "comunicacion",
+      "op": "ge",
+      "valor": 50
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l15",
+    "nombre": {
+      "es": "Información compartida",
+      "gl": "Información compartida"
+    },
+    "condicion": {
+      "campo": "comunicacion",
+      "op": "ge",
+      "valor": 70
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l16",
+    "nombre": {
+      "es": "Acogida preparada",
+      "gl": "Acollida preparada"
+    },
+    "condicion": {
+      "campo": "convivencia",
+      "op": "ge",
+      "valor": 50
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l17",
+    "nombre": {
+      "es": "Trabajo compartido",
+      "gl": "Traballo compartido"
+    },
+    "condicion": {
+      "campo": "convivencia",
+      "op": "ge",
+      "valor": 70
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l18",
+    "nombre": {
+      "es": "Preparación segura",
+      "gl": "Preparación segura"
+    },
+    "condicion": {
+      "campo": "seguridad",
+      "op": "ge",
+      "valor": 60
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l19",
+    "nombre": {
+      "es": "Ensayo revisado",
+      "gl": "Ensaio revisado"
+    },
+    "condicion": {
+      "campo": "seguridad",
+      "op": "ge",
+      "valor": 80
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l20",
+    "nombre": {
+      "es": "Pausa a tiempo",
+      "gl": "Pausa a tempo"
+    },
+    "condicion": {
+      "campo": "fatiga",
+      "op": "le",
+      "valor": 30
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l21",
+    "nombre": {
+      "es": "Entrega completa: El archivo que vuelve",
+      "gl": "Entrega completa: O arquivo que volve"
+    },
+    "condicion": {
+      "cadena": "x-c01",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l22",
+    "nombre": {
+      "es": "Entrega completa: Voces para 2031",
+      "gl": "Entrega completa: Voces para 2031"
+    },
+    "condicion": {
+      "cadena": "x-c02",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l23",
+    "nombre": {
+      "es": "Entrega completa: El relevo del montaje",
+      "gl": "Entrega completa: A remuda da montaxe"
+    },
+    "condicion": {
+      "cadena": "x-c03",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l24",
+    "nombre": {
+      "es": "Entrega completa: Una acogida compartida",
+      "gl": "Entrega completa: Unha acollida compartida"
+    },
+    "condicion": {
+      "cadena": "x-c04",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l25",
+    "nombre": {
+      "es": "Entrega completa: Información para todos",
+      "gl": "Entrega completa: Información para todos"
+    },
+    "condicion": {
+      "cadena": "x-c05",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l26",
+    "nombre": {
+      "es": "Entrega completa: El almacén ordenado",
+      "gl": "Entrega completa: O almacén ordenado"
+    },
+    "condicion": {
+      "cadena": "x-c06",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l27",
+    "nombre": {
+      "es": "Entrega completa: Un encargo ornamental",
+      "gl": "Entrega completa: Un encargo ornamental"
+    },
+    "condicion": {
+      "cadena": "x-c07",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l28",
+    "nombre": {
+      "es": "Entrega completa: El sonido de la memoria",
+      "gl": "Entrega completa: O son da memoria"
+    },
+    "condicion": {
+      "cadena": "x-c08",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l29",
+    "nombre": {
+      "es": "Entrega completa: Aprender el recorrido",
+      "gl": "Entrega completa: Aprender o percorrido"
+    },
+    "condicion": {
+      "cadena": "x-c09",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l30",
+    "nombre": {
+      "es": "Entrega completa: Vestuario para participar",
+      "gl": "Entrega completa: Vestiario para participar"
+    },
+    "condicion": {
+      "cadena": "x-c10",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l31",
+    "nombre": {
+      "es": "Entrega completa: Dos lenguas, una memoria",
+      "gl": "Entrega completa: Dúas linguas, unha memoria"
+    },
+    "condicion": {
+      "cadena": "x-c11",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  },
+  {
+    "id": "x-l32",
+    "nombre": {
+      "es": "Entrega completa: Custodiar lo aprendido",
+      "gl": "Entrega completa: Custodiar o aprendido"
+    },
+    "condicion": {
+      "cadena": "x-c12",
+      "final": "completo"
+    },
+    "momento": "cierre_turno",
+    "persistencia": "partida",
+    "oficial": false,
+    "ficcion": true
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato de dato completo: adquisicion",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "price_cents",
+    "recurring_cents",
+    "requirements",
+    "actions",
+    "weeks",
+    "capacity",
+    "effects",
+    "unique",
+    "resalable",
+    "asset_id",
+    "status"
+  ],
+  "properties": {
+    "price_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "recurring_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "weeks": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$comment": "Diseño V3;no implica recuperación del catálogo original. Referencias parciales no satisfacen este contrato y no se ofrecen para contratar."
+}

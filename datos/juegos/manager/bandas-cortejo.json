@@ -1,0 +1,118 @@
+{
+ "_ayuda": "Bandas con denominación verificada (las que acompañaron la procesión en 2026; las de 2027 están pendientes de confirmar). cortejo: orden de referencia facilitado por la Cofradía para el juego. Es un esquema simplificado, no el orden litúrgico y procesional completo. El responsable lo dio con «Banda de Ortigueira» en primer lugar; la web verificada nombra a la Banda de Gaitas de Ortegal (Cariño), y se usa esa hasta que se confirme.",
+ "bandas": [
+  {
+   "id": "gaitas",
+   "nombre": {
+    "es": "Banda de Gaitas de Ortegal (Cariño)",
+    "gl": "Banda de Gaitas de Ortegal (Cariño)"
+   },
+   "acompana": null,
+   "lugar": {
+    "es": "Abre el cortejo, ante la cruz de guía. Música tradicional gallega.",
+    "gl": "Abre o cortexo, ante a cruz de guía. Música tradicional galega."
+   },
+   "verificado": "Blog de la Cofradía, Semana Santa de 2026"
+  },
+  {
+   "id": "misericordia",
+   "nombre": {
+    "es": "Banda Nuestra Señora de la Misericordia de Viveiro",
+    "gl": "Banda Nosa Señora da Misericordia de Viveiro"
+   },
+   "acompana": "llevadores-ecce",
+   "lugar": {
+    "es": "Tras el Santísimo Ecce-Homo.",
+    "gl": "Tras o Santísimo Ecce-Homo."
+   },
+   "verificado": "Blog de la Cofradía, Semana Santa de 2026"
+  },
+  {
+   "id": "naval",
+   "nombre": {
+    "es": "Banda de Cornetas y Tambores Naval de Viveiro",
+    "gl": "Banda de Cornetas e Tambores Naval de Viveiro"
+   },
+   "acompana": "llevadores-clemencia",
+   "lugar": {
+    "es": "Tras Nuestra Señora de la Clemencia.",
+    "gl": "Tras Nosa Señora da Clemencia."
+   },
+   "verificado": "Blog de la Cofradía, Semana Santa de 2026"
+  }
+ ],
+ "cortejo": [
+  {
+   "id": "gaitas",
+   "nombre": {
+    "es": "Banda de Gaitas de Ortegal",
+    "gl": "Banda de Gaitas de Ortegal"
+   },
+   "icono": "musica",
+   "depende": "gaitas"
+  },
+  {
+   "id": "cruz",
+   "nombre": {
+    "es": "Cruz de guía",
+    "gl": "Cruz de guía"
+   },
+   "icono": "cruz",
+   "depende": "cruz-guia"
+  },
+  {
+   "id": "hachones",
+   "nombre": {
+    "es": "Penitentes con hachones",
+    "gl": "Penitentes con hachóns"
+   },
+   "icono": "hachon",
+   "depende": "penitentes"
+  },
+  {
+   "id": "ecce",
+   "nombre": {
+    "es": "Santísimo Ecce-Homo",
+    "gl": "Santísimo Ecce-Homo"
+   },
+   "icono": "trono",
+   "depende": "llevadores-ecce"
+  },
+  {
+   "id": "banda-misericordia",
+   "nombre": {
+    "es": "Banda de la Misericordia",
+    "gl": "Banda da Misericordia"
+   },
+   "icono": "musica",
+   "depende": "misericordia"
+  },
+  {
+   "id": "mantillas",
+   "nombre": {
+    "es": "Mantillas",
+    "gl": "Mantillas"
+   },
+   "icono": "mantilla",
+   "depende": "mantillas"
+  },
+  {
+   "id": "clemencia",
+   "nombre": {
+    "es": "Nuestra Señora de la Clemencia",
+    "gl": "Nosa Señora da Clemencia"
+   },
+   "icono": "trono",
+   "depende": "llevadores-clemencia"
+  },
+  {
+   "id": "naval",
+   "nombre": {
+    "es": "Banda Naval",
+    "gl": "Banda Naval"
+   },
+   "icono": "musica",
+   "depende": "naval"
+  }
+ ]
+}

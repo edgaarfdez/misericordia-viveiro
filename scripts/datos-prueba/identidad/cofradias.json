@@ -1,0 +1,98 @@
+[
+  {
+    "id": "VIV_01",
+    "name_usage": "Venerable Orden Tercera Franciscana",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_02",
+    "name_usage": "Ilustre y Venerable Cofradía del Santísimo Rosario",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_03",
+    "name_usage": "Cofradía del Santísimo Cristo de la Piedad",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_04",
+    "name_usage": "Hermandad del Prendimiento",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_05",
+    "name_usage": "Hermandad de Mujeres de la Santa Cruz",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_06",
+    "name_usage": "Real Hermandad de las Siete Palabras",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_07",
+    "name_usage": "Cofradía O Nazareno dos de Fóra",
+    "name_legal_complete": null,
+    "playable": false,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  },
+  {
+    "id": "VIV_08",
+    "name_usage": "Cofradía de la Misericordia",
+    "name_legal_complete": null,
+    "playable": true,
+    "source": "https://www.semanasantaviveiro.com/pdf/2026/pregon/libro2026.pdf",
+    "additional_source": "https://www.semanasantaviveiro.com/libros_pregon/libropregon2009.pdf",
+    "verification": "Denominación de uso en índice institucional2026 y listado histórico2009;completa jurídica pendiente",
+    "members": null,
+    "budget_cents": null,
+    "coat_asset": null
+  }
+]

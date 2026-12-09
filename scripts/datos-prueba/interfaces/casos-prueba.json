@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T13-01",
+    "case": "Foco",
+    "initial": "Diálogodecompraabierto",
+    "operation": "CancelarconEscape",
+    "expected": "Foco al botón deorigen",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "13_INTERFACES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T13-02",
+    "case": "Idioma",
+    "initial": "Carrera conpremios ypedido",
+    "operation": "ES→GL→ES",
+    "expected": "Estado de juego/RNGintactos",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "13_INTERFACES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T13-03",
+    "case": "Reflow",
+    "initial": "Ancho320px ytexto200%",
+    "operation": "Recorrerprincipal",
+    "expected": "Sin acciones ocultas;avances accesibles",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "13_INTERFACES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]

@@ -1,0 +1,627 @@
+{
+ "_ayuda": "Incidencias que pueden surgir en cada tramo durante la procesión del Jueves Santo (ficticias). «jueves»: efectos sobre la valoración de la jornada (seguridad, conservacion, organizacion) y minutos de retraso (retrasoRuta). Condición especial tramo_bajo: el tramo tiene menos de 50 de preparación.",
+ "jueves": {
+  "incidencias": [
+   {
+    "id": "salida-maniobra",
+    "tramo": "salida",
+    "texto": {
+     "es": "La cuadrilla del Ecce-Homo no termina de acompasarse en la salida.",
+     "gl": "A cuadrilla do Ecce-Homo non remata de acompasarse na saída."
+    },
+    "condiciones": [
+     {
+      "t": "equipo",
+      "id": "llevadores-ecce",
+      "campo": "preparacion",
+      "op": "<",
+      "v": 60
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Parar y recolocar la cuadrilla",
+       "gl": "Parar e recolocar a cuadrilla"
+      },
+      "resultado": {
+       "es": "Sale con seguridad.",
+       "gl": "Sae con seguridade."
+      },
+      "jueves": {
+       "seguridad": 3,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Seguir sin parar",
+       "gl": "Seguir sen parar"
+      },
+      "resultado": {
+       "es": "Sale, con algún sobresalto.",
+       "gl": "Sae, con algún sobresalto."
+      },
+      "jueves": {
+       "seguridad": -5
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "salida-publico",
+    "tramo": "salida",
+    "texto": {
+     "es": "Mucho público ante la Capilla dificulta la salida.",
+     "gl": "Moito público ante a Capela dificulta a saída."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Pedir a organización que abra pasillo",
+       "gl": "Pedir a organización que abra corredor"
+      },
+      "resultado": {
+       "es": "Pasillo abierto.",
+       "gl": "Corredor aberto."
+      },
+      "jueves": {
+       "seguridad": 3
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Esperar a que se despeje",
+       "gl": "Agardar a que se despexe"
+      },
+      "resultado": {
+       "es": "Unos minutos de espera.",
+       "gl": "Uns minutos de espera."
+      },
+      "jueves": {
+       "retrasoRuta": 10
+      },
+      "respuesta": 1
+     }
+    ]
+   },
+   {
+    "id": "puente-viento",
+    "tramo": "puente",
+    "texto": {
+     "es": "Viento en el puente: se apagan varias velas de los candelabros.",
+     "gl": "Vento na ponte: apáganse varias velas dos candelabros."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Encenderlas al llegar a la Travesía",
+       "gl": "Acendelas ao chegar á Travesía"
+      },
+      "resultado": {
+       "es": "Bien pensado.",
+       "gl": "Ben pensado."
+      },
+      "jueves": {},
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Parar en mitad del puente",
+       "gl": "Parar no medio da ponte"
+      },
+      "resultado": {
+       "es": "Parada en el peor sitio.",
+       "gl": "Parada no peor sitio."
+      },
+      "jueves": {
+       "seguridad": -3,
+       "retrasoRuta": 10
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "puente-relevo",
+    "tramo": "puente",
+    "texto": {
+     "es": "La cuadrilla de la Clemencia pide el primer relevo antes de tiempo.",
+     "gl": "A cuadrilla da Clemencia pide o primeiro relevo antes de tempo."
+    },
+    "condiciones": [
+     {
+      "t": "equipo",
+      "id": "llevadores-clemencia",
+      "campo": "preparacion",
+      "op": "<",
+      "v": 55
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Relevo ordenado en el punto más seguro",
+       "gl": "Relevo ordenado no punto máis seguro"
+      },
+      "resultado": {
+       "es": "Relevo limpio.",
+       "gl": "Relevo limpo."
+      },
+      "jueves": {
+       "seguridad": 2,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Aguantar hasta la Travesía",
+       "gl": "Aguantar ata a Travesía"
+      },
+      "resultado": {
+       "es": "Llegan muy justos.",
+       "gl": "Chegan moi xustos."
+      },
+      "jueves": {
+       "seguridad": -5
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "marina-coche",
+    "tramo": "marina",
+    "texto": {
+     "es": "Un coche mal aparcado estrecha la Travesía da Mariña.",
+     "gl": "Un coche mal aparcado estreita a Travesía da Mariña."
+    },
+    "condiciones": [
+     {
+      "t": "tramo_bajo",
+      "id": "marina"
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Esperar a que la policía local lo retire",
+       "gl": "Agardar a que a policía local o retire"
+      },
+      "resultado": {
+       "es": "Paso libre.",
+       "gl": "Paso libre."
+      },
+      "jueves": {
+       "retrasoRuta": 15,
+       "seguridad": 2
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Pasar ajustando el paso",
+       "gl": "Pasar axustando o paso"
+      },
+      "resultado": {
+       "es": "Pasa rozando.",
+       "gl": "Pasa rozando."
+      },
+      "jueves": {
+       "seguridad": -6,
+       "conservacion": -4
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "marina-compas",
+    "tramo": "marina",
+    "texto": {
+     "es": "La banda y el paso del Ecce-Homo pierden el compás.",
+     "gl": "A banda e o paso do Ecce-Homo perden o compás."
+    },
+    "condiciones": [
+     {
+      "t": "banda",
+      "id": "misericordia",
+      "campo": "coordinacion",
+      "op": "<",
+      "v": 55
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "El capataz para y recoge el ritmo",
+       "gl": "O capataz para e recolle o ritmo"
+      },
+      "resultado": {
+       "es": "Vuelven a ir a una.",
+       "gl": "Volven ir a unha."
+      },
+      "jueves": {
+       "organizacion": 2,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Seguir y que se ajusten solos",
+       "gl": "Seguir e que se axusten sós"
+      },
+      "resultado": {
+       "es": "Tardan en recuperarlo.",
+       "gl": "Tardan en recuperalo."
+      },
+      "jueves": {
+       "organizacion": -4
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "cervantes-cansancio",
+    "tramo": "cervantes",
+    "texto": {
+     "es": "Las cuadrillas llegan cansadas a la Avenida Cervantes.",
+     "gl": "As cuadrillas chegan cansas á Avenida Cervantes."
+    },
+    "condiciones": [
+     {
+      "t": "equipo",
+      "id": "llevadores",
+      "campo": "preparacion",
+      "op": "<",
+      "v": 55
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Relevo adelantado y paso más corto",
+       "gl": "Relevo adiantado e paso máis curto"
+      },
+      "resultado": {
+       "es": "Recuperan fuerzas.",
+       "gl": "Recuperan forzas."
+      },
+      "jueves": {
+       "seguridad": 3,
+       "retrasoRuta": 10
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Apretar para no perder tiempo",
+       "gl": "Apertar para non perder tempo"
+      },
+      "resultado": {
+       "es": "Peligroso.",
+       "gl": "Perigoso."
+      },
+      "jueves": {
+       "seguridad": -8
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "cervantes-hachon",
+    "tramo": "cervantes",
+    "texto": {
+     "es": "Un hachón gotea cera sobre el pavimento.",
+     "gl": "Un hachón pinga cera sobre o pavimento."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Un responsable lo cambia y avisa del suelo",
+       "gl": "Un responsable cámbiao e avisa do chan"
+      },
+      "resultado": {
+       "es": "Sin resbalones.",
+       "gl": "Sen escorregóns."
+      },
+      "jueves": {
+       "seguridad": 2
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Seguir",
+       "gl": "Seguir"
+      },
+      "resultado": {
+       "es": "Alguno resbala sin consecuencias.",
+       "gl": "Algún escorrega sen consecuencias."
+      },
+      "jueves": {
+       "seguridad": -3
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "plaza-publico",
+    "tramo": "plaza",
+    "texto": {
+     "es": "La Plaza Mayor está llena y el público se acerca demasiado al paso.",
+     "gl": "A Praza Maior está chea e o público achégase demasiado ao paso."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Pausa y abrir pasillo",
+       "gl": "Pausa e abrir corredor"
+      },
+      "resultado": {
+       "es": "Todo en orden.",
+       "gl": "Todo en orde."
+      },
+      "jueves": {
+       "seguridad": 3,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Avanzar muy despacio",
+       "gl": "Avanzar moi amodo"
+      },
+      "resultado": {
+       "es": "Se pasa, con apreturas.",
+       "gl": "Pásase, con apertos."
+      },
+      "jueves": {
+       "seguridad": -3
+      },
+      "respuesta": 1
+     }
+    ]
+   },
+   {
+    "id": "plaza-mareo",
+    "tramo": "plaza",
+    "texto": {
+     "es": "Una persona del público se marea en la calle María Sarmiento.",
+     "gl": "Unha persoa do público marea na rúa María Sarmiento."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Avisar a los sanitarios y detener un momento el paso",
+       "gl": "Avisar os sanitarios e deter un momento o paso"
+      },
+      "resultado": {
+       "es": "Atendida enseguida.",
+       "gl": "Atendida axiña."
+      },
+      "jueves": {
+       "seguridad": 4,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Seguir; ya la atienden",
+       "gl": "Seguir; xa a atenden"
+      },
+      "resultado": {
+       "es": "Se recupera, pero sin ayuda organizada.",
+       "gl": "Recupérase, pero sen axuda organizada."
+      },
+      "jueves": {
+       "seguridad": -6
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "puerta-estrecha",
+    "tramo": "puerta",
+    "texto": {
+     "es": "Bajo la Puerta de Carlos V el espacio para el paso es muy justo.",
+     "gl": "Baixo a Porta de Carlos V o espazo para o paso é moi xusto."
+    },
+    "condiciones": [
+     {
+      "t": "equipo",
+      "id": "llevadores",
+      "campo": "experiencia",
+      "op": "<",
+      "v": 55
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Paso lento, con el capataz delante",
+       "gl": "Paso lento, co capataz diante"
+      },
+      "resultado": {
+       "es": "Pasa limpio.",
+       "gl": "Pasa limpo."
+      },
+      "jueves": {
+       "seguridad": 3,
+       "conservacion": 3,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Pasar al ritmo normal",
+       "gl": "Pasar ao ritmo normal"
+      },
+      "resultado": {
+       "es": "Un roce en el trono.",
+       "gl": "Un rozamento no trono."
+      },
+      "jueves": {
+       "conservacion": -8,
+       "seguridad": -4
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "puerta-banda",
+    "tramo": "puerta",
+    "texto": {
+     "es": "La Banda Naval se queda atrás en la Puerta de Carlos V.",
+     "gl": "A Banda Naval queda atrás na Porta de Carlos V."
+    },
+    "condiciones": [
+     {
+      "t": "banda",
+      "id": "naval",
+      "campo": "coordinacion",
+      "op": "<",
+      "v": 55
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Esperar a la banda",
+       "gl": "Agardar á banda"
+      },
+      "resultado": {
+       "es": "El cortejo se recompone.",
+       "gl": "O cortexo recomponse."
+      },
+      "jueves": {
+       "retrasoRuta": 5,
+       "organizacion": 1
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Seguir sin música un tramo",
+       "gl": "Seguir sen música un tramo"
+      },
+      "resultado": {
+       "es": "Un hueco en el cortejo.",
+       "gl": "Un oco no cortexo."
+      },
+      "jueves": {
+       "organizacion": -3
+      },
+      "respuesta": 1
+     }
+    ]
+   },
+   {
+    "id": "regreso-entrada",
+    "tramo": "regreso",
+    "texto": {
+     "es": "La entrada en la Capilla es la maniobra más delicada de la noche.",
+     "gl": "A entrada na Capela é a manobra máis delicada da noite."
+    },
+    "condiciones": [],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Entrada lenta, como se ensayó",
+       "gl": "Entrada lenta, como se ensaiou"
+      },
+      "resultado": {
+       "es": "Una entrada emocionante y segura.",
+       "gl": "Unha entrada emocionante e segura."
+      },
+      "jueves": {
+       "conservacion": 3,
+       "seguridad": 2
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Entrar deprisa, que es tarde",
+       "gl": "Entrar axiña, que é tarde"
+      },
+      "resultado": {
+       "es": "Algún golpe evitable.",
+       "gl": "Algún golpe evitable."
+      },
+      "jueves": {
+       "conservacion": -6
+      },
+      "respuesta": 0
+     }
+    ]
+   },
+   {
+    "id": "regreso-cansancio",
+    "tramo": "regreso",
+    "texto": {
+     "es": "Al volver por el puente, la cuadrilla de la Clemencia va al límite.",
+     "gl": "Ao volver pola ponte, a cuadrilla da Clemencia vai ao límite."
+    },
+    "condiciones": [
+     {
+      "t": "equipo",
+      "id": "llevadores-clemencia",
+      "campo": "preparacion",
+      "op": "<",
+      "v": 60
+     }
+    ],
+    "opciones": [
+     {
+      "texto": {
+       "es": "Último relevo antes de la Capilla",
+       "gl": "Último relevo antes da Capela"
+      },
+      "resultado": {
+       "es": "Llegan bien.",
+       "gl": "Chegan ben."
+      },
+      "jueves": {
+       "seguridad": 3,
+       "retrasoRuta": 5
+      },
+      "respuesta": 2
+     },
+     {
+      "texto": {
+       "es": "Terminar sin relevo",
+       "gl": "Rematar sen relevo"
+      },
+      "resultado": {
+       "es": "Llegan exhaustos.",
+       "gl": "Chegan esgotados."
+      },
+      "jueves": {
+       "seguridad": -6
+      },
+      "respuesta": 0
+     }
+    ]
+   }
+  ]
+ }
+}
