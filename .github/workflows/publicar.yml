@@ -50,6 +50,7 @@ jobs:
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
       estado: ${{ steps.estado.outputs.estado }}
+      omitir: ${{ steps.publicada.outputs.omitir }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
@@ -58,14 +59,26 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
+      - name: Comprobar si la ejecución programada ya está publicada
+        id: publicada
+        if: github.event_name == 'schedule'
+        timeout-minutes: 2
+        continue-on-error: true
+        run: |
+          huella=$(sha256sum datos/evangelio.json | cut -d ' ' -f1)
+          if python scripts/verificar_publicacion.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" \
+              --commit "$(git rev-parse HEAD)" --sha256 "$huella" --dias 7 --revisar-textos --espera 0; then
+            echo "omitir=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Obtener hoy y 6 días más (fechas de Europe/Madrid, reintentos y validación)
         id: ev
+        if: steps.publicada.outputs.omitir != 'true'
         run: |
           python scripts/evangelio.py --estado estado.json
           if git diff --quiet -- datos/evangelio.json; then echo "cambios=false" >> "$GITHUB_OUTPUT"; else echo "cambios=true" >> "$GITHUB_OUTPUT"; fi
       - name: Informe para el aviso
         id: estado
-        if: always()
+        if: ${{ always() && steps.publicada.outputs.omitir != 'true' }}
         run: python -c "import json,os;e=json.load(open('estado.json')) if os.path.exists('estado.json') else {'avisos':['el script del Evangelio no generó informe']};open(os.environ['GITHUB_OUTPUT'],'a').write('estado='+json.dumps(e,ensure_ascii=False)+'\n')"
       - name: Guardar el Evangelio en main
         if: steps.ev.outputs.cambios == 'true'
@@ -92,7 +105,7 @@ jobs:
     # Genera y sube el paquete SIN instalar nada de terceros: lo que se publica no pasa por código ajeno.
     name: Generar y comprobar (bloqueante)
     needs: evangelio
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.evangelio.outputs.omitir != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -232,7 +245,7 @@ jobs:
   avisar:
     name: Avisar al responsable
     needs: [evangelio, construir, navegador, desplegar, verificar]
-    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ always() && needs.evangelio.outputs.omitir != 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
