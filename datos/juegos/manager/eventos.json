@@ -1,3899 +1,4215 @@
 {
- "_ayuda": "Acontecimientos. tipo: positivo, negativo o neutro (los negativos salen más en dificultades altas). peso: probabilidad relativa. condiciones: cuándo puede salir. fijo: solo sale en las semanas que lo pidan (temporada.json). una_vez (por defecto true). Cada opción: texto, resultado, efectos, coste opcional y «respuesta» (0, 1 o 2: lo adecuada que es ante el imprevisto; cuenta en el informe). Ficticios: ningún acontecimiento nombra personas reales ni atribuye conductas a nadie.",
- "eventos": [
-  {
-   "id": "inicio-temporada",
-   "titulo": {
-    "es": "Empieza la temporada",
-    "gl": "Comeza a tempada"
-   },
-   "texto": {
-    "es": "Enero en la Capilla de la Misericordia. Faltan doce semanas para el Jueves Santo y la Junta espera tu primera indicación: ¿dónde pones el foco al principio?",
-    "gl": "Xaneiro na Capela da Misericordia. Faltan doce semanas para o Xoves Santo e a Xunta agarda a túa primeira indicación: onde pos o foco ao principio?"
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "campana",
-   "condiciones": [],
-   "opciones": [
+  "_ayuda": "Acontecimientos. tipo: positivo, negativo o neutro (los negativos salen más en dificultades altas). peso: probabilidad relativa. condiciones: cuándo puede salir. fijo: solo sale en las semanas que lo pidan (temporada.json). una_vez (por defecto true). Cada opción: texto, resultado, efectos, coste opcional y «respuesta» (0, 1 o 2: lo adecuada que es ante el imprevisto; cuenta en el informe). Ficticios: ningún acontecimiento nombra personas reales ni atribuye conductas a nadie.",
+  "eventos": [
     {
-     "texto": {
-      "es": "Las cuadrillas de llevadores",
-      "gl": "As cuadrillas de portadores"
-     },
-     "resultado": {
-      "es": "Los capataces empiezan a llamar a los de otros años.",
-      "gl": "Os capataces comezan a chamar aos doutros anos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": 2
+      "id": "inicio-temporada",
+      "titulo": {
+        "es": "Empieza la temporada",
+        "gl": "Comeza a tempada"
       },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "El patrimonio",
-      "gl": "O patrimonio"
-     },
-     "resultado": {
-      "es": "El equipo de montaje empieza a ordenar el local de los pasos.",
-      "gl": "O equipo de montaxe comeza a ordenar o local dos pasos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": 8
+      "texto": {
+        "es": "Enero en la Capilla de la Misericordia. Faltan doce semanas para el Jueves Santo y la Junta espera tu primera indicación: ¿dónde pones el foco al principio?",
+        "gl": "Xaneiro na Capela da Misericordia. Faltan doce semanas para o Xoves Santo e a Xunta agarda a túa primeira indicación: onde pos o foco ao principio?"
       },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "experiencia",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "La comunicación con los hermanos",
-      "gl": "A comunicación cos irmáns"
-     },
-     "resultado": {
-      "es": "Primer aviso a todos los hermanos: la temporada está en marcha.",
-      "gl": "Primeiro aviso a todos os irmáns: a tempada está en marcha."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 10
-      }
-     ],
-     "respuesta": 2
-    }
-   ],
-   "fijo": true,
-   "importante": true
-  },
-  {
-   "id": "asamblea",
-   "titulo": {
-    "es": "Asamblea General",
-    "gl": "Asemblea Xeral"
-   },
-   "texto": {
-    "es": "Los hermanos se reúnen en Asamblea. En el juego, la Asamblea fija el presupuesto de la temporada (unidades ficticias, no las cuentas reales de la Cofradía).",
-    "gl": "Os irmáns reúnense en Asemblea. No xogo, a Asemblea fixa o orzamento da tempada (unidades ficticias, non as contas reais da Confraría)."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "asamblea",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Presupuesto prudente",
-      "gl": "Orzamento prudente"
-     },
-     "resultado": {
-      "es": "Se aprueba sin sobresaltos.",
-      "gl": "Apróbase sen sobresaltos."
-     },
-     "efectos": [
-      {
-       "t": "recursos",
-       "v": 10
-      },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Presupuesto ambicioso",
-      "gl": "Orzamento ambicioso"
-     },
-     "resultado": {
-      "es": "Más medios, pero habrá que explicar bien cada gasto.",
-      "gl": "Máis medios, pero haberá que explicar ben cada gasto."
-     },
-     "efectos": [
-      {
-       "t": "recursos",
-       "v": 24
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 10
-      },
-      {
-       "t": "bandera",
-       "id": "presupuesto-ambicioso"
-      }
-     ],
-     "respuesta": 1
-    },
-    {
-     "texto": {
-      "es": "Pedir colaboración en la propia Asamblea",
-      "gl": "Pedir colaboración na propia Asemblea"
-     },
-     "resultado": {
-      "es": "Varios hermanos se apuntan para ayudar.",
-      "gl": "Varios irmáns apúntanse para axudar."
-     },
-     "efectos": [
-      {
-       "t": "recursos",
-       "v": 4
-      },
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "miembros",
-       "v": 4
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    }
-   ],
-   "fijo": true,
-   "importante": true
-  },
-  {
-   "id": "ceniza",
-   "titulo": {
-    "es": "Miércoles de Ceniza",
-    "gl": "Mércores de Cinza"
-   },
-   "texto": {
-    "es": "Empieza la Cuaresma y, con ella, los ensayos de llevadores. ¿Cuándo convocas el primero?",
-    "gl": "Comeza a Coresma e, con ela, os ensaios de portadores. Cando convocas o primeiro?"
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "cruz",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Esta misma semana",
-      "gl": "Esta mesma semana"
-     },
-     "resultado": {
-      "es": "Buen arranque: las cuadrillas se ponen en marcha.",
-      "gl": "Bo arranque: as cuadrillas póñense en marcha."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "acciones": 1
-     }
-    },
-    {
-     "texto": {
-      "es": "La semana que viene, con calma",
-      "gl": "A semana que vén, con calma"
-     },
-     "resultado": {
-      "es": "Se avisa con tiempo para que vengan más.",
-      "gl": "Avísase con tempo para que veñan máis."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
-    }
-   ],
-   "fijo": true
-  },
-  {
-   "id": "tres-gracias",
-   "titulo": {
-    "es": "Día de las Tres Gracias",
-    "gl": "Día das Tres Grazas"
-   },
-   "texto": {
-    "es": "Primer viernes de marzo: la Capilla se llena de fieles, exvotos y cirios. ¿Cómo participa la Cofradía este año?",
-    "gl": "Primeiro venres de marzo: a Capela énchese de fieis, exvotos e cirios. Como participa a Confraría este ano?"
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "vela",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Atender una mesa informativa",
-      "gl": "Atender unha mesa informativa"
-     },
-     "resultado": {
-      "es": "Muchos se interesan por la Cofradía.",
-      "gl": "Moitos interésanse pola Confraría."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 8
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": 2
-      },
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 2
-     }
-    },
-    {
-     "texto": {
-      "es": "Reforzar la acogida y el orden en la Capilla",
-      "gl": "Reforzar a acollida e a orde na Capela"
-     },
-     "resultado": {
-      "es": "El día transcurre con tranquilidad.",
-      "gl": "O día transcorre con tranquilidade."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 5
-      },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 5
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Dejar el día a la devoción, sin actos propios",
-      "gl": "Deixar o día á devoción, sen actos propios"
-     },
-     "resultado": {
-      "es": "La Cofradía acompaña como unos fieles más.",
-      "gl": "A Confraría acompaña como uns fieis máis."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    }
-   ],
-   "fijo": true
-  },
-  {
-   "id": "ramos",
-   "titulo": {
-    "es": "Domingo de Ramos",
-    "gl": "Domingo de Ramos"
-   },
-   "texto": {
-    "es": "Queda una semana. Toca confirmar quién estará de verdad el Jueves Santo.",
-    "gl": "Queda unha semana. Toca confirmar quen estará de verdade o Xoves Santo."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "palma",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Llamar uno por uno a los llevadores",
-      "gl": "Chamar un por un aos portadores"
-     },
-     "resultado": {
-      "es": "Se sabe con exactitud con quién se cuenta.",
-      "gl": "Sábese con exactitude con quen se conta."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 12
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "disponibilidad",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mensaje a la lista de difusión",
-      "gl": "Mensaxe á lista de difusión"
-     },
-     "resultado": {
-      "es": "Rápido, aunque no todos responden.",
-      "gl": "Rápido, aínda que non todos responden."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.6,
-       "si": [
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "campana",
+      "condiciones": [
         {
-         "t": "equipo",
-         "id": "llevadores",
-         "campo": "disponibilidad",
-         "v": 5
+          "t": "semana",
+          "min": 1,
+          "max": 1
         }
-       ],
-       "no": [],
-       "base": "ind:comunicacion"
-      }
-     ],
-     "respuesta": 1
-    }
-   ],
-   "fijo": true
-  },
-  {
-   "id": "semana-santa",
-   "titulo": {
-    "es": "Llega la Semana Santa",
-    "gl": "Chega a Semana Santa"
-   },
-   "texto": {
-    "es": "Lunes, Martes y Miércoles Santo: los últimos días para montar, repartir y celebrar la reunión final.",
-    "gl": "Luns, Martes e Mércores Santo: os últimos días para montar, repartir e celebrar a reunión final."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "trono",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Turnos dobles de montaje",
-      "gl": "Quendas dobres de montaxe"
-     },
-     "resultado": {
-      "es": "Una acción más esta semana, a costa de cansar al equipo.",
-      "gl": "Unha acción máis esta semana, a costa de cansar o equipo."
-     },
-     "efectos": [
-      {
-       "t": "acciones",
-       "v": 1
-      },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "carga",
-       "v": 20
-      },
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Ritmo normal",
-      "gl": "Ritmo normal"
-     },
-     "resultado": {
-      "es": "Cada cosa a su hora.",
-      "gl": "Cada cousa á súa hora."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ],
-   "fijo": true
-  },
-  {
-   "id": "revision-imagenes-hecha",
-   "titulo": {
-    "es": "Revisión de las imágenes terminada",
-    "gl": "Revisión das imaxes rematada"
-   },
-   "texto": {
-    "es": "Los profesionales entregan su informe de conservación de los Sagrados Titulares: todo en orden para la procesión.",
-    "gl": "Os profesionais entregan o seu informe de conservación dos Sagrados Titulares: todo en orde para a procesión."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "escudo",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Archivar el informe",
-      "gl": "Arquivar o informe"
-     },
-     "resultado": {
-      "es": "El informe queda en el archivo de la Cofradía.",
-      "gl": "O informe queda no arquivo da Confraría."
-     },
-     "efectos": [
-      {
-       "t": "bandera",
-       "id": "revision-imagenes"
-      },
-      {
-       "t": "bandera",
-       "id": "revision-imagenes-en-curso",
-       "valor": false
-      },
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Archivarlo y contar a los hermanos que se ha hecho",
-      "gl": "Arquivalo e contarlles aos irmáns que se fixo"
-     },
-     "resultado": {
-      "es": "El informe queda archivado y los hermanos saben que los Titulares han sido revisados por profesionales.",
-      "gl": "O informe queda arquivado e os irmáns saben que os Titulares foron revisados por profesionais."
-     },
-     "efectos": [
-      {
-       "t": "bandera",
-       "id": "revision-imagenes"
-      },
-      {
-       "t": "bandera",
-       "id": "revision-imagenes-en-curso",
-       "valor": false
-      },
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 3
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    }
-   ],
-   "fijo": true
-  },
-  {
-   "id": "ausencias-ensayo",
-   "titulo": {
-    "es": "Bajas en el ensayo",
-    "gl": "Baixas no ensaio"
-   },
-   "texto": {
-    "es": "Varios llevadores avisan de que no podrán ir al próximo ensayo.",
-    "gl": "Varios portadores avisan de que non poderán ir ao próximo ensaio."
-   },
-   "tipo": "negativo",
-   "peso": 2,
-   "icono": "personas",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Ensayar con los que vengan",
-      "gl": "Ensaiar cos que veñan"
-     },
-     "resultado": {
-      "es": "Se aprovecha, aunque el paso no va completo.",
-      "gl": "Aprovéitase, aínda que o paso non vai completo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
-    },
-    {
-     "texto": {
-      "es": "Aplazarlo y avisar con tiempo",
-      "gl": "Aprazalo e avisar con tempo"
-     },
-     "resultado": {
-      "es": "La semana que viene acude casi todo el mundo.",
-      "gl": "A semana que vén acode case todo o mundo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "disponibilidad",
-       "v": 6
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Llamar a la lista de reserva",
-      "gl": "Chamar á lista de reserva"
-     },
-     "resultado": {
-      "es": "Depende de lo bien que funcione la comunicación.",
-      "gl": "Depende do ben que funcione a comunicación."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.6,
-       "si": [
+      ],
+      "opciones": [
         {
-         "t": "equipo",
-         "id": "llevadores",
-         "campo": "miembros",
-         "v": 3
-        }
-       ],
-       "no": [
+          "texto": {
+            "es": "Las cuadrillas de llevadores",
+            "gl": "As cuadrillas de portadores"
+          },
+          "resultado": {
+            "es": "Los capataces empiezan a llamar a los de otros años.",
+            "gl": "Os capataces comezan a chamar aos doutros anos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": 2
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
         {
-         "t": "equipo",
-         "id": "llevadores",
-         "campo": "carga",
-         "v": 6
-        }
-       ],
-       "base": "ind:comunicacion"
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "sobrecarga",
-   "titulo": {
-    "es": "Un equipo va sobrecargado",
-    "gl": "Un equipo vai sobrecargado"
-   },
-   "texto": {
-    "es": "Se nota el cansancio: alguien del equipo más cargado avisa de que no llegan a todo.",
-    "gl": "Nótase o cansazo: alguén do equipo máis cargado avisa de que non chegan a todo."
-   },
-   "tipo": "negativo",
-   "peso": 3,
-   "icono": "alerta",
-   "condiciones": [
-    {
-     "t": "equipo",
-     "id": "*",
-     "campo": "carga",
-     "op": ">=",
-     "v": 70
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Una semana de respiro para todos",
-      "gl": "Unha semana de respiro para todos"
-     },
-     "resultado": {
-      "es": "Se recupera el ánimo, aunque esta semana se hace menos.",
-      "gl": "Recupérase o ánimo, aínda que esta semana se fai menos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "*",
-       "campo": "carga",
-       "v": -15
-      },
-      {
-       "t": "acciones",
-       "v": -1
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Pedir ayuda a los colaboradores",
-      "gl": "Pedir axuda aos colaboradores"
-     },
-     "resultado": {
-      "es": "Los colaboradores asumen parte del trabajo.",
-      "gl": "Os colaboradores asumen parte do traballo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 15
-      },
-      {
-       "t": "equipo",
-       "id": "*",
-       "campo": "carga",
-       "v": -8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Seguir adelante",
-      "gl": "Seguir adiante"
-     },
-     "resultado": {
-      "es": "El cansancio pasa factura.",
-      "gl": "O cansazo pasa factura."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "*",
-       "campo": "disponibilidad",
-       "v": -10
-      },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": -6
-      }
-     ],
-     "respuesta": 0
-    }
-   ],
-   "una_vez": false
-  },
-  {
-   "id": "nuevos-colaboradores",
-   "titulo": {
-    "es": "Llegan nuevos colaboradores",
-    "gl": "Chegan novos colaboradores"
-   },
-   "texto": {
-    "es": "Una publicación de la Cofradía ha animado a varias personas a echar una mano. ¿Dónde los integras?",
-    "gl": "Unha publicación da Confraría animou a varias persoas a botar unha man. Onde os integras?"
-   },
-   "tipo": "positivo",
-   "peso": 2,
-   "icono": "personas",
-   "condiciones": [
-    {
-     "t": "indicador",
-     "id": "comunicacion",
-     "op": ">=",
-     "v": 45
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "En el equipo de montaje",
-      "gl": "No equipo de montaxe"
-     },
-     "resultado": {
-      "es": "Más manos para los tronos.",
-      "gl": "Máis mans para os tronos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "miembros",
-       "v": 3
-      },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": -3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Como colaboradores generales",
-      "gl": "Como colaboradores xerais"
-     },
-     "resultado": {
-      "es": "Ayudarán donde haga falta.",
-      "gl": "Axudarán onde faga falla."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "miembros",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Invitarlos a ser llevadores",
-      "gl": "Convidalos a ser portadores"
-     },
-     "resultado": {
-      "es": "Dos se animan con cada trono.",
-      "gl": "Dous anímanse con cada trono."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    }
-   ]
-  },
-  {
-   "id": "veteranos",
-   "titulo": {
-    "es": "Los veteranos se ofrecen",
-    "gl": "Os veteranos ofrécense"
-   },
-   "texto": {
-    "es": "Llevadores con muchos años de experiencia se ofrecen a enseñar a los nuevos.",
-    "gl": "Portadores con moitos anos de experiencia ofrécense a ensinar aos novos."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "personas",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 2,
-     "max": 8
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aceptar: formación por cuadrillas",
-      "gl": "Aceptar: formación por cuadrillas"
-     },
-     "resultado": {
-      "es": "Los nuevos aprenden de los que saben.",
-      "gl": "Os novos aprenden dos que saben."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "experiencia",
-       "v": 8
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Agradecerlo y dejarlo para más adelante",
-      "gl": "Agradecelo e deixalo para máis adiante"
-     },
-     "resultado": {
-      "es": "Queda la oferta sobre la mesa.",
-      "gl": "Queda a oferta sobre a mesa."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 2
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "turno-trabajo",
-   "titulo": {
-    "es": "Turnos de trabajo en Jueves Santo",
-    "gl": "Quendas de traballo en Xoves Santo"
-   },
-   "texto": {
-    "es": "Varios llevadores tendrán que trabajar la noche del Jueves Santo.",
-    "gl": "Varios portadores terán que traballar a noite do Xoves Santo."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "reloj",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 7,
-     "max": 11
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Buscar sustitutos ya",
-      "gl": "Buscar substitutos xa"
-     },
-     "resultado": {
-      "es": "Se hace un llamamiento.",
-      "gl": "Faise un chamamento."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.55,
-       "si": [
+          "texto": {
+            "es": "El patrimonio",
+            "gl": "O patrimonio"
+          },
+          "resultado": {
+            "es": "El equipo de montaje empieza a ordenar el local de los pasos.",
+            "gl": "O equipo de montaxe comeza a ordenar o local dos pasos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 8
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "experiencia",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
         {
-         "t": "equipo",
-         "id": "llevadores",
-         "campo": "miembros",
-         "v": 2
+          "texto": {
+            "es": "La comunicación con los hermanos",
+            "gl": "A comunicación cos irmáns"
+          },
+          "resultado": {
+            "es": "Primer aviso a todos los hermanos: la temporada está en marcha.",
+            "gl": "Primeiro aviso a todos os irmáns: a tempada está en marcha."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 10
+            }
+          ],
+          "respuesta": 2
         }
-       ],
-       "no": [
+      ],
+      "fijo": false,
+      "importante": true
+    },
+    {
+      "id": "asamblea",
+      "titulo": {
+        "es": "Asamblea General",
+        "gl": "Asemblea Xeral"
+      },
+      "texto": {
+        "es": "Los hermanos se reúnen en Asamblea. En el juego, la Asamblea fija el presupuesto de la temporada (unidades ficticias, no las cuentas reales de la Cofradía).",
+        "gl": "Os irmáns reúnense en Asemblea. No xogo, a Asemblea fixa o orzamento da tempada (unidades ficticias, non as contas reais da Confraría)."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "asamblea",
+      "condiciones": [],
+      "opciones": [
         {
-         "t": "equipo",
-         "id": "llevadores",
-         "campo": "miembros",
-         "v": -1
-        }
-       ],
-       "base": "ind:comunicacion"
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 2
-     }
-    },
-    {
-     "texto": {
-      "es": "Reorganizar los relevos",
-      "gl": "Reorganizar os relevos"
-     },
-     "resultado": {
-      "es": "Organización ajusta los relevos con los que quedan.",
-      "gl": "Organización axusta os relevos cos que quedan."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 2
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": -2
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Esperar a ver qué pasa",
-      "gl": "Agardar a ver que pasa"
-     },
-     "resultado": {
-      "es": "Al final, faltan.",
-      "gl": "Ao final, faltan."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "miembros",
-       "v": -3
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "mantillas-dudas",
-   "titulo": {
-    "es": "Nuevas mantillas",
-    "gl": "Novas mantillas"
-   },
-   "texto": {
-    "es": "Hermanas que salen por primera vez preguntan cómo deben ir de mantilla.",
-    "gl": "Irmás que saen por primeira vez preguntan como deben ir de mantilla."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "mantilla",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 3,
-     "max": 10
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Sesión informativa sobre la regla 48",
-      "gl": "Sesión informativa sobre a regra 48"
-     },
-     "resultado": {
-      "es": "Todo claro: se apuntan más.",
-      "gl": "Todo claro: apúntanse máis."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "mantillas",
-       "campo": "miembros",
-       "v": 3
-      },
-      {
-       "t": "equipo",
-       "id": "mantillas",
-       "campo": "preparacion",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Enviarles el Reglamento",
-      "gl": "Enviarlles o Regulamento"
-     },
-     "resultado": {
-      "es": "Lo leen; alguna sigue con dudas.",
-      "gl": "Leno; algunha segue con dúbidas."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "mantillas",
-       "campo": "miembros",
-       "v": 1
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 2
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "faltan-tunicas",
-   "titulo": {
-    "es": "Faltan túnicas",
-    "gl": "Faltan túnicas"
-   },
-   "texto": {
-    "es": "Al preparar el reparto, faltan túnicas de algunas tallas.",
-    "gl": "Ao preparar o reparto, faltan túnicas dalgunhas tallas."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "tunica",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Arreglar las que hay",
-      "gl": "Arranxar as que hai"
-     },
-     "resultado": {
-      "es": "Las camareras y colaboradores las ajustan.",
-      "gl": "As camareiras e colaboradores axústanas."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 12
-      },
-      {
-       "t": "patrimonio",
-       "id": "tunicas",
-       "v": 20
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Pedir prestadas a hermanos que no salen",
-      "gl": "Pedir prestadas a irmáns que non saen"
-     },
-     "resultado": {
-      "es": "Respuesta generosa.",
-      "gl": "Resposta xenerosa."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 4
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Salir solo con las que hay",
-      "gl": "Saír só coas que hai"
-     },
-     "resultado": {
-      "es": "Habrá menos penitentes.",
-      "gl": "Haberá menos penitentes."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "penitentes",
-       "campo": "miembros",
-       "v": -5
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "gj-iniciativa",
-   "titulo": {
-    "es": "Iniciativa del Grupo Joven",
-    "gl": "Iniciativa do Grupo Mozo"
-   },
-   "texto": {
-    "es": "El Grupo Joven propone un taller para explicar la Semana Santa a los niños de la catequesis.",
-    "gl": "O Grupo Mozo propón un obradoiro para explicar a Semana Santa aos nenos da catequese."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "estrella",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 2,
-     "max": 10
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Apoyarlo con recursos",
-      "gl": "Apoialo con recursos"
-     },
-     "resultado": {
-      "es": "Sale muy bien y se habla de ello.",
-      "gl": "Sae moi ben e fálase diso."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "miembros",
-       "v": 2
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 5
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 3
-     }
-    },
-    {
-     "texto": {
-      "es": "Apoyarlo con tiempo de organización",
-      "gl": "Apoialo con tempo de organización"
-     },
-     "resultado": {
-      "es": "Más modesto, pero sale.",
-      "gl": "Máis modesto, pero sae."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": 5
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Dejarlo para el año que viene",
-      "gl": "Deixalo para o ano que vén"
-     },
-     "resultado": {
-      "es": "El Grupo Joven se queda con las ganas.",
-      "gl": "O Grupo Mozo quédase coas ganas."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": -4
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "gj-montaje",
-   "titulo": {
-    "es": "El Grupo Joven quiere aprender",
-    "gl": "O Grupo Mozo quere aprender"
-   },
-   "texto": {
-    "es": "Los jóvenes piden aprender a montar los tronos con el equipo de montaje.",
-    "gl": "Os mozos piden aprender a montar os tronos co equipo de montaxe."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "estrella",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Sí, con el equipo de montaje",
-      "gl": "Si, co equipo de montaxe"
-     },
-     "resultado": {
-      "es": "El relevo aprende de los veteranos.",
-      "gl": "O relevo aprende dos veteranos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "carga",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "experiencia",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "miembros",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mejor en el reparto de túnicas",
-      "gl": "Mellor no reparto de túnicas"
-     },
-     "resultado": {
-      "es": "Un trabajo menos técnico, igual de necesario.",
-      "gl": "Un traballo menos técnico, igual de necesario."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "tunicas",
-       "v": 15
-      },
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": 4
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Este año no",
-      "gl": "Este ano non"
-     },
-     "resultado": {
-      "es": "Quizá el próximo.",
-      "gl": "Quizais o próximo."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "foto-historica",
-   "titulo": {
-    "es": "Una fotografía de 2007",
-    "gl": "Unha fotografía de 2007"
-   },
-   "texto": {
-    "es": "Un hermano encuentra una fotografía de la primera salida del Ecce-Homo con la Cofradía, en 2007.",
-    "gl": "Un irmán atopa unha fotografía da primeira saída do Ecce-Homo coa Confraría, en 2007."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "foto",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Que el Grupo Joven la documente",
-      "gl": "Que o Grupo Mozo a documente"
-     },
-     "resultado": {
-      "es": "Fecha, lugar y quién aparece, para el archivo.",
-      "gl": "Data, lugar e quen aparece, para o arquivo."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 8
-      },
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Publicarla con su historia",
-      "gl": "Publicala coa súa historia"
-     },
-     "resultado": {
-      "es": "Gran acogida en las redes.",
-      "gl": "Gran acollida nas redes."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 8
-      },
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Guardarla en el archivo",
-      "gl": "Gardala no arquivo"
-     },
-     "resultado": {
-      "es": "Queda a salvo.",
-      "gl": "Queda a salvo."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 4
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "reunion-fructifera",
-   "titulo": {
-    "es": "Una reunión muy productiva",
-    "gl": "Unha reunión moi produtiva"
-   },
-   "texto": {
-    "es": "La última reunión ha dejado a todos con las ideas claras.",
-    "gl": "A última reunión deixou a todos coas ideas claras."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "asamblea",
-   "condiciones": [
-    {
-     "t": "indicador",
-     "id": "coordinacion",
-     "op": ">=",
-     "v": 50
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Fijar reuniones cada quince días",
-      "gl": "Fixar reunións cada quince días"
-     },
-     "resultado": {
-      "es": "La coordinación se mantiene.",
-      "gl": "A coordinación mantense."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "coordinacion",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Seguir como hasta ahora",
-      "gl": "Seguir como ata agora"
-     },
-     "resultado": {
-      "es": "Bien, sin más.",
-      "gl": "Ben, sen máis."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "coordinacion",
-       "v": 4
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "descoordinacion",
-   "titulo": {
-    "es": "Dos equipos se pisan el trabajo",
-    "gl": "Dous equipos pisan o traballo"
-   },
-   "texto": {
-    "es": "Montaje y colaboradores han preparado lo mismo por duplicado y otra tarea se ha quedado sin hacer.",
-    "gl": "Montaxe e colaboradores prepararon o mesmo por duplicado e outra tarefa quedou sen facer."
-   },
-   "tipo": "negativo",
-   "peso": 2,
-   "icono": "alerta",
-   "condiciones": [
-    {
-     "t": "indicador",
-     "id": "coordinacion",
-     "op": "<",
-     "v": 35
-    },
-    {
-     "t": "semana",
-     "min": 4,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Reunión urgente",
-      "gl": "Reunión urxente"
-     },
-     "resultado": {
-      "es": "Se aclara quién hace qué.",
-      "gl": "Acláase quen fai que."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "coordinacion",
-       "v": 10
-      },
-      {
-       "t": "acciones",
-       "v": -1
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Repartir las tareas por escrito",
-      "gl": "Repartir as tarefas por escrito"
-     },
-     "resultado": {
-      "es": "Funciona, con algo más de trabajo para organización.",
-      "gl": "Funciona, con algo máis de traballo para organización."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "coordinacion",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Dejarlo correr",
-      "gl": "Deixalo correr"
-     },
-     "resultado": {
-      "es": "La confusión se repite.",
-      "gl": "A confusión repítese."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "*",
-       "campo": "carga",
-       "v": 5
-      },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": -5
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "charla-seguridad",
-   "titulo": {
-    "es": "Charla de seguridad",
-    "gl": "Charla de seguridade"
-   },
-   "texto": {
-    "es": "Protección Civil ofrece una charla sobre seguridad para llevadores y responsables.",
-    "gl": "Protección Civil ofrece unha charla sobre seguridade para portadores e responsables."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "escudo",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 4,
-     "max": 11
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aceptar para todos",
-      "gl": "Aceptar para todos"
-     },
-     "resultado": {
-      "es": "Muy útil para la noche del Jueves Santo.",
-      "gl": "Moi útil para a noite do Xoves Santo."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "experiencia",
-       "v": 4
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "acciones": 1
-     }
-    },
-    {
-     "texto": {
-      "es": "Solo para los responsables",
-      "gl": "Só para os responsables"
-     },
-     "resultado": {
-      "es": "Los responsables salen con un plan claro.",
-      "gl": "Os responsables saen cun plan claro."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "experiencia",
-       "v": 6
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "No hace falta",
-      "gl": "Non fai falla"
-     },
-     "resultado": {
-      "es": "Se pierde la ocasión.",
-      "gl": "Pérdese a ocasión."
-     },
-     "efectos": [],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "fatiga-llevadores",
-   "titulo": {
-    "es": "Cuadrilla cansada",
-    "gl": "Cuadrilla cansa"
-   },
-   "texto": {
-    "es": "Tantos ensayos seguidos se notan en las cuadrillas.",
-    "gl": "Tantos ensaios seguidos nótanse nas cuadrillas."
-   },
-   "tipo": "negativo",
-   "peso": 3,
-   "icono": "trono",
-   "condiciones": [
-    {
-     "t": "equipo",
-     "id": "llevadores",
-     "campo": "carga",
-     "op": ">=",
-     "v": 60
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Suprimir el próximo ensayo",
-      "gl": "Suprimir o próximo ensaio"
-     },
-     "resultado": {
-      "es": "Descansan y vuelven con ganas.",
-      "gl": "Descansan e volven con ganas."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "carga",
-       "v": -20
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Ensayo corto y técnico",
-      "gl": "Ensaio curto e técnico"
-     },
-     "resultado": {
-      "es": "Menos esfuerzo, algo de provecho.",
-      "gl": "Menos esforzo, algo de proveito."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "carga",
-       "v": -8
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mantener el ritmo",
-      "gl": "Manter o ritmo"
-     },
-     "resultado": {
-      "es": "Empiezan las ausencias.",
-      "gl": "Comezan as ausencias."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "disponibilidad",
-       "v": -12
-      }
-     ],
-     "respuesta": 0
-    }
-   ],
-   "una_vez": false
-  },
-  {
-   "id": "relevos-plan",
-   "titulo": {
-    "es": "Plan de relevos por tramos",
-    "gl": "Plan de relevos por tramos"
-   },
-   "texto": {
-    "es": "El capataz propone fijar los relevos tramo a tramo y ensayarlos.",
-    "gl": "O capataz propón fixar os relevos tramo a tramo e ensaialos."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "trono",
-   "condiciones": [
-    {
-     "t": "equipo",
-     "id": "llevadores",
-     "campo": "experiencia",
-     "op": ">=",
-     "v": 50
-    },
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aprobarlo y practicarlo",
-      "gl": "Aprobalo e practicalo"
-     },
-     "resultado": {
-      "es": "Las cuadrillas saben dónde se releva.",
-      "gl": "As cuadrillas saben onde se releva."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "preparacion",
-       "v": 6
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 5
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "acciones": 1
-     }
-    },
-    {
-     "texto": {
-      "es": "Aprobarlo sin práctica",
-      "gl": "Aprobalo sen práctica"
-     },
-     "resultado": {
-      "es": "Queda en papel.",
-      "gl": "Queda en papel."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "material-incidencia",
-   "titulo": {
-    "es": "Incidencia en el material de montaje",
-    "gl": "Incidencia no material de montaxe"
-   },
-   "texto": {
-    "es": "Al sacar el material del almacén, una de las piezas de los varales no está bien.",
-    "gl": "Ao sacar o material do almacén, unha das pezas dos varais non está ben."
-   },
-   "tipo": "negativo",
-   "peso": 2,
-   "icono": "llave",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 3,
-     "max": 11
-    },
-    {
-     "t": "patrimonio",
-     "id": "material",
-     "estado": "revisado"
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Repararlo ya",
-      "gl": "Arranxalo xa"
-     },
-     "resultado": {
-      "es": "Solucionado a tiempo.",
-      "gl": "Solucionado a tempo."
-     },
-     "efectos": [],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 6
-     }
-    },
-    {
-     "texto": {
-      "es": "Apuntarlo para el mantenimiento",
-      "gl": "Anotalo para o mantemento"
-     },
-     "resultado": {
-      "es": "Habrá que dedicarle una sesión.",
-      "gl": "Haberá que dedicarlle unha sesión."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "material",
-       "estado": "necesita"
-      }
-     ],
-     "respuesta": 1
-    },
-    {
-     "texto": {
-      "es": "Pedir una pieza prestada",
-      "gl": "Pedir unha peza prestada"
-     },
-     "resultado": {
-      "es": "Otra cofradía podría tener una.",
-      "gl": "Outra confraría podería ter unha."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.5,
-       "si": [
+          "texto": {
+            "es": "Presupuesto prudente",
+            "gl": "Orzamento prudente"
+          },
+          "resultado": {
+            "es": "Se aprueba sin sobresaltos.",
+            "gl": "Apróbase sen sobresaltos."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 10
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
         {
-         "t": "indicador",
-         "id": "convivencia",
-         "v": 2
-        }
-       ],
-       "no": [
+          "texto": {
+            "es": "Presupuesto ambicioso",
+            "gl": "Orzamento ambicioso"
+          },
+          "resultado": {
+            "es": "Más medios, pero habrá que explicar bien cada gasto.",
+            "gl": "Máis medios, pero haberá que explicar ben cada gasto."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 24
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 10
+            },
+            {
+              "t": "bandera",
+              "id": "presupuesto-ambicioso"
+            }
+          ],
+          "respuesta": 1
+        },
         {
-         "t": "patrimonio",
-         "id": "material",
-         "estado": "necesita"
+          "texto": {
+            "es": "Pedir colaboración en la propia Asamblea",
+            "gl": "Pedir colaboración na propia Asemblea"
+          },
+          "resultado": {
+            "es": "Varios hermanos se apuntan para ayudar.",
+            "gl": "Varios irmáns apúntanse para axudar."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 4
+            },
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "miembros",
+              "v": 4
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
         }
-       ]
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "candelabro-suelto",
-   "titulo": {
-    "es": "Pieza suelta en un candelabro",
-    "gl": "Peza solta nun candelabro"
-   },
-   "texto": {
-    "es": "Un candelabro de cola tiene una pieza suelta.",
-    "gl": "Un candelabro de cola ten unha peza solta."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "vela",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Que lo arregle el equipo de montaje",
-      "gl": "Que o arranxe o equipo de montaxe"
-     },
-     "resultado": {
-      "es": "Necesitará una sesión de mantenimiento.",
-      "gl": "Necesitará unha sesión de mantemento."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "candelabros",
-       "estado": "necesita"
-      }
-     ],
-     "respuesta": 2
+      ],
+      "fijo": true,
+      "importante": true
     },
     {
-     "texto": {
-      "es": "Un apaño provisional",
-      "gl": "Un amaño provisional"
-     },
-     "resultado": {
-      "es": "Aguanta… de momento.",
-      "gl": "Aguanta… polo de agora."
-     },
-     "efectos": [
-      {
-       "t": "bandera",
-       "id": "apano-candelabro"
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "limpieza-orfebreria",
-   "titulo": {
-    "es": "Ayuda para la orfebrería",
-    "gl": "Axuda para a ourivaría"
-   },
-   "texto": {
-    "es": "Unos hermanos se ofrecen a dedicar una tarde a limpiar la orfebrería.",
-    "gl": "Uns irmáns ofrécense a dedicar unha tarde a limpar a ourivaría."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "corona",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 4,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Organizar la jornada",
-      "gl": "Organizar a xornada"
-     },
-     "resultado": {
-      "es": "Brilla como nunca.",
-      "gl": "Brilla coma nunca."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "orfebreria",
-       "v": 40
+      "id": "ceniza",
+      "titulo": {
+        "es": "Miércoles de Ceniza",
+        "gl": "Mércores de Cinza"
       },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 4
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Agradecerlo y dejarlo para otro momento",
-      "gl": "Agradecelo e deixalo para outro momento"
-     },
-     "resultado": {
-      "es": "Queda pendiente.",
-      "gl": "Queda pendente."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "humedad",
-   "titulo": {
-    "es": "Humedad en el almacén",
-    "gl": "Humidade no almacén"
-   },
-   "texto": {
-    "es": "Aparece humedad en el almacén donde se guardan los enseres.",
-    "gl": "Aparece humidade no almacén onde se gardan os enseres."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "gota",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 1,
-     "max": 10
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Revisar y ventilar ya",
-      "gl": "Revisar e ventilar xa"
-     },
-     "resultado": {
-      "es": "Ningún daño.",
-      "gl": "Ningún dano."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "acciones": 1
-     }
-    },
-    {
-     "texto": {
-      "es": "Mirarlo en la revisión general",
-      "gl": "Miralo na revisión xeral"
-     },
-     "resultado": {
-      "es": "Puede que algo se haya dañado.",
-      "gl": "Pode que algo se danase."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.5,
-       "si": [],
-       "no": [
+      "texto": {
+        "es": "Empieza la Cuaresma y, con ella, los ensayos de llevadores. ¿Cuándo convocas el primero?",
+        "gl": "Comeza a Coresma e, con ela, os ensaios de portadores. Cando convocas o primeiro?"
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "cruz",
+      "condiciones": [],
+      "opciones": [
         {
-         "t": "patrimonio",
-         "id": "enseres",
-         "estado": "necesita"
-        }
-       ]
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "local-orden",
-   "titulo": {
-    "es": "El local de los pasos, desordenado",
-    "gl": "O local dos pasos, desordenado"
-   },
-   "texto": {
-    "es": "Antes del montaje hay que poner orden en el local de los pasos.",
-    "gl": "Antes da montaxe hai que poñer orde no local dos pasos."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "llave",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 5,
-     "max": 10
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Jornada de limpieza con voluntarios",
-      "gl": "Xornada de limpeza con voluntarios"
-     },
-     "resultado": {
-      "es": "Local listo y buen ambiente.",
-      "gl": "Local listo e bo ambiente."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 12
-      },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": 6
-      },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 4
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Que lo haga el equipo de montaje",
-      "gl": "Que o faga o equipo de montaxe"
-     },
-     "resultado": {
-      "es": "Hecho, pero cansados.",
-      "gl": "Feito, pero cansos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "carga",
-       "v": 15
-      },
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": 4
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "restauradora",
-   "titulo": {
-    "es": "Ofrecimiento de una restauradora",
-    "gl": "Ofrecemento dunha restauradora"
-   },
-   "texto": {
-    "es": "Una restauradora titulada se ofrece a revisar el estado de conservación de las imágenes.",
-    "gl": "Unha restauradora titulada ofrécese a revisar o estado de conservación das imaxes."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "escudo",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 2,
-     "max": 6
-    },
-    {
-     "t": "bandera",
-     "id": "revision-imagenes",
-     "valor": false
-    },
-    {
-     "t": "bandera",
-     "id": "revision-imagenes-en-curso",
-     "valor": false
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Tramitarlo con autorización del Obispado",
-      "gl": "Tramitalo con autorización do Bispado"
-     },
-     "resultado": {
-      "es": "Se pide la autorización y se programa la revisión.",
-      "gl": "Pídese a autorización e prográmase a revisión."
-     },
-     "efectos": [
-      {
-       "t": "bandera",
-       "id": "revision-imagenes-en-curso"
-      },
-      {
-       "t": "evento",
-       "id": "revision-imagenes-hecha",
-       "semanas": 2
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 10
-     }
-    },
-    {
-     "texto": {
-      "es": "Dejarlo para después de la Semana Santa",
-      "gl": "Deixalo para despois da Semana Santa"
-     },
-     "resultado": {
-      "es": "Se agradece y se aplaza.",
-      "gl": "Agradécese e aprázase."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 1
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "cera",
-   "titulo": {
-    "es": "Retraso en la cera",
-    "gl": "Atraso na cera"
-   },
-   "texto": {
-    "es": "El proveedor avisa de que la cera llegará más tarde de lo previsto.",
-    "gl": "O provedor avisa de que a cera chegará máis tarde do previsto."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "vela",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Pedirla a otro proveedor",
-      "gl": "Pedila a outro provedor"
-     },
-     "resultado": {
-      "es": "Más cara, pero a tiempo.",
-      "gl": "Máis cara, pero a tempo."
-     },
-     "efectos": [],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 5
-     }
-    },
-    {
-     "texto": {
-      "es": "Esperar",
-      "gl": "Agardar"
-     },
-     "resultado": {
-      "es": "Puede que llegue justa.",
-      "gl": "Pode que chegue xusta."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.6,
-       "si": [],
-       "no": [
+          "texto": {
+            "es": "Esta misma semana",
+            "gl": "Esta mesma semana"
+          },
+          "resultado": {
+            "es": "Buen arranque: las cuadrillas se ponen en marcha.",
+            "gl": "Bo arranque: as cuadrillas póñense en marcha."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "acciones": 1
+          }
+        },
         {
-         "t": "patrimonio",
-         "id": "candelabros",
-         "estado": "revisado"
+          "texto": {
+            "es": "La semana que viene, con calma",
+            "gl": "A semana que vén, con calma"
+          },
+          "resultado": {
+            "es": "Se avisa con tiempo para que vengan más.",
+            "gl": "Avísase con tempo para que veñan máis."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
         }
-       ]
-      }
-     ],
-     "respuesta": 0
+      ],
+      "fijo": true
     },
     {
-     "texto": {
-      "es": "Usar la cera que sobró el año pasado",
-      "gl": "Usar a cera que sobrou o ano pasado"
-     },
-     "resultado": {
-      "es": "Hay suficiente para empezar.",
-      "gl": "Hai abonda para empezar."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "candelabros",
-       "v": 20
-      }
-     ],
-     "respuesta": 2
-    }
-   ]
-  },
-  {
-   "id": "ajuar",
-   "titulo": {
-    "es": "Una propuesta de las camareras",
-    "gl": "Unha proposta das camareiras"
-   },
-   "texto": {
-    "es": "Las camareras proponen estrenar una pieza del ajuar de la Clemencia, ya restaurada por un taller especializado con la autorización de la Junta de Gobierno.",
-    "gl": "As camareiras propoñen estrear unha peza do axuar da Clemencia, xa restaurada por un obradoiro especializado coa autorización da Xunta de Goberno."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "manto",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Adelante",
-      "gl": "Adiante"
-     },
-     "resultado": {
-      "es": "Quedará preciosa.",
-      "gl": "Quedará preciosa."
-     },
-     "efectos": [
-      {
-       "t": "patrimonio",
-       "id": "mantos",
-       "v": 30
+      "id": "tres-gracias",
+      "titulo": {
+        "es": "Día de las Tres Gracias",
+        "gl": "Día das Tres Grazas"
       },
-      {
-       "t": "indicador",
-       "id": "memoria",
-       "v": 3
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 4
-     }
-    },
-    {
-     "texto": {
-      "es": "Mejor el ajuar de siempre",
-      "gl": "Mellor o axuar de sempre"
-     },
-     "resultado": {
-      "es": "Sin cambios.",
-      "gl": "Sen cambios."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "prestamo-herramientas",
-   "titulo": {
-    "es": "Herramientas prestadas",
-    "gl": "Ferramentas prestadas"
-   },
-   "texto": {
-    "es": "Otra cofradía de la Semana Santa de Viveiro ofrece prestar herramientas de montaje.",
-    "gl": "Outra confraría da Semana Santa de Viveiro ofrece prestar ferramentas de montaxe."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "llave",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 5,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aceptar y devolver el favor",
-      "gl": "Aceptar e devolver o favor"
-     },
-     "resultado": {
-      "es": "Buena relación entre cofradías.",
-      "gl": "Boa relación entre confrarías."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": 6
+      "texto": {
+        "es": "Primer viernes de marzo: la Capilla se llena de fieles, exvotos y cirios. ¿Cómo participa la Cofradía este año?",
+        "gl": "Primeiro venres de marzo: a Capela énchese de fieis, exvotos e cirios. Como participa a Confraría este ano?"
       },
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "No hace falta",
-      "gl": "Non fai falla"
-     },
-     "resultado": {
-      "es": "Se agradece igualmente.",
-      "gl": "Agradécese igualmente."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "naval-horario",
-   "titulo": {
-    "es": "La Banda Naval cambia un ensayo",
-    "gl": "A Banda Naval cambia un ensaio"
-   },
-   "texto": {
-    "es": "La Banda de Cornetas y Tambores Naval necesita cambiar el día de un ensayo.",
-    "gl": "A Banda de Cornetas e Tambores Naval necesita cambiar o día dun ensaio."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "musica",
-   "condiciones": [
-    {
-     "t": "banda",
-     "id": "naval",
-     "campo": "confirmada",
-     "v": true
-    },
-    {
-     "t": "semana",
-     "min": 5,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Adaptarse a su horario",
-      "gl": "Adaptarse ao seu horario"
-     },
-     "resultado": {
-      "es": "Se encaja sin problemas.",
-      "gl": "Encáixase sen problemas."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "naval",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mantener el horario previsto",
-      "gl": "Manter o horario previsto"
-     },
-     "resultado": {
-      "es": "La banda no puede venir.",
-      "gl": "A banda non pode vir."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "naval",
-       "v": -10
-      }
-     ],
-     "respuesta": 0
-    },
-    {
-     "texto": {
-      "es": "Proponer un ensayo conjunto otro día",
-      "gl": "Propor un ensaio conxunto outro día"
-     },
-     "resultado": {
-      "es": "Mejor de lo esperado.",
-      "gl": "Mellor do esperado."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "naval",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores-clemencia",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "gaitas-ocupadas",
-   "titulo": {
-    "es": "Las gaitas tienen otra actuación",
-    "gl": "As gaitas teñen outra actuación"
-   },
-   "texto": {
-    "es": "La Banda de Gaitas de Ortegal tiene otra actuación pendiente de cerrar para esa noche.",
-    "gl": "A Banda de Gaitas de Ortegal ten outra actuación pendente de pechar para esa noite."
-   },
-   "tipo": "negativo",
-   "peso": 2,
-   "icono": "musica",
-   "condiciones": [
-    {
-     "t": "banda",
-     "id": "gaitas",
-     "campo": "confirmada",
-     "v": false
-    },
-    {
-     "t": "semana",
-     "min": 5,
-     "max": 10
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Reunirse con ellos esta semana",
-      "gl": "Reunirse con eles esta semana"
-     },
-     "resultado": {
-      "es": "Quedan comprometidos con la Cofradía.",
-      "gl": "Quedan comprometidos coa Confraría."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "gaitas",
-       "v": 12,
-       "confirmar": true
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "acciones": 1
-     }
-    },
-    {
-     "texto": {
-      "es": "Esperar a que contesten",
-      "gl": "Agardar a que contesten"
-     },
-     "resultado": {
-      "es": "Habrá que verlo.",
-      "gl": "Haberá que velo."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.5,
-       "si": [],
-       "no": [
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "vela",
+      "condiciones": [],
+      "opciones": [
         {
-         "t": "banda",
-         "id": "gaitas",
-         "v": -20
-        }
-       ]
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "marcha-nueva",
-   "titulo": {
-    "es": "Una marcha nueva",
-    "gl": "Unha marcha nova"
-   },
-   "texto": {
-    "es": "La Banda de la Misericordia propone una marcha nueva para la entrada en la Capilla.",
-    "gl": "A Banda da Misericordia propón unha marcha nova para a entrada na Capela."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "musica",
-   "condiciones": [
-    {
-     "t": "banda",
-     "id": "misericordia",
-     "campo": "confirmada",
-     "v": true
-    },
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Ensayarla con la cuadrilla",
-      "gl": "Ensaiala coa cuadrilla"
-     },
-     "resultado": {
-      "es": "Paso y música, a una.",
-      "gl": "Paso e música, a unha."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "misericordia",
-       "v": 12
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores-ecce",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 2
-     }
-    },
-    {
-     "texto": {
-      "es": "Mejor la de siempre",
-      "gl": "Mellor a de sempre"
-     },
-     "resultado": {
-      "es": "Seguridad ante todo.",
-      "gl": "Seguridade ante todo."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "misericordia",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "naval-musicos",
-   "titulo": {
-    "es": "Faltan músicos",
-    "gl": "Faltan músicos"
-   },
-   "texto": {
-    "es": "A la Banda Naval le faltan músicos para el Jueves Santo.",
-    "gl": "Á Banda Naval fáltanlle músicos para o Xoves Santo."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "musica",
-   "condiciones": [
-    {
-     "t": "banda",
-     "id": "naval",
-     "campo": "confirmada",
-     "v": true
-    },
-    {
-     "t": "semana",
-     "min": 7,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Ayudar a buscar refuerzos",
-      "gl": "Axudar a buscar reforzos"
-     },
-     "resultado": {
-      "es": "Se difunde la búsqueda.",
-      "gl": "Difúndese a busca."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "comunicacion",
-       "campo": "carga",
-       "v": 10
-      },
-      {
-       "t": "azar",
-       "p": 0.6,
-       "si": [
+          "texto": {
+            "es": "Atender una mesa informativa",
+            "gl": "Atender unha mesa informativa"
+          },
+          "resultado": {
+            "es": "Muchos se interesan por la Cofradía.",
+            "gl": "Moitos interésanse pola Confraría."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 8
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": 2
+            },
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 2
+          }
+        },
         {
-         "t": "banda",
-         "id": "naval",
-         "v": 8
-        }
-       ],
-       "no": [
+          "texto": {
+            "es": "Reforzar la acogida y el orden en la Capilla",
+            "gl": "Reforzar a acollida e a orde na Capela"
+          },
+          "resultado": {
+            "es": "El día transcurre con tranquilidad.",
+            "gl": "O día transcorre con tranquilidade."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 5
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 5
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
         {
-         "t": "banda",
-         "id": "naval",
-         "v": -8
+          "texto": {
+            "es": "Dejar el día a la devoción, sin actos propios",
+            "gl": "Deixar o día á devoción, sen actos propios"
+          },
+          "resultado": {
+            "es": "La Cofradía acompaña como unos fieles más.",
+            "gl": "A Confraría acompaña como uns fieis máis."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
         }
-       ],
-       "base": "ind:comunicacion"
-      }
-     ],
-     "respuesta": 2
+      ],
+      "fijo": true
     },
     {
-     "texto": {
-      "es": "Ajustar el repertorio a los que haya",
-      "gl": "Axustar o repertorio aos que haxa"
-     },
-     "resultado": {
-      "es": "Repertorio sencillo y seguro.",
-      "gl": "Repertorio sinxelo e seguro."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "naval",
-       "v": 4
-      }
-     ],
-     "respuesta": 2
-    }
-   ]
-  },
-  {
-   "id": "bandas-juntas",
-   "titulo": {
-    "es": "Reunión de las tres bandas",
-    "gl": "Reunión das tres bandas"
-   },
-   "texto": {
-    "es": "Las tres bandas proponen reunirse juntas para coordinar tiempos y paradas.",
-    "gl": "As tres bandas propoñen reunirse xuntas para coordinar tempos e paradas."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "musica",
-   "condiciones": [
-    {
-     "t": "banda",
-     "id": "gaitas",
-     "campo": "confirmada",
-     "v": true
-    },
-    {
-     "t": "banda",
-     "id": "naval",
-     "campo": "confirmada",
-     "v": true
-    },
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Organizarla en la Casa Hermandad",
-      "gl": "Organizala na Casa Irmandade"
-     },
-     "resultado": {
-      "es": "Todos con el mismo plan.",
-      "gl": "Todos co mesmo plan."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "*",
-       "v": 10
+      "id": "ramos",
+      "titulo": {
+        "es": "Domingo de Ramos",
+        "gl": "Domingo de Ramos"
       },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 2
-     }
-    },
-    {
-     "texto": {
-      "es": "Mejor reuniones por separado",
-      "gl": "Mellor reunións por separado"
-     },
-     "resultado": {
-      "es": "Algo se avanza.",
-      "gl": "Algo se avanza."
-     },
-     "efectos": [
-      {
-       "t": "banda",
-       "id": "*",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "patrocinio",
-   "titulo": {
-    "es": "Ofrecimiento de un comercio",
-    "gl": "Ofrecemento dun comercio"
-   },
-   "texto": {
-    "es": "Un comercio de Viveiro se ofrece a pagar la impresión de los programas (en el juego, en recursos ficticios).",
-    "gl": "Un comercio de Viveiro ofrécese a pagar a impresión dos programas (no xogo, en recursos ficticios)."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "moneda",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aceptar",
-      "gl": "Aceptar"
-     },
-     "resultado": {
-      "es": "Un apoyo de agradecer.",
-      "gl": "Un apoio de agradecer."
-     },
-     "efectos": [
-      {
-       "t": "recursos",
-       "v": 10
+      "texto": {
+        "es": "Queda una semana. Toca confirmar quién estará de verdad el Jueves Santo.",
+        "gl": "Queda unha semana. Toca confirmar quen estará de verdade o Xoves Santo."
       },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Agradecer y declinar",
-      "gl": "Agradecer e declinar"
-     },
-     "resultado": {
-      "es": "Se mantiene como hasta ahora.",
-      "gl": "Mantense como ata agora."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 1
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "factura",
-   "titulo": {
-    "es": "Un gasto imprevisto",
-    "gl": "Un gasto imprevisto"
-   },
-   "texto": {
-    "es": "Llega una factura de material con la que no se contaba.",
-    "gl": "Chega unha factura de material coa que non se contaba."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "moneda",
-   "condiciones": [],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Pagarla ahora",
-      "gl": "Pagala agora"
-     },
-     "resultado": {
-      "es": "Cuentas al día.",
-      "gl": "Contas ao día."
-     },
-     "efectos": [],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 8
-     }
-    },
-    {
-     "texto": {
-      "es": "Cubrirla con una actividad solidaria",
-      "gl": "Cubrila cunha actividade solidaria"
-     },
-     "resultado": {
-      "es": "Sale, con esfuerzo.",
-      "gl": "Sae, con esforzo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 12
-      },
-      {
-       "t": "equipo",
-       "id": "colaboradores",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    }
-   ]
-  },
-  {
-   "id": "rendir-cuentas",
-   "titulo": {
-    "es": "Preguntas sobre el gasto",
-    "gl": "Preguntas sobre o gasto"
-   },
-   "texto": {
-    "es": "Algunos hermanos quieren saber en qué se está usando el presupuesto aprobado.",
-    "gl": "Algúns irmáns queren saber en que se está a usar o orzamento aprobado."
-   },
-   "tipo": "neutro",
-   "peso": 3,
-   "icono": "moneda",
-   "condiciones": [
-    {
-     "t": "bandera",
-     "id": "presupuesto-ambicioso"
-    },
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Explicarlo en una reunión abierta",
-      "gl": "Explicalo nunha reunión aberta"
-     },
-     "resultado": {
-      "es": "Todos tranquilos.",
-      "gl": "Todos tranquilos."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 6
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 4
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 8
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Publicar un resumen",
-      "gl": "Publicar un resumo"
-     },
-     "resultado": {
-      "es": "Suficiente para la mayoría.",
-      "gl": "Suficiente para a maioría."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    }
-   ]
-  },
-  {
-   "id": "sobran-recursos",
-   "titulo": {
-    "es": "Recursos de sobra",
-    "gl": "Recursos de sobra"
-   },
-   "texto": {
-    "es": "Las cuentas de la temporada (ficticias) van mejor de lo previsto.",
-    "gl": "As contas da tempada (ficticias) van mellor do previsto."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "moneda",
-   "condiciones": [
-    {
-     "t": "recursos",
-     "op": ">=",
-     "v": 50
-    },
-    {
-     "t": "semana",
-     "min": 5,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Reservarlos para imprevistos",
-      "gl": "Reservalos para imprevistos"
-     },
-     "resultado": {
-      "es": "Prudencia.",
-      "gl": "Prudencia."
-     },
-     "efectos": [],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mejorar el material de montaje",
-      "gl": "Mellorar o material de montaxe"
-     },
-     "resultado": {
-      "es": "Inversión útil para años.",
-      "gl": "Investimento útil para anos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "montaje",
-       "campo": "preparacion",
-       "v": 8
-      },
-      {
-       "t": "patrimonio",
-       "id": "material",
-       "v": 40
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 15
-     }
-    },
-    {
-     "texto": {
-      "es": "Una convivencia más",
-      "gl": "Unha convivencia máis"
-     },
-     "resultado": {
-      "es": "Equipos descansados y unidos.",
-      "gl": "Equipos descansados e unidos."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 10
-      },
-      {
-       "t": "equipo",
-       "id": "*",
-       "campo": "carga",
-       "v": -6
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 8
-     }
-    }
-   ]
-  },
-  {
-   "id": "reportaje",
-   "titulo": {
-    "es": "Un reportaje sobre la preparación",
-    "gl": "Unha reportaxe sobre a preparación"
-   },
-   "texto": {
-    "es": "Un periódico local quiere contar cómo se prepara la procesión.",
-    "gl": "Un xornal local quere contar como se prepara a procesión."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "megafono",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Atenderlo con el equipo de comunicación",
-      "gl": "Atendelo co equipo de comunicación"
-     },
-     "resultado": {
-      "es": "Gran reportaje.",
-      "gl": "Gran reportaxe."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 12
-      },
-      {
-       "t": "equipo",
-       "id": "comunicacion",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Enviarles una nota",
-      "gl": "Enviarlles unha nota"
-     },
-     "resultado": {
-      "es": "Sale una breve.",
-      "gl": "Sae unha breve."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 5
-      }
-     ],
-     "respuesta": 1
-    },
-    {
-     "texto": {
-      "es": "No hay tiempo",
-      "gl": "Non hai tempo"
-     },
-     "resultado": {
-      "es": "Otra vez será.",
-      "gl": "Outra vez será."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "aviso-erroneo",
-   "titulo": {
-    "es": "Un aviso con la hora equivocada",
-    "gl": "Un aviso coa hora equivocada"
-   },
-   "texto": {
-    "es": "Circula por WhatsApp un mensaje con la hora equivocada de un ensayo.",
-    "gl": "Circula por WhatsApp unha mensaxe coa hora equivocada dun ensaio."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "megafono",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Corregirlo enseguida en todos los canales",
-      "gl": "Corrixilo axiña en todas as canles"
-     },
-     "resultado": {
-      "es": "Aclarado a tiempo.",
-      "gl": "Aclarado a tempo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "comunicacion",
-       "campo": "carga",
-       "v": 10
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Esperar a la próxima reunión",
-      "gl": "Agardar á próxima reunión"
-     },
-     "resultado": {
-      "es": "Algunos no se enteran.",
-      "gl": "Algúns non se enteran."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": -8
-      },
-      {
-       "t": "equipo",
-       "id": "llevadores",
-       "campo": "disponibilidad",
-       "v": -5
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "visita-colegio",
-   "titulo": {
-    "es": "Visita de un colegio",
-    "gl": "Visita dun colexio"
-   },
-   "texto": {
-    "es": "Un colegio pide visitar la Capilla y conocer cómo se preparan los pasos.",
-    "gl": "Un colexio pide visitar a Capela e coñecer como se preparan os pasos."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "estrella",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 2,
-     "max": 9
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Organizarla con el Grupo Joven",
-      "gl": "Organizala co Grupo Mozo"
-     },
-     "resultado": {
-      "es": "Una visita inolvidable para los niños.",
-      "gl": "Unha visita inesquecible para os nenos."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "preparacion",
-       "v": 8
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 6
-      },
-      {
-       "t": "equipo",
-       "id": "grupo-joven",
-       "campo": "carga",
-       "v": 10
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Visita breve con un responsable",
-      "gl": "Visita breve cun responsable"
-     },
-     "resultado": {
-      "es": "Correcta.",
-      "gl": "Correcta."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 5
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "hermanamiento",
-   "titulo": {
-    "es": "Propuesta de hermanamiento",
-    "gl": "Proposta de irmandamento"
-   },
-   "texto": {
-    "es": "Una cofradía de otra ciudad propone un hermanamiento (el Reglamento lo permite en su regla 19).",
-    "gl": "Unha confraría doutra cidade propón un irmandamento (o Regulamento permíteo na súa regra 19)."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "asamblea",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 1,
-     "max": 8
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Iniciar los contactos",
-      "gl": "Iniciar os contactos"
-     },
-     "resultado": {
-      "es": "Primeras conversaciones.",
-      "gl": "Primeiras conversas."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "convivencia",
-       "v": 5
-      },
-      {
-       "t": "indicador",
-       "id": "comunicacion",
-       "v": 3
-      },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Mejor después de la Semana Santa",
-      "gl": "Mellor despois da Semana Santa"
-     },
-     "resultado": {
-      "es": "Se agradece y se pospone.",
-      "gl": "Agradécese e posponse."
-     },
-     "efectos": [],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "prevision-peor",
-   "titulo": {
-    "es": "La previsión empeora",
-    "gl": "A previsión empeora"
-   },
-   "texto": {
-    "es": "Los modelos meteorológicos apuntan a inestabilidad en la Semana Santa.",
-    "gl": "Os modelos meteorolóxicos apuntan a inestabilidade na Semana Santa."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "nube",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 9,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Preparar ya fundas y protocolo de lluvia",
-      "gl": "Preparar xa fundas e protocolo de chuvia"
-     },
-     "resultado": {
-      "es": "Por si acaso.",
-      "gl": "Por se acaso."
-     },
-     "efectos": [
-      {
-       "t": "clima",
-       "v": 15
-      },
-      {
-       "t": "bandera",
-       "id": "plan-lluvia"
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 4
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 6
-     }
-    },
-    {
-     "texto": {
-      "es": "Seguir con lo previsto",
-      "gl": "Seguir co previsto"
-     },
-     "resultado": {
-      "es": "Quedan días; puede cambiar.",
-      "gl": "Quedan días; pode cambiar."
-     },
-     "efectos": [
-      {
-       "t": "clima",
-       "v": 15
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "prevision-mejor",
-   "titulo": {
-    "es": "La previsión mejora",
-    "gl": "A previsión mellora"
-   },
-   "texto": {
-    "es": "Las previsiones para el Jueves Santo mejoran.",
-    "gl": "As previsións para o Xoves Santo melloran."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "sol",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 9,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Mantener igualmente el plan de lluvia",
-      "gl": "Manter igualmente o plan de choiva"
-     },
-     "resultado": {
-      "es": "Bien pensado: la previsión puede volver a cambiar.",
-      "gl": "Ben pensado: a previsión pode volver cambiar."
-     },
-     "efectos": [
-      {
-       "t": "clima",
-       "v": -15
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 2
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Dar el buen tiempo por hecho",
-      "gl": "Dar o bo tempo por feito"
-     },
-     "resultado": {
-      "es": "Ojalá acierte; en marzo el tiempo de Viveiro cambia rápido.",
-      "gl": "Oxalá acerte; en marzo o tempo de Viveiro cambia axiña."
-     },
-     "efectos": [
-      {
-       "t": "clima",
-       "v": -15
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": -2
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "vallas",
-   "titulo": {
-    "es": "Vallas en el recorrido",
-    "gl": "Valados no percorrido"
-   },
-   "texto": {
-    "es": "El Concello necesita saber dónde colocar vallas y puntos de apoyo.",
-    "gl": "O Concello necesita saber onde colocar valados e puntos de apoio."
-   },
-   "tipo": "neutro",
-   "peso": 1,
-   "icono": "mapa",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 9,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Recorrer el itinerario con la policía local",
-      "gl": "Percorrer o itinerario coa policía local"
-     },
-     "resultado": {
-      "es": "Plan claro, tramo a tramo.",
-      "gl": "Plan claro, tramo a tramo."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 10
-      },
-      {
-       "t": "tramo",
-       "id": "*",
-       "v": 12
-      },
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 5
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Enviar el plano de otros años",
-      "gl": "Enviar o plano doutros anos"
-     },
-     "resultado": {
-      "es": "Sirve, sin detalle.",
-      "gl": "Serve, sen detalle."
-     },
-     "efectos": [
-      {
-       "t": "tramo",
-       "id": "*",
-       "v": 4
-      }
-     ],
-     "respuesta": 1
-    }
-   ]
-  },
-  {
-   "id": "obra-cervantes",
-   "titulo": {
-    "es": "Obras en la Avenida Cervantes",
-    "gl": "Obras na Avenida Cervantes"
-   },
-   "texto": {
-    "es": "Una obra en la Avenida Cervantes podría no estar terminada para el Jueves Santo.",
-    "gl": "Unha obra na Avenida Cervantes podería non estar rematada para o Xoves Santo."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "mapa",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 6,
-     "max": 11
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Hablar con el Concello",
-      "gl": "Falar co Concello"
-     },
-     "resultado": {
-      "es": "La obra quedará señalizada y protegida.",
-      "gl": "A obra quedará sinalizada e protexida."
-     },
-     "efectos": [
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 8
-      },
-      {
-       "t": "tramo",
-       "id": "cervantes",
-       "v": 20
-      }
-     ],
-     "respuesta": 2
-    },
-    {
-     "texto": {
-      "es": "Esperar a ver",
-      "gl": "Agardar a ver"
-     },
-     "resultado": {
-      "es": "Puede que esté a tiempo.",
-      "gl": "Pode que estea a tempo."
-     },
-     "efectos": [
-      {
-       "t": "azar",
-       "p": 0.6,
-       "si": [],
-       "no": [
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "palma",
+      "condiciones": [],
+      "opciones": [
         {
-         "t": "tramo",
-         "id": "cervantes",
-         "v": -25
+          "texto": {
+            "es": "Llamar uno por uno a los llevadores",
+            "gl": "Chamar un por un aos portadores"
+          },
+          "resultado": {
+            "es": "Se sabe con exactitud con quién se cuenta.",
+            "gl": "Sábese con exactitude con quen se conta."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "disponibilidad",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mensaje a la lista de difusión",
+            "gl": "Mensaxe á lista de difusión"
+          },
+          "resultado": {
+            "es": "Rápido, aunque no todos responden.",
+            "gl": "Rápido, aínda que non todos responden."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.6,
+              "si": [
+                {
+                  "t": "equipo",
+                  "id": "llevadores",
+                  "campo": "disponibilidad",
+                  "v": 5
+                }
+              ],
+              "no": [],
+              "base": "ind:comunicacion"
+            }
+          ],
+          "respuesta": 1
         }
-       ]
-      }
-     ],
-     "respuesta": 0
-    }
-   ]
-  },
-  {
-   "id": "farolas-puente",
-   "titulo": {
-    "es": "Farolas apagadas en el puente",
-    "gl": "Farois apagados na ponte"
-   },
-   "texto": {
-    "es": "Varias farolas del Puente de la Misericordia no funcionan.",
-    "gl": "Varios farois da Ponte da Misericordia non funcionan."
-   },
-   "tipo": "negativo",
-   "peso": 1,
-   "icono": "mapa",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 8,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Avisar al Concello",
-      "gl": "Avisar o Concello"
-     },
-     "resultado": {
-      "es": "Las arreglarán a tiempo.",
-      "gl": "Arranxaranos a tempo."
-     },
-     "efectos": [
-      {
-       "t": "tramo",
-       "id": "puente",
-       "v": 15
-      },
-      {
-       "t": "tramo",
-       "id": "regreso",
-       "v": 15
-      }
-     ],
-     "respuesta": 2
+      ],
+      "fijo": true
     },
     {
-     "texto": {
-      "es": "Llevar iluminación de apoyo",
-      "gl": "Levar iluminación de apoio"
-     },
-     "resultado": {
-      "es": "Bien iluminado pase lo que pase.",
-      "gl": "Ben iluminado pase o que pase."
-     },
-     "efectos": [
-      {
-       "t": "tramo",
-       "id": "puente",
-       "v": 25
+      "id": "semana-santa",
+      "titulo": {
+        "es": "Llega la Semana Santa",
+        "gl": "Chega a Semana Santa"
       },
-      {
-       "t": "tramo",
-       "id": "regreso",
-       "v": 25
-      }
-     ],
-     "respuesta": 2,
-     "coste": {
-      "recursos": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "primeros-auxilios",
-   "titulo": {
-    "es": "Ofrecimiento de primeros auxilios",
-    "gl": "Ofrecemento de primeiros auxilios"
-   },
-   "texto": {
-    "es": "Cruz Roja ofrece un equipo de primeros auxilios para la noche de la procesión.",
-    "gl": "Cruz Vermella ofrece un equipo de primeiros auxilios para a noite da procesión."
-   },
-   "tipo": "positivo",
-   "peso": 1,
-   "icono": "escudo",
-   "condiciones": [
-    {
-     "t": "semana",
-     "min": 9,
-     "max": 12
-    }
-   ],
-   "opciones": [
-    {
-     "texto": {
-      "es": "Aceptar y coordinarlo",
-      "gl": "Aceptar e coordinalo"
-     },
-     "resultado": {
-      "es": "Más tranquilidad para todos.",
-      "gl": "Máis tranquilidade para todos."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 12
+      "texto": {
+        "es": "Lunes, Martes y Miércoles Santo: los últimos días para montar, repartir y celebrar la reunión final.",
+        "gl": "Luns, Martes e Mércores Santo: os últimos días para montar, repartir e celebrar a reunión final."
       },
-      {
-       "t": "equipo",
-       "id": "organizacion",
-       "campo": "carga",
-       "v": 6
-      }
-     ],
-     "respuesta": 2
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "trono",
+      "condiciones": [],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Turnos dobles de montaje",
+            "gl": "Quendas dobres de montaxe"
+          },
+          "resultado": {
+            "es": "Una acción más esta semana, a costa de cansar al equipo.",
+            "gl": "Unha acción máis esta semana, a costa de cansar o equipo."
+          },
+          "efectos": [
+            {
+              "t": "acciones",
+              "v": 1
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "carga",
+              "v": 20
+            },
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Ritmo normal",
+            "gl": "Ritmo normal"
+          },
+          "resultado": {
+            "es": "Cada cosa a su hora.",
+            "gl": "Cada cousa á súa hora."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ],
+      "fijo": true
     },
     {
-     "texto": {
-      "es": "Con el plan del Concello basta",
-      "gl": "Co plan do Concello abonda"
-     },
-     "resultado": {
-      "es": "Suficiente.",
-      "gl": "Suficiente."
-     },
-     "efectos": [
-      {
-       "t": "indicador",
-       "id": "seguridad",
-       "v": 3
-      }
-     ],
-     "respuesta": 1
+      "id": "revision-imagenes-hecha",
+      "titulo": {
+        "es": "Revisión de las imágenes terminada",
+        "gl": "Revisión das imaxes rematada"
+      },
+      "texto": {
+        "es": "Los profesionales entregan su informe de conservación de los Sagrados Titulares: todo en orden para la procesión.",
+        "gl": "Os profesionais entregan o seu informe de conservación dos Sagrados Titulares: todo en orde para a procesión."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "escudo",
+      "condiciones": [],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Archivar el informe",
+            "gl": "Arquivar o informe"
+          },
+          "resultado": {
+            "es": "El informe queda en el archivo de la Cofradía.",
+            "gl": "O informe queda no arquivo da Confraría."
+          },
+          "efectos": [
+            {
+              "t": "bandera",
+              "id": "revision-imagenes"
+            },
+            {
+              "t": "bandera",
+              "id": "revision-imagenes-en-curso",
+              "valor": false
+            },
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Archivarlo y contar a los hermanos que se ha hecho",
+            "gl": "Arquivalo e contarlles aos irmáns que se fixo"
+          },
+          "resultado": {
+            "es": "El informe queda archivado y los hermanos saben que los Titulares han sido revisados por profesionales.",
+            "gl": "O informe queda arquivado e os irmáns saben que os Titulares foron revisados por profesionais."
+          },
+          "efectos": [
+            {
+              "t": "bandera",
+              "id": "revision-imagenes"
+            },
+            {
+              "t": "bandera",
+              "id": "revision-imagenes-en-curso",
+              "valor": false
+            },
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 3
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        }
+      ],
+      "fijo": true
+    },
+    {
+      "id": "ausencias-ensayo",
+      "titulo": {
+        "es": "Bajas en el ensayo",
+        "gl": "Baixas no ensaio"
+      },
+      "texto": {
+        "es": "Varios llevadores avisan de que no podrán ir al próximo ensayo.",
+        "gl": "Varios portadores avisan de que non poderán ir ao próximo ensaio."
+      },
+      "tipo": "negativo",
+      "peso": 2,
+      "icono": "personas",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Ensayar con los que vengan",
+            "gl": "Ensaiar cos que veñan"
+          },
+          "resultado": {
+            "es": "Se aprovecha, aunque el paso no va completo.",
+            "gl": "Aprovéitase, aínda que o paso non vai completo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
+        },
+        {
+          "texto": {
+            "es": "Aplazarlo y avisar con tiempo",
+            "gl": "Aprazalo e avisar con tempo"
+          },
+          "resultado": {
+            "es": "La semana que viene acude casi todo el mundo.",
+            "gl": "A semana que vén acode case todo o mundo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "disponibilidad",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Llamar a la lista de reserva",
+            "gl": "Chamar á lista de reserva"
+          },
+          "resultado": {
+            "es": "Depende de lo bien que funcione la comunicación.",
+            "gl": "Depende do ben que funcione a comunicación."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.6,
+              "si": [
+                {
+                  "t": "equipo",
+                  "id": "llevadores",
+                  "campo": "miembros",
+                  "v": 3
+                }
+              ],
+              "no": [
+                {
+                  "t": "equipo",
+                  "id": "llevadores",
+                  "campo": "carga",
+                  "v": 6
+                }
+              ],
+              "base": "ind:comunicacion"
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "sobrecarga",
+      "titulo": {
+        "es": "Un equipo va sobrecargado",
+        "gl": "Un equipo vai sobrecargado"
+      },
+      "texto": {
+        "es": "Se nota el cansancio: alguien del equipo más cargado avisa de que no llegan a todo.",
+        "gl": "Nótase o cansazo: alguén do equipo máis cargado avisa de que non chegan a todo."
+      },
+      "tipo": "negativo",
+      "peso": 3,
+      "icono": "alerta",
+      "condiciones": [
+        {
+          "t": "equipo",
+          "id": "*",
+          "campo": "carga",
+          "op": ">=",
+          "v": 70
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Una semana de respiro para todos",
+            "gl": "Unha semana de respiro para todos"
+          },
+          "resultado": {
+            "es": "Se recupera el ánimo, aunque esta semana se hace menos.",
+            "gl": "Recupérase o ánimo, aínda que esta semana se fai menos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "*",
+              "campo": "carga",
+              "v": -15
+            },
+            {
+              "t": "acciones",
+              "v": -1
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Pedir ayuda a los colaboradores",
+            "gl": "Pedir axuda aos colaboradores"
+          },
+          "resultado": {
+            "es": "Los colaboradores asumen parte del trabajo.",
+            "gl": "Os colaboradores asumen parte do traballo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 15
+            },
+            {
+              "t": "equipo",
+              "id": "*",
+              "campo": "carga",
+              "v": -8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Seguir adelante",
+            "gl": "Seguir adiante"
+          },
+          "resultado": {
+            "es": "El cansancio pasa factura.",
+            "gl": "O cansazo pasa factura."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "*",
+              "campo": "disponibilidad",
+              "v": -10
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": -6
+            }
+          ],
+          "respuesta": 0
+        }
+      ],
+      "una_vez": false
+    },
+    {
+      "id": "nuevos-colaboradores",
+      "titulo": {
+        "es": "Llegan nuevos colaboradores",
+        "gl": "Chegan novos colaboradores"
+      },
+      "texto": {
+        "es": "Una publicación de la Cofradía ha animado a varias personas a echar una mano. ¿Dónde los integras?",
+        "gl": "Unha publicación da Confraría animou a varias persoas a botar unha man. Onde os integras?"
+      },
+      "tipo": "positivo",
+      "peso": 2,
+      "icono": "personas",
+      "condiciones": [
+        {
+          "t": "indicador",
+          "id": "comunicacion",
+          "op": ">=",
+          "v": 45
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "En el equipo de montaje",
+            "gl": "No equipo de montaxe"
+          },
+          "resultado": {
+            "es": "Más manos para los tronos.",
+            "gl": "Máis mans para os tronos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "miembros",
+              "v": 3
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": -3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Como colaboradores generales",
+            "gl": "Como colaboradores xerais"
+          },
+          "resultado": {
+            "es": "Ayudarán donde haga falta.",
+            "gl": "Axudarán onde faga falla."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "miembros",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Invitarlos a ser llevadores",
+            "gl": "Convidalos a ser portadores"
+          },
+          "resultado": {
+            "es": "Dos se animan con cada trono.",
+            "gl": "Dous anímanse con cada trono."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "veteranos",
+      "titulo": {
+        "es": "Los veteranos se ofrecen",
+        "gl": "Os veteranos ofrécense"
+      },
+      "texto": {
+        "es": "Llevadores con muchos años de experiencia se ofrecen a enseñar a los nuevos.",
+        "gl": "Portadores con moitos anos de experiencia ofrécense a ensinar aos novos."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "personas",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar: formación por cuadrillas",
+            "gl": "Aceptar: formación por cuadrillas"
+          },
+          "resultado": {
+            "es": "Los nuevos aprenden de los que saben.",
+            "gl": "Os novos aprenden dos que saben."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "experiencia",
+              "v": 8
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Agradecerlo y dejarlo para más adelante",
+            "gl": "Agradecelo e deixalo para máis adiante"
+          },
+          "resultado": {
+            "es": "Queda la oferta sobre la mesa.",
+            "gl": "Queda a oferta sobre a mesa."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 2
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "turno-trabajo",
+      "titulo": {
+        "es": "Turnos de trabajo en Jueves Santo",
+        "gl": "Quendas de traballo en Xoves Santo"
+      },
+      "texto": {
+        "es": "Varios llevadores tendrán que trabajar la noche del Jueves Santo.",
+        "gl": "Varios portadores terán que traballar a noite do Xoves Santo."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "reloj",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 7,
+          "max": 11
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Buscar sustitutos ya",
+            "gl": "Buscar substitutos xa"
+          },
+          "resultado": {
+            "es": "Se hace un llamamiento.",
+            "gl": "Faise un chamamento."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.55,
+              "si": [
+                {
+                  "t": "equipo",
+                  "id": "llevadores",
+                  "campo": "miembros",
+                  "v": 2
+                }
+              ],
+              "no": [
+                {
+                  "t": "equipo",
+                  "id": "llevadores",
+                  "campo": "miembros",
+                  "v": -1
+                }
+              ],
+              "base": "ind:comunicacion"
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 2
+          }
+        },
+        {
+          "texto": {
+            "es": "Reorganizar los relevos",
+            "gl": "Reorganizar os relevos"
+          },
+          "resultado": {
+            "es": "Organización ajusta los relevos con los que quedan.",
+            "gl": "Organización axusta os relevos cos que quedan."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 2
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": -2
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Esperar a ver qué pasa",
+            "gl": "Agardar a ver que pasa"
+          },
+          "resultado": {
+            "es": "Al final, faltan.",
+            "gl": "Ao final, faltan."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "miembros",
+              "v": -3
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "mantillas-dudas",
+      "titulo": {
+        "es": "Nuevas mantillas",
+        "gl": "Novas mantillas"
+      },
+      "texto": {
+        "es": "Hermanas que salen por primera vez preguntan cómo deben ir de mantilla.",
+        "gl": "Irmás que saen por primeira vez preguntan como deben ir de mantilla."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "mantilla",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 3,
+          "max": 10
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Sesión informativa sobre la regla 48",
+            "gl": "Sesión informativa sobre a regra 48"
+          },
+          "resultado": {
+            "es": "Todo claro: se apuntan más.",
+            "gl": "Todo claro: apúntanse máis."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "mantillas",
+              "campo": "miembros",
+              "v": 3
+            },
+            {
+              "t": "equipo",
+              "id": "mantillas",
+              "campo": "preparacion",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Enviarles el Reglamento",
+            "gl": "Enviarlles o Regulamento"
+          },
+          "resultado": {
+            "es": "Lo leen; alguna sigue con dudas.",
+            "gl": "Leno; algunha segue con dúbidas."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "mantillas",
+              "campo": "miembros",
+              "v": 1
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 2
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "faltan-tunicas",
+      "titulo": {
+        "es": "Faltan túnicas",
+        "gl": "Faltan túnicas"
+      },
+      "texto": {
+        "es": "Al preparar el reparto, faltan túnicas de algunas tallas.",
+        "gl": "Ao preparar o reparto, faltan túnicas dalgunhas tallas."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "tunica",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Arreglar las que hay",
+            "gl": "Arranxar as que hai"
+          },
+          "resultado": {
+            "es": "Las camareras y colaboradores las ajustan.",
+            "gl": "As camareiras e colaboradores axústanas."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 12
+            },
+            {
+              "t": "patrimonio",
+              "id": "tunicas",
+              "v": 20
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Pedir prestadas a hermanos que no salen",
+            "gl": "Pedir prestadas a irmáns que non saen"
+          },
+          "resultado": {
+            "es": "Respuesta generosa.",
+            "gl": "Resposta xenerosa."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 4
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Salir solo con las que hay",
+            "gl": "Saír só coas que hai"
+          },
+          "resultado": {
+            "es": "Habrá menos penitentes.",
+            "gl": "Haberá menos penitentes."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "penitentes",
+              "campo": "miembros",
+              "v": -5
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "gj-iniciativa",
+      "titulo": {
+        "es": "Iniciativa del Grupo Joven",
+        "gl": "Iniciativa do Grupo Mozo"
+      },
+      "texto": {
+        "es": "El Grupo Joven propone un taller para explicar la Semana Santa a los niños de la catequesis.",
+        "gl": "O Grupo Mozo propón un obradoiro para explicar a Semana Santa aos nenos da catequese."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "estrella",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Apoyarlo con recursos",
+            "gl": "Apoialo con recursos"
+          },
+          "resultado": {
+            "es": "Sale muy bien y se habla de ello.",
+            "gl": "Sae moi ben e fálase diso."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "miembros",
+              "v": 2
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 5
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 3
+          }
+        },
+        {
+          "texto": {
+            "es": "Apoyarlo con tiempo de organización",
+            "gl": "Apoialo con tempo de organización"
+          },
+          "resultado": {
+            "es": "Más modesto, pero sale.",
+            "gl": "Máis modesto, pero sae."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": 5
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Dejarlo para el año que viene",
+            "gl": "Deixalo para o ano que vén"
+          },
+          "resultado": {
+            "es": "El Grupo Joven se queda con las ganas.",
+            "gl": "O Grupo Mozo quédase coas ganas."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": -4
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "gj-montaje",
+      "titulo": {
+        "es": "El Grupo Joven quiere aprender",
+        "gl": "O Grupo Mozo quere aprender"
+      },
+      "texto": {
+        "es": "Los jóvenes piden aprender a montar los tronos con el equipo de montaje.",
+        "gl": "Os mozos piden aprender a montar os tronos co equipo de montaxe."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "estrella",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Sí, con el equipo de montaje",
+            "gl": "Si, co equipo de montaxe"
+          },
+          "resultado": {
+            "es": "El relevo aprende de los veteranos.",
+            "gl": "O relevo aprende dos veteranos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "carga",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "experiencia",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "miembros",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mejor en el reparto de túnicas",
+            "gl": "Mellor no reparto de túnicas"
+          },
+          "resultado": {
+            "es": "Un trabajo menos técnico, igual de necesario.",
+            "gl": "Un traballo menos técnico, igual de necesario."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "tunicas",
+              "v": 15
+            },
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": 4
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Este año no",
+            "gl": "Este ano non"
+          },
+          "resultado": {
+            "es": "Quizá el próximo.",
+            "gl": "Quizais o próximo."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "foto-historica",
+      "titulo": {
+        "es": "Una fotografía de 2007",
+        "gl": "Unha fotografía de 2007"
+      },
+      "texto": {
+        "es": "Un hermano encuentra una fotografía de la primera salida del Ecce-Homo con la Cofradía, en 2007.",
+        "gl": "Un irmán atopa unha fotografía da primeira saída do Ecce-Homo coa Confraría, en 2007."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "foto",
+      "condiciones": [],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Que el Grupo Joven la documente",
+            "gl": "Que o Grupo Mozo a documente"
+          },
+          "resultado": {
+            "es": "Fecha, lugar y quién aparece, para el archivo.",
+            "gl": "Data, lugar e quen aparece, para o arquivo."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 8
+            },
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Publicarla con su historia",
+            "gl": "Publicala coa súa historia"
+          },
+          "resultado": {
+            "es": "Gran acogida en las redes.",
+            "gl": "Gran acollida nas redes."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 8
+            },
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Guardarla en el archivo",
+            "gl": "Gardala no arquivo"
+          },
+          "resultado": {
+            "es": "Queda a salvo.",
+            "gl": "Queda a salvo."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 4
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "reunion-fructifera",
+      "titulo": {
+        "es": "Una reunión muy productiva",
+        "gl": "Unha reunión moi produtiva"
+      },
+      "texto": {
+        "es": "La última reunión ha dejado a todos con las ideas claras.",
+        "gl": "A última reunión deixou a todos coas ideas claras."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "asamblea",
+      "condiciones": [
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "op": ">=",
+          "v": 50
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Fijar reuniones cada quince días",
+            "gl": "Fixar reunións cada quince días"
+          },
+          "resultado": {
+            "es": "La coordinación se mantiene.",
+            "gl": "A coordinación mantense."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "coordinacion",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Seguir como hasta ahora",
+            "gl": "Seguir como ata agora"
+          },
+          "resultado": {
+            "es": "Bien, sin más.",
+            "gl": "Ben, sen máis."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "coordinacion",
+              "v": 4
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "descoordinacion",
+      "titulo": {
+        "es": "Dos equipos se pisan el trabajo",
+        "gl": "Dous equipos pisan o traballo"
+      },
+      "texto": {
+        "es": "Montaje y colaboradores han preparado lo mismo por duplicado y otra tarea se ha quedado sin hacer.",
+        "gl": "Montaxe e colaboradores prepararon o mesmo por duplicado e outra tarefa quedou sen facer."
+      },
+      "tipo": "negativo",
+      "peso": 2,
+      "icono": "alerta",
+      "condiciones": [
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "op": "<",
+          "v": 35
+        },
+        {
+          "t": "semana",
+          "min": 4,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Reunión urgente",
+            "gl": "Reunión urxente"
+          },
+          "resultado": {
+            "es": "Se aclara quién hace qué.",
+            "gl": "Acláase quen fai que."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "coordinacion",
+              "v": 10
+            },
+            {
+              "t": "acciones",
+              "v": -1
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Repartir las tareas por escrito",
+            "gl": "Repartir as tarefas por escrito"
+          },
+          "resultado": {
+            "es": "Funciona, con algo más de trabajo para organización.",
+            "gl": "Funciona, con algo máis de traballo para organización."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "coordinacion",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Dejarlo correr",
+            "gl": "Deixalo correr"
+          },
+          "resultado": {
+            "es": "La confusión se repite.",
+            "gl": "A confusión repítese."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "*",
+              "campo": "carga",
+              "v": 5
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": -5
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "charla-seguridad",
+      "titulo": {
+        "es": "Charla de seguridad",
+        "gl": "Charla de seguridade"
+      },
+      "texto": {
+        "es": "Protección Civil ofrece una charla sobre seguridad para llevadores y responsables.",
+        "gl": "Protección Civil ofrece unha charla sobre seguridade para portadores e responsables."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "escudo",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 4,
+          "max": 11
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar para todos",
+            "gl": "Aceptar para todos"
+          },
+          "resultado": {
+            "es": "Muy útil para la noche del Jueves Santo.",
+            "gl": "Moi útil para a noite do Xoves Santo."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "experiencia",
+              "v": 4
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "acciones": 1
+          }
+        },
+        {
+          "texto": {
+            "es": "Solo para los responsables",
+            "gl": "Só para os responsables"
+          },
+          "resultado": {
+            "es": "Los responsables salen con un plan claro.",
+            "gl": "Os responsables saen cun plan claro."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "experiencia",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "No hace falta",
+            "gl": "Non fai falla"
+          },
+          "resultado": {
+            "es": "Se pierde la ocasión.",
+            "gl": "Pérdese a ocasión."
+          },
+          "efectos": [],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "fatiga-llevadores",
+      "titulo": {
+        "es": "Cuadrilla cansada",
+        "gl": "Cuadrilla cansa"
+      },
+      "texto": {
+        "es": "Tantos ensayos seguidos se notan en las cuadrillas.",
+        "gl": "Tantos ensaios seguidos nótanse nas cuadrillas."
+      },
+      "tipo": "negativo",
+      "peso": 3,
+      "icono": "trono",
+      "condiciones": [
+        {
+          "t": "equipo",
+          "id": "llevadores",
+          "campo": "carga",
+          "op": ">=",
+          "v": 60
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Suprimir el próximo ensayo",
+            "gl": "Suprimir o próximo ensaio"
+          },
+          "resultado": {
+            "es": "Descansan y vuelven con ganas.",
+            "gl": "Descansan e volven con ganas."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "carga",
+              "v": -20
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Ensayo corto y técnico",
+            "gl": "Ensaio curto e técnico"
+          },
+          "resultado": {
+            "es": "Menos esfuerzo, algo de provecho.",
+            "gl": "Menos esforzo, algo de proveito."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "carga",
+              "v": -8
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mantener el ritmo",
+            "gl": "Manter o ritmo"
+          },
+          "resultado": {
+            "es": "Empiezan las ausencias.",
+            "gl": "Comezan as ausencias."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "disponibilidad",
+              "v": -12
+            }
+          ],
+          "respuesta": 0
+        }
+      ],
+      "una_vez": false
+    },
+    {
+      "id": "relevos-plan",
+      "titulo": {
+        "es": "Plan de relevos por tramos",
+        "gl": "Plan de relevos por tramos"
+      },
+      "texto": {
+        "es": "El capataz propone fijar los relevos tramo a tramo y ensayarlos.",
+        "gl": "O capataz propón fixar os relevos tramo a tramo e ensaialos."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "trono",
+      "condiciones": [
+        {
+          "t": "equipo",
+          "id": "llevadores",
+          "campo": "experiencia",
+          "op": ">=",
+          "v": 50
+        },
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aprobarlo y practicarlo",
+            "gl": "Aprobalo e practicalo"
+          },
+          "resultado": {
+            "es": "Las cuadrillas saben dónde se releva.",
+            "gl": "As cuadrillas saben onde se releva."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "preparacion",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 5
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "acciones": 1
+          }
+        },
+        {
+          "texto": {
+            "es": "Aprobarlo sin práctica",
+            "gl": "Aprobalo sen práctica"
+          },
+          "resultado": {
+            "es": "Queda en papel.",
+            "gl": "Queda en papel."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "material-incidencia",
+      "titulo": {
+        "es": "Incidencia en el material de montaje",
+        "gl": "Incidencia no material de montaxe"
+      },
+      "texto": {
+        "es": "Al sacar el material del almacén, una de las piezas de los varales no está bien.",
+        "gl": "Ao sacar o material do almacén, unha das pezas dos varais non está ben."
+      },
+      "tipo": "negativo",
+      "peso": 2,
+      "icono": "llave",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 3,
+          "max": 11
+        },
+        {
+          "t": "patrimonio",
+          "id": "material",
+          "estado": "revisado"
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Repararlo ya",
+            "gl": "Arranxalo xa"
+          },
+          "resultado": {
+            "es": "Solucionado a tiempo.",
+            "gl": "Solucionado a tempo."
+          },
+          "efectos": [],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 6
+          }
+        },
+        {
+          "texto": {
+            "es": "Apuntarlo para el mantenimiento",
+            "gl": "Anotalo para o mantemento"
+          },
+          "resultado": {
+            "es": "Habrá que dedicarle una sesión.",
+            "gl": "Haberá que dedicarlle unha sesión."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "material",
+              "estado": "necesita"
+            }
+          ],
+          "respuesta": 1
+        },
+        {
+          "texto": {
+            "es": "Pedir una pieza prestada",
+            "gl": "Pedir unha peza prestada"
+          },
+          "resultado": {
+            "es": "Otra cofradía podría tener una.",
+            "gl": "Outra confraría podería ter unha."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.5,
+              "si": [
+                {
+                  "t": "indicador",
+                  "id": "convivencia",
+                  "v": 2
+                }
+              ],
+              "no": [
+                {
+                  "t": "patrimonio",
+                  "id": "material",
+                  "estado": "necesita"
+                }
+              ]
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "candelabro-suelto",
+      "titulo": {
+        "es": "Pieza suelta en un candelabro",
+        "gl": "Peza solta nun candelabro"
+      },
+      "texto": {
+        "es": "Un candelabro de cola tiene una pieza suelta.",
+        "gl": "Un candelabro de cola ten unha peza solta."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "vela",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Que lo arregle el equipo de montaje",
+            "gl": "Que o arranxe o equipo de montaxe"
+          },
+          "resultado": {
+            "es": "Necesitará una sesión de mantenimiento.",
+            "gl": "Necesitará unha sesión de mantemento."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "candelabros",
+              "estado": "necesita"
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Un apaño provisional",
+            "gl": "Un amaño provisional"
+          },
+          "resultado": {
+            "es": "Aguanta… de momento.",
+            "gl": "Aguanta… polo de agora."
+          },
+          "efectos": [
+            {
+              "t": "bandera",
+              "id": "apano-candelabro"
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "limpieza-orfebreria",
+      "titulo": {
+        "es": "Ayuda para la orfebrería",
+        "gl": "Axuda para a ourivaría"
+      },
+      "texto": {
+        "es": "Unos hermanos se ofrecen a dedicar una tarde a limpiar la orfebrería.",
+        "gl": "Uns irmáns ofrécense a dedicar unha tarde a limpar a ourivaría."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "corona",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 4,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Organizar la jornada",
+            "gl": "Organizar a xornada"
+          },
+          "resultado": {
+            "es": "Brilla como nunca.",
+            "gl": "Brilla coma nunca."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "orfebreria",
+              "v": 40
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 4
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Agradecerlo y dejarlo para otro momento",
+            "gl": "Agradecelo e deixalo para outro momento"
+          },
+          "resultado": {
+            "es": "Queda pendiente.",
+            "gl": "Queda pendente."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "humedad",
+      "titulo": {
+        "es": "Humedad en el almacén",
+        "gl": "Humidade no almacén"
+      },
+      "texto": {
+        "es": "Aparece humedad en el almacén donde se guardan los enseres.",
+        "gl": "Aparece humidade no almacén onde se gardan os enseres."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "gota",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 1,
+          "max": 10
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Revisar y ventilar ya",
+            "gl": "Revisar e ventilar xa"
+          },
+          "resultado": {
+            "es": "Ningún daño.",
+            "gl": "Ningún dano."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "acciones": 1
+          }
+        },
+        {
+          "texto": {
+            "es": "Mirarlo en la revisión general",
+            "gl": "Miralo na revisión xeral"
+          },
+          "resultado": {
+            "es": "Puede que algo se haya dañado.",
+            "gl": "Pode que algo se danase."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.5,
+              "si": [],
+              "no": [
+                {
+                  "t": "patrimonio",
+                  "id": "enseres",
+                  "estado": "necesita"
+                }
+              ]
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "local-orden",
+      "titulo": {
+        "es": "El local de los pasos, desordenado",
+        "gl": "O local dos pasos, desordenado"
+      },
+      "texto": {
+        "es": "Antes del montaje hay que poner orden en el local de los pasos.",
+        "gl": "Antes da montaxe hai que poñer orde no local dos pasos."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "llave",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Jornada de limpieza con voluntarios",
+            "gl": "Xornada de limpeza con voluntarios"
+          },
+          "resultado": {
+            "es": "Local listo y buen ambiente.",
+            "gl": "Local listo e bo ambiente."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 4
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Que lo haga el equipo de montaje",
+            "gl": "Que o faga o equipo de montaxe"
+          },
+          "resultado": {
+            "es": "Hecho, pero cansados.",
+            "gl": "Feito, pero cansos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "carga",
+              "v": 15
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 4
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "restauradora",
+      "titulo": {
+        "es": "Ofrecimiento de una restauradora",
+        "gl": "Ofrecemento dunha restauradora"
+      },
+      "texto": {
+        "es": "Una restauradora titulada se ofrece a revisar el estado de conservación de las imágenes.",
+        "gl": "Unha restauradora titulada ofrécese a revisar o estado de conservación das imaxes."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "escudo",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "t": "bandera",
+          "id": "revision-imagenes",
+          "valor": false
+        },
+        {
+          "t": "bandera",
+          "id": "revision-imagenes-en-curso",
+          "valor": false
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Tramitarlo con autorización del Obispado",
+            "gl": "Tramitalo con autorización do Bispado"
+          },
+          "resultado": {
+            "es": "Se pide la autorización y se programa la revisión.",
+            "gl": "Pídese a autorización e prográmase a revisión."
+          },
+          "efectos": [
+            {
+              "t": "bandera",
+              "id": "revision-imagenes-en-curso"
+            },
+            {
+              "t": "evento",
+              "id": "revision-imagenes-hecha",
+              "semanas": 2
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 10
+          }
+        },
+        {
+          "texto": {
+            "es": "Dejarlo para después de la Semana Santa",
+            "gl": "Deixalo para despois da Semana Santa"
+          },
+          "resultado": {
+            "es": "Se agradece y se aplaza.",
+            "gl": "Agradécese e aprázase."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 1
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "cera",
+      "titulo": {
+        "es": "Retraso en la cera",
+        "gl": "Atraso na cera"
+      },
+      "texto": {
+        "es": "El proveedor avisa de que la cera llegará más tarde de lo previsto.",
+        "gl": "O provedor avisa de que a cera chegará máis tarde do previsto."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "vela",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Pedirla a otro proveedor",
+            "gl": "Pedila a outro provedor"
+          },
+          "resultado": {
+            "es": "Más cara, pero a tiempo.",
+            "gl": "Máis cara, pero a tempo."
+          },
+          "efectos": [],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 5
+          }
+        },
+        {
+          "texto": {
+            "es": "Esperar",
+            "gl": "Agardar"
+          },
+          "resultado": {
+            "es": "Puede que llegue justa.",
+            "gl": "Pode que chegue xusta."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.6,
+              "si": [],
+              "no": [
+                {
+                  "t": "patrimonio",
+                  "id": "candelabros",
+                  "estado": "revisado"
+                }
+              ]
+            }
+          ],
+          "respuesta": 0
+        },
+        {
+          "texto": {
+            "es": "Usar la cera que sobró el año pasado",
+            "gl": "Usar a cera que sobrou o ano pasado"
+          },
+          "resultado": {
+            "es": "Hay suficiente para empezar.",
+            "gl": "Hai abonda para empezar."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "candelabros",
+              "v": 20
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "ajuar",
+      "titulo": {
+        "es": "Una propuesta de las camareras",
+        "gl": "Unha proposta das camareiras"
+      },
+      "texto": {
+        "es": "Las camareras proponen estrenar una pieza del ajuar de la Clemencia, ya restaurada por un taller especializado con la autorización de la Junta de Gobierno.",
+        "gl": "As camareiras propoñen estrear unha peza do axuar da Clemencia, xa restaurada por un obradoiro especializado coa autorización da Xunta de Goberno."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "manto",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Adelante",
+            "gl": "Adiante"
+          },
+          "resultado": {
+            "es": "Quedará preciosa.",
+            "gl": "Quedará preciosa."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "mantos",
+              "v": 30
+            },
+            {
+              "t": "indicador",
+              "id": "memoria",
+              "v": 3
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 4
+          }
+        },
+        {
+          "texto": {
+            "es": "Mejor el ajuar de siempre",
+            "gl": "Mellor o axuar de sempre"
+          },
+          "resultado": {
+            "es": "Sin cambios.",
+            "gl": "Sen cambios."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "prestamo-herramientas",
+      "titulo": {
+        "es": "Herramientas prestadas",
+        "gl": "Ferramentas prestadas"
+      },
+      "texto": {
+        "es": "Otra cofradía de la Semana Santa de Viveiro ofrece prestar herramientas de montaje.",
+        "gl": "Outra confraría da Semana Santa de Viveiro ofrece prestar ferramentas de montaxe."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "llave",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar y devolver el favor",
+            "gl": "Aceptar e devolver o favor"
+          },
+          "resultado": {
+            "es": "Buena relación entre cofradías.",
+            "gl": "Boa relación entre confrarías."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "No hace falta",
+            "gl": "Non fai falla"
+          },
+          "resultado": {
+            "es": "Se agradece igualmente.",
+            "gl": "Agradécese igualmente."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "naval-horario",
+      "titulo": {
+        "es": "La Banda Naval cambia un ensayo",
+        "gl": "A Banda Naval cambia un ensaio"
+      },
+      "texto": {
+        "es": "La Banda de Cornetas y Tambores Naval necesita cambiar el día de un ensayo.",
+        "gl": "A Banda de Cornetas e Tambores Naval necesita cambiar o día dun ensaio."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "musica",
+      "condiciones": [
+        {
+          "t": "banda",
+          "id": "naval",
+          "campo": "confirmada",
+          "v": true
+        },
+        {
+          "t": "semana",
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Adaptarse a su horario",
+            "gl": "Adaptarse ao seu horario"
+          },
+          "resultado": {
+            "es": "Se encaja sin problemas.",
+            "gl": "Encáixase sen problemas."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "naval",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mantener el horario previsto",
+            "gl": "Manter o horario previsto"
+          },
+          "resultado": {
+            "es": "La banda no puede venir.",
+            "gl": "A banda non pode vir."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "naval",
+              "v": -10
+            }
+          ],
+          "respuesta": 0
+        },
+        {
+          "texto": {
+            "es": "Proponer un ensayo conjunto otro día",
+            "gl": "Propor un ensaio conxunto outro día"
+          },
+          "resultado": {
+            "es": "Mejor de lo esperado.",
+            "gl": "Mellor do esperado."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "naval",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores-clemencia",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaitas-ocupadas",
+      "titulo": {
+        "es": "Las gaitas tienen otra actuación",
+        "gl": "As gaitas teñen outra actuación"
+      },
+      "texto": {
+        "es": "La Banda de Gaitas de Ortegal tiene otra actuación pendiente de cerrar para esa noche.",
+        "gl": "A Banda de Gaitas de Ortegal ten outra actuación pendente de pechar para esa noite."
+      },
+      "tipo": "negativo",
+      "peso": 2,
+      "icono": "musica",
+      "condiciones": [
+        {
+          "t": "banda",
+          "id": "gaitas",
+          "campo": "confirmada",
+          "v": false
+        },
+        {
+          "t": "semana",
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Reunirse con ellos esta semana",
+            "gl": "Reunirse con eles esta semana"
+          },
+          "resultado": {
+            "es": "Quedan comprometidos con la Cofradía.",
+            "gl": "Quedan comprometidos coa Confraría."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "gaitas",
+              "v": 12,
+              "confirmar": true
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "acciones": 1
+          }
+        },
+        {
+          "texto": {
+            "es": "Esperar a que contesten",
+            "gl": "Agardar a que contesten"
+          },
+          "resultado": {
+            "es": "Habrá que verlo.",
+            "gl": "Haberá que velo."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.5,
+              "si": [],
+              "no": [
+                {
+                  "t": "banda",
+                  "id": "gaitas",
+                  "v": -20
+                }
+              ]
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "marcha-nueva",
+      "titulo": {
+        "es": "Una marcha nueva",
+        "gl": "Unha marcha nova"
+      },
+      "texto": {
+        "es": "La Banda de la Misericordia propone una marcha nueva para la entrada en la Capilla.",
+        "gl": "A Banda da Misericordia propón unha marcha nova para a entrada na Capela."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "musica",
+      "condiciones": [
+        {
+          "t": "banda",
+          "id": "misericordia",
+          "campo": "confirmada",
+          "v": true
+        },
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Ensayarla con la cuadrilla",
+            "gl": "Ensaiala coa cuadrilla"
+          },
+          "resultado": {
+            "es": "Paso y música, a una.",
+            "gl": "Paso e música, a unha."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "misericordia",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores-ecce",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 2
+          }
+        },
+        {
+          "texto": {
+            "es": "Mejor la de siempre",
+            "gl": "Mellor a de sempre"
+          },
+          "resultado": {
+            "es": "Seguridad ante todo.",
+            "gl": "Seguridade ante todo."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "misericordia",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "naval-musicos",
+      "titulo": {
+        "es": "Faltan músicos",
+        "gl": "Faltan músicos"
+      },
+      "texto": {
+        "es": "A la Banda Naval le faltan músicos para el Jueves Santo.",
+        "gl": "Á Banda Naval fáltanlle músicos para o Xoves Santo."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "musica",
+      "condiciones": [
+        {
+          "t": "banda",
+          "id": "naval",
+          "campo": "confirmada",
+          "v": true
+        },
+        {
+          "t": "semana",
+          "min": 7,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Ayudar a buscar refuerzos",
+            "gl": "Axudar a buscar reforzos"
+          },
+          "resultado": {
+            "es": "Se difunde la búsqueda.",
+            "gl": "Difúndese a busca."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "comunicacion",
+              "campo": "carga",
+              "v": 10
+            },
+            {
+              "t": "azar",
+              "p": 0.6,
+              "si": [
+                {
+                  "t": "banda",
+                  "id": "naval",
+                  "v": 8
+                }
+              ],
+              "no": [
+                {
+                  "t": "banda",
+                  "id": "naval",
+                  "v": -8
+                }
+              ],
+              "base": "ind:comunicacion"
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Ajustar el repertorio a los que haya",
+            "gl": "Axustar o repertorio aos que haxa"
+          },
+          "resultado": {
+            "es": "Repertorio sencillo y seguro.",
+            "gl": "Repertorio sinxelo e seguro."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "naval",
+              "v": 4
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "bandas-juntas",
+      "titulo": {
+        "es": "Reunión de las tres bandas",
+        "gl": "Reunión das tres bandas"
+      },
+      "texto": {
+        "es": "Las tres bandas proponen reunirse juntas para coordinar tiempos y paradas.",
+        "gl": "As tres bandas propoñen reunirse xuntas para coordinar tempos e paradas."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "musica",
+      "condiciones": [
+        {
+          "t": "banda",
+          "id": "gaitas",
+          "campo": "confirmada",
+          "v": true
+        },
+        {
+          "t": "banda",
+          "id": "naval",
+          "campo": "confirmada",
+          "v": true
+        },
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Organizarla en la Casa Hermandad",
+            "gl": "Organizala na Casa Irmandade"
+          },
+          "resultado": {
+            "es": "Todos con el mismo plan.",
+            "gl": "Todos co mesmo plan."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "*",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 2
+          }
+        },
+        {
+          "texto": {
+            "es": "Mejor reuniones por separado",
+            "gl": "Mellor reunións por separado"
+          },
+          "resultado": {
+            "es": "Algo se avanza.",
+            "gl": "Algo se avanza."
+          },
+          "efectos": [
+            {
+              "t": "banda",
+              "id": "*",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "patrocinio",
+      "titulo": {
+        "es": "Ofrecimiento de un comercio",
+        "gl": "Ofrecemento dun comercio"
+      },
+      "texto": {
+        "es": "Un comercio de Viveiro se ofrece a pagar la impresión de los programas (en el juego, en recursos ficticios).",
+        "gl": "Un comercio de Viveiro ofrécese a pagar a impresión dos programas (no xogo, en recursos ficticios)."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "moneda",
+      "condiciones": [],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar",
+            "gl": "Aceptar"
+          },
+          "resultado": {
+            "es": "Un apoyo de agradecer.",
+            "gl": "Un apoio de agradecer."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 10
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Agradecer y declinar",
+            "gl": "Agradecer e declinar"
+          },
+          "resultado": {
+            "es": "Se mantiene como hasta ahora.",
+            "gl": "Mantense como ata agora."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 1
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "factura",
+      "titulo": {
+        "es": "Un gasto imprevisto",
+        "gl": "Un gasto imprevisto"
+      },
+      "texto": {
+        "es": "Llega una factura de material con la que no se contaba.",
+        "gl": "Chega unha factura de material coa que non se contaba."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "moneda",
+      "condiciones": [],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Pagarla ahora",
+            "gl": "Pagala agora"
+          },
+          "resultado": {
+            "es": "Cuentas al día.",
+            "gl": "Contas ao día."
+          },
+          "efectos": [],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 8
+          }
+        },
+        {
+          "texto": {
+            "es": "Cubrirla con una actividad solidaria",
+            "gl": "Cubrila cunha actividade solidaria"
+          },
+          "resultado": {
+            "es": "Sale, con esfuerzo.",
+            "gl": "Sae, con esforzo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "rendir-cuentas",
+      "titulo": {
+        "es": "Preguntas sobre el gasto",
+        "gl": "Preguntas sobre o gasto"
+      },
+      "texto": {
+        "es": "Algunos hermanos quieren saber en qué se está usando el presupuesto aprobado.",
+        "gl": "Algúns irmáns queren saber en que se está a usar o orzamento aprobado."
+      },
+      "tipo": "neutro",
+      "peso": 3,
+      "icono": "moneda",
+      "condiciones": [
+        {
+          "t": "bandera",
+          "id": "presupuesto-ambicioso"
+        },
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Explicarlo en una reunión abierta",
+            "gl": "Explicalo nunha reunión aberta"
+          },
+          "resultado": {
+            "es": "Todos tranquilos.",
+            "gl": "Todos tranquilos."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 6
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 4
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Publicar un resumen",
+            "gl": "Publicar un resumo"
+          },
+          "resultado": {
+            "es": "Suficiente para la mayoría.",
+            "gl": "Suficiente para a maioría."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "sobran-recursos",
+      "titulo": {
+        "es": "Recursos de sobra",
+        "gl": "Recursos de sobra"
+      },
+      "texto": {
+        "es": "Las cuentas de la temporada (ficticias) van mejor de lo previsto.",
+        "gl": "As contas da tempada (ficticias) van mellor do previsto."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "moneda",
+      "condiciones": [
+        {
+          "t": "recursos",
+          "op": ">=",
+          "v": 50
+        },
+        {
+          "t": "semana",
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Reservarlos para imprevistos",
+            "gl": "Reservalos para imprevistos"
+          },
+          "resultado": {
+            "es": "Prudencia.",
+            "gl": "Prudencia."
+          },
+          "efectos": [],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mejorar el material de montaje",
+            "gl": "Mellorar o material de montaxe"
+          },
+          "resultado": {
+            "es": "Inversión útil para años.",
+            "gl": "Investimento útil para anos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 8
+            },
+            {
+              "t": "patrimonio",
+              "id": "material",
+              "v": 40
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 15
+          }
+        },
+        {
+          "texto": {
+            "es": "Una convivencia más",
+            "gl": "Unha convivencia máis"
+          },
+          "resultado": {
+            "es": "Equipos descansados y unidos.",
+            "gl": "Equipos descansados e unidos."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 10
+            },
+            {
+              "t": "equipo",
+              "id": "*",
+              "campo": "carga",
+              "v": -6
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "reportaje",
+      "titulo": {
+        "es": "Un reportaje sobre la preparación",
+        "gl": "Unha reportaxe sobre a preparación"
+      },
+      "texto": {
+        "es": "Un periódico local quiere contar cómo se prepara la procesión.",
+        "gl": "Un xornal local quere contar como se prepara a procesión."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "megafono",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Atenderlo con el equipo de comunicación",
+            "gl": "Atendelo co equipo de comunicación"
+          },
+          "resultado": {
+            "es": "Gran reportaje.",
+            "gl": "Gran reportaxe."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "comunicacion",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Enviarles una nota",
+            "gl": "Enviarlles unha nota"
+          },
+          "resultado": {
+            "es": "Sale una breve.",
+            "gl": "Sae unha breve."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 5
+            }
+          ],
+          "respuesta": 1
+        },
+        {
+          "texto": {
+            "es": "No hay tiempo",
+            "gl": "Non hai tempo"
+          },
+          "resultado": {
+            "es": "Otra vez será.",
+            "gl": "Outra vez será."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "aviso-erroneo",
+      "titulo": {
+        "es": "Un aviso con la hora equivocada",
+        "gl": "Un aviso coa hora equivocada"
+      },
+      "texto": {
+        "es": "Circula por WhatsApp un mensaje con la hora equivocada de un ensayo.",
+        "gl": "Circula por WhatsApp unha mensaxe coa hora equivocada dun ensaio."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "megafono",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Corregirlo enseguida en todos los canales",
+            "gl": "Corrixilo axiña en todas as canles"
+          },
+          "resultado": {
+            "es": "Aclarado a tiempo.",
+            "gl": "Aclarado a tempo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "comunicacion",
+              "campo": "carga",
+              "v": 10
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Esperar a la próxima reunión",
+            "gl": "Agardar á próxima reunión"
+          },
+          "resultado": {
+            "es": "Algunos no se enteran.",
+            "gl": "Algúns non se enteran."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": -8
+            },
+            {
+              "t": "equipo",
+              "id": "llevadores",
+              "campo": "disponibilidad",
+              "v": -5
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "visita-colegio",
+      "titulo": {
+        "es": "Visita de un colegio",
+        "gl": "Visita dun colexio"
+      },
+      "texto": {
+        "es": "Un colegio pide visitar la Capilla y conocer cómo se preparan los pasos.",
+        "gl": "Un colexio pide visitar a Capela e coñecer como se preparan os pasos."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "estrella",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Organizarla con el Grupo Joven",
+            "gl": "Organizala co Grupo Mozo"
+          },
+          "resultado": {
+            "es": "Una visita inolvidable para los niños.",
+            "gl": "Unha visita inesquecible para os nenos."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "preparacion",
+              "v": 8
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 6
+            },
+            {
+              "t": "equipo",
+              "id": "grupo-joven",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Visita breve con un responsable",
+            "gl": "Visita breve cun responsable"
+          },
+          "resultado": {
+            "es": "Correcta.",
+            "gl": "Correcta."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 5
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "hermanamiento",
+      "titulo": {
+        "es": "Propuesta de hermanamiento",
+        "gl": "Proposta de irmandamento"
+      },
+      "texto": {
+        "es": "Una cofradía de otra ciudad propone un hermanamiento (el Reglamento lo permite en su regla 19).",
+        "gl": "Unha confraría doutra cidade propón un irmandamento (o Regulamento permíteo na súa regra 19)."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "asamblea",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 1,
+          "max": 8
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Iniciar los contactos",
+            "gl": "Iniciar os contactos"
+          },
+          "resultado": {
+            "es": "Primeras conversaciones.",
+            "gl": "Primeiras conversas."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "convivencia",
+              "v": 5
+            },
+            {
+              "t": "indicador",
+              "id": "comunicacion",
+              "v": 3
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Mejor después de la Semana Santa",
+            "gl": "Mellor despois da Semana Santa"
+          },
+          "resultado": {
+            "es": "Se agradece y se pospone.",
+            "gl": "Agradécese e posponse."
+          },
+          "efectos": [],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "prevision-peor",
+      "titulo": {
+        "es": "La previsión empeora",
+        "gl": "A previsión empeora"
+      },
+      "texto": {
+        "es": "Los modelos meteorológicos apuntan a inestabilidad en la Semana Santa.",
+        "gl": "Os modelos meteorolóxicos apuntan a inestabilidade na Semana Santa."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "nube",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 9,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Preparar ya fundas y protocolo de lluvia",
+            "gl": "Preparar xa fundas e protocolo de chuvia"
+          },
+          "resultado": {
+            "es": "Por si acaso.",
+            "gl": "Por se acaso."
+          },
+          "efectos": [
+            {
+              "t": "clima",
+              "v": 15
+            },
+            {
+              "t": "bandera",
+              "id": "plan-lluvia"
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 4
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 6
+          }
+        },
+        {
+          "texto": {
+            "es": "Seguir con lo previsto",
+            "gl": "Seguir co previsto"
+          },
+          "resultado": {
+            "es": "Quedan días; puede cambiar.",
+            "gl": "Quedan días; pode cambiar."
+          },
+          "efectos": [
+            {
+              "t": "clima",
+              "v": 15
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "prevision-mejor",
+      "titulo": {
+        "es": "La previsión mejora",
+        "gl": "A previsión mellora"
+      },
+      "texto": {
+        "es": "Las previsiones para el Jueves Santo mejoran.",
+        "gl": "As previsións para o Xoves Santo melloran."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "sol",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 9,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Mantener igualmente el plan de lluvia",
+            "gl": "Manter igualmente o plan de choiva"
+          },
+          "resultado": {
+            "es": "Bien pensado: la previsión puede volver a cambiar.",
+            "gl": "Ben pensado: a previsión pode volver cambiar."
+          },
+          "efectos": [
+            {
+              "t": "clima",
+              "v": -15
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 2
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Dar el buen tiempo por hecho",
+            "gl": "Dar o bo tempo por feito"
+          },
+          "resultado": {
+            "es": "Ojalá acierte; en marzo el tiempo de Viveiro cambia rápido.",
+            "gl": "Oxalá acerte; en marzo o tempo de Viveiro cambia axiña."
+          },
+          "efectos": [
+            {
+              "t": "clima",
+              "v": -15
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": -2
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "vallas",
+      "titulo": {
+        "es": "Vallas en el recorrido",
+        "gl": "Valados no percorrido"
+      },
+      "texto": {
+        "es": "El Concello necesita saber dónde colocar vallas y puntos de apoyo.",
+        "gl": "O Concello necesita saber onde colocar valados e puntos de apoio."
+      },
+      "tipo": "neutro",
+      "peso": 1,
+      "icono": "mapa",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 9,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Recorrer el itinerario con la policía local",
+            "gl": "Percorrer o itinerario coa policía local"
+          },
+          "resultado": {
+            "es": "Plan claro, tramo a tramo.",
+            "gl": "Plan claro, tramo a tramo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 10
+            },
+            {
+              "t": "tramo",
+              "id": "*",
+              "v": 12
+            },
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 5
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Enviar el plano de otros años",
+            "gl": "Enviar o plano doutros anos"
+          },
+          "resultado": {
+            "es": "Sirve, sin detalle.",
+            "gl": "Serve, sen detalle."
+          },
+          "efectos": [
+            {
+              "t": "tramo",
+              "id": "*",
+              "v": 4
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "obra-cervantes",
+      "titulo": {
+        "es": "Obras en la Avenida Cervantes",
+        "gl": "Obras na Avenida Cervantes"
+      },
+      "texto": {
+        "es": "Una obra en la Avenida Cervantes podría no estar terminada para el Jueves Santo.",
+        "gl": "Unha obra na Avenida Cervantes podería non estar rematada para o Xoves Santo."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "mapa",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 6,
+          "max": 11
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Hablar con el Concello",
+            "gl": "Falar co Concello"
+          },
+          "resultado": {
+            "es": "La obra quedará señalizada y protegida.",
+            "gl": "A obra quedará sinalizada e protexida."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 8
+            },
+            {
+              "t": "tramo",
+              "id": "cervantes",
+              "v": 20
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Esperar a ver",
+            "gl": "Agardar a ver"
+          },
+          "resultado": {
+            "es": "Puede que esté a tiempo.",
+            "gl": "Pode que estea a tempo."
+          },
+          "efectos": [
+            {
+              "t": "azar",
+              "p": 0.6,
+              "si": [],
+              "no": [
+                {
+                  "t": "tramo",
+                  "id": "cervantes",
+                  "v": -25
+                }
+              ]
+            }
+          ],
+          "respuesta": 0
+        }
+      ]
+    },
+    {
+      "id": "farolas-puente",
+      "titulo": {
+        "es": "Farolas apagadas en el puente",
+        "gl": "Farois apagados na ponte"
+      },
+      "texto": {
+        "es": "Varias farolas del Puente de la Misericordia no funcionan.",
+        "gl": "Varios farois da Ponte da Misericordia non funcionan."
+      },
+      "tipo": "negativo",
+      "peso": 1,
+      "icono": "mapa",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Avisar al Concello",
+            "gl": "Avisar o Concello"
+          },
+          "resultado": {
+            "es": "Las arreglarán a tiempo.",
+            "gl": "Arranxaranos a tempo."
+          },
+          "efectos": [
+            {
+              "t": "tramo",
+              "id": "puente",
+              "v": 15
+            },
+            {
+              "t": "tramo",
+              "id": "regreso",
+              "v": 15
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Llevar iluminación de apoyo",
+            "gl": "Levar iluminación de apoio"
+          },
+          "resultado": {
+            "es": "Bien iluminado pase lo que pase.",
+            "gl": "Ben iluminado pase o que pase."
+          },
+          "efectos": [
+            {
+              "t": "tramo",
+              "id": "puente",
+              "v": 25
+            },
+            {
+              "t": "tramo",
+              "id": "regreso",
+              "v": 25
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "primeros-auxilios",
+      "titulo": {
+        "es": "Ofrecimiento de primeros auxilios",
+        "gl": "Ofrecemento de primeiros auxilios"
+      },
+      "texto": {
+        "es": "Cruz Roja ofrece un equipo de primeros auxilios para la noche de la procesión.",
+        "gl": "Cruz Vermella ofrece un equipo de primeiros auxilios para a noite da procesión."
+      },
+      "tipo": "positivo",
+      "peso": 1,
+      "icono": "escudo",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 9,
+          "max": 12
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar y coordinarlo",
+            "gl": "Aceptar e coordinalo"
+          },
+          "resultado": {
+            "es": "Más tranquilidad para todos.",
+            "gl": "Máis tranquilidade para todos."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Con el plan del Concello basta",
+            "gl": "Co plan do Concello abonda"
+          },
+          "resultado": {
+            "es": "Suficiente.",
+            "gl": "Suficiente."
+          },
+          "efectos": [
+            {
+              "t": "indicador",
+              "id": "seguridad",
+              "v": 3
+            }
+          ],
+          "respuesta": 1
+        }
+      ]
+    },
+    {
+      "id": "donativo-condicionado",
+      "titulo": {
+        "es": "Donativo con condiciones",
+        "gl": "Doazón con condicións"
+      },
+      "texto": {
+        "es": "Un benefactor ofrece un donativo si la Cofradía organiza una actividad solidaria (acontecimiento simulado).",
+        "gl": "Un benefactor ofrece unha doazón se a Cofraría organiza unha actividade solidaria (acontecemento simulado)."
+      },
+      "tipo": "neutro",
+      "peso": 2,
+      "icono": "moneda",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 1,
+          "max": 4
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar y organizar la actividad",
+            "gl": "Aceptar e organizar a actividade"
+          },
+          "resultado": {
+            "es": "Entra dinero, pero hay que organizarla.",
+            "gl": "Entra diñeiro, pero hai que organizala."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 50
+            },
+            {
+              "t": "equipo",
+              "id": "organizacion",
+              "campo": "carga",
+              "v": 10
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Aceptar sin condiciones",
+            "gl": "Aceptar sen condicións"
+          },
+          "resultado": {
+            "es": "Menos dinero, sin esfuerzo extra.",
+            "gl": "Menos diñeiro, sen esforzo extra."
+          },
+          "efectos": [
+            {
+              "t": "recursos",
+              "v": 25
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Rechazarlo",
+            "gl": "Rexeitalo"
+          },
+          "resultado": {
+            "es": "Sin cambios; la reputación no se resiente.",
+            "gl": "Sen cambios; a reputación non se resinte."
+          },
+          "efectos": [],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "captar-voluntarios",
+      "titulo": {
+        "es": "Oportunidad de captar voluntarios",
+        "gl": "Oportunidade de captar voluntarios"
+      },
+      "texto": {
+        "es": "Una jornada abierta en la parroquia puede atraer voluntarios (acontecimiento simulado).",
+        "gl": "Unha xornada aberta na parroquia pode atraer voluntarios (acontecemento simulado)."
+      },
+      "tipo": "positivo",
+      "peso": 2,
+      "icono": "personas",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Campaña completa en la parroquia",
+            "gl": "Campaña completa na parroquia"
+          },
+          "resultado": {
+            "es": "Llegan voluntarios, con gasto de material.",
+            "gl": "Chegan voluntarios, con gasto de material."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "miembros",
+              "v": 3
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 8
+          }
+        },
+        {
+          "texto": {
+            "es": "Charla informativa breve",
+            "gl": "Charla informativa breve"
+          },
+          "resultado": {
+            "es": "Pocos voluntarios, sin coste.",
+            "gl": "Poucos voluntarios, sen custo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "colaboradores",
+              "campo": "miembros",
+              "v": 1
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "No organizar nada este mes",
+            "gl": "Non organizar nada este mes"
+          },
+          "resultado": {
+            "es": "Se pierde la oportunidad.",
+            "gl": "Pérdese a oportunidade."
+          },
+          "efectos": [],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "reparacion-menor",
+      "titulo": {
+        "es": "Reparación menor",
+        "gl": "Reparación menor"
+      },
+      "texto": {
+        "es": "Un enser del paso presenta un desperfecto leve (acontecimiento simulado).",
+        "gl": "Un aveño do paso presenta un desperfecto leve (acontecemento simulado)."
+      },
+      "tipo": "negativo",
+      "peso": 2,
+      "icono": "llave",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 1,
+          "max": 5
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Repararlo con material propio",
+            "gl": "Reparalo con material propio"
+          },
+          "resultado": {
+            "es": "Cuesta un poco, pero queda bien.",
+            "gl": "Custa un pouco, pero queda ben."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "enseres",
+              "v": 12
+            },
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "preparacion",
+              "v": 3
+            }
+          ],
+          "respuesta": 2,
+          "coste": {
+            "recursos": 5
+          }
+        },
+        {
+          "texto": {
+            "es": "Repararlo entre voluntarios",
+            "gl": "Reparalo entre voluntarios"
+          },
+          "resultado": {
+            "es": "Sin gasto, pero con carga para el equipo.",
+            "gl": "Sen gasto, pero con carga para o equipo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "montaje",
+              "campo": "carga",
+              "v": 8
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Aplazarlo",
+            "gl": "Aprazalo"
+          },
+          "resultado": {
+            "es": "El desperfecto empeora.",
+            "gl": "O desperfecto empeora."
+          },
+          "efectos": [
+            {
+              "t": "patrimonio",
+              "id": "enseres",
+              "v": -10
+            }
+          ],
+          "respuesta": 2
+        }
+      ]
+    },
+    {
+      "id": "propuesta-colaboracion",
+      "titulo": {
+        "es": "Propuesta de colaboración",
+        "gl": "Proposta de colaboración"
+      },
+      "texto": {
+        "es": "Una hermandad vecina propone compartir un ensayo de bandas (acontecimiento simulado, sin relación histórica).",
+        "gl": "Unha irmandade veciña propón compartir un ensaio de bandas (acontecemento simulado, sen relación histórica)."
+      },
+      "tipo": "neutro",
+      "peso": 2,
+      "icono": "megafono",
+      "condiciones": [
+        {
+          "t": "semana",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "opciones": [
+        {
+          "texto": {
+            "es": "Aceptar y compartir el ensayo",
+            "gl": "Aceptar e compartir o ensaio"
+          },
+          "resultado": {
+            "es": "Refuerza la relación; cuesta tiempo.",
+            "gl": "Reforza a relación; custa tempo."
+          },
+          "efectos": [
+            {
+              "t": "equipo",
+              "id": "comunicacion",
+              "campo": "experiencia",
+              "v": 3
+            },
+            {
+              "t": "equipo",
+              "id": "comunicacion",
+              "campo": "carga",
+              "v": 6
+            }
+          ],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Ofrecer solo un intercambio de partituras",
+            "gl": "Ofrecer só un intercambio de partituras"
+          },
+          "resultado": {
+            "es": "Cortesía sin coste.",
+            "gl": "Cortesía sen custo."
+          },
+          "efectos": [],
+          "respuesta": 2
+        },
+        {
+          "texto": {
+            "es": "Declinar la propuesta",
+            "gl": "Declinar a proposta"
+          },
+          "resultado": {
+            "es": "Sin cambios.",
+            "gl": "Sen cambios."
+          },
+          "efectos": [],
+          "respuesta": 2
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

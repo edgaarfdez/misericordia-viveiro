@@ -137,7 +137,10 @@
     e.cortejo = { orden: bor, aprobado: false };
     e.clima.tendencia = r1((azar(e) * 2 - 1) * 0.6);
     // Acontecimientos fijos de la primera semana (la bienvenida): los demás llegan al pasar de semana
-    e.pendientes = (d.temporada.semanas[0].eventos || []).map(id => ({ id }));
+    const primera = (d.temporada.semanas[0].eventos || []).slice();
+    // La primera semana trae al menos un acontecimiento, para que la partida empiece con una decisión
+    sortear(d, e, primera, { ...dif, eventos: [Math.max(1, dif.eventos[0]), Math.max(1, dif.eventos[1])] });
+    e.pendientes = primera.map(id => ({ id }));
     for (const x of e.pendientes) e.vistos.push(x.id);
     nuevasPropuestas(d, e);
     anotar(e, "inicio", { dificultad: dif.id });
@@ -360,6 +363,18 @@
   }
 
   // ---------- Fin de semana ----------
+  // Sorteo de acontecimientos de una semana (también la primera, al crear la partida): elegibles por condiciones, cupo y pesos
+  function sortear(d, e, lista, dif) {
+    const [mn, mx] = dif.eventos;
+    let n = entre(e, mn, mx);
+    const elegibles = () => d.eventos.filter(ev => !ev.fijo && !lista.includes(ev.id) && !(ev.una_vez !== false && e.vistos.includes(ev.id)) && cumple(d, e, ev.condiciones) && !(ev.solo_dificil && dif.id === "principiante"));
+    while (n-- > 0) {
+      const el = elegibles(); if (!el.length) break;
+      const pond = el.map(ev => ({ ev, peso: ev.peso * (ev.tipo === "negativo" ? dif.severidad : 1) }));
+      lista.push(elegirPeso(e, pond).ev.id);
+    }
+    return lista;
+  }
   function terminarSemana(d, e0) {
     const e = copia(e0), dif = dific(d, e);
     if (e.fase !== "semana" || e.pendientes.length) throw new Error("hay acontecimientos sin resolver");
@@ -397,14 +412,7 @@
     for (const id of sem.eventos || []) lista.push(id);
     for (const p of e.programados.filter(p => p.semana === e.semana)) lista.push(p.id);
     e.programados = e.programados.filter(p => p.semana > e.semana);
-    const [mn, mx] = dif.eventos;
-    let n = entre(e, mn, mx);
-    const elegibles = () => d.eventos.filter(ev => !ev.fijo && !lista.includes(ev.id) && !(ev.una_vez !== false && e.vistos.includes(ev.id)) && cumple(d, e, ev.condiciones) && !(ev.solo_dificil && dif.id === "principiante"));
-    while (n-- > 0) {
-      const el = elegibles(); if (!el.length) break;
-      const pond = el.map(ev => ({ ev, peso: ev.peso * (ev.tipo === "negativo" ? dif.severidad : 1) }));
-      lista.push(elegirPeso(e, pond).ev.id);
-    }
+    sortear(d, e, lista, dif);
     e.pendientes = lista.map(id => ({ id }));
     for (const id of lista) if (!e.vistos.includes(id)) e.vistos.push(id);
     nuevasPropuestas(d, e);
