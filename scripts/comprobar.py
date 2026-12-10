@@ -201,7 +201,7 @@ def inscripcion(c):
 
 
 # ---------- 3. Idiomas y buscadores ----------
-INDEXABLES = lambda: {r: x for r, x in paginas().items() if r != "404.html"}
+INDEXABLES = lambda: {r: x for r, x in paginas().items() if r != "404.html" and "noindex" not in x.head["robots"]}
 
 @prueba("IDI-01", "Cada página está entera en su idioma: lang correcto y sin bloques del otro idioma (fuera de los scripts)", motores=E, grupo="Idiomas")
 def idioma_paginas(c):

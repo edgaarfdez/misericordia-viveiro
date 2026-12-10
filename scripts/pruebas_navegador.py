@@ -740,7 +740,7 @@ def mg_jueves(p, c, al_ver=None, comprobar=True):
     return fases
 
 def mg_elegir(p, modo="carrera", dificultad="experimentado", semilla="2027", tutorial="omitir"):
-    p.get_by_role("button", name=re.compile("^(Nueva|Nova) partida$")).click()
+    p.get_by_role("button", name=re.compile("^(Nueva|Nova) partida")).click()
     esperar(p, "document.querySelector('.mg-elegir input[name=mgEsc]')", 5000)
     p.locator(f"input[name=mgModo][value={modo}]").check(); p.locator(f"input[name=mgDif][value={dificultad}]").check()
     p.locator("#mgSemilla").fill(semilla); p.locator(".mg-empezar").click()
@@ -933,7 +933,7 @@ def manager_opciones(c, n):
     mg_temporada(p, c, hasta_semana=3)
     c.debe(p.evaluate("ManagerUI.est.S.temporada.semana") == 3 and re.search(r"Semana 3", p.locator(".mg-hud-fecha b").inner_text()), "no avanza semanas en gallego")
     c.debe(p.evaluate("localStorage.length") == 0, "escribe en el navegador sen pedilo")
-    p.locator(".mg-partida summary").click(); p.locator('[data-k="guardar:1"]').click()
+    mg_cerrar_eventos(p); p.locator(".mg-partida summary").click(); p.locator('[data-k="guardar:1"]').click()
     g = p.evaluate("localStorage.getItem('misericordia-manager-v2')") or ""
     c.debe('cofradia-manager' in g and json.loads(g)["ranuras"][1] is not None, "non se garda na rañura 2")
     c.debe(not re.search(r"nome|nombre|email|correo", g, re.I), "o gardado ten datos persoais")
