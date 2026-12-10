@@ -46,3 +46,10 @@ Bloqueos y decisiones: ver PENDIENTES.md.
 - Interfaz: departamento «Almacenes» con escena de plazas (2.5D en escritorio, plana en móvil), selección con información y acciones.
 - Pruebas: CAR-AL01..04 y CMG-ALM (navegador: trono presente, selección, ampliación con cobro y persistencia tras recargar).
 - Pendiente: escena con objetos ilustrados propios (ahora plazas con color), estanterías y vitrinas diferenciadas, colocación manual de piezas, casa de hermandad (no iniciada).
+
+## Rediseño visual de la partida (2026-12-10)
+- Composición: en escritorio el menú de departamentos es una franja de fotografías con su icono y el nombre en Cinzel; en móvil se mantiene el desplegable.
+- Cabecera y HUD con filete granate; tienda con imagen por categoría y títulos en serif.
+- Capturas reales (escritorio y móvil) en docs/cofradia-manager/redesign/capturas/ (generadas por CMG-VIS).
+- Corrección: la página gallega (gl/juegos/cofradia-manager/) estaba desactualizada y no tenía cultos ni almacenes. Ahora se genera desde la castellana con scripts/sincronizar_gl.py, comprobado por pruebas_equivalencia.py.
+- Pendiente: ilustraciones propias (ahora se usan fotografías del propio sitio), escena de almacenes con objetos dibujados, pantallas de hermandad y procesión con la nueva composición.

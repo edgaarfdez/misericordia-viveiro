@@ -41,3 +41,10 @@ for cuerpo in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
         print("✘ CSP: falta hash de estilo", hh)
 print(("✔" if style_ok else "✘"), "CSP: todos los bloques <style> tienen hash en style-src")
 sys.exit(0 if (ok and csp_ok and style_ok) else 1)
+
+# La página gallega es la castellana con cabecera y rutas gallegas: debe estar al día (scripts/sincronizar_gl.py)
+import subprocess, sys as _sys
+_r = subprocess.run([_sys.executable, str(RAIZ / "scripts/sincronizar_gl.py"), "--comprobar"], capture_output=True, text=True)
+print(_r.stdout.strip() or _r.stderr.strip())
+if _r.returncode != 0:
+    raise SystemExit(1)

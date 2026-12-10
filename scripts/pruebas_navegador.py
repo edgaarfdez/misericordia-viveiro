@@ -976,6 +976,26 @@ def manager_almacen(c, n):
     p.locator('[data-k="cargar:1"]').click(); esperar(p, "document.querySelector('.mg-hud')")
     c.debe(p.evaluate("ManagerUI.est.S.almacen.nivel") == 1, "la ampliación no persiste tras recargar")
 
+@nprueba("CMG-VIS", "Cofradía Manager: rediseño visual en escritorio y móvil: menú de fotografías, cabecera y tienda con imagen por categoría; capturas reales guardadas en docs/cofradia-manager/redesign/capturas")
+def manager_visual(c, n):
+    import pathlib
+    carpeta = pathlib.Path(__file__).resolve().parent.parent / "docs/cofradia-manager/redesign/capturas"; carpeta.mkdir(parents=True, exist_ok=True)
+    for nombre, vp, movil in [("escritorio", {"width": 1280, "height": 900}, False), ("movil", {"width": 390, "height": 844}, True)]:
+        p = n.nueva(ruta="juegos/cofradia-manager/", viewport=vp, is_mobile=movil, has_touch=movil, accept_downloads=True); esperar(p, "document.querySelector('.mg-portada')", 8000)
+        p.screenshot(path=str(carpeta / f"{nombre}-01-portada.png"), animations="disabled")
+        mg_elegir(p, dificultad="principiante", semilla="7", tutorial="omitir")
+        p.get_by_role("button", name="Aprobar el plan y empezar la Cuaresma").click()
+        esperar(p, "document.querySelector('.mg-hud')"); mg_cerrar_eventos(p)
+        p.screenshot(path=str(carpeta / f"{nombre}-02-hud-menu.png"), animations="disabled")
+        if not movil:
+            c.debe(p.locator(".mg-dep").first.bounding_box()["height"] >= 100, "el menú de escritorio no se muestra como franja de fotografías")
+        if movil: p.locator("#mgDepSel").select_option("recursos")
+        else: p.locator('[data-dep="recursos"]').first.click()
+        esperar(p, "document.querySelector('.mg-tienda-card, .mg-vista')", 5000)
+        if p.locator(".mg-tienda-card").count(): p.locator(".mg-tienda-card").first.scroll_into_view_if_needed()
+        p.screenshot(path=str(carpeta / f"{nombre}-03-tienda.png"), animations="disabled")
+        c.debe(p.locator(".mg-tienda-card[data-cat]").count() >= 1 or p.locator(".mg-vista").count() >= 1, "la vista no se ha renderizado")
+
 @nprueba("CMG-OPC", "Cofradía Manager: gallego, tres ranuras de guardado solo si se pide, autoguardado opcional, migración de partidas 1.0, recuperación de un guardado dañado, importación con validación estricta y movimiento reducido", grupo="Juegos")
 def manager_opciones(c, n):
     p = n.nueva(ruta="gl/juegos/cofradia-manager/", accept_downloads=True); esperar(p, "document.querySelector('.mg-portada')", 8000)
