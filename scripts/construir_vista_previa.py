@@ -19,6 +19,9 @@ for m in re.finditer(r'(?:img/|\.\./\.\./img/|galeria/|fuentes/)[A-Za-z0-9_./-]+
     r = m.group(0).replace("../../", "")
     rutas.add(r if r.startswith(("img/", "fuentes/")) else "img/" + r)
 rutas |= {"img/logo.png", "img/cabecera-banner.jpg", "img/v/cabecera-banner-1080.webp"}
+# El juego pide variantes responsive construidas en ejecución (img/v/galeria/<foto>-<ancho>.webp): se incluyen todas
+rutas |= {str(f.relative_to(RAIZ)) for f in (RAIZ / "img/v/galeria").glob("*.webp")} if (RAIZ / "img/v/galeria").exists() else set()
+rutas |= {str(f.relative_to(RAIZ)) for f in (RAIZ / "img/galeria").glob("*.jpg")}
 rutas = {r for r in rutas if (RAIZ / r).exists()}
 if SALIDA.exists(): shutil.rmtree(SALIDA)
 for a in ARCHIVOS + sorted(rutas):
