@@ -123,7 +123,7 @@
     const H = C.hermandad;
     const c = {
       v: VERSION, modo, dificultad: dif.id, semilla, rng: (semilla ^ 0x9E3779B9) >>> 0, escenario: modo === "carrera" ? esc.id : "normal", anio, etapa: "plan", turno: 0, reloj: 0, acciones: 0,
-      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, movs: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
+      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, movs: [], inventario: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
       hermandad: { hermanos: H.hermanos, voluntarios: H.voluntarios, acogida: H.acogida, altas: 0, bajas: 0 },
       equipos: {}, patrimonio: {}, archivo: { documentos: 10, fotos: 40, entrevistas: 0, audiovisual: 0, digitalizado: 10 },
       gj: { miembros: H.grupo_joven_inicial, relevo: 25, logros: 0 }, ind: { comunicacion: 30, coordinacion: 30, seguridad: 25, memoria: 10, convivencia: 50 },
@@ -146,6 +146,31 @@
   function registrar(c, f, v, cat) {
     if (!v) return; const movs = (c.economia.movs = c.economia.movs || []);
     movs.push({ a: c.anio, r: c.reloj, f, c: cat || (v > 0 ? "otros" : "gasto"), v: Math.round(v) }); while (movs.length > 400) movs.shift();
+  }
+  // Tienda de la Cofradía (catálogo ficticio): cada compra cuesta una acción y sale de un fondo; el objeto pasa al inventario
+  const TIENDA = [
+    { id: "tunica-nazareno", cat: "tunicas", icono: "mantilla", precio: 30, fondo: "funcionamiento", nombre: { es: "Túnica de nazareno", gl: "Túnica de nazareno" }, desc: { es: "Túnica negra de paño, con la talla que cada hermano elija.", gl: "Túnica negra de pano, coa talla que cada irmán escolla." } },
+    { id: "manto-clemencia-invierno", cat: "mantos", icono: "mantilla", precio: 90, fondo: "conservacion", nombre: { es: "Manto de Clemencia (invierno)", gl: "Manto da Clemencia (inverno)" }, desc: { es: "Manto de terciopelo para los meses fríos, con bordado en oro.", gl: "Manto de veludo para os meses fríos, con bordado en ouro." } },
+    { id: "manto-clemencia-verano", cat: "mantos", icono: "mantilla", precio: 60, fondo: "conservacion", nombre: { es: "Manto de Clemencia (verano)", gl: "Manto da Clemencia (verán)" }, desc: { es: "Manto de tela ligera para la primavera y el verano.", gl: "Manto de tea lixeira para a primavera e o verán." } },
+    { id: "juego-cirios", cat: "cirios", icono: "vela", precio: 25, fondo: "funcionamiento", nombre: { es: "Juego de cirios de procesión", gl: "Xogo de cirios de procesión" }, desc: { es: "Doce cirios de cera para el cortejo.", gl: "Doce cirios de cera para o cortexo." } },
+    { id: "estandarte-cofradia", cat: "estandartes", icono: "estandarte", precio: 120, fondo: "proyectos", nombre: { es: "Estandarte de la Cofradía", gl: "Estandarte da Confraría" }, desc: { es: "Estandarte con el escudo bordado, para abrir el cortejo.", gl: "Estandarte co escudo bordado, para abrir o cortexo." } },
+    { id: "hachones", cat: "enseres", icono: "hachon", precio: 45, fondo: "funcionamiento", nombre: { es: "Juego de hachones", gl: "Xogo de fachóns" }, desc: { es: "Hachones de cera roja para el recorrido nocturno.", gl: "Fachóns de cera vermella para o percorrido nocturno." } },
+    { id: "atril-grupo-joven", cat: "mobiliario", icono: "carpeta", precio: 70, fondo: "formacion", nombre: { es: "Atril del Grupo Joven", gl: "Atril do Grupo Xove" }, desc: { es: "Atril de madera para las sesiones de formación.", gl: "Atril de madeira para as sesións de formación." } },
+    { id: "vitrina-patrimonio", cat: "mobiliario", icono: "trono", precio: 140, fondo: "conservacion", nombre: { es: "Vitrina de exposición", gl: "Vitrina de exposición" }, desc: { es: "Vitrina con cierre y control de humedad para piezas pequeñas.", gl: "Vitrina con peche e control de humidade para pezas pequenas." } }
+  ];
+  const tiendaItem = id => TIENDA.find(t => t.id === id);
+  function comprar(D, C, c0, id) {
+    const c = copia(c0);
+    if (c.etapa !== "post") throw new Error("solo en los turnos mensuales");
+    const it = tiendaItem(id);
+    if (!it) throw new Error("producto no válido");
+    if (c.acciones < 1) throw new Error("sin-acciones");
+    if (c.economia.fondos[it.fondo] < it.precio) throw new Error("sin-fondos");
+    c.acciones--; fondo(c, it.fondo, -it.precio);
+    c.economia.inventario = (c.economia.inventario || []).concat([it.id]);
+    if (c.economia.inventario.length > 60) throw new Error("almacén lleno");
+    anotar(c, "compra", { id: it.id, precio: it.precio });
+    return c;
   }
   function registrarPlan(c, P) {
     registrar(c, "presupuesto", P.base, "base"); registrar(c, "presupuesto", P.hermanos, "cuota"); registrar(c, "presupuesto", P.comunicacion, "comunicacion");
@@ -831,12 +856,13 @@
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); if (!ANIOS.includes(x.anio)) mal("año");
     if (!["plan", "semanas", "jueves", "informe", "post", "balance", "aniversario", "fin"].includes(x.etapa)) mal("etapa");
     num(x.turno, 0, 5, "turno"); num(x.reloj, 0, 400, "reloj"); num(x.acciones, 0, 10, "acciones"); num(x.nMsg, 0, 100000, "mensajes");
-    claves(x.economia, ["fondos", "presupuesto", "cuota", "movs", "reparto", "remanente", "gastado", "historial"], "economía");
+    claves(x.economia, ["fondos", "presupuesto", "cuota", "movs", "inventario", "reparto", "remanente", "gastado", "historial"], "economía");
     claves(x.economia.fondos, FONDOS, "fondos"); for (const f of FONDOS) num(x.economia.fondos[f], -2000, 20000, "fondo");
     claves(x.economia.gastado, FONDOS, "gastado"); for (const f of FONDOS) num(x.economia.gastado[f], 0, 100000, "gastado");
     claves(x.economia.reparto, FONDOS, "reparto"); for (const f of FONDOS) num(x.economia.reparto[f], 0, 100, "reparto");
     num(x.economia.presupuesto, 0, 100000, "presupuesto"); num(x.economia.remanente, 0, 100000, "remanente");
     if (x.economia.cuota != null && !CUOTAS.includes(x.economia.cuota)) mal("cuota");
+    if (x.economia.inventario != null && (!Array.isArray(x.economia.inventario) || x.economia.inventario.length > 60 || x.economia.inventario.some(id => !tiendaItem(id)))) mal("inventario");
     if (x.economia.movs != null) { if (!Array.isArray(x.economia.movs) || x.economia.movs.length > 400) mal("movimientos"); for (const m of x.economia.movs) { claves(m, ["a", "r", "f", "c", "v"], "movimiento"); if (!ANIOS.includes(m.a) || ![...FONDOS, "presupuesto"].includes(m.f) || typeof m.c !== "string" || m.c.length > 20) mal("movimiento"); num(m.r, 0, 100000, "paso"); num(m.v, -100000, 100000, "cantidad"); } }
     if (!Array.isArray(x.economia.historial) || x.economia.historial.length > 6 || JSON.stringify(x.economia.historial).length > 6000) mal("historial económico");
     claves(x.hermandad, ["hermanos", "voluntarios", "acogida", "altas", "bajas"], "hermandad"); for (const [k, v] of Object.entries(x.hermandad)) num(v, 0, 100000, k);
@@ -905,7 +931,7 @@
   }
 
   global.ManagerCarrera = Object.freeze({
-    VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
+    VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, tienda: TIENDA, comprar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
     terminarSemana, faseJueves, decidirJueves, continuar, accionesCarrera, impedimentoCarrera, hacerCarrera, reasignar, terminarTurno, responder, leer,
     puedeIniciar, iniciarProyecto, trabajarProyecto, impedimentoProyecto, delegar, documental, produccion, asistente, actosDisponibles, capacidad, recursosAniversario,
     celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia

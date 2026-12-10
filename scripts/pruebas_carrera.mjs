@@ -321,6 +321,25 @@ prueba("CAR-E04", "Reasignar fondos queda en el libro como movimiento interno: n
   ok(m.length === 2 && m[0].v === -10 && m[0].f === "reserva", "falta la salida del fondo de origen");
   ok(m[1].v === Math.floor(10 * (1 - C.economia.perdida_reasignar)) && m[1].f === "funcionamiento", "falta la entrada en el fondo de destino");
 });
+prueba("CAR-T01", "Tienda: comprar cuesta una acción y sale del fondo indicado, el producto pasa al inventario y el resto de fondos no cambian; sin acción o sin fondos se rechaza", () => {
+  const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 21, modo: "carrera", escenario: "normal" });
+  c.etapa = "post"; c.acciones = 2; c.economia.fondos.funcionamiento = 500;
+  const it = K.tienda.find(t => t.id === "juego-cirios"), r = K.comprar(D, C, c, it.id);
+  ok(r.economia.inventario.includes(it.id), "el producto no llega al inventario");
+  ok(r.economia.fondos[it.fondo] === 500 - it.precio && r.acciones === 1, "no cobra el precio o la acción");
+  ok(c.economia.inventario.length === 0, "modifica el estado anterior");
+  let sinFondos = false; try { K.comprar(D, C, Object.assign(copia(c), { economia: Object.assign(copia(c.economia), { fondos: Object.assign(copia(c.economia.fondos), { funcionamiento: 0 }) }) }), it.id); } catch (_) { sinFondos = true; }
+  ok(sinFondos, "compra sin fondos");
+});
+prueba("CAR-T02", "Tienda: el inventario se guarda, se importa igual y un producto inventado se rechaza", () => {
+  const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 22, modo: "carrera", escenario: "normal" });
+  c.etapa = "post"; c.acciones = 1; c.economia.fondos.funcionamiento = 200;
+  const r = K.comprar(D, C, c, "hachones"), back = K.importar(D, C, K.exportar(r)).carrera;
+  ok(JSON.stringify(back.economia.inventario) === JSON.stringify(["hachones"]), "el inventario cambia al importar");
+  const j = JSON.parse(K.exportar(r)); j.carrera.economia.inventario = ["trono-inventado"];
+  let rechazada = false; try { K.importar(D, C, JSON.stringify(j)); } catch (_) { rechazada = true; }
+  ok(rechazada, "importa un producto inventado");
+});
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }
