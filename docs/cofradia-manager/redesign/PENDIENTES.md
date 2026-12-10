@@ -18,3 +18,9 @@
 - La portada real del juego ya existe en `juegos/cofradia-manager/index.html` (función `portada()`, clase `mg-portada`, hero con `galeria/ecce-homo-noche.jpg`). La propuesta de `portada-propuesta/` NO está integrada todavía.
 - Los módulos de `secciones/juegos/manager-*.js` no se cargan: el motor está en línea dentro de la página (~5.150 líneas). Conectarlos exige portar o cargar esos módulos y revisar guardados y CSP. No hecho.
 - Siguiente paso recomendado: (1) integrar la cabecera y el menú de la propuesta en `portada()` manteniendo «Nueva partida» e «Importar»; (2) añadir suelo de población en `manager-cofrades.js` con prueba; (3) conectar los módulos de economía y cuotas al HUD.
+
+## Sesión 2026-12-10 (integración)
+- Restauración: etiqueta `rp-fase01-9f9585f` (estado antes de integrar).
+- Hecho y verificado: identidad visual y escudo en `mg-portada`; «Nueva partida» sin errores (commit 5fa8cb3).
+- Hallazgo: el motor que se juega (inline, `const D`/`c`) tiene una altura mínima de 50 hermanos (`Math.max(50, …)`) y NO tiene mecánica de cuota. La cuota solo existe en `secciones/juegos/manager-cofrades.js`, que la página no carga. Por tanto, el «suelo de población» y la conexión de cuotas exigen añadir una mecánica nueva al motor jugado, no un ajuste.
+- Pendiente: HUD y menú del juego (solo se ha tocado la portada), mecánica de cuota en el motor jugado, persistencia comprobada tras cerrar y reabrir, vista previa integrada y pruebas de juego completo.
