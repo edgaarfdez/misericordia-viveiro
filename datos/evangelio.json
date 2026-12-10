@@ -1,13 +1,6 @@
 {
  "texto": "Biblia de Torres Amat (1836), dominio público",
  "dias": {
-  "2026-12-06": {
-   "liturgia": "Segundo Domingo de Adviento",
-   "cita": "Marcos 1, 1-8",
-   "texto": [
-    "Principio del Evangelio de Jesu-Christo, Hijo de Dios. Conforme á lo que se halla escrito en el Profeta Isaías: Hé aquí que despacho yo mi ángel ó enviado ante tu presencia, el cual irá delante de tí preparándote el camino. Esta es la voz del que clama en el desierto: Preparad el camino del Señor, hacedle rectas las sendas. Estaba Juan en el desierto de la Judea bautizando, y predicando el bautismo de penitencia para la remision de los pecados. Y acudia a él todo el pais de Judea y todas las gentes de Jerusalem; y, confesando sus pecados, recibian de su mano el bautismo en el rio Jordan. Andaba Juan vestido con un saco de pelos de camello, y traia un ceñidor de cuero á la cintura, sustentándose de langostas y miel silvestre. Y predicaba, diciendo: En pos de mí viene uno que es mas poderoso que yo, ante el cual no soy digno ni de postrarme para desatar la correa de sus zapatos. Yo os he bautizado con agua, mas él os bautizará con el Espíritu santo."
-   ]
-  },
   "2026-12-07": {
    "liturgia": "Memoria de San Ambrosio, obispo y doctor de la Iglesia",
    "cita": "Lucas 5, 17-26",
@@ -70,6 +63,13 @@
    "cita": "Mateo 21, 28-32",
    "texto": [
     "¿Y qué os parece de lo que voy á decir? Un hombre tenia dos hijos, y llamando al primero, le dijo: Hijo, vé hoy á trabajar en mi viña. Y él respondió: No quiero. Pero despues, arrepentido fue. Llamando al segundo, le dijo lo mismo, y aunque él respondió: Voy, señor; no fue: ¿cuál de los dos hizo la voluntad del padre? El primero, dijeron ellos. Y Jesus prosiguió: En verdad os digo, que los publicanos, y las rameras os precederán y entrarán en el reino de Dios. Por cuanto vino Juan á vosotros por las sendas de la justicia, y no le creísteis; al mismo tiempo que los publicanos y las rameras le creyeron: mas vosotros, ni con ver esto, os movísteis despues á penitencia para creer en él."
+   ]
+  },
+  "2026-12-16": {
+   "liturgia": "Miércoles de la tercera semana de Adviento",
+   "cita": "Lucas 7, 19-23",
+   "texto": [
+    "Y Juan llamando á dos de ellos, enviólos á Jesus para que le hiciesen esta pregunta: ¿Eres tú aquel que ha de venir á salvar al mundo, ó debemos esperar á otro? Llegados á él los tales, le dijeron: Juan el Bautista nos ha enviado á tí para preguntarte: ¿Eres tú aquel que ha de venir, ó debemos esperar á otro? (En la misma hora curó Jesus á muchos de sus enfermedades y llagas, y de espíritus malignos, y dió vista á muchos ciegos.) Respondióles pues diciendo: Id y contad a Juan las cosas que habeis oido y visto: cómo los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan, á los pobres se les anuncia el Evangelio: y bienaventurado aquel que no se escandalizáre de mi proceder."
    ]
   }
  }
