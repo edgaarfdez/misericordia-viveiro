@@ -507,6 +507,7 @@
     if (c.acciones < 1) throw new Error("sin-acciones");
     if (c.economia.fondos[de] < v) throw new Error("sin-fondos");
     c.acciones--; c.economia.fondos[de] -= v; c.economia.fondos[a] = r1(c.economia.fondos[a] + Math.floor(v * (1 - C.economia.perdida_reasignar)));
+    registrar(c, de, -v, "reasignacion"); registrar(c, a, Math.floor(v * (1 - C.economia.perdida_reasignar)), "reasignacion");
     anotar(c, "reasignar", { de, a, v });
     revisarParados(D, C, c);
     return c;
@@ -639,7 +640,7 @@
     // Economía: lo que sobra de los fondos de uso pasa en parte al año siguiente; la reserva se conserva
     const F = c.economia.fondos, sobra = F.funcionamiento + F.conservacion + F.formacion + F.proyectos;
     const bal = balanceAnual(D, C, c);
-    const movA = (c.economia.movs || []).filter(m => m.a === c.anio);
+    const movA = (c.economia.movs || []).filter(m => m.a === c.anio && m.c !== "reasignacion");
     c.economia.historial.push({ anio: c.anio, ingresos: Math.round(movA.reduce((s, m) => s + (m.v > 0 ? m.v : 0), 0)), gastos: Math.round(movA.reduce((s, m) => s + (m.v < 0 ? -m.v : 0), 0)), presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
     c.economia.remanente = Math.max(0, Math.min(Math.round(sobra * 0.3), Math.round(C.economia.base[c.dificultad] * 0.2)));
     F.funcionamiento = 0; F.conservacion = 0; F.formacion = 0; F.proyectos = Math.round(Math.max(0, F.proyectos) * 0.5);

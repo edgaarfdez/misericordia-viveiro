@@ -314,6 +314,13 @@ prueba("CAR-E03", "Persistencia económica: el libro sobrevive a exportar e impo
   ok(rechazada, "importa un movimiento con fondo inventado");
 });
 
+prueba("CAR-E04", "Reasignar fondos queda en el libro como movimiento interno: no cuenta como ingreso ni gasto del año, y la pérdida se registra", () => {
+  const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 13, modo: "carrera", escenario: "normal" });
+  c.etapa = "post"; c.acciones = 2; c.economia.fondos.reserva = 100;
+  const r = K.reasignar(D, C, c, "reserva", "funcionamiento", 10), m = r.economia.movs.filter(x => x.c === "reasignacion");
+  ok(m.length === 2 && m[0].v === -10 && m[0].f === "reserva", "falta la salida del fondo de origen");
+  ok(m[1].v === Math.floor(10 * (1 - C.economia.perdida_reasignar)) && m[1].f === "funcionamiento", "falta la entrada en el fondo de destino");
+});
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }
