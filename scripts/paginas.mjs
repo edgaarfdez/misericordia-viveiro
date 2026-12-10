@@ -258,7 +258,7 @@ function paginaJuego(p, l) {
     if (/<\/script/i.test(js) || /fixtures-dev/.test(js)) throw new Error("Cofradía Manager: el script contiene </script> o referencias a fixtures");
   }
   const barra = `<header class="barra-web"><a href="${pref}${PRE[l] ? PRE[l] : ""}" lang="${l}">${T.volver}</a><nav class="idioma" role="group" aria-label="${T.idioma}"><a href="${pref}${p.ruta}" hreflang="es" lang="es" aria-label="Castellano"${l === "es" ? ' aria-current="true"' : ""}>ES</a><a href="${pref}gl/${p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${l === "gl" ? ' aria-current="true"' : ""}>GL</a></nav></header>`;
-  const cuerpo = esManager ? `<div id="app"><noscript><p>${T.sinjs}</p></noscript></div>` : `<main id="principal" class="portada-juegos" tabindex="-1"><h1>${T.h1}</h1><p>${T.intro}</p><p>${T.desc}</p><a class="jugar" href="manager/">${T.jugar}</a></main>`;
+  const cuerpo = esManager ? `<div id="app"><noscript><main id="principal" tabindex="-1"><p>${T.sinjs}</p></main></noscript></div>` : `<main id="principal" class="portada-juegos" tabindex="-1"><h1>${T.h1}</h1><p>${T.intro}</p><p>${T.desc}</p><a class="jugar" href="manager/">${T.jugar}</a></main>`;
   const pie = `<footer class="pie-web"><p>${T.pie}</p><p><a href="${pref}${PRE[l]}aviso-legal/">${T.legal}</a></p></footer>`;
   const huella = x => `'sha256-${createHash("sha256").update(x, "utf8").digest("base64")}'`;
   const csp = ["default-src 'none'", `script-src ${js ? huella(js) : "'none'"}`, `style-src ${huella(css)}`, "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'", "frame-src https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "upgrade-insecure-requests", "require-trusted-types-for 'script'"].join("; ");
