@@ -20,6 +20,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,6 +31,8 @@ ap.add_argument("--url", required=True)
 ap.add_argument("--commit")
 ap.add_argument("--sha256")
 ap.add_argument("--manifiesto", help="huella del paquete publicado: exige que cada página servida sea idéntica a la publicada")
+ap.add_argument("--dias", type=int, default=0, help="exige este número de días consecutivos a partir de hoy")
+ap.add_argument("--revisar-textos", action="store_true", help="comprueba las huellas de los textos de la versión pública")
 ap.add_argument("--solo-evangelio", action="store_true")
 ap.add_argument("--espera", type=int, default=600, help="segundos máximos esperando a que la CDN sirva lo nuevo")
 ap.add_argument("--informe")
@@ -51,7 +54,8 @@ def pedir(ruta: str) -> tuple[int, bytes, dict]:
 
 def comprobar() -> tuple[list[str], list[str], dict]:
     errores, avisos, datos = [], [], {}
-    hoy = ahora().date().isoformat()
+    fecha = ahora().date()
+    hoy = fecha.isoformat()
     # 1. Evangelio servido: JSON válido, cada entrada válida y (si se indicó) idéntico byte a byte a lo publicado
     st, cuerpo, _ = pedir("datos/evangelio.json")
     if st != 200:
@@ -71,6 +75,10 @@ def comprobar() -> tuple[list[str], list[str], dict]:
         errores.append(f"el Evangelio servido ({huella[:12]}) no es el publicado ({a.sha256[:12]})")
     if not datos["hay_hoy"]:
         (errores if a.solo_evangelio else avisos).append(f"la web pública no tiene el Evangelio de hoy ({hoy}); último: {max(dias) if dias else 'ninguno'}")
+    faltan = [(fecha + timedelta(days=n)).isoformat() for n in range(a.dias)
+              if (fecha + timedelta(days=n)).isoformat() not in dias]
+    if faltan:
+        errores.append(f"faltan días del Evangelio: {', '.join(faltan)}")
     # 2. Versión servida: el commit recién desplegado
     if not a.solo_evangelio:
         st, cuerpo, _ = pedir("version.json")
@@ -78,20 +86,25 @@ def comprobar() -> tuple[list[str], list[str], dict]:
             v = json.loads(cuerpo) if st == 200 else {}
         except ValueError:
             v = {}
+        if not isinstance(v, dict):
+            v = {}
         datos["commit_servido"] = v.get("commit")
         if a.commit and v.get("commit") != a.commit:
             errores.append(f"version.json sirve el commit {str(v.get('commit'))[:7]}, se esperaba {a.commit[:7]}")
         # 2b. Cada página y archivo de texto servido, idéntico byte a byte al publicado (detecta cambios no autorizados)
-        if a.manifiesto:
-            if v.get("manifiesto_sha256") != a.manifiesto:
-                errores.append(f"version.json sirve el paquete {str(v.get('manifiesto_sha256'))[:12]}, se esperaba {a.manifiesto[:12]}")
+        if a.manifiesto and v.get("manifiesto_sha256") != a.manifiesto:
+            errores.append(f"version.json sirve el paquete {str(v.get('manifiesto_sha256'))[:12]}, se esperaba {a.manifiesto[:12]}")
+        elif a.manifiesto or (a.revisar_textos and not errores):
+            textos = v.get("textos")
+            if not isinstance(textos, dict) or not textos:
+                errores.append("version.json no contiene el inventario de textos")
             else:
                 distintos = []
-                for ruta, h in sorted((v.get("textos") or {}).items()):
+                for ruta, h in sorted(textos.items()):
                     st, cuerpo, _ = pedir(ruta)
                     if st != 200 or hashlib.sha256(cuerpo).hexdigest() != h:
                         distintos.append(f"{ruta} (HTTP {st})")
-                datos["archivos_verificados"] = len(v.get("textos") or {}) - len(distintos)
+                datos["archivos_verificados"] = len(textos) - len(distintos)
                 if distintos:
                     errores.append(f"{len(distintos)} archivo(s) servidos no coinciden con lo publicado: {', '.join(distintos[:5])}")
         # 3. La portada responde y lleva su política de seguridad
