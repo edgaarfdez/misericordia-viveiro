@@ -292,6 +292,28 @@ prueba("CAR-C03", "Persistencia: la cuota elegida se exporta, se importa igual y
   ok(rechazada, "importa una cuota de 22 €");
 });
 
+// Ingresos y gastos (CMV3 · libro de movimientos): cada movimiento tiene año, paso, fuente y cantidad; el histórico los resume y se guardan
+prueba("CAR-E01", "Asamblea: el presupuesto deja en el libro los ingresos (base, cuotas de hermanos, comunicación, remanente) y los gastos fijos", () => {
+  const c = K.planificar(D, C, K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" }), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 30 });
+  const P = K.presupuesto(D, C, c), m = c.economia.movs;
+  ok(m.some(x => x.c === "cuota" && x.v === P.hermanos && x.a === c.anio), "falta el ingreso por cuotas de hermanos");
+  ok(m.some(x => x.c === "fijos" && x.v === -P.fijos), "faltan los gastos fijos");
+});
+prueba("CAR-E02", "Histórico: cada año cierra con ingresos y gastos numéricos, y los gastos de los fondos quedan registrados", () => {
+  const f = jugarCarrera(M, K, D, C, { dificultad: "experimentado", semilla: SEM(3), estrategia: "equilibrada" });
+  ok(f.economia.historial.length >= 4, "faltan años en el histórico");
+  ok(f.economia.historial.every(x => typeof x.ingresos === "number" && typeof x.gastos === "number" && x.ingresos > 0), "un año no tiene ingresos o gastos");
+  ok(f.economia.movs.some(x => x.v < 0 && x.f !== "presupuesto"), "no hay gastos de fondos registrados");
+});
+prueba("CAR-E03", "Persistencia económica: el libro sobrevive a exportar e importar; un movimiento con fondo inventado se rechaza", () => {
+  const c = K.planificar(D, C, K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 9, modo: "carrera", escenario: "normal" }), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 25 });
+  const r = K.importar(D, C, K.exportar(c)).carrera;
+  ok(JSON.stringify(r.economia.movs) === JSON.stringify(c.economia.movs), "el libro cambia al importar");
+  const j = JSON.parse(K.exportar(c)); j.carrera.economia.movs[0].f = "inventado";
+  let rechazada = false; try { K.importar(D, C, JSON.stringify(j)); } catch (_) { rechazada = true; }
+  ok(rechazada, "importa un movimiento con fondo inventado");
+});
+
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }

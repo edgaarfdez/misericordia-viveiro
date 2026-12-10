@@ -123,7 +123,7 @@
     const H = C.hermandad;
     const c = {
       v: VERSION, modo, dificultad: dif.id, semilla, rng: (semilla ^ 0x9E3779B9) >>> 0, escenario: modo === "carrera" ? esc.id : "normal", anio, etapa: "plan", turno: 0, reloj: 0, acciones: 0,
-      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
+      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, movs: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
       hermandad: { hermanos: H.hermanos, voluntarios: H.voluntarios, acogida: H.acogida, altas: 0, bajas: 0 },
       equipos: {}, patrimonio: {}, archivo: { documentos: 10, fotos: 40, entrevistas: 0, audiovisual: 0, digitalizado: 10 },
       gj: { miembros: H.grupo_joven_inicial, relevo: 25, logros: 0 }, ind: { comunicacion: 30, coordinacion: 30, seguridad: 25, memoria: 10, convivencia: 50 },
@@ -142,10 +142,20 @@
 
   // ---------- Efectos y condiciones ----------
   const equiposDe = (D, id, obj) => id === "*" ? D.equipos.map(q => q.id) : id === "llevadores" ? D.equipos.filter(q => q.llevadores).map(q => q.id) : [id === "$obj" ? obj : id];
+  // Libro de movimientos (ingresos y gastos del año, máx. 400): cada entrada dice año, paso, fondo o concepto, fuente y cantidad
+  function registrar(c, f, v, cat) {
+    if (!v) return; const movs = (c.economia.movs = c.economia.movs || []);
+    movs.push({ a: c.anio, r: c.reloj, f, c: cat || (v > 0 ? "otros" : "gasto"), v: Math.round(v) }); while (movs.length > 400) movs.shift();
+  }
+  function registrarPlan(c, P) {
+    registrar(c, "presupuesto", P.base, "base"); registrar(c, "presupuesto", P.hermanos, "cuota"); registrar(c, "presupuesto", P.comunicacion, "comunicacion");
+    registrar(c, "presupuesto", P.remanente, "remanente"); registrar(c, "presupuesto", -P.fijos, "fijos");
+  }
   function fondo(c, id, v) {
-    if (c.etapa === "semanas" && id === "funcionamiento" && c.temporada) { c.temporada.recursos += v; if (v < 0) c.temporada.gastado -= v; else c.temporada.ingresado += v; return; }
+    if (c.etapa === "semanas" && id === "funcionamiento" && c.temporada) { c.temporada.recursos += v; if (v < 0) c.temporada.gastado -= v; else c.temporada.ingresado += v; registrar(c, id, v); return; }
     c.economia.fondos[id] = r1(c.economia.fondos[id] + v);
     if (v < 0) c.economia.gastado[id] = r1(c.economia.gastado[id] - v);
+    registrar(c, id, v);
   }
   function aplicar(D, C, c, lista, ctx) {
     const x = ctx || {}, f = x.factor == null ? 1 : x.factor;
@@ -228,6 +238,7 @@
     if (sec.some(id => !C.objetivos_secundarios.some(o => o.id === id)) || new Set(sec).size !== sec.length) throw new Error("objetivo no válido");
     if (op.cuota != null) { if (!CUOTAS.includes(op.cuota)) throw new Error("cuota no válida"); c.economia.cuota = op.cuota; }
     const P = presupuesto(D, C, c), F = c.economia.fondos;
+    registrarPlan(c, P);
     c.economia.presupuesto = P.total; c.economia.reparto = Object.assign({}, op.reparto); c.economia.remanente = 0;
     for (const f of FONDOS) { const v = Math.round(P.total * op.reparto[f] / 100); F[f] = f === "reserva" ? F.reserva + v : F[f] + v; }
     const cap = Math.round(P.total * C.economia.reserva_max);
@@ -628,7 +639,8 @@
     // Economía: lo que sobra de los fondos de uso pasa en parte al año siguiente; la reserva se conserva
     const F = c.economia.fondos, sobra = F.funcionamiento + F.conservacion + F.formacion + F.proyectos;
     const bal = balanceAnual(D, C, c);
-    c.economia.historial.push({ anio: c.anio, presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
+    const movA = (c.economia.movs || []).filter(m => m.a === c.anio);
+    c.economia.historial.push({ anio: c.anio, ingresos: Math.round(movA.reduce((s, m) => s + (m.v > 0 ? m.v : 0), 0)), gastos: Math.round(movA.reduce((s, m) => s + (m.v < 0 ? -m.v : 0), 0)), presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
     c.economia.remanente = Math.max(0, Math.min(Math.round(sobra * 0.3), Math.round(C.economia.base[c.dificultad] * 0.2)));
     F.funcionamiento = 0; F.conservacion = 0; F.formacion = 0; F.proyectos = Math.round(Math.max(0, F.proyectos) * 0.5);
     c.anuales.push(bal);
@@ -818,12 +830,13 @@
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); if (!ANIOS.includes(x.anio)) mal("año");
     if (!["plan", "semanas", "jueves", "informe", "post", "balance", "aniversario", "fin"].includes(x.etapa)) mal("etapa");
     num(x.turno, 0, 5, "turno"); num(x.reloj, 0, 400, "reloj"); num(x.acciones, 0, 10, "acciones"); num(x.nMsg, 0, 100000, "mensajes");
-    claves(x.economia, ["fondos", "presupuesto", "cuota", "reparto", "remanente", "gastado", "historial"], "economía");
+    claves(x.economia, ["fondos", "presupuesto", "cuota", "movs", "reparto", "remanente", "gastado", "historial"], "economía");
     claves(x.economia.fondos, FONDOS, "fondos"); for (const f of FONDOS) num(x.economia.fondos[f], -2000, 20000, "fondo");
     claves(x.economia.gastado, FONDOS, "gastado"); for (const f of FONDOS) num(x.economia.gastado[f], 0, 100000, "gastado");
     claves(x.economia.reparto, FONDOS, "reparto"); for (const f of FONDOS) num(x.economia.reparto[f], 0, 100, "reparto");
     num(x.economia.presupuesto, 0, 100000, "presupuesto"); num(x.economia.remanente, 0, 100000, "remanente");
     if (x.economia.cuota != null && !CUOTAS.includes(x.economia.cuota)) mal("cuota");
+    if (x.economia.movs != null) { if (!Array.isArray(x.economia.movs) || x.economia.movs.length > 400) mal("movimientos"); for (const m of x.economia.movs) { claves(m, ["a", "r", "f", "c", "v"], "movimiento"); if (!ANIOS.includes(m.a) || ![...FONDOS, "presupuesto"].includes(m.f) || typeof m.c !== "string" || m.c.length > 20) mal("movimiento"); num(m.r, 0, 100000, "paso"); num(m.v, -100000, 100000, "cantidad"); } }
     if (!Array.isArray(x.economia.historial) || x.economia.historial.length > 6 || JSON.stringify(x.economia.historial).length > 6000) mal("historial económico");
     claves(x.hermandad, ["hermanos", "voluntarios", "acogida", "altas", "bajas"], "hermandad"); for (const [k, v] of Object.entries(x.hermandad)) num(v, 0, 100000, k);
     claves(x.equipos, D.equipos.map(q => q.id), "equipos"); if (Object.keys(x.equipos).length !== D.equipos.length) mal("equipos");
