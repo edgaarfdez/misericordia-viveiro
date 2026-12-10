@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato de dato completo: acontecimiento",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "requirements",
+    "activation",
+    "period",
+    "cost_cents",
+    "actions",
+    "options",
+    "consequences",
+    "frequency",
+    "cooldown",
+    "unique",
+    "links",
+    "persistence",
+    "name",
+    "description",
+    "asset_id"
+  ],
+  "properties": {
+    "category": {
+      "enum": [
+        "inicial",
+        "inesperado",
+        "contextual",
+        "extraordinario"
+      ]
+    },
+    "cost_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    }
+  },
+  "$comment": "Diseño V3;no implica recuperación del catálogo original. Referencias parciales no satisfacen este contrato y no se ofrecen para contratar."
+}

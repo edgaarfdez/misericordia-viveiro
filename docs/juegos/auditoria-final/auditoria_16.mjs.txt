@@ -1,0 +1,41 @@
+// CMV3-16-01 · comprobaciones de auditoría EXTERNAS al repositorio (no se añade código al repositorio). Uso: node auditoria_16.mjs  (cwd = repositorio)
+import { cargarMotor, ARCHIVOS_MANAGER } from "/home/claude/work/scripts/juegos_datos.mjs";
+const BASE = "/home/claude/work";
+const c = cargarMotor(BASE, [...ARCHIVOS_MANAGER, "manager-contratos.js", "manager-economia.js", "manager-financiacion.js", "manager-existencias.js", "manager-cofrades.js", "manager-tienda.js", "manager-progresion.js", "manager-patrimonio.js", "manager-reloj.js", "manager-agenda.js", "manager-eventos.js", "manager-instalaciones.js", "manager-plano.js", "manager-reputacion.js", "manager-procesion.js", "manager-guardado.js"]);
+const X = c.ManagerContratos, REG = c.ManagerProcesion.REGISTRO, J = JSON.stringify; let n = 0; const res = [];
+const rep = (id, ok, det) => { res.push({ id, ok }); console.log((ok ? "PASA   " : "FALLA  ") + id + "  " + det); };
+const nuevo = (f = "2027-02-01", caja = 1000000) => { const e = X.estadoNuevo({ careerId: "carrera-aud-01", gameDate: f, semilla: 17, catalogoVersion: "aud", fondos: { caja } }); e.acciones = { disponibles: 5 }; return X.sellar(e); };
+const art = { id: "manto-a", name: { es: "M", gl: "M" }, description: { es: "F", gl: "F" }, category: "enseres", price_cents: 250000, recurring_cents: 0, requirements: { ninguno: true }, actions: 1, weeks: 2, capacity: 0, effects: [], unique: false, resalable: true, asset_id: "A", status: "verificada", espacio: 0, contrato: { anticipoBps: 3000, reembolsoBps: 5000 } };
+const CTX = { catalogo: { version: "cat-v1", articulos: [art] }, config: { fuentesXp: { proyecto: { max: 100000 } } } };
+const cmd = (e, tipo, carga) => ({ operationId: "op-aud-" + String(++n).padStart(6, "0"), careerId: e.careerId, revisionEsperada: e.revision, tipo, carga });
+const run = (e, tipo, carga) => X.ejecutar(e, cmd(e, tipo, carga), REG, CTX);
+const bien = (e, t, k) => { const r = run(e, t, k); if (!r.ok) throw new Error(t + ":" + r.codigo); return r.estado; };
+const val = e => X.validarEstado(e);
+// Base sana
+let e = bien(bien(nuevo(), "cotizar-articulo", { id: "cot-1", articuloId: "manto-a" }), "confirmar-compra", { cotizacionId: "cot-1", conceptoEs: "C", conceptoGl: "C" });
+const sano = val(e); rep("BASE", sano === null || sano === undefined || sano.ok === true || (sano && sano.length === 0), "estado sano valida: " + J(sano));
+// T16-02 · mutación: doble pago inyectado
+const m1 = JSON.parse(J(e)); m1.libro.movimientos.push(Object.assign({}, m1.libro.movimientos[0], { id: m1.libro.movimientos[0].id + "-dup" })); const r1 = val(X.sellar(m1));
+rep("T16-02a doble movimiento inyectado (fondos sin ajustar)", !(r1 === null || r1 === undefined || (r1 && r1.ok === true)), "validarEstado → " + J(r1).slice(0, 140));
+const m2 = JSON.parse(J(e)); m2.libro.fondos.caja += 75000; const r2 = val(X.sellar(m2)); rep("T16-02b caja alterada sin movimiento", !(r2 === null || r2 === undefined || (r2 && r2.ok === true)), "→ " + J(r2).slice(0, 140));
+const m3 = JSON.parse(J(e)); m3.libro.movimientos[0].importe -= 1; const r3 = val(m3); rep("T16-02c checksum manipulado sin resellar", !(r3 === null || r3 === undefined || (r3 && r3.ok === true)), "→ " + J(r3).slice(0, 140));
+// EXT_001/002 · rechazos que no mutan
+const pobre = nuevo("2027-02-01", 1000), q = bien(pobre, "cotizar-articulo", { id: "cot-p", articuloId: "manto-a" }); const rp = run(q, "confirmar-compra", { cotizacionId: "cot-p", conceptoEs: "C", conceptoGl: "C" });
+rep("EXT_001 caja insuficiente", rp.ok === false && rp.estado === q && J(rp.estado.rng) === J(q.rng), "código " + rp.codigo + "; mismo objeto de estado y RNG");
+const sinAcc = JSON.parse(J(nuevo())); sinAcc.acciones.disponibles = 0; const sa = X.sellar(sinAcc), q2 = bien(sa, "cotizar-articulo", { id: "cot-s", articuloId: "manto-a" }); const r5 = run(q2, "confirmar-compra", { cotizacionId: "cot-s", conceptoEs: "C", conceptoGl: "C" }); rep("EXT_002 acciones insuficientes", r5.ok === false && r5.estado === q2 && q2.libro.movimientos.length === 0, "código " + r5.codigo);
+// Idempotencia (doble clic)
+const k = cmd(e, "cotizar-articulo", { id: "cot-2", articuloId: "manto-a" }); const a1 = X.ejecutar(e, k, REG, CTX), a2 = X.ejecutar(a1.estado, k, REG, CTX); rep("IDEMPOTENCIA operationId repetido", a1.ok && a2.ok && a2.repetida === true && a2.estado.revision === a1.estado.revision, "repetida=" + a2.repetida);
+// EXT_018 · carga manipulada / futura / límites
+const f1 = JSON.parse(J(e)); f1.schemaVersion = 99; const rf = val(f1); rep("EXT_018a schemaVersion futura", !(rf === null || rf === undefined || (rf && rf.ok === true)), J(rf).slice(0, 100));
+const f2 = JSON.parse(J(e)); f2.libro.fondos.caja = 1.5; rep("EXT_018b importe no entero", !(val(X.sellar(f2)) == null), "rechazado");
+const f3 = JSON.parse('{"__proto__":{"polluted":true},"schemaVersion":3}'); const rf3 = (() => { try { return val(f3); } catch (x) { return "excepción " + x.message; } })(); rep("EXT_018c prototipo contaminado", ({}).polluted === undefined && !(rf3 === null), "sin contaminación global; → " + J(rf3).slice(0, 90));
+// Calendario: cierres 2027, bisiesto 2028, 2031→2032, 2126
+const avanza = (s, fecha) => { let t = s, v = 0; while (t.calendario.gameDate < fecha && v++ < 60) t = bien(t, "avanzar-calendario", { modo: "fecha", fecha }); return t; };
+let t = bien(nuevo("2027-12-30"), "iniciar-reloj", {}); t = avanza(t, "2028-01-02"); rep("EXT_025 31 dic → 1 ene", t.calendario.gameDate === "2028-01-02" && !!t.calendario.reloj.cierres["2027"] && Object.keys(t.calendario.reloj.cierres).length === 1, "cierres " + Object.keys(t.calendario.reloj.cierres));
+const cierre = J(t.calendario.reloj.cierres["2027"]); t = avanza(t, "2028-03-02"); rep("EXT_026 bisiesto 2028-02-29 y cierre único", t.calendario.gameDate >= "2028-03-02" && J(t.calendario.reloj.cierres["2027"]) === cierre, "cierre 2027 intacto tras avanzar");
+let u = bien(nuevo("2031-12-29"), "iniciar-reloj", {}); u = avanza(u, "2032-01-10"); rep("EXT_027 2031 → 2032 sin final automático", u.calendario.gameDate >= "2032-01-10" && !!u.calendario.reloj.cierres["2031"], "cierres " + Object.keys(u.calendario.reloj.cierres));
+let v = bien(nuevo("2125-12-20"), "iniciar-reloj", {}); v = avanza(v, "2126-02-01"); rep("EXT_028 2126 sin cierre de partida", v.calendario.gameDate >= "2126-02-01", "fecha " + v.calendario.gameDate);
+// EXT_029 · XP 34155
+const xp = bien(nuevo(), "otorgar-xp", { fuenteId: "proyecto:a", tipo: "proyecto", cantidad: 34155 }); rep("EXT_029 XP 34155 → nivel 100", xp.progresion.nivel === 100 && xp.progresion.xp === 34155, "nivel " + xp.progresion.nivel);
+const xp2 = bien(xp, "otorgar-xp", { fuenteId: "proyecto:b", tipo: "proyecto", cantidad: 500 }); rep("EXT_029b por encima de 100", xp2.progresion.nivel === 100, "nivel " + xp2.progresion.nivel);
+console.log("\nRESUMEN " + res.filter(r => r.ok).length + "/" + res.length); process.exit(res.every(r => r.ok) ? 0 : 1);

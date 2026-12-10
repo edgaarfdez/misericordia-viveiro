@@ -1,0 +1,38 @@
+[
+  {
+    "id": "T08-01",
+    "case": "Solapamiento",
+    "initial": "Huella ocupada",
+    "operation": "Colocar mueble encima",
+    "expected": "Rechazo;plano anteriorintacto",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "08_INSTALACIONES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T08-02",
+    "case": "Acceso",
+    "initial": "Única puerta libre",
+    "operation": "Bloquearconmueble",
+    "expected": "Rechazo porconectividad",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "08_INSTALACIONES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  },
+  {
+    "id": "T08-03",
+    "case": "Sustitución",
+    "initial": "Edificio anterior activo",
+    "operation": "Entregar sustituto",
+    "expected": "Capacidad nueva;un mantenimiento futuro",
+    "invariants": "Sin dinero/acciones/XP duplicados;sin mutación en rechazo;ES/GL;determinismo",
+    "persist": "Estado completo,revision,RNG,marcadores únicos",
+    "severity": "grave",
+    "owner": "08_INSTALACIONES",
+    "execution_status": "protocolo_no_ejecutado_motor_v3"
+  }
+]

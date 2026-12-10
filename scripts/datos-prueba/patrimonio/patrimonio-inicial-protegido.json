@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ecce-homo",
+    "name": {
+      "es": "Santísimo Ecce-Homo",
+      "gl": "Santísimo Ecce-Homo"
+    },
+    "owned_initially": true,
+    "protected": true,
+    "sellable": false,
+    "buyable": false,
+    "price_cents": null,
+    "condition_real": null,
+    "dimensions_real": null,
+    "capacity_handling": "incluido_en_reserva_inicial_sin_nuevo_cargo",
+    "source": "ENCARGO §15"
+  },
+  {
+    "id": "clemencia",
+    "name": {
+      "es": "Nuestra Señora de la Clemencia",
+      "gl": "Nuestra Señora de la Clemencia"
+    },
+    "owned_initially": true,
+    "protected": true,
+    "sellable": false,
+    "buyable": false,
+    "price_cents": null,
+    "condition_real": null,
+    "dimensions_real": null,
+    "capacity_handling": "incluido_en_reserva_inicial_sin_nuevo_cargo",
+    "source": "ENCARGO §15; nombre oficial conservado"
+  },
+  {
+    "id": "trono-ecce",
+    "name": {
+      "es": "Trono actual del Ecce-Homo",
+      "gl": "Trono actual do Ecce-Homo"
+    },
+    "owned_initially": true,
+    "protected": true,
+    "sellable": false,
+    "buyable": false,
+    "price_cents": null,
+    "condition_real": null,
+    "dimensions_real": null,
+    "capacity_handling": "incluido_en_reserva_inicial_sin_nuevo_cargo",
+    "source": "ENCARGO §15"
+  },
+  {
+    "id": "trono-clemencia",
+    "name": {
+      "es": "Trono actual de la Clemencia",
+      "gl": "Trono actual da Clemencia"
+    },
+    "owned_initially": true,
+    "protected": true,
+    "sellable": false,
+    "buyable": false,
+    "price_cents": null,
+    "condition_real": null,
+    "dimensions_real": null,
+    "capacity_handling": "incluido_en_reserva_inicial_sin_nuevo_cargo",
+    "source": "ENCARGO §15"
+  },
+  {
+    "id": "trono-antiguo-ecce",
+    "name": {
+      "es": "Antiguo trono del Ecce-Homo",
+      "gl": "Antigo trono do Ecce-Homo"
+    },
+    "owned_initially": true,
+    "protected": true,
+    "sellable": false,
+    "buyable": false,
+    "price_cents": null,
+    "condition_real": null,
+    "dimensions_real": null,
+    "capacity_handling": "incluido_en_reserva_inicial_sin_nuevo_cargo",
+    "source": "Edgar según ENCARGO §15: ya en almacén"
+  }
+]

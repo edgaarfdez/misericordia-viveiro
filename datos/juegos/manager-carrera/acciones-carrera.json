@@ -1,0 +1,578 @@
+{
+ "_ayuda": "Acciones de los turnos mensuales (y, las de proyecto, también en Cuaresma). coste.fondo: de qué fondo sale. «$obj» es el objetivo elegido. limite_anio: veces por año (por objetivo si lo tiene).",
+ "acciones_carrera": [
+  {
+   "id": "formacion",
+   "nombre": {
+    "es": "Formación",
+    "gl": "Formación"
+   },
+   "desc": {
+    "es": "Sesiones de formación del equipo: más experiencia y formación para los próximos años. Cansa un poco.",
+    "gl": "Sesións de formación do equipo: máis experiencia e formación para os próximos anos. Cansa un pouco."
+   },
+   "depto": "equipos",
+   "objetivo": "equipo",
+   "coste": {
+    "fondo": "formacion",
+    "v": 4
+   },
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "$obj",
+     "campo": "experiencia",
+     "v": 5
+    },
+    {
+     "t": "equipo",
+     "id": "$obj",
+     "campo": "formacion",
+     "v": 10
+    }
+   ],
+   "fatiga": {
+    "$obj": 6
+   },
+   "incompatible": [
+    "descanso"
+   ]
+  },
+  {
+   "id": "descanso",
+   "nombre": {
+    "es": "Descanso del equipo",
+    "gl": "Descanso do equipo"
+   },
+   "desc": {
+    "es": "Un turno sin tareas para el equipo: recupera la fatiga acumulada.",
+    "gl": "Unha quenda sen tarefas para o equipo: recupera a fatiga acumulada."
+   },
+   "depto": "equipos",
+   "objetivo": "equipo",
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 0
+   },
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "$obj",
+     "campo": "fatiga",
+     "v": -22
+    }
+   ],
+   "fatiga": {},
+   "incompatible": [
+    "formacion",
+    "encuentro"
+   ]
+  },
+  {
+   "id": "encuentro",
+   "nombre": {
+    "es": "Encuentro del equipo",
+    "gl": "Encontro do equipo"
+   },
+   "desc": {
+    "es": "Reunión y convivencia del equipo: mejora su coordinación sin cansarlo.",
+    "gl": "Reunión e convivencia do equipo: mellora a súa coordinación sen cansalo."
+   },
+   "depto": "equipos",
+   "objetivo": "equipo",
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 3
+   },
+   "efectos": [
+    {
+     "t": "equipo",
+     "id": "$obj",
+     "campo": "coordinacion",
+     "v": 10
+    },
+    {
+     "t": "equipo",
+     "id": "$obj",
+     "campo": "fatiga",
+     "v": -4
+    },
+    {
+     "t": "ind",
+     "id": "convivencia",
+     "v": 2
+    }
+   ],
+   "fatiga": {},
+   "incompatible": [
+    "descanso"
+   ],
+   "limite_anio": 2
+  },
+  {
+   "id": "captacion",
+   "nombre": {
+    "es": "Captación de voluntarios",
+    "gl": "Captación de voluntarios"
+   },
+   "desc": {
+    "es": "Campaña para sumar personas a la bolsa de voluntarios. Rinde más con buena comunicación.",
+    "gl": "Campaña para sumar persoas á bolsa de voluntarios. Rende máis cunha boa comunicación."
+   },
+   "depto": "hermandad",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 3
+   },
+   "efectos": [],
+   "fatiga": {
+    "comunicacion": 8
+   },
+   "especial": "captacion",
+   "limite_anio": 3
+  },
+  {
+   "id": "acogida",
+   "nombre": {
+    "es": "Acogida de nuevos hermanos",
+    "gl": "Acollida de novos irmáns"
+   },
+   "desc": {
+    "es": "Acompañar a quien llega: presentaciones, información y un primer encargo.",
+    "gl": "Acompañar a quen chega: presentacións, información e un primeiro encargo."
+   },
+   "depto": "hermandad",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 2
+   },
+   "efectos": [
+    {
+     "t": "hermandad",
+     "campo": "acogida",
+     "v": 10
+    },
+    {
+     "t": "hermandad",
+     "campo": "voluntarios",
+     "v": 2
+    }
+   ],
+   "fatiga": {
+    "organizacion": 6
+   },
+   "limite_anio": 3
+  },
+  {
+   "id": "actividad-hermandad",
+   "nombre": {
+    "es": "Actividad de hermandad",
+    "gl": "Actividade de irmandade"
+   },
+   "desc": {
+    "es": "Convivencia, salida cultural o encuentro de hermanos.",
+    "gl": "Convivencia, saída cultural ou encontro de irmáns."
+   },
+   "depto": "hermandad",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 4
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "convivencia",
+     "v": 7
+    },
+    {
+     "t": "hermandad",
+     "campo": "acogida",
+     "v": 4
+    }
+   ],
+   "fatiga": {
+    "organizacion": 8
+   },
+   "limite_anio": 3
+  },
+  {
+   "id": "campana-comunicacion",
+   "nombre": {
+    "es": "Campaña de comunicación",
+    "gl": "Campaña de comunicación"
+   },
+   "desc": {
+    "es": "Contar lo que hace la Cofradía por los canales habituales.",
+    "gl": "Contar o que fai a Confraría polas canles habituais."
+   },
+   "depto": "hermandad",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 3
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "comunicacion",
+     "v": 9
+    }
+   ],
+   "fatiga": {
+    "comunicacion": 10
+   }
+  },
+  {
+   "id": "conservacion",
+   "nombre": {
+    "es": "Conservación preventiva",
+    "gl": "Conservación preventiva"
+   },
+   "desc": {
+    "es": "Limpieza, ajustes y pequeños arreglos con el equipo de montaje y las indicaciones de los especialistas.",
+    "gl": "Limpeza, axustes e pequenos arranxos co equipo de montaxe e as indicacións dos especialistas."
+   },
+   "depto": "patrimonio",
+   "objetivo": "patrimonio",
+   "coste": {
+    "fondo": "conservacion",
+    "v": 3
+   },
+   "efectos": [],
+   "fatiga": {
+    "montaje": 7
+   },
+   "especial": "conservacion"
+  },
+  {
+   "id": "revision",
+   "nombre": {
+    "es": "Revisión periódica",
+    "gl": "Revisión periódica"
+   },
+   "desc": {
+    "es": "Revisar la pieza y anotar sus necesidades. Lo revisado a tiempo se desgasta menos.",
+    "gl": "Revisar a peza e anotar as súas necesidades. O revisado a tempo desgástase menos."
+   },
+   "depto": "patrimonio",
+   "objetivo": "patrimonio",
+   "coste": {
+    "fondo": "conservacion",
+    "v": 1
+   },
+   "efectos": [],
+   "fatiga": {
+    "montaje": 3
+   },
+   "especial": "revision"
+  },
+  {
+   "id": "asesoramiento",
+   "nombre": {
+    "es": "Solicitar revisión especializada",
+    "gl": "Solicitar revisión especializada"
+   },
+   "desc": {
+    "es": "Pedir a profesionales de la conservación una revisión, con las autorizaciones que correspondan. Su informe llega el turno siguiente.",
+    "gl": "Pedir a profesionais da conservación unha revisión, coas autorizacións que correspondan. O seu informe chega na quenda seguinte."
+   },
+   "depto": "patrimonio",
+   "objetivo": "patrimonio",
+   "coste": {
+    "fondo": "conservacion",
+    "v": 10
+   },
+   "efectos": [],
+   "fatiga": {
+    "organizacion": 4
+   },
+   "especial": "asesoramiento",
+   "limite_anio": 1
+  },
+  {
+   "id": "investigacion",
+   "nombre": {
+    "es": "Investigación histórica",
+    "gl": "Investigación histórica"
+   },
+   "desc": {
+    "es": "Buscar documentos en el archivo, la prensa y entre los hermanos.",
+    "gl": "Buscar documentos no arquivo, na prensa e entre os irmáns."
+   },
+   "depto": "archivo",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 2
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "memoria",
+     "v": 4
+    }
+   ],
+   "fatiga": {
+    "organizacion": 4,
+    "grupo-joven": 4
+   },
+   "especial": "investigacion"
+  },
+  {
+   "id": "digitalizar",
+   "nombre": {
+    "es": "Digitalizar el archivo",
+    "gl": "Dixitalizar o arquivo"
+   },
+   "desc": {
+    "es": "Escanear y catalogar lo recuperado. Solo se puede digitalizar lo que ya está en el archivo.",
+    "gl": "Escanear e catalogar o recuperado. Só se pode dixitalizar o que xa está no arquivo."
+   },
+   "depto": "archivo",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 2
+   },
+   "efectos": [],
+   "fatiga": {
+    "grupo-joven": 7
+   },
+   "especial": "digitalizar"
+  },
+  {
+   "id": "mentoria",
+   "nombre": {
+    "es": "Mentoría con veteranos",
+    "gl": "Mentoría con veteranos"
+   },
+   "desc": {
+    "es": "Hermanos con experiencia acompañan a los jóvenes: relevo generacional y transmisión de experiencia.",
+    "gl": "Irmáns con experiencia acompañan aos novos: relevo xeracional e transmisión de experiencia."
+   },
+   "depto": "gj",
+   "objetivo": null,
+   "coste": {
+    "fondo": "formacion",
+    "v": 2
+   },
+   "efectos": [
+    {
+     "t": "gj",
+     "campo": "relevo",
+     "v": 5
+    },
+    {
+     "t": "equipo",
+     "id": "grupo-joven",
+     "campo": "experiencia",
+     "v": 4
+    },
+    {
+     "t": "equipo",
+     "id": "llevadores",
+     "campo": "formacion",
+     "v": 3
+    }
+   ],
+   "fatiga": {
+    "llevadores-ecce": 4,
+    "llevadores-clemencia": 4,
+    "grupo-joven": 4
+   }
+  },
+  {
+   "id": "cultos",
+   "nombre": {
+    "es": "Preparación logística de los cultos",
+    "gl": "Preparación loxística dos cultos"
+   },
+   "desc": {
+    "es": "Turnos de voluntarios, avisos y montaje de la Capilla para los cultos. El juego valora solo la organización.",
+    "gl": "Quendas de voluntarios, avisos e montaxe da Capela para os cultos. O xogo valora só a organización."
+   },
+   "depto": "hermandad",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 3
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "convivencia",
+     "v": 4
+    },
+    {
+     "t": "ind",
+     "id": "comunicacion",
+     "v": 3
+    }
+   ],
+   "fatiga": {
+    "organizacion": 6
+   },
+   "turnos": [
+    "septiembre",
+    "octubre-noviembre"
+   ],
+   "limite_anio": 2
+  },
+  {
+   "id": "planificacion",
+   "nombre": {
+    "es": "Reunión de planificación del año próximo",
+    "gl": "Reunión de planificación do ano próximo"
+   },
+   "desc": {
+    "es": "Fijar calendario, responsables y prioridades: la próxima Cuaresma empieza con ventaja.",
+    "gl": "Fixar calendario, responsables e prioridades: a próxima Coresma comeza con vantaxe."
+   },
+   "depto": "organizacion",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 0
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "coordinacion",
+     "v": 8
+    },
+    {
+     "t": "bandera",
+     "id": "plan-anual"
+    }
+   ],
+   "fatiga": {
+    "organizacion": 5
+   },
+   "turnos": [
+    "octubre-noviembre",
+    "diciembre"
+   ],
+   "limite_anio": 1
+  },
+  {
+   "id": "bandas",
+   "nombre": {
+    "es": "Contacto con las bandas",
+    "gl": "Contacto coas bandas"
+   },
+   "desc": {
+    "es": "Mantener la relación con las bandas fuera de la Cuaresma: la próxima coordinación empezará con ventaja.",
+    "gl": "Manter a relación coas bandas fóra da Coresma: a próxima coordinación comezará con vantaxe."
+   },
+   "depto": "bandas",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 0
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "coordinacion",
+     "v": 3
+    },
+    {
+     "t": "bandera",
+     "id": "bandas-contacto"
+    }
+   ],
+   "fatiga": {
+    "organizacion": 3
+   },
+   "turnos": [
+    "octubre-noviembre",
+    "diciembre"
+   ],
+   "limite_anio": 1
+  },
+  {
+   "id": "seguridad",
+   "nombre": {
+    "es": "Revisar el plan de seguridad",
+    "gl": "Revisar o plan de seguridade"
+   },
+   "desc": {
+    "es": "Revisar con calma el recorrido, los puntos críticos y el protocolo de emergencias (simulado).",
+    "gl": "Revisar con calma o percorrido, os puntos críticos e o protocolo de emerxencias (simulado)."
+   },
+   "depto": "organizacion",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 2
+   },
+   "efectos": [
+    {
+     "t": "ind",
+     "id": "seguridad",
+     "v": 7
+    },
+    {
+     "t": "bandera",
+     "id": "plan-seguridad"
+    }
+   ],
+   "fatiga": {
+    "organizacion": 6
+   },
+   "turnos": [
+    "mayo-junio",
+    "octubre-noviembre",
+    "diciembre"
+   ],
+   "limite_anio": 1
+  },
+  {
+   "id": "recaudar",
+   "nombre": {
+    "es": "Campaña de aportaciones (simulada)",
+    "gl": "Campaña de achegas (simulada)"
+   },
+   "desc": {
+    "es": "Actividad para reunir recursos del juego. Solo dos al año: cansa a comunicación y organización.",
+    "gl": "Actividade para reunir recursos do xogo. Só dúas ao ano: cansa a comunicación e organización."
+   },
+   "depto": "recursos",
+   "objetivo": null,
+   "coste": {
+    "fondo": "funcionamiento",
+    "v": 0
+   },
+   "efectos": [],
+   "fatiga": {
+    "comunicacion": 8,
+    "organizacion": 6
+   },
+   "especial": "recaudar",
+   "limite_anio": 2
+  },
+  {
+   "id": "trabajar",
+   "nombre": {
+    "es": "Trabajar en el proyecto",
+    "gl": "Traballar no proxecto"
+   },
+   "desc": {
+    "es": "Dedicar el turno del equipo responsable a la fase actual del proyecto.",
+    "gl": "Dedicar a quenda do equipo responsable á fase actual do proxecto."
+   },
+   "depto": "proyectos",
+   "objetivo": "proyecto",
+   "coste": {
+    "fondo": "proyectos",
+    "v": 0
+   },
+   "efectos": [],
+   "fatiga": {},
+   "especial": "trabajar"
+  }
+ ]
+}

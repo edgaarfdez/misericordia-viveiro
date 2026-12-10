@@ -96,7 +96,7 @@ def estatico(sitio: Path):
         js = [huella(x) for x in re.findall(r"<script>([\s\S]*?)</script>", h)]
         css = [huella(x) for x in re.findall(r"<style>([\s\S]*?)</style>", h)]
         for d, fuentes in dirs.items():
-            permitidas = CSP_EXACTA.get(d, set()) | (set(js) if d == "script-src" else set(css) if d == "style-src" else set())
+            permitidas = CSP_EXACTA.get(d, set()) | (set(js) | ({"'none'"} if not js else set()) if d == "script-src" else set(css) if d == "style-src" else set())
             extra = set(fuentes) - permitidas
             if extra: fallo(f"{r}: {d} incluye fuentes no permitidas: {sorted(extra)[:3]}")
             if d in CSP_EXACTA and d not in CON_HUELLAS and set(fuentes) != CSP_EXACTA[d]: fallo(f"{r}: {d} no es exactamente {CSP_EXACTA[d]}")
@@ -214,16 +214,16 @@ def repositorio():
         t = b.decode("utf-8", "replace")
         for nombre, patron in SECRETOS.items():
             for x in re.findall(patron, t):
-                fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}): {str(x)[:12]}…")
+                fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}); valor omitido")
         for c in set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", t)):
-            if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): fallo(f"historial: correo no previsto en {ruta} ({sha[:7]}): {c}")
+            if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): fallo(f"historial: correo no previsto en {ruta} ({sha[:7]}); valor omitido")
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}): {n[:3]}…")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
     autores = set(git("log", "--all", "--format=%ae%n%ce").split())
     for c in autores:
-        if not CORREOS_OK.search(c): aviso(f"autor de commits con correo visible: {c} (activa «Keep my email addresses private» en GitHub)")
+        if not CORREOS_OK.search(c): aviso("autor de commits con correo visible; valor omitido (activa «Keep my email addresses private» en GitHub)")
     print(f"Repositorio: {len(vistos)} objetos del historial y {n_img} imágenes revisados")
 
 

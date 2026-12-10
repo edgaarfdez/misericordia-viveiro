@@ -1,0 +1,21 @@
+{
+  "annual_weights_percent": {
+    "economia": 30,
+    "organizacion_procesional": 25,
+    "cofrades": 20,
+    "patrimonio": 15,
+    "actividades": 10
+  },
+  "reputation_dimensions": [
+    "confianza",
+    "solvencia",
+    "reconocimiento_cultural",
+    "capacidad_organizativa"
+  ],
+  "range": [
+    0,
+    100
+  ],
+  "internal_rubric_status": "propuesta_tecnica_no_pack9_recuperado",
+  "suspension_responsible_penalty": false
+}
