@@ -13,12 +13,18 @@ Con «Deploy from a branch», el robot nocturno guardaba el Evangelio en `main`,
 | Cuándo se ejecuta | Qué hace |
 |---|---|
 | Cada noche, 22:17 y 23:17 UTC (al menos una cae pasada la medianoche de Madrid, en invierno y en verano) | Ciclo completo |
-| Reintentos a las 04:47 y 10:47 UTC | Ciclo completo; recupera fallos temporales de Vatican News |
+| Intentos de respaldo a las 02:47, 05:47, 08:47, 11:47, 14:47, 17:47 y 20:47 UTC | Primero, el trabajo «decidir» mira la web publicada (`version.json`). Si ya se generó hoy, en el día de Madrid, con el Evangelio de hoy y 6 días más, termina en segundos sin publicar; si no, hace el ciclo completo |
 | Cada push a `main` | Ciclo completo: las noticias se publican al momento |
 | A mano: Actions → Publicar web → Run workflow | Ciclo completo. Con «saltar_evangelio» publica sin consultar Vatican News, útil para una noticia urgente con la fuente caída |
 | Pull requests | Solo construye y comprueba; nunca escribe ni publica |
 
-Las tareas programadas de GitHub pueden retrasarse o descartarse en momentos de carga, y en repositorios públicos se desactivan tras 60 días sin actividad. Los commits diarios del Evangelio mantienen esa actividad; aun así, los 4 horarios y los 7 días guardados por adelantado cubren varios días de fallos.
+Las tareas programadas de GitHub pueden retrasarse o descartarse en momentos de carga. Ocurrió la primera noche (6-7 de diciembre de 2026): no se ejecutó ninguna. Por eso hay nueve intentos al día y basta con que uno llegue a correr.
+
+Además, el Evangelio se guarda con 7 días de adelanto, así que la web lo sigue mostrando aunque falten varios días seguidos. Si quedan menos de 3 días por delante, se abre un aviso.
+
+En repositorios públicos, las tareas programadas se desactivan tras 60 días sin actividad. Los commits diarios del Evangelio mantienen esa actividad.
+
+Si alguna vez se desactivaran, se reactivan en Actions → Publicar web → «Enable workflow».
 
 ### Trabajos y permisos
 

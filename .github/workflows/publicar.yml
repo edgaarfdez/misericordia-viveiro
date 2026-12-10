@@ -6,7 +6,8 @@ name: Publicar web
 #
 # Bloqueante (no se publica; la web sigue con la última versión buena): fallo del generador, datos
 # inválidos, evangelio.json dañado, enlaces/archivos rotos, errores de JavaScript o CSP, paquete inválido,
-# cualquier prueba de seguridad (CSP, XSS, acciones sin fijar, secretos, metadatos de fotos).
+# cualquier prueba de seguridad (CSP, XSS, acciones sin fijar, secretos, metadatos de fotos), cualquier prueba
+# bloqueante de docs/pruebas.md en Chromium, Firefox o WebKit (accesibilidad, teclado, vídeo, fechas, idiomas…).
 # Aviso (se publica y se avisa por issue): Vatican News no responde o da datos rechazados, falta el
 # Evangelio de hoy, quedan menos de 3 días, páginas de main sin regenerar. La verificación pública
 # fallida es una alarma: lo publicado se queda, pero se avisa.
@@ -14,12 +15,12 @@ name: Publicar web
 on:
   schedule:
     # Hora UTC. 23:17 UTC es 00:17 en Madrid en invierno; 22:17 UTC es 00:17 en verano.
-    # Reintentos de madrugada y de mañana por si Vatican News falla. Minutos alejados del inicio de la hora,
-    # cuando GitHub avisa de que las tareas programadas se retrasan o se descartan.
-    - cron: "17 22 * * *"
-    - cron: "17 23 * * *"
-    - cron: "47 4 * * *"
-    - cron: "47 10 * * *"
+    # GitHub retrasa o descarta a veces las tareas programadas, así que hay intentos repartidos todo el día
+    # (minutos alejados del inicio de la hora). El trabajo «decidir» los corta en segundos si la web ya se
+    # publicó hoy con la semana completa: basta con que uno al día llegue a ejecutarse. Además, el
+    # Evangelio se guarda con 7 días de adelanto: aunque falten varios días seguidos, la web lo sigue mostrando.
+    - cron: "17 22,23 * * *"
+    - cron: "47 2,5,8,11,14,17,20 * * *"
   push:
     branches: [main]             # cambios manuales (noticias, textos): se publican sin esperar a la noche
   pull_request:                  # solo construye y comprueba; nunca escribe ni publica
@@ -40,9 +41,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  decidir:
+    name: ¿Hace falta publicar?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      seguir: ${{ steps.d.outputs.seguir }}   # si este trabajo fallara, queda vacío y se publica igualmente
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Comprobar la web publicada (solo decide en las ejecuciones programadas)
+        id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: python3 scripts/decidir_publicacion.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" --evento "$EVENTO"
+
   evangelio:
     name: Evangelio (Vatican News + Biblia local)
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.saltar_evangelio)
+    needs: decidir
+    if: ${{ !cancelled() && needs.decidir.outputs.seguir != 'false' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.saltar_evangelio) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -91,8 +112,8 @@ jobs:
   construir:
     # Genera y sube el paquete SIN instalar nada de terceros: lo que se publica no pasa por código ajeno.
     name: Generar y comprobar (bloqueante)
-    needs: evangelio
-    if: ${{ !cancelled() }}
+    needs: [decidir, evangelio]
+    if: ${{ !cancelled() && needs.decidir.outputs.seguir != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -137,15 +158,20 @@ jobs:
           path: _site
 
   navegador:
-    # Pruebas con Playwright y Chromium en un trabajo aparte: este código de terceros no toca el paquete
-    # publicado. Se regenera el mismo paquete y se exige la misma huella, así se prueba exactamente lo publicado.
-    name: Comprobar en navegador (bloqueante)
+    # Pruebas con Playwright en un trabajo aparte por navegador: este código de terceros no toca el paquete publicado.
+    # Se regenera el mismo paquete y se exige la misma huella, así se prueba exactamente lo que se publica.
+    # Inventario y criterios: docs/pruebas.md. YouTube se sustituye por un reproductor simulado (sin red).
+    name: Comprobar en ${{ matrix.motor }} (bloqueante)
     needs: [evangelio, construir]
     if: ${{ !cancelled() && needs.construir.result == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     permissions:
       contents: read
+    strategy:
+      fail-fast: false             # que se vean los resultados de los tres navegadores aunque falle uno
+      matrix:
+        motor: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
@@ -162,24 +188,50 @@ jobs:
           python scripts/empaquetar.py _site
           m=$(python -c "import json;print(json.load(open('_site/version.json'))['manifiesto_sha256'])")
           if [ "$m" != "$MANIFIESTO" ]; then echo "::error::El paquete regenerado ($m) no es el publicado ($MANIFIESTO)"; exit 1; fi
-      - name: Instalar navegador de pruebas (versiones y huellas fijadas)
+      - name: Instalar navegador y axe-core (versiones y huellas fijadas)
+        env:
+          MOTOR: ${{ matrix.motor }}
         run: |
           python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
-          python -m playwright install --with-deps chromium
-      - name: Comprobaciones en navegador (secciones, idioma, menú, visor, plano, CSP)
-        run: python scripts/comprobar.py --sitio _site
+          python -m playwright install --with-deps "$MOTOR"
+          npm ci --prefix scripts/accesibilidad --ignore-scripts --no-audit --no-fund
+      - name: Versión aprobada para comparar el aspecto (la de main antes de este cambio)
+        if: matrix.motor == 'chromium'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && git fetch --quiet --depth=1 origin "$BASE"; then
+            echo "REF_VISUAL=$BASE" >> "$GITHUB_ENV"
+          else
+            echo "Sin versión anterior con la que comparar (ejecución programada o manual): no se compara el aspecto."
+          fi
+      - name: Pruebas en navegador (funcionamiento, accesibilidad, teclado, vídeo, fechas, fallos simulados…)
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: python scripts/pruebas_navegador.py --sitio _site --motor "$MOTOR" ${REF_VISUAL:+--referencia-git "$REF_VISUAL"}
       - name: Seguridad en navegador (XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas)
+        if: matrix.motor == 'chromium'
         run: python scripts/pruebas_seguridad.py --navegador _site
       - name: "[Aviso] El vídeo de YouTube funciona con la CSP estricta (red real)"
+        if: matrix.motor == 'chromium'
         continue-on-error: true
         run: python scripts/pruebas_seguridad.py --youtube _site
       - name: "[Solo pull requests] Vatican News responde desde GitHub (aviso, no escribe nada)"
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && matrix.motor == 'chromium'
         continue-on-error: true
         run: python scripts/evangelio.py --solo-comprobar --estado estado-pr.json && cat estado-pr.json
       - name: "[Informe] Cabeceras y archivos que sirve la web pública"
+        if: matrix.motor == 'chromium'
         continue-on-error: true
         run: python scripts/pruebas_seguridad.py --publica "https://edgaarfdez.github.io/misericordia-viveiro/"
+      - name: Guardar resultados y capturas (diferencias visuales, contraste)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: pruebas-${{ matrix.motor }}
+          path: pruebas-resultados/
+          retention-days: 30
+          if-no-files-found: ignore
 
   desplegar:
     name: Publicar en GitHub Pages
@@ -229,10 +281,36 @@ jobs:
           MANIFIESTO: ${{ needs.construir.outputs.manifiesto }}
         run: python scripts/verificar_publicacion.py --url "$URL" --commit "$COMMIT" --sha256 "$HUELLA" --manifiesto "$MANIFIESTO" --espera 600
 
+  tras-publicar:
+    # Las pruebas marcadas para ello, contra la web pública recién publicada (secciones en los dos idiomas, 404,
+    # Evangelio de hoy idéntico al publicado, axe, conexiones). Si falla no se despublica: se avisa con un issue.
+    name: Pruebas sobre la web publicada
+    needs: [construir, verificar]
+    if: ${{ !cancelled() && needs.verificar.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: ${{ needs.construir.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Instalar Chromium y axe-core (versiones y huellas fijadas)
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r scripts/requisitos-pruebas.txt
+          python -m playwright install --with-deps chromium
+          npm ci --prefix scripts/accesibilidad --ignore-scripts --no-audit --no-fund
+      - name: Pruebas en la web pública
+        run: python scripts/pruebas_navegador.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" --motor chromium
+
   avisar:
     name: Avisar al responsable
-    needs: [evangelio, construir, navegador, desplegar, verificar]
-    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: [decidir, evangelio, construir, navegador, desplegar, verificar, tras-publicar]
+    if: ${{ always() && needs.decidir.outputs.seguir != 'false' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -251,6 +329,7 @@ jobs:
           RESULTADO_NAVEGADOR: ${{ needs.navegador.result }}
           RESULTADO_DESPLEGAR: ${{ needs.desplegar.result }}
           RESULTADO_VERIFICAR: ${{ needs.verificar.result }}
+          RESULTADO_TRAS_PUBLICAR: ${{ needs.tras-publicar.result }}
           ESTADO_EVANGELIO: ${{ needs.evangelio.outputs.estado }}
           VERIFICACION: ${{ needs.verificar.outputs.resultado }}
         run: python3 scripts/avisar.py
