@@ -17,12 +17,15 @@ La auditoría completa con evidencias, del 6 de diciembre de 2026, está en el i
 
 ```
 python3 scripts/pruebas_seguridad.py --estatico _site    # CSP, URLs, sumideros de XSS, contenido mixto, metadatos de fotos
-python3 scripts/pruebas_seguridad.py --repositorio       # tareas de GitHub, secretos, correos y teléfonos en TODO el historial
+python3 scripts/pruebas_seguridad.py --repositorio       # tareas de GitHub y todas las referencias locales
+python3 scripts/pruebas_seguridad.py --repositorio --solo-candidato  # HEAD y su historial completo
 python3 scripts/pruebas_seguridad.py --navegador _site   # XSS con datos y direcciones manipuladas; CSP y Trusted Types activas
 python3 scripts/mutaciones_seguridad.py                  # reintroduce 19 problemas y comprueba que se detectan
 ```
 
-Las tres primeras son **bloqueantes** en cada publicación. Además hay dos pruebas con red que **solo informan**:
+La publicación y las PR revisan el historial completo del commit candidato y bloquean ante detecciones. La tarea «Auditar referencias de Git» revisa todas las ramas y etiquetas descargadas en cada push, semanalmente y bajo demanda. Sus fallos requieren revisión aunque el candidato sea publicable. Las referencias internas de PR y las cachés de GitHub quedan fuera de esa descarga.
+
+Las pruebas del paquete, del candidato y del navegador son **bloqueantes** en cada publicación. Además hay dos pruebas con red que **solo informan**:
 - `--youtube`: el reproductor arranca con la CSP;
 - `--publica URL`: qué cabeceras pone GitHub Pages y qué archivos sirve.
 
