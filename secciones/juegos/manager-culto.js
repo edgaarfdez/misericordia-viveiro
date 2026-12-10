@@ -74,11 +74,12 @@
   const MIN_PARTICIPANTES = 20;
   const ENSERES = Object.freeze(["cruz-guia", "hachones", "ecce-homo", "clemencia", "estandarte", "cirios", "trono"]);
 
-  // Relaciones: hermandades vecinas FICTICIAS. Nombres y valores son simulados.
+  // Relaciones con cofradías reales de Viveiro (denominaciones verificadas: docs/cofradia-manager/relaciones-fuentes.md).
+  // Los identificadores se conservan para que las partidas guardadas sigan vinculadas. La confianza y las invitaciones son SIMULACIÓN.
   const RELACIONES_BASE = Object.freeze([
-    { id: "hv-a", nombre: "Hermandad vecina A (simulada)", confianza: 30 },
-    { id: "hv-b", nombre: "Hermandad vecina B (simulada)", confianza: 45 },
-    { id: "hv-c", nombre: "Hermandad vecina C (simulada)", confianza: 20 }
+    { id: "hv-a", nombre: "Cofradía del Santísimo Cristo de la Piedad", confianza: 30 },
+    { id: "hv-b", nombre: "Hermandad del Prendimiento", confianza: 45 },
+    { id: "hv-c", nombre: "Hermandad de las Siete Palabras", confianza: 20 }
   ]);
   const ESTADO_RELACION = c => (c >= 75 ? "vinculada" : c >= 55 ? "colaboradora" : c >= 30 ? "cordial" : "distante");
   const DECISIONES = Object.freeze({
