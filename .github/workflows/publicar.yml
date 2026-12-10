@@ -14,12 +14,12 @@ name: Publicar web
 on:
   schedule:
     # Hora UTC. 23:17 UTC es 00:17 en Madrid en invierno; 22:17 UTC es 00:17 en verano.
-    # Reintentos de madrugada y de mañana por si Vatican News falla. Minutos alejados del inicio de la hora,
-    # cuando GitHub avisa de que las tareas programadas se retrasan o se descartan.
-    - cron: "17 22 * * *"
-    - cron: "17 23 * * *"
-    - cron: "47 4 * * *"
-    - cron: "47 10 * * *"
+    # GitHub retrasa o descarta a veces las tareas programadas, así que hay intentos repartidos todo el día
+    # (minutos alejados del inicio de la hora). El trabajo «decidir» los corta en segundos si la web ya se
+    # publicó hoy con la semana completa: basta con que uno al día llegue a ejecutarse. Además, el
+    # Evangelio se guarda con 7 días de adelanto: aunque falten varios días seguidos, la web lo sigue mostrando.
+    - cron: "17 22,23 * * *"
+    - cron: "47 2,5,8,11,14,17,20 * * *"
   push:
     branches: [main]             # cambios manuales (noticias, textos): se publican sin esperar a la noche
   pull_request:                  # solo construye y comprueba; nunca escribe ni publica
@@ -40,9 +40,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  decidir:
+    name: ¿Hace falta publicar?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      seguir: ${{ steps.d.outputs.seguir }}   # si este trabajo fallara, queda vacío y se publica igualmente
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Comprobar la web publicada (solo decide en las ejecuciones programadas)
+        id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: python3 scripts/decidir_publicacion.py --url "https://edgaarfdez.github.io/misericordia-viveiro/" --evento "$EVENTO"
+
   evangelio:
     name: Evangelio (Vatican News + Biblia local)
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.saltar_evangelio)
+    needs: decidir
+    if: ${{ !cancelled() && needs.decidir.outputs.seguir != 'false' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.saltar_evangelio) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -91,8 +111,8 @@ jobs:
   construir:
     # Genera y sube el paquete SIN instalar nada de terceros: lo que se publica no pasa por código ajeno.
     name: Generar y comprobar (bloqueante)
-    needs: evangelio
-    if: ${{ !cancelled() }}
+    needs: [decidir, evangelio]
+    if: ${{ !cancelled() && needs.decidir.outputs.seguir != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -231,8 +251,8 @@ jobs:
 
   avisar:
     name: Avisar al responsable
-    needs: [evangelio, construir, navegador, desplegar, verificar]
-    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: [decidir, evangelio, construir, navegador, desplegar, verificar]
+    if: ${{ always() && needs.decidir.outputs.seguir != 'false' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
