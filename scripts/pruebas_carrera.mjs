@@ -264,6 +264,34 @@ prueba("CAR-B08", "Ningún proyecto es imposible: la campaña documental complet
   }
 });
 
+// Cuotas anuales (CMV3 · mecánica de cuota): la Asamblea la fija, afecta a las aportaciones y a las altas y bajas, y se guarda
+const CARRERA_CUOTA = () => K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" });
+prueba("CAR-C01", "Cuota: la Asamblea la fija entre 10 y 40 € en pasos de 5; 30 € aumenta las aportaciones de los hermanos y 22 € se rechaza", () => {
+  const c0 = CARRERA_CUOTA(), rep = copia(C.economia.reparto_inicial);
+  const a = K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 20 });
+  const b = K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 30 });
+  ok(a.economia.cuota === 20 && b.economia.cuota === 30, "no guarda la cuota elegida");
+  ok(K.presupuesto(D, C, b).hermanos > K.presupuesto(D, C, a).hermanos, "la cuota más alta no sube las aportaciones");
+  let rechazada = false; try { K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 22 }); } catch (_) { rechazada = true; }
+  ok(rechazada, "acepta una cuota fuera de la lista");
+});
+prueba("CAR-C02", "Cuota alta en una carrera completa: hay más bajas, pero la hermandad nunca baja de 50 hermanos; la cuota de referencia deja más hermanos", () => {
+  const conCuota = cuota => Object.assign({}, K, { planificar: (d, cc, c, op) => K.planificar(d, cc, c, Object.assign({}, op, { cuota })) });
+  const fin = cuota => jugarCarrera(M, conCuota(cuota), D, C, { dificultad: "experimentado", semilla: SEM(2), estrategia: "equilibrada" });
+  const alta = fin(40), ref = fin(20);
+  ok(alta.hermandad.hermanos >= 50, `la hermandad bajó de 50 (${alta.hermandad.hermanos})`);
+  ok(alta.hermandad.hermanos < ref.hermandad.hermanos, `con 40 € hay ${alta.hermandad.hermanos} hermanos y con 20 € ${ref.hermandad.hermanos}`);
+});
+prueba("CAR-C03", "Persistencia: la cuota elegida se exporta, se importa igual y una cuota no válida en el archivo se rechaza", () => {
+  const c = K.planificar(D, C, CARRERA_CUOTA(), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 35 });
+  const r = K.importar(D, C, K.exportar(c)).carrera;
+  ok(r.economia.cuota === 35, "la cuota no sobrevive a exportar e importar");
+  ok(K.presupuesto(D, C, r).hermanos === K.presupuesto(D, C, c).hermanos, "las aportaciones cambian al importar");
+  const j = JSON.parse(K.exportar(c)); j.carrera.economia.cuota = 22;
+  let rechazada = false; try { K.importar(D, C, JSON.stringify(j)); } catch (_) { rechazada = true; }
+  ok(rechazada, "importa una cuota de 22 €");
+});
+
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }

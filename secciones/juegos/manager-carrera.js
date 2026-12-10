@@ -123,7 +123,7 @@
     const H = C.hermandad;
     const c = {
       v: VERSION, modo, dificultad: dif.id, semilla, rng: (semilla ^ 0x9E3779B9) >>> 0, escenario: modo === "carrera" ? esc.id : "normal", anio, etapa: "plan", turno: 0, reloj: 0, acciones: 0,
-      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
+      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
       hermandad: { hermanos: H.hermanos, voluntarios: H.voluntarios, acogida: H.acogida, altas: 0, bajas: 0 },
       equipos: {}, patrimonio: {}, archivo: { documentos: 10, fotos: 40, entrevistas: 0, audiovisual: 0, digitalizado: 10 },
       gj: { miembros: H.grupo_joven_inicial, relevo: 25, logros: 0 }, ind: { comunicacion: 30, coordinacion: 30, seguridad: 25, memoria: 10, convivencia: 50 },
@@ -203,9 +203,12 @@
   }
 
   // ---------- Economía y plan anual ----------
+  // Cuota anual de hermano (€): la fija la Asamblea al planificar; 20 € es la referencia del reglamento
+  const CUOTA_BASE = 20, CUOTAS = [10, 15, 20, 25, 30, 35, 40];
+  const cuotaDe = c => (c.economia && c.economia.cuota) || CUOTA_BASE;
   function presupuesto(D, C, c) {
     const E = C.economia, base = E.base[c.dificultad] * (c.mods.presupuesto || 1);
-    const herm = Math.round(c.hermandad.hermanos / 100 * E.por_cien_hermanos), com = Math.round(c.ind.comunicacion * E.por_comunicacion);
+    const herm = Math.round(c.hermandad.hermanos / 100 * E.por_cien_hermanos * cuotaDe(c) / CUOTA_BASE), com = Math.round(c.ind.comunicacion * E.por_comunicacion);
     const bruto = base + herm + com + c.economia.remanente, fijos = Math.round(bruto * E.gastos_fijos);
     return { base: Math.round(base), hermanos: herm, comunicacion: com, remanente: Math.round(c.economia.remanente), fijos, total: Math.round(bruto - fijos), reserva: Math.round(c.economia.fondos.reserva) };
   }
@@ -223,6 +226,7 @@
     validarReparto(C, op.reparto);
     const sec = (op.secundarios || []).slice(0, 2);
     if (sec.some(id => !C.objetivos_secundarios.some(o => o.id === id)) || new Set(sec).size !== sec.length) throw new Error("objetivo no válido");
+    if (op.cuota != null) { if (!CUOTAS.includes(op.cuota)) throw new Error("cuota no válida"); c.economia.cuota = op.cuota; }
     const P = presupuesto(D, C, c), F = c.economia.fondos;
     c.economia.presupuesto = P.total; c.economia.reparto = Object.assign({}, op.reparto); c.economia.remanente = 0;
     for (const f of FONDOS) { const v = Math.round(P.total * op.reparto[f] / 100); F[f] = f === "reserva" ? F.reserva + v : F[f] + v; }
@@ -607,7 +611,7 @@
     }
     // Hermandad (evolución simulada): depende de comunicación, convivencia, acogida y relevo; no es el objetivo
     const h = c.hermandad;
-    const tasa = -0.05 + c.ind.comunicacion / 3000 + c.ind.convivencia / 3500 + h.acogida / 4000 + c.gj.relevo / 6000 + (c.banderas["programa-acogida"] ? 0.006 : 0) + (c.banderas["plan-comunicacion"] ? 0.004 : 0);
+    const dc = (cuotaDe(c) - CUOTA_BASE) / CUOTA_BASE; const tasa = -0.05 - Math.max(0, dc) * 0.04 + Math.max(0, -dc) * 0.01 + c.ind.comunicacion / 3000 + c.ind.convivencia / 3500 + h.acogida / 4000 + c.gj.relevo / 6000 + (c.banderas["programa-acogida"] ? 0.006 : 0) + (c.banderas["plan-comunicacion"] ? 0.004 : 0);
     const altas = Math.max(0, Math.round(h.hermanos * (0.03 + Math.max(0, tasa)))), bajas = Math.max(0, Math.round(h.hermanos * (0.03 - Math.min(0, tasa))));
     h.altas = altas; h.bajas = bajas; h.hermanos = Math.max(50, h.hermanos + altas - bajas);
     h.voluntarios = Math.max(5, Math.round(h.voluntarios * 0.85 + altas * (0.25 + h.acogida / 300)));
@@ -814,11 +818,12 @@
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); if (!ANIOS.includes(x.anio)) mal("año");
     if (!["plan", "semanas", "jueves", "informe", "post", "balance", "aniversario", "fin"].includes(x.etapa)) mal("etapa");
     num(x.turno, 0, 5, "turno"); num(x.reloj, 0, 400, "reloj"); num(x.acciones, 0, 10, "acciones"); num(x.nMsg, 0, 100000, "mensajes");
-    claves(x.economia, ["fondos", "presupuesto", "reparto", "remanente", "gastado", "historial"], "economía");
+    claves(x.economia, ["fondos", "presupuesto", "cuota", "reparto", "remanente", "gastado", "historial"], "economía");
     claves(x.economia.fondos, FONDOS, "fondos"); for (const f of FONDOS) num(x.economia.fondos[f], -2000, 20000, "fondo");
     claves(x.economia.gastado, FONDOS, "gastado"); for (const f of FONDOS) num(x.economia.gastado[f], 0, 100000, "gastado");
     claves(x.economia.reparto, FONDOS, "reparto"); for (const f of FONDOS) num(x.economia.reparto[f], 0, 100, "reparto");
     num(x.economia.presupuesto, 0, 100000, "presupuesto"); num(x.economia.remanente, 0, 100000, "remanente");
+    if (x.economia.cuota != null && !CUOTAS.includes(x.economia.cuota)) mal("cuota");
     if (!Array.isArray(x.economia.historial) || x.economia.historial.length > 6 || JSON.stringify(x.economia.historial).length > 6000) mal("historial económico");
     claves(x.hermandad, ["hermanos", "voluntarios", "acogida", "altas", "bajas"], "hermandad"); for (const [k, v] of Object.entries(x.hermandad)) num(v, 0, 100000, k);
     claves(x.equipos, D.equipos.map(q => q.id), "equipos"); if (Object.keys(x.equipos).length !== D.equipos.length) mal("equipos");
