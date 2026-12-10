@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cofradía Manager 3.0 · Portada (propuesta)</title>
+<style>
+:root{--tunica:#141010;--tunica2:#0a0808;--terciopelo:#8e1d22;--hachon:#e0504a;--oro:#c9a24a;--marfil:#f3ebdc;--soft:#c9bcae}
+@media (prefers-color-scheme:light){:root{--tunica:#2a1c1a;--tunica2:#1b1212}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--tunica2);color:var(--marfil);font:17px/1.5 Georgia,"Times New Roman",serif;overflow:hidden}
+.escena{position:fixed;inset:0;background:
+  radial-gradient(120% 80% at 70% 20%,#8e1d2238,transparent 60%),
+  radial-gradient(90% 70% at 10% 90%,#e0504a1f,transparent 60%),
+  linear-gradient(180deg,#0a0808,#141010 60%,#0a0808)}
+.escena::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 9px);mix-blend-mode:overlay}
+.foto{position:absolute;right:0;top:0;bottom:0;width:min(62%,900px);background:linear-gradient(90deg,transparent,#0a0808 85%),repeating-linear-gradient(135deg,#2a1c1a 0 40px,#1f1516 40px 80px);opacity:.9}
+.foto span{position:absolute;right:16px;top:12px;font:12px Georgia,serif;color:#c9bcaeaa}
+.cabecera{position:relative;padding:clamp(24px,4vw,56px) clamp(20px,5vw,72px) 0}
+.etq{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--hachon)}
+.titulo{font-weight:400;font-size:clamp(44px,8vw,112px);line-height:.92;letter-spacing:.02em;margin:.2em 0 .1em;text-shadow:0 4px 28px #000c}
+.titulo em{display:block;font-style:normal;font-size:.42em;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+.lema{max-width:34rem;color:var(--soft);font-style:italic}
+.ornamento{width:min(360px,70%);height:14px;margin:18px 0;background:linear-gradient(90deg,transparent,var(--oro),transparent);opacity:.7}
+.menu{position:relative;margin:clamp(20px,4vh,40px) 0 0 0;display:grid;gap:10px;width:min(380px,calc(100% - 40px));list-style:none;padding:0}
+.menu button,.menu a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:56px;padding:10px 20px;background:#14101099;border:1px solid #c9a24a55;color:var(--marfil);font:600 15px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;backdrop-filter:blur(4px);border-radius:2px;transition:background .2s,border-color .2s,transform .2s}
+.menu button:hover,.menu a:hover,.menu button:focus-visible,.menu a:focus-visible{background:var(--terciopelo);border-color:var(--oro);transform:translateX(4px)}
+.menu .principal{background:linear-gradient(90deg,var(--terciopelo),#6b1021);border-color:var(--oro);box-shadow:0 8px 24px #8e1d2266}
+.menu .principal:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.menu .sub{color:var(--soft);font:400 13px system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+.pie{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:14px clamp(20px,5vw,72px);font:13px/1.4 system-ui,sans-serif;color:var(--soft);background:linear-gradient(180deg,transparent,#0a0808e6)}
+.pie a{color:var(--marfil)}
+.pie .idioma{display:inline-flex;border:1px solid #c9a24a66;border-radius:999px;overflow:hidden}
+.pie .idioma button{all:unset;cursor:pointer;padding:8px 14px;font:600 12px system-ui,sans-serif}
+.pie .idioma button[aria-pressed=true]{background:var(--terciopelo);color:#fff}
+.pie :focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+@media (max-width:700px){
+  .foto{width:100%;opacity:.35}
+  .titulo{font-size:clamp(40px,13vw,64px)}
+  .menu{width:100%;margin-top:24px}
+  body{overflow:auto}
+  .pie{position:static;margin-top:24px}
+  .escena{position:fixed}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="escena" aria-hidden="true"><div class="foto"><span>Fotografía provisional · sustituir por la imagen autorizada</span></div></div>
+<main class="cabecera">
+  <p class="etq">Cofradía de la Misericordia · Viveiro</p>
+  <h1 class="titulo">Cofradía Manager<em>Misericordia</em></h1>
+  <div class="ornamento" aria-hidden="true"></div>
+  <p class="lema">Dirige la hermandad desde 2027 hasta el 25.º aniversario. Cada Cuaresma y cada Jueves Santo son el examen.</p>
+  <ul class="menu" aria-label="Menú principal">
+    <li><button class="principal" type="button">Nueva partida <span class="sub">Carrera 2027–2031</span></button></li>
+    <li><button type="button">Continuar partida <span class="sub">Última: temporada 2027</span></button></li>
+    <li><button type="button">Partidas guardadas <span class="sub">Ranuras y exportación</span></button></li>
+    <li><button type="button">Tutorial <span class="sub">Primeros pasos, sin prisa</span></button></li>
+    <li><button type="button">Configuración <span class="sub">Tema, movimiento, ayudas</span></button></li>
+    <li><button type="button">Información del juego <span class="sub">Reglas y simulación</span></button></li>
+    <li><button type="button">Créditos</button></li>
+  </ul>
+</main>
+<footer class="pie">
+  <span>Versión 3.0 · Propuesta de portada · Datos de simulación, sin cuentas reales</span>
+  <nav class="idioma" aria-label="Idioma"><button type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">GL</button></nav>
+</footer>
+</body>
+</html>
