@@ -30,11 +30,7 @@
    "reserva": 10
   },
   "minimo_funcionamiento": 30,
-  "perdida_reasignar": 0.2,
-  "aviso": {
-   "es": "Unidades ficticias del juego. No son las cuentas de la Cofradía ni cifras de donaciones, cuotas o patrimonio.",
-   "gl": "Unidades ficticias do xogo. Non son as contas da Confraría nin cifras de doazóns, cotas ou patrimonio."
-  }
+  "perdida_reasignar": 0.2
  },
  "hermandad": {
   "hermanos": 600,

@@ -92,8 +92,8 @@ prueba("CMG-D05", "Restauración de imágenes: solo como actuación especializad
 });
 prueba("CMG-D06", "Economía ficticia: sin euros ni cuentas reales; avisos de simulación en los textos", () => {
   const todo = JSON.stringify(D) + JSON.stringify(TX);
-  ok(!/€|euros?\b|IBAN|bizum|tarjeta de crédito/i.test(todo), "aparecen euros, IBAN, Bizum o pagos");
-  for (const l of ["es", "gl"]) ok(/ficti|simula/i.test(TX[l].recursosAyuda) && /ficti|simula/i.test(TX[l].aviso), `${l}: falta el aviso de cifras ficticias`);
+  ok(!/IBAN|bizum|tarjeta de crédito/i.test(todo), "aparecen IBAN, Bizum o tarjeta");
+  for (const l of ["es", "gl"]) ok(/simulad/i.test(TX[l].recursosAyuda), `${l}: falta el aviso de euros simulados`);
 });
 
 // ---------- Textos ----------

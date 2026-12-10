@@ -25,9 +25,9 @@
       planTitulo: y => `Asamblea y planificación de ${y}`, planIntro: "Reparte los recursos del año entre los fondos, elige dos objetivos secundarios y decide qué proyectos se ponen en marcha. Lo que asignas a un fondo solo sirve para eso: priorizar es renunciar.",
       presu: { base: "Base del año", hermanos: "Aportaciones según los hermanos", comunicacion: "Por la comunicación", remanente: "Remanente del año anterior", fijos: "Gastos de funcionamiento simulados", total: "Disponible para repartir", reserva: "Reserva acumulada" },
       fondos: { funcionamiento: ["Funcionamiento", "La Cuaresma y las actividades del año."], conservacion: ["Conservación", "Mantenimiento y revisiones del patrimonio."], formacion: ["Formación", "Cursos, mentorías y escuela de llevadores."], proyectos: ["Proyectos", "Las fases de los proyectos y el documental."], reserva: ["Reserva", "Para imprevistos. Lo que sobre se conserva."] },
-      suma: v => `Total: ${v} %`, sumaMal: "El reparto debe sumar 100 %.", minimoFunc: v => `Funcionamiento: mínimo ${v} %.`, subir: x => `Subir ${x}`, bajar: x => `Bajar ${x}`, unidades: v => `${v} u.`,
+      suma: v => `Total: ${v} %`, sumaMal: "El reparto debe sumar 100 %.", minimoFunc: v => `Funcionamiento: mínimo ${v} %.`, subir: x => `Subir ${x}`, bajar: x => `Bajar ${x}`, unidades: v => `${v} €`,
       secundarios: "Objetivos secundarios del año (elige dos)", principales: "Objetivos principales (siempre)", proyectosIniciar: "Proyectos que se ponen en marcha", sinProyectosNuevos: "No hay proyectos nuevos disponibles este año.",
-      empezarCuaresma: "Aprobar el plan y empezar la Cuaresma", costeFase: v => `Primera fase: ${v} u. de proyectos`,
+      empezarCuaresma: "Aprobar el plan y empezar la Cuaresma", costeFase: v => `Primera fase: ${v} € de proyectos`,
       // Bandeja
       bandejaIntro: "Comunicaciones de los responsables de cada área (personajes ficticios identificados por su función). Las que piden respuesta tienen plazo: si no respondes, pasa lo que dice «Si no respondes».",
       filtros: { todos: "Todos", pendientes: "Pendientes", decision: "Decisiones", info: "Informes" }, prioridad: { alta: "Prioridad alta", media: "Prioridad media", baja: "Prioridad baja" },
@@ -52,7 +52,7 @@
         revisar: x => `${x} lleva tiempo sin revisión: lo revisado a tiempo se desgasta menos.`,
         "sin-proyectos": () => "No hay ningún proyecto en marcha: los meses tranquilos son para avanzar en ellos.",
         documental: x => `La etapa del documental de este año (${x}) aún no ha empezado.`,
-        "proyecto-fondos": (x, v) => `${x} está parado: su fase necesita ${v} u. del fondo de proyectos. Puedes reasignar recursos en «Recursos».`,
+        "proyecto-fondos": (x, v) => `${x} está parado: su fase necesita ${v} € del fondo de proyectos. Puedes reasignar recursos en «Recursos».`,
         "proyecto-bloqueado": x => `${x} espera a otro proyecto o a una decisión: revisa sus dependencias.`,
         "proyecto-retraso": x => `${x} va con retraso respecto a su fecha límite.`,
         aniversario: () => "El programa del 25.º aniversario aún no ha empezado: lo necesitarás para el gran final.",
@@ -89,7 +89,7 @@
       cumplido: "Cumplido", noCumplido: "No cumplido", logrosNuevos: "Logros del juego", comparadoCon: y => `frente a ${y}`, objetivosT: "Objetivos",
       // Aniversario y final
       anivIntro: "Ha llegado el 22 de abril de 2031. Elige los actos del programa (propuestas ficticias): solo puedes celebrar lo que se preparó a tiempo, con los recursos y voluntarios que hay.",
-      capacidadVol: (a, b) => `Voluntarios: ${a} de ${b} disponibles`, recursosDisp: (a, b) => `Recursos: ${a} de ${b} u.`, celebrar: "Celebrar el aniversario", noPreparado: "No se preparó", excesoVol: "Hay más actos de los que pueden atender los voluntarios: la calidad bajará.",
+      capacidadVol: (a, b) => `Voluntarios: ${a} de ${b} disponibles`, recursosDisp: (a, b) => `Recursos: ${a} de ${b} €`, celebrar: "Celebrar el aniversario", noPreparado: "No se preparó", excesoVol: "Hay más actos de los que pueden atender los voluntarios: la calidad bajará.",
       memoriaTitulo: "Memoria de gestión 2027–2031", legado: { documental: "Documental", aniversario: "Aniversario", patrimonio: "Patrimonio conservado", relevo: "Relevo generacional", archivo: "Archivo recuperado", proyectos: "Proyectos terminados" },
       resultadosAnuales: "Resultados año a año", evolucionH: (a, b) => `Hermanos: de ${a} a ${b} (simulado)`, aprendizajes: "Aprendizajes y recomendaciones", decisionesRelevantes: "Decisiones especialmente relevantes",
       recoFinal: { documental: "El documental necesita empezar cada etapa a tiempo y prever sus requisitos.", patrimonio: "La conservación preventiva constante evita urgencias en la Cuaresma.", relevo: "El relevo generacional se construye cada año con el Grupo Joven y la mentoría.", archivo: "Recuperar y digitalizar el archivo da material a todo lo demás.", descansos: "Los equipos agotados un año rinden menos el siguiente: reparte la carga.", prudencia: "Salir con riesgo grave pesa más que cualquier otro logro: la seguridad, primero.", "bien-suspender": "Suspender o acortar a tiempo fue una buena decisión: la prudencia también es gestión." },
@@ -102,9 +102,9 @@
       cortejoMapa: "Representación esquemática del cortejo (siluetas genéricas, no las imágenes)",
       // Historial
       hist: {
-        inicio: "Empieza la carrera.", plan: x => `Plan del año aprobado (${x} u. repartidas).`, temporada: () => "Empieza la Cuaresma.", jueves: (g, s) => `Jueves Santo: valoración ${g}${s ? " (procesión suspendida)" : ""}.`, turno: x => `Turno: ${x}.`,
+        inicio: "Empieza la carrera.", plan: x => `Plan del año aprobado (${x} € repartidas).`, temporada: () => "Empieza la Cuaresma.", jueves: (g, s) => `Jueves Santo: valoración ${g}${s ? " (procesión suspendida)" : ""}.`, turno: x => `Turno: ${x}.`,
         accion: x => `${x}.`, respuesta: (t, o) => `${t}: ${o}.`, caduca: t => `Sin respuesta: ${t}.`, proyecto: p => `Proyecto en marcha: ${p}.`, fase: (p, f) => `${p}: terminada la fase «${f}».`, hecho: p => `Proyecto terminado: ${p}.`,
-        retraso: p => `Retraso: ${p}.`, trabajo: (p, v) => `Trabajo en ${p} (+${v}).`, delegar: (p, si) => `${si ? "Delegado" : "Ya no se delega"}: ${p}.`, reasignar: (a, b, v) => `Reasignadas ${v} u. de ${a} a ${b}.`, balance: (g) => `Balance anual: ${g}.`,
+        retraso: p => `Retraso: ${p}.`, trabajo: (p, v) => `Trabajo en ${p} (+${v}).`, delegar: (p, si) => `${si ? "Delegado" : "Ya no se delega"}: ${p}.`, reasignar: (a, b, v) => `Reasignadas ${v} € de ${a} a ${b}.`, balance: (g) => `Balance anual: ${g}.`,
         anio: y => `Empieza ${y}.`, logro: x => `Logro: ${x}.`, aniversario: q => `Se celebra el 25.º aniversario (calidad del programa ${q}).`, migrada: "Partida migrada de la versión 1.0."
       },
       // Tutorial y guía
@@ -127,7 +127,7 @@
       },
       guiaSecciones: [
         ["Cómo avanza el tiempo", "Enero: Asamblea y plan del año. Cuaresma: doce turnos semanales. Jueves Santo: jornada por horas. De abril a diciembre: seis turnos mensuales. En 2031 la carrera termina con el aniversario del 22 de abril."],
-        ["Recursos", "Unidades ficticias repartidas en cinco fondos. Lo que sobra al final del año vuelve en parte como remanente; la reserva se conserva hasta un límite."],
+        ["Recursos", "Euros repartidas en cinco fondos. Lo que sobra al final del año vuelve en parte como remanente; la reserva se conserva hasta un límite."],
         ["Equipos", "Cada equipo tiene personas, experiencia, formación, coordinación y fatiga. Cansarlos mucho un año se paga el siguiente."],
         ["Patrimonio", "Cada pieza tiene una ficha con su historia documentada y un estado de conservación simulado. Las imágenes nunca se deterioran en el juego: solo se programan revisiones profesionales."],
         ["Proyectos", "Tienen fases, coste, responsables, dependencias y fecha límite. Las decisiones al empezar cada fase cambian su calidad, su coste o su duración."],
@@ -159,9 +159,9 @@
       planTitulo: y => `Asemblea e planificación de ${y}`, planIntro: "Reparte os recursos do ano entre os fondos, escolle dous obxectivos secundarios e decide que proxectos se poñen en marcha. O que asignas a un fondo só serve para iso: priorizar é renunciar.",
       presu: { base: "Base do ano", hermanos: "Achegas segundo os irmáns", comunicacion: "Pola comunicación", remanente: "Remanente do ano anterior", fijos: "Gastos de funcionamento simulados", total: "Dispoñible para repartir", reserva: "Reserva acumulada" },
       fondos: { funcionamiento: ["Funcionamento", "A Coresma e as actividades do ano."], conservacion: ["Conservación", "Mantemento e revisións do patrimonio."], formacion: ["Formación", "Cursos, mentorías e escola de portadores."], proyectos: ["Proxectos", "As fases dos proxectos e o documental."], reserva: ["Reserva", "Para imprevistos. O que sobre consérvase."] },
-      suma: v => `Total: ${v} %`, sumaMal: "O reparto debe sumar 100 %.", minimoFunc: v => `Funcionamento: mínimo ${v} %.`, subir: x => `Subir ${x}`, bajar: x => `Baixar ${x}`, unidades: v => `${v} u.`,
+      suma: v => `Total: ${v} %`, sumaMal: "O reparto debe sumar 100 %.", minimoFunc: v => `Funcionamento: mínimo ${v} %.`, subir: x => `Subir ${x}`, bajar: x => `Baixar ${x}`, unidades: v => `${v} €`,
       secundarios: "Obxectivos secundarios do ano (escolle dous)", principales: "Obxectivos principais (sempre)", proyectosIniciar: "Proxectos que se poñen en marcha", sinProyectosNuevos: "Non hai proxectos novos dispoñibles este ano.",
-      empezarCuaresma: "Aprobar o plan e comezar a Coresma", costeFase: v => `Primeira fase: ${v} u. de proxectos`,
+      empezarCuaresma: "Aprobar o plan e comezar a Coresma", costeFase: v => `Primeira fase: ${v} € de proxectos`,
       bandejaIntro: "Comunicacións dos responsables de cada área (personaxes ficticios identificados pola súa función). As que piden resposta teñen prazo: se non respondes, pasa o que di «Se non respondes».",
       filtros: { todos: "Todos", pendientes: "Pendentes", decision: "Decisións", info: "Informes" }, prioridad: { alta: "Prioridade alta", media: "Prioridade media", baja: "Prioridade baixa" },
       vence: k => k <= 0 ? "Responder nesta quenda" : n(k, "Prazo: 1 quenda máis", "Prazo: # quendas máis"), caducado: "Sen resposta: aplicouse a consecuencia", resuelto: "Respondido", sinRespuesta: "Se non respondes", deQuien: "De", tema: "Área",
@@ -184,7 +184,7 @@
         revisar: x => `${x} leva tempo sen revisión: o revisado a tempo desgástase menos.`,
         "sin-proyectos": () => "Non hai ningún proxecto en marcha: os meses tranquilos son para avanzar neles.",
         documental: x => `A etapa do documental deste ano (${x}) aínda non comezou.`,
-        "proyecto-fondos": (x, v) => `${x} está parado: a súa fase precisa ${v} u. do fondo de proxectos. Podes reasignar recursos en «Recursos».`,
+        "proyecto-fondos": (x, v) => `${x} está parado: a súa fase precisa ${v} € do fondo de proxectos. Podes reasignar recursos en «Recursos».`,
         "proyecto-bloqueado": x => `${x} agarda por outro proxecto ou por unha decisión: revisa as súas dependencias.`,
         "proyecto-retraso": x => `${x} vai con atraso respecto da súa data límite.`,
         aniversario: () => "O programa do 25.º aniversario aínda non comezou: precisaralo para o gran final.",
@@ -213,7 +213,7 @@
       balanceTitulo: y => `Balance do ano ${y}`, indAnual: { procesion: "Semana Santa", patrimonio: "Conservación patrimonial", equipos: "Equipos sostibles", recursos: "Xestión de recursos", proyectos: "Proxectos", documental: "Documental", archivo: "Arquivo histórico", hermandad: "Irmandade e acollida", grupoJoven: "Grupo Xove e relevo", imprevistos: "Resposta ante imprevistos" },
       cumplido: "Cumprido", noCumplido: "Non cumprido", logrosNuevos: "Logros do xogo", comparadoCon: y => `fronte a ${y}`, objetivosT: "Obxectivos",
       anivIntro: "Chegou o 22 de abril de 2031. Escolle os actos do programa (propostas ficticias): só podes celebrar o que se preparou a tempo, cos recursos e voluntarios que hai.",
-      capacidadVol: (a, b) => `Voluntarios: ${a} de ${b} dispoñibles`, recursosDisp: (a, b) => `Recursos: ${a} de ${b} u.`, celebrar: "Celebrar o aniversario", noPreparado: "Non se preparou", excesoVol: "Hai máis actos dos que poden atender os voluntarios: a calidade baixará.",
+      capacidadVol: (a, b) => `Voluntarios: ${a} de ${b} dispoñibles`, recursosDisp: (a, b) => `Recursos: ${a} de ${b} €`, celebrar: "Celebrar o aniversario", noPreparado: "Non se preparou", excesoVol: "Hai máis actos dos que poden atender os voluntarios: a calidade baixará.",
       memoriaTitulo: "Memoria de xestión 2027–2031", legado: { documental: "Documental", aniversario: "Aniversario", patrimonio: "Patrimonio conservado", relevo: "Relevo xeracional", archivo: "Arquivo recuperado", proyectos: "Proxectos rematados" },
       resultadosAnuales: "Resultados ano a ano", evolucionH: (a, b) => `Irmáns: de ${a} a ${b} (simulado)`, aprendizajes: "Aprendizaxes e recomendacións", decisionesRelevantes: "Decisións especialmente relevantes",
       recoFinal: { documental: "O documental precisa comezar cada etapa a tempo e prever os seus requisitos.", patrimonio: "A conservación preventiva constante evita urxencias na Coresma.", relevo: "O relevo xeracional constrúese cada ano co Grupo Xove e a mentoría.", archivo: "Recuperar e dixitalizar o arquivo dá material a todo o demais.", descansos: "Os equipos esgotados un ano renden menos o seguinte: reparte a carga.", prudencia: "Saír con risco grave pesa máis ca calquera outro logro: a seguridade, primeiro.", "bien-suspender": "Suspender ou acurtar a tempo foi unha boa decisión: a prudencia tamén é xestión." },
@@ -224,9 +224,9 @@
       sinPasos: "Ningún trono está en condiciones de saír: aínda que escollas saír, a procesión quedará suspendida (e contará como unha suspensión evitable).", opJ2: { pausado: ["Ritmo pausado neste tramo", "Relevos con calma: máis seguro, algo máis tarde."], acelerar: ["Recuperar horario", "Menos tempo no tramo: un pouco menos seguro."] },
       cortejoMapa: "Representación esquemática do cortexo (siluetas xenéricas, non as imaxes)",
       hist: {
-        inicio: "Comeza a carreira.", plan: x => `Plan do ano aprobado (${x} u. repartidas).`, temporada: () => "Comeza a Coresma.", jueves: (g, s) => `Xoves Santo: valoración ${g}${s ? " (procesión suspendida)" : ""}.`, turno: x => `Quenda: ${x}.`,
+        inicio: "Comeza a carreira.", plan: x => `Plan do ano aprobado (${x} € repartidas).`, temporada: () => "Comeza a Coresma.", jueves: (g, s) => `Xoves Santo: valoración ${g}${s ? " (procesión suspendida)" : ""}.`, turno: x => `Quenda: ${x}.`,
         accion: x => `${x}.`, respuesta: (t, o) => `${t}: ${o}.`, caduca: t => `Sen resposta: ${t}.`, proyecto: p => `Proxecto en marcha: ${p}.`, fase: (p, f) => `${p}: rematada a fase «${f}».`, hecho: p => `Proxecto rematado: ${p}.`,
-        retraso: p => `Atraso: ${p}.`, trabajo: (p, v) => `Traballo en ${p} (+${v}).`, delegar: (p, si) => `${si ? "Delegado" : "Xa non se delega"}: ${p}.`, reasignar: (a, b, v) => `Reasignadas ${v} u. de ${a} a ${b}.`, balance: (g) => `Balance anual: ${g}.`,
+        retraso: p => `Atraso: ${p}.`, trabajo: (p, v) => `Traballo en ${p} (+${v}).`, delegar: (p, si) => `${si ? "Delegado" : "Xa non se delega"}: ${p}.`, reasignar: (a, b, v) => `Reasignadas ${v} € de ${a} a ${b}.`, balance: (g) => `Balance anual: ${g}.`,
         anio: y => `Comeza ${y}.`, logro: x => `Logro: ${x}.`, aniversario: q => `Celébrase o 25.º aniversario (calidade do programa ${q}).`, migrada: "Partida migrada da versión 1.0."
       },
       tutorial: [
@@ -248,7 +248,7 @@
       },
       guiaSecciones: [
         ["Como avanza o tempo", "Xaneiro: Asemblea e plan do ano. Coresma: doce quendas semanais. Xoves Santo: xornada por horas. De abril a decembro: seis quendas mensuais. En 2031 a carreira remata co aniversario do 22 de abril."],
-        ["Recursos", "Unidades ficticias repartidas en cinco fondos. O que sobra ao final do ano volve en parte como remanente; a reserva consérvase ata un límite."],
+        ["Recursos", "Euros repartidas en cinco fondos. O que sobra ao final do ano volve en parte como remanente; a reserva consérvase ata un límite."],
         ["Equipos", "Cada equipo ten persoas, experiencia, formación, coordinación e fatiga. Cansalos moito un ano págase o seguinte."],
         ["Patrimonio", "Cada peza ten unha ficha coa súa historia documentada e un estado de conservación simulado. As imaxes nunca se deterioran no xogo: só se programan revisións profesionais."],
         ["Proxectos", "Teñen fases, custo, responsables, dependencias e data límite. As decisións ao comezar cada fase cambian a súa calidade, o seu custo ou a súa duración."],

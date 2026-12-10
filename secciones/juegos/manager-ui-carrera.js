@@ -190,7 +190,7 @@
     const filas = K.FONDOS.map(f => h("tr", {}, h("th", { scope: "row" }, h("b", { text: T.fondos[f][0] }), h("span", { class: "mg-nota", text: " " + T.fondos[f][1] })), h("td", { text: E.reparto[f] + " %" }), h("td", { text: String(Math.round(E.gastado[f])) }), h("td", { class: F[f] < 0 ? "mg-rojo" : "", text: String(Math.round(f === "funcionamiento" && enSemanas() ? S0.temporada.recursos : F[f])) })));
     const de = h("select", { id: "mgDe" }, K.FONDOS.map(f => h("option", { value: f, text: T.fondos[f][0] }))), a = h("select", { id: "mgA" }, K.FONDOS.map((f, i) => h("option", { value: f, selected: i === 3, text: T.fondos[f][0] }))), v = h("input", { type: "number", id: "mgCant", min: "1", max: "200", step: "1", value: "5", inputmode: "numeric" });
     c.append(seccion(T.deptos.recursos, h("p", { class: "mg-nota", text: L(C().economia.aviso) }),
-      h("p", {}, h("b", { text: T.presupuestoAnio + ": " }), `${E.presupuesto} u.`),
+      h("p", {}, h("b", { text: T.presupuestoAnio + ": " }), `${E.presupuesto} €`),
       h("table", { class: "mg-tabla" }, h("caption", { class: "u-sr", text: T.repartoAnio }), h("thead", {}, h("tr", {}, h("th", { scope: "col", text: "" }), h("th", { scope: "col", text: T.repartoAnio }), h("th", { scope: "col", text: T.gastadoAnio }), h("th", { scope: "col", text: T.disponible }))), h("tbody", {}, filas)),
       S0.etapa === "post" ? h("fieldset", { class: "mg-reasignar" }, h("legend", { text: T.reasignar }), h("p", { class: "mg-nota", text: T.reasignarAyuda(Math.round(C().economia.perdida_reasignar * 100)) }),
         h("p", { class: "mg-campos" }, h("label", { for: "mgDe", text: T.de }), de, h("label", { for: "mgA", text: T.a }), a, h("label", { for: "mgCant", text: T.cantidad }), v,
@@ -248,7 +248,7 @@
       h("p", { class: "mg-estado-pat" }, U.icono(p ? (p.estado === "hecho" ? "check" : p.estado === "activo" ? "reloj" : "alerta") : "estrella"), h("b", { text: p ? T.estadosP[p.estado] : motivo ? (T.estadosP[motivo] || T.motivosC[motivo] || motivo) : T.estadosP.disponible }), p && p.retrasado ? h("span", { class: "mg-rojo", text: " · " + T.retrasadoP }) : null, p && p.delegado ? h("span", { text: " · " + T.delegado }) : null),
       barra(avance, T.progresoP),
       h("dl", { class: "mg-datos" }, p && p.estado !== "hecho" ? dato(T.faseN(p.fase + 1, def.fases.length), `${L(f.nombre)} · ${Math.round(Math.min(100, p.progreso / Math.max(10, f.trabajo + p.extra) * 100))} %`) : null, p ? dato(T.calidad, Math.round(p.calidad) + " %", p.calidad) : null, dato(T.limite, `${def.limite.anio}${def.limite.turno ? " · " + (def.limite.turno === "abril" && def.limite.anio === 2031 ? "22/04" : def.limite.turno) : ""}`), dato(T.equipoResp, nomEq(def.depto))),
-      h("details", {}, h("summary", { text: T.ficha }), h("ol", { class: "mg-fases-p" }, def.fases.map((x, i) => h("li", { class: p && (p.estado === "hecho" || i < p.fase) ? "ok" : p && i === p.fase ? "act" : "" }, `${L(x.nombre)} · ${x.coste} u.`))),
+      h("details", {}, h("summary", { text: T.ficha }), h("ol", { class: "mg-fases-p" }, def.fases.map((x, i) => h("li", { class: p && (p.estado === "hecho" || i < p.fase) ? "ok" : p && i === p.fase ? "act" : "" }, `${L(x.nombre)} · ${x.coste} €`))),
         deps.length ? h("p", {}, h("b", { text: T.dependencias + ": " }), deps.join(", ")) : null, h("p", {}, h("b", { text: T.beneficios + ": " }), L(def.beneficios_txt)), h("p", {}, h("b", { text: T.riesgos + ": " }), L(def.riesgos_txt))),
       h("div", { class: "mg-carta-acc" },
         !p ? h("button", { type: "button", class: "mg-acc-b", "data-k": k + ":ini", "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivosC[motivo] || T.estadosP[motivo] || ""); return; } if (U.hacer(x => K.iniciarProyecto(st.D, C(), x, def.id), null, k + ":ini")) notificar(T.hist.proyecto(L(def.nombre))); } }, h("span", { class: "n", text: T.iniciar }), h("span", { class: "c" }, U.icono("rombo"), `${def.fases[0].coste} · ${T.fondos.proyectos[0]}`), motivo ? h("span", { class: "m", text: T.motivosC[motivo] || "" }) : null) : null,
@@ -339,7 +339,7 @@
     U.pantalla("mg-plan", T.planTitulo(S0.anio), h("p", { class: "mg-intro", text: T.planIntro }),
       h("ul", { class: "mg-hitos" }, CAL.hitosPlan(C(), S0.anio).map(hh => h("li", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), h("span", { text: L(hh.texto) })))),
       h("div", { class: "mg-dos" },
-        seccion(T.presupuestoAnio, h("dl", { class: "mg-datos" }, ["base", "hermanos", "comunicacion", "remanente"].map(k => dato(T.presu[k], `+${P[k]}`)), dato(T.presu.fijos, `−${P.fijos}`), dato(T.presu.total, `${P.total} u.`), dato(T.presu.reserva, `${P.reserva} u.`)), h("p", { class: "mg-nota", text: L(C().economia.aviso) })),
+        seccion(T.presupuestoAnio, h("dl", { class: "mg-datos" }, ["base", "hermanos", "comunicacion", "remanente"].map(k => dato(T.presu[k], `+${P[k]}`)), dato(T.presu.fijos, `−${P.fijos}`), dato(T.presu.total, `${P.total} €`), dato(T.presu.reserva, `${P.reserva} €`)), h("p", { class: "mg-nota", text: L(C().economia.aviso) })),
         seccion(T.repartoAnio, h("ul", { class: "mg-fondos" }, filas.map(x => x.el)), sumaEl)),
       h("div", { class: "mg-dos" },
         seccion(T.principales, h("ul", { class: "mg-lista" }, C().objetivos_principales.map(o => h("li", {}, U.icono("check"), h("span", {}, h("b", { text: L(o.nombre) + ". " }), L(o.desc)))))),
@@ -385,7 +385,7 @@
     }
     U.pantalla("mg-aniv", T.aniversarioT, h("p", { class: "mg-intro", text: T.anivIntro }), h("p", { class: "mg-nota", text: L(C().actos_nota) }),
       h("ul", { class: "mg-checks actos" }, C().actos_aniversario.map(a => h("li", { class: disp.has(a.id) ? "" : "no" }, h("label", { class: "mg-check" }, h("input", { type: "checkbox", disabled: !disp.has(a.id), onchange: e => { if (e.target.checked) sel.add(a.id); else sel.delete(a.id); refrescar(); } }),
-        h("span", {}, h("b", { text: L(a.nombre) }), h("span", { text: " " + L(a.desc) }), h("span", { class: "mg-nota", text: disp.has(a.id) ? ` · ${a.coste} u. · ${a.voluntarios} vol.` : ` · ${T.noPreparado}` })))))),
+        h("span", {}, h("b", { text: L(a.nombre) }), h("span", { text: " " + L(a.desc) }), h("span", { class: "mg-nota", text: disp.has(a.id) ? ` · ${a.coste} € · ${a.voluntarios} vol.` : ` · ${T.noPreparado}` })))))),
       estado, h("div", { class: "mg-acc" }, boton, U.menuPartida()));
     refrescar();
     function celebrar() { if (boton.getAttribute("aria-disabled")) { anunciar(T.motivosC["sin-fondos"]); return; } try { st.S = K.celebrarAniversario(st.D, C(), S(), [...sel]); } catch (err) { notificar(T.motivosC[err.message] || err.message, "mal"); return; } U.autoguardar(); U.abrir(); }

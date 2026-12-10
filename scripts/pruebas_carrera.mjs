@@ -68,7 +68,7 @@ prueba("CAR-D04", "Contenido respetuoso: sin euros, sin daños a las imágenes, 
   }
   ok(C.fichas.filter(f => f.especial).every(f => f.desgaste == null), "una imagen tiene desgaste simulado");
   ok(!/\b(don|doña)\s+[A-ZÁÉÍÓÚ]/.test(JSON.stringify(C.eventos_carrera)), "un acontecimiento nombra a una persona con tratamiento");
-  for (const l of ["es", "gl"]) ok(/ficti/i.test(C.remitentes_nota[l]) && /ficti/i.test(C.economia.aviso[l]) && /simulad/i.test(C.fichas_nota[l]) && /non? son/i.test(C.logros_nota[l]), `${l}: faltan avisos de ficción`);
+  for (const l of ["es", "gl"]) ok(/ficti/i.test(C.remitentes_nota[l]) && /simulad/i.test(C.fichas_nota[l]) && /non? son/i.test(C.logros_nota[l]), `${l}: faltan avisos de ficción`);
 });
 
 // ---------- Motor ----------

@@ -284,7 +284,7 @@
       h("div", { class: "mg-hud-cuenta" }, h("span", {}, icono("reloj"), T.diasSS(CAL.dias(f.desde, proxJueves))),
         S.modo === "carrera" ? h("span", {}, icono("corona"), T.diasAniv(CAL.dias(f.desde, "2031-04-22"))) : null),
       h("div", { class: "mg-hud-dato" }, h("span", { class: "et" }, icono("rayo"), T.acciones), pips),
-      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("rombo"), sem ? T.recursos : T.fondos.funcionamiento[0]), h("b", { class: fondos < 6 ? "mg-rojo" : "", text: String(fondos) }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
+      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("rombo"), sem ? T.recursos : T.fondos.funcionamiento[0]), h("b", { class: fondos < 6 ? "mg-rojo" : "", text: `${fondos} €` }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
       R0 ? h("div", { class: "mg-hud-prep" }, anillo(R0.general, 50, T.preparacion), h("span", { text: T.preparacion })) : null,
       S.modo === "carrera" ? h("button", { type: "button", class: "mg-hud-bandeja" + (pend ? " hay" : ""), onclick: () => irDep("bandeja"), "aria-label": `${T.deptos.bandeja}: ${T.decisionesPendientes(pend)}` }, icono("bandeja"), pend ? h("span", { class: "n", text: String(pend) }) : null) : null);
   }
@@ -403,7 +403,7 @@
       h("ul", { class: "mg-ops" }, ev.opciones.map((o, k) => {
         const c = o.coste || {}, falta = (c.recursos || 0) > e.recursos;
         return h("li", {}, h("button", { type: "button", class: "mg-op", "aria-disabled": falta ? "true" : null, onclick: () => { if (falta) { anunciar(T.sinRecursos); return; } elegirOp(k); } },
-          h("span", { class: "n", text: L(o.texto) }), c.recursos || c.acciones ? h("span", { class: "c" }, c.acciones ? [icono("rayo"), String(c.acciones)] : null, c.recursos ? [icono("rombo"), String(c.recursos)] : null) : null, falta ? h("span", { class: "m", text: T.sinRecursos }) : null));
+          h("span", { class: "n", text: L(o.texto) }), c.recursos || c.acciones ? h("span", { class: "c" }, c.acciones ? [icono("rayo"), String(c.acciones)] : null, c.recursos ? [icono("rombo"), `${c.recursos} €`] : null) : null, falta ? h("span", { class: "m", text: T.sinRecursos }) : null));
       })));
     dlg.append(cuerpo);
     dlg.addEventListener("cancel", ev2 => ev2.preventDefault());   // hay que decidir: Escape no lo cierra sin respuesta
