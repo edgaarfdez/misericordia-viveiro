@@ -840,7 +840,7 @@ def manager_carrera(c, n):
     c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza la Cuaresma")
     mg_cerrar_eventos(p)
     deps = p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)")
-    c.debe(len(deps) == 13, f"la carrera no tiene trece departamentos ({len(deps)})")
+    c.debe(len(deps) == 14, f"la carrera no tiene catorce departamentos ({len(deps)})")
     for d in deps:
         p.locator(f'.mg-dep[data-dep="{d}"]').click()
         c.debe(p.locator(".mg-vista h3").count() >= 1, f"{d}: la vista está vacía")
@@ -923,6 +923,35 @@ def manager_final(c, n):
         c.debe(q.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"móvil: {d} desborda en horizontal")
         pequenos = q.evaluate("[...document.querySelectorAll('.mg button:not([disabled]), .mg summary, .mg select')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43.5).map(b => b.className || b.textContent).slice(0, 3)")
         c.debe(not pequenos, f"móvil ({d}): controles de menos de 44 px: {pequenos}")
+
+@nprueba("CMG-CUL", "Cofradía Manager: cultos y relaciones jugables en una partida: programar un acto, invitar a una hermandad vecina, preparar, celebrar y evaluar una procesión, y que todo sobrevive a guardar y recargar", grupo="Juegos")
+def manager_cultos(c, n):
+    p = n.nueva(ruta="juegos/cofradia-manager/", accept_downloads=True); esperar(p, "document.querySelector('.mg-portada')", 8000)
+    mg_elegir(p, dificultad="principiante", semilla="7", tutorial="omitir")
+    p.get_by_role("button", name="Aprobar el plan y empezar la Cuaresma").click()
+    esperar(p, "document.querySelector('.mg-hud')"); mg_cerrar_eventos(p)
+    p.locator('[data-dep="cultos"]').click(); esperar(p, "document.querySelector('#mgCultoFecha')", 5000)
+    c.debe(p.locator("h3", has_text=re.compile("Cultos")).count() >= 1, "el departamento de cultos no se abre desde el menú")
+    anio = p.evaluate("ManagerUI.est.S.anio"); acc0 = p.evaluate("(S => S.etapa === 'semanas' ? S.temporada.acciones : S.acciones)(ManagerUI.est.S)")
+    p.locator("#mgCultoFecha").fill(f"{anio}-03-01")
+    p.locator("article", has_text=re.compile("Eucaristía")).get_by_role("button", name=re.compile("Programar")).click()
+    c.debe(p.evaluate("ManagerUI.est.S.culto.actos.length") == 1, "programar la eucaristía no guarda el acto en la partida")
+    p.locator("article", has_text=re.compile("Hermandad vecina A")).get_by_role("button", name=re.compile("Invitar")).click()
+    c.debe(p.evaluate("ManagerUI.est.S.culto.relaciones.find(r => r.id === 'hv-a').confianza") != 30, "invitar no actualiza la relación")
+    c.debe(p.evaluate("(S => S.etapa === 'semanas' ? S.temporada.acciones : S.acciones)(ManagerUI.est.S)") <= acc0 - 1, "invitar no descuenta la acción")
+    # Procesión ordinaria sin coste: preparar, celebrar y evaluar
+    p.locator('input[aria-label="Presupuesto (u.)"]').fill("0")
+    p.get_by_role("button", name=re.compile("Preparar procesión")).click()
+    c.debe(p.evaluate("ManagerUI.est.S.culto.procesiones.length") == 1, "no se puede preparar la procesión")
+    p.get_by_role("button", name=re.compile("Celebrar procesión")).click()
+    p.get_by_role("button", name=re.compile("Evaluar procesión")).click()
+    c.debe(p.evaluate("ManagerUI.est.S.culto.procesiones[0].estado") == "evaluada", "la procesión no llega a evaluada")
+    # Guardar, recargar y recuperar: el acto, la relación y la procesión siguen en la partida
+    p.locator(".mg-partida summary").click(); p.locator('[data-k="guardar:1"]').click()
+    n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+    p.locator('[data-k="cargar:1"]').click(); esperar(p, "document.querySelector('.mg-hud')")
+    c.debe(p.evaluate("ManagerUI.est.S.culto.actos.length") == 1 and p.evaluate("ManagerUI.est.S.culto.procesiones[0].estado") == "evaluada", "la partida no conserva los cultos tras recargar")
+    c.debe(p.evaluate("ManagerUI.est.S.culto.relaciones.find(r => r.id === 'hv-a').confianza") != 30, "la relación no se conserva tras recargar")
 
 @nprueba("CMG-OPC", "Cofradía Manager: gallego, tres ranuras de guardado solo si se pide, autoguardado opcional, migración de partidas 1.0, recuperación de un guardado dañado, importación con validación estricta y movimiento reducido", grupo="Juegos")
 def manager_opciones(c, n):

@@ -31,3 +31,10 @@ Bloqueos y decisiones: ver PENDIENTES.md.
 - Vista previa jugable: `scripts/construir_vista_previa.py` genera `dist/cofradia-manager-vista-previa.zip` (135 imágenes, páginas en castellano y gallego). Probada en navegador (CMG-OPC, CMG-CAR, CMG-FIN); CMG-NAV solo falla en la copia por comprobar el enlace de la web oficial.
 - Auditoría: pruebas de equivalencia y CSP; páginas internas noindex; pruebas de navegador del juego corregidas (botón por nombre accesible y acontecimientos cerrados antes del menú); axe-core instalado y A11Y-01..06 pasando.
 - Pendiente: diseño móvil de los departamentos (sigue en lista); mejora gráfica de la tienda y escenas de almacén, casa de hermandad, cultos y procesiones; conectar `ManagerCulto` al juego (hoy no lo carga la página); pruebas de navegador de almacenes, patrimonio, cultos y procesiones; alojamiento como artefacto incompleto (21 de 142 archivos).
+
+## Sesión 2026-12-10 (ManagerCulto conectado a la partida)
+- Motor de carrera: `cultoAccion` (programar, celebrar, invitar, representar, colaborar, decidir, acontecimiento, solicitar extraordinaria, preparar/celebrar/evaluar procesión). Costes por `fondo()` (libro de movimientos), acciones de la semana, estado en `c.culto` (guardado, exportación e importación validados), cambio de año conserva relaciones y prestigio.
+- Interfaz: departamento «Cultos y relaciones» (solo carrera), con actos, relaciones, acontecimientos y procesiones extraordinarias y procesión del año.
+- Motor jugado generado desde los módulos (`scripts/sincronizar_motor.py`); equivalencia y CSP comprobadas.
+- Pruebas: CAR-CU01..06 (motor), CMG-CUL (navegador: programar, invitar, procesión completa, guardar y recargar).
+- Pendiente: mostrar en la interfaz el coste/efecto de cada decisión antes de confirmar; acontecimientos solo se registran por botón (sin disparo del propio juego); vista móvil sin probar en el visor real.

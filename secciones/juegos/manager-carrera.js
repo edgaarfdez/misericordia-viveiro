@@ -843,13 +843,58 @@
 
   // ---------- Guardar, exportar, importar y migrar ----------
   const LIM = 700000;
+  // ---------- Dimensión religiosa y procesional (ManagerCulto conectado a la partida) ----------
+  // Estado en c.culto (se guarda, exporta e importa con la partida). Los costes salen por fondo(): el libro los registra.
+  // La caja de culto es el fondo de funcionamiento (o los recursos de la temporada en semanas); las acciones son c.acciones.
+  const CULTO_ETAPAS = ["semanas", "post"];
+  const CULTO_CLAVES = ["anio", "revision", "semilla", "actos", "procesiones", "extraordinarias", "eventosImportantes", "relaciones", "historial", "prestigio"];
+  const potCulto = c => (c.etapa === "semanas" && c.temporada ? c.temporada.recursos : c.economia.fondos.funcionamiento);
+  const accionesCulto = c => (c.etapa === "semanas" && c.temporada ? c.temporada.acciones : c.acciones);
+  function cultoEstado(c) {
+    const CU = global.ManagerCulto;
+    if (!c.culto) return CU.crearEstado({ anio: c.anio, caja: 0, acciones: 0, hermanos: 1, prestigio: 40, semilla: c.rng % 100000 });
+    if (c.culto.anio === c.anio) return c.culto;
+    // Cambio de año: se conservan relaciones, prestigio, historial y acontecimientos; se reinician actos y procesiones.
+    const v = c.culto;
+    return { ...CU.crearEstado({ anio: c.anio, caja: 0, acciones: 0, hermanos: 1, prestigio: v.prestigio, semilla: v.semilla }), relaciones: v.relaciones, historial: v.historial, extraordinarias: v.extraordinarias, eventosImportantes: v.eventosImportantes, revision: v.revision };
+  }
+  const CULTO_ACCIONES = {
+    programar: (CU, a) => CU.programarActo(a.sub, { actoId: a.id, fecha: a.fecha, simulado: !!a.simulado }),
+    celebrar: (CU, a) => CU.ejecutarActo(a.sub, { actoId: a.id, fecha: a.fecha }),
+    invitar: (CU, a) => CU.invitar(a.sub, a.id),
+    representar: (CU, a) => CU.representar(a.sub, a.id),
+    colaborar: (CU, a) => CU.colaborar(a.sub, a.id, a.acto),
+    decidir: (CU, a) => CU.decidir(a.sub, a.id, a.decision),
+    acontecimiento: (CU, a) => CU.registrarAcontecimiento(a.sub, a.evento),
+    solicitarExtra: (CU, a) => CU.solicitarExtraordinaria(a.sub, a.evento),
+    preparar: (CU, a) => CU.prepararProcesion(a.sub, a.datos),
+    ejecutarProcesion: (CU, a) => CU.ejecutarProcesion(a.sub),
+    evaluarProcesion: (CU, a) => CU.evaluarProcesion(a.sub)
+  };
+  // Operación única de culto: valida con ManagerCulto, cobra por fondo() y descuenta acciones. Lanza el código si se rechaza.
+  function cultoAccion(D, C, c0, tipo, a) {
+    const c = copia(c0);
+    if (!CULTO_ETAPAS.includes(c.etapa)) throw new Error("fuera_de_etapa");
+    if (!CULTO_ACCIONES[tipo]) throw new Error("carga_invalida");
+    const cu = copia(cultoEstado(c)), caja0 = potCulto(c), enSem = c.etapa === "semanas" && !!c.temporada;
+    const sub = { ...cu, caja: caja0, acciones: accionesCulto(c), hermanos: c.hermandad.hermanos };
+    const r = CULTO_ACCIONES[tipo](global.ManagerCulto, { ...(a || {}), sub });
+    if (!r || !r.ok) throw new Error(r ? r.codigo : "carga_invalida");
+    const n = r.estado, delta = Math.round((n.caja - caja0) * 10) / 10;
+    if (delta) fondo(c, "funcionamiento", delta);
+    if (enSem) c.temporada.acciones = n.acciones; else c.acciones = n.acciones;
+    const { caja, acciones, hermanos, ...resto } = n;
+    c.culto = resto;
+    return c;
+  }
   function validarEstado(D, C, x) {
     const mal = m => { throw new Error(m); };
     const num = (v, a, b, n) => { if (typeof v !== "number" || !isFinite(v) || v < a || v > b) mal(`valor fuera de rango: ${n}`); };
     const obj = v => v && typeof v === "object" && !Array.isArray(v);
     const claves = (o, lista, n) => { if (!obj(o)) mal(n); for (const k of Object.keys(o)) if (!lista.includes(k)) mal(`${n}: campo inesperado`); };
     if (!obj(x) || x.v !== VERSION) mal("no es una partida de la versión 2");
-    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final"], "partida");
+    if (x.culto !== undefined) { claves(x.culto, CULTO_CLAVES, "culto"); if (typeof x.culto.anio !== "number" || typeof x.culto.prestigio !== "number" || x.culto.prestigio < 0 || x.culto.prestigio > 100) mal("culto: valores"); for (const k of ["actos", "procesiones", "extraordinarias", "eventosImportantes", "relaciones", "historial"]) if (!Array.isArray(x.culto[k])) mal("culto: " + k); }
+    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final", "culto"], "partida");
     if (!["carrera", "temporada"].includes(x.modo)) mal("modo");
     if (!D.dificultades.some(f => f.id === x.dificultad)) mal("dificultad");
     if (!C.escenarios.some(s => s.id === x.escenario)) mal("escenario");
@@ -934,6 +979,6 @@
     VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, tienda: TIENDA, comprar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
     terminarSemana, faseJueves, decidirJueves, continuar, accionesCarrera, impedimentoCarrera, hacerCarrera, reasignar, terminarTurno, responder, leer,
     puedeIniciar, iniciarProyecto, trabajarProyecto, impedimentoProyecto, delegar, documental, produccion, asistente, actosDisponibles, capacidad, recursosAniversario,
-    celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia
+    celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, cultoAccion, cultoEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia
   });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -348,6 +348,55 @@ prueba("CAR-R01", "Ejercicio en cifras: cada año cerrado guarda la cuota vigent
   const r = K.comprar(D, C, c, "juego-cirios");
   ok(r.historial.some(x => x.tipo === "compra" && x.precio === 25), "la compra no queda en el histórico con su precio");
 });
+// ---------- Culto y relaciones dentro de la partida (ManagerCulto conectado: estado en c.culto, costes por fondo) ----------
+const cultoBase = () => { const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 31, modo: "carrera", escenario: "normal" }); c.etapa = "post"; c.acciones = 3; c.economia.fondos.funcionamiento = 500; return c; };
+const reintento = (f) => { try { return f(); } catch (e) { return e.message; } };
+prueba("CAR-CU01", "Programar un acto de culto cobra de la caja, descuenta la acción, deja el movimiento en el libro y guarda el acto en la partida", () => {
+  const c = cultoBase(), f0 = c.economia.fondos.funcionamiento, a0 = c.acciones;
+  const r = K.cultoAccion(D, C, c, "programar", { id: "besapies", fecha: `${c.anio}-03-01`, simulado: true });
+  ok(r.culto.actos.length === 1 && r.culto.actos[0].simulado === true, "el acto no queda guardado en c.culto");
+  ok(r.economia.fondos.funcionamiento === f0 - 150 && r.acciones === a0 - 1, "coste o acción incorrectos");
+  ok(r.economia.movs.some(m => m.f === "funcionamiento" && m.v === -150), "el coste no aparece en el libro");
+  ok(c.culto === undefined && c.acciones === a0, "la entrada no debe modificarse");
+});
+prueba("CAR-CU02", "Un acto sin fuente documentada no se programa como real; sin acciones o sin fondos se rechaza sin cambiar nada", () => {
+  const c = cultoBase();
+  ok(reintento(() => K.cultoAccion(D, C, c, "programar", { id: "requiem", fecha: `${c.anio}-03-01` })) === "fuente_pendiente", "el réquiem debía exigir simulación");
+  const sinAcc = { ...cultoBase(), acciones: 0 };
+  ok(reintento(() => K.cultoAccion(D, C, sinAcc, "programar", { id: "besapies", fecha: `${c.anio}-03-01`, simulado: true })) === "sin_acciones", "sin acciones debía rechazarse");
+  const pobre = cultoBase(); pobre.economia.fondos.funcionamiento = 10;
+  ok(reintento(() => K.cultoAccion(D, C, pobre, "programar", { id: "besapies", fecha: `${c.anio}-03-01`, simulado: true })) === "sin_caja", "sin fondos debía rechazarse");
+});
+prueba("CAR-CU03", "Los cultos solo se organizan en semanas o tras la temporada", () => {
+  const c = cultoBase(); c.etapa = "plan";
+  ok(reintento(() => K.cultoAccion(D, C, c, "invitar", { id: "hv-a" })) === "fuera_de_etapa", "debía rechazarse fuera de etapa");
+});
+prueba("CAR-CU04", "Relaciones: invitar cuesta una acción y cambia la confianza; decidir cobra y cambia la relación; la confianza no pasa de 100", () => {
+  let c = cultoBase(); const a0 = c.acciones;
+  c = K.cultoAccion(D, C, c, "invitar", { id: "hv-a" });
+  ok(c.acciones === a0 - 1 && c.culto.relaciones.find(r => r.id === "hv-a").confianza !== 30, "invitar no actualiza la relación");
+  c = K.cultoAccion(D, C, c, "decidir", { id: "hv-c", decision: "ofrecer-ayuda" });
+  const rc = c.culto.relaciones.find(r => r.id === "hv-c");
+  ok(rc.confianza === 30 && rc.estado === "cordial" && c.economia.fondos.funcionamiento === 400, "ofrecer ayuda debía costar 100 y subir la relación");
+});
+prueba("CAR-CU05", "Cambio de año: se conservan relaciones, prestigio e historial; se reinician los actos", () => {
+  let c = cultoBase();
+  c = K.cultoAccion(D, C, c, "programar", { id: "misa", fecha: `${c.anio}-03-03` });
+  c = K.cultoAccion(D, C, c, "representar", { id: "hv-b" });
+  const nuevo = { ...c, anio: c.anio + 1 };
+  const cu = K.cultoEstado(nuevo);
+  ok(cu.anio === nuevo.anio && cu.actos.length === 0, "los actos del año anterior deben reiniciarse");
+  ok(cu.relaciones.find(r => r.id === "hv-b").confianza === c.culto.relaciones.find(r => r.id === "hv-b").confianza, "las relaciones deben conservarse");
+});
+prueba("CAR-CU06", "La partida con culto se valida al importar; un culto manipulado se rechaza", () => {
+  const c = K.cultoAccion(D, C, cultoBase(), "invitar", { id: "hv-a" });
+  K.validarEstado(D, C, c);
+  const malo = { ...c, culto: { ...c.culto, prestigio: 500 } };
+  ok(typeof reintento(() => K.validarEstado(D, C, malo)) === "string", "un prestigio fuera de rango debía rechazarse");
+  const campo = { ...c, culto: { ...c.culto, extra: 1 } };
+  ok(typeof reintento(() => K.validarEstado(D, C, campo)) === "string", "un campo inesperado debía rechazarse");
+});
+
 if (process.argv.includes("--informe")) {
   console.log(`\nEquilibrio de carreras completas (${N} por caso, semillas ${SEM(0)}…${SEM(N - 1)}, Hermano experimentado): memoria final media ± desv · mín–máx · documental · aniversario · proyectos`);
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }

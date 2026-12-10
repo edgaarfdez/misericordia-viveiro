@@ -4,7 +4,7 @@ en el mismo orden y sin cambios, las líneas de los módulos que prueban los tes
 Deuda técnica: el motor inline se mantiene copiado, no generado (ver PROGRESO.md)."""
 import difflib, sys, pathlib
 BASE = pathlib.Path(__file__).resolve().parent.parent
-MODULOS = ["manager-motor.js", "manager-calendario.js", "manager-carrera.js"]
+MODULOS = ["manager-motor.js", "manager-calendario.js", "manager-culto.js", "manager-carrera.js"]
 html = (BASE / "juegos/cofradia-manager/index.html").read_text(encoding="utf-8")
 ini = html.index("/* Cofradía Manager — Misericordia: motor de simulación")
 fin = html.index("</script>", ini)
