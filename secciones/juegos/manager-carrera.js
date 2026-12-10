@@ -747,6 +747,21 @@
     const movA = (c.economia.movs || []).filter(m => m.a === c.anio && m.c !== "reasignacion");
     c.economia.historial.push({ anio: c.anio, ingresos: Math.round(movA.reduce((s, m) => s + (m.v > 0 ? m.v : 0), 0)), gastos: Math.round(movA.reduce((s, m) => s + (m.v < 0 ? -m.v : 0), 0)), cuota: cuotaDe(c), presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
     c.economia.remanente = Math.max(0, Math.min(Math.round(sobra * 0.3), Math.round(C.economia.base[c.dificultad] * 0.2)));
+    // Registro persistente de temporada: una entrada por año (sustituye la anterior, nunca duplica). Campos sin dato en el estado = null.
+    { const hist = c.economia.historial.find(h => h.anio === c.anio) || null, fotos = c.stats || [], prev = fotos.length >= 2 ? fotos[fotos.length - 2] : null, res = c.resultados.find(r => r.anio === c.anio) || null;
+      const rel = c.culto && Array.isArray(c.culto.relaciones) ? c.culto.relaciones : null;
+      const entrada = { anio: c.anio,
+        cofrades: { inicial: prev ? prev.hermanos : null, final: c.hermandad.hermanos },
+        ingresos: hist ? hist.ingresos : null, gastos: hist ? hist.gastos : null,
+        tesoreria: { inicio: null, fin: Math.round(Object.values(c.economia.fondos).reduce((a, b) => a + (+b || 0), 0)) },
+        patrimonio: fotos.length ? { media: fotos[fotos.length - 1].patrimonio, minimo: fotos[fotos.length - 1].patrimonioMin } : null,
+        restauraciones: null, instalaciones: null, cultos: null,
+        procesiones: res ? res.global : null, donaciones: null,
+        relaciones: rel ? rel.length : null, prestigio: c.culto && typeof c.culto.prestigio === "number" ? c.culto.prestigio : null,
+        confianza: rel && rel.length ? Math.round(rel.reduce((a, r) => a + r.confianza, 0) / rel.length) : null,
+        objetivos: null, hitos: c.historial.filter(h => h.a === c.anio && h.tipo === "hecho").map(h => ({ r: h.r, id: h.id || null })).slice(0, 10) };
+      c.temporadas = (c.temporadas || []).filter(t => t.anio !== c.anio).concat([entrada]).sort((a, b) => a.anio - b.anio);
+    }
     F.funcionamiento = 0; F.conservacion = 0; F.formacion = 0; F.proyectos = Math.round(Math.max(0, F.proyectos) * 0.5);
     c.anuales.push(bal);
     c.stats.push(foto(D, C, c));
@@ -974,7 +989,8 @@
     if (!obj(x) || x.v !== VERSION) mal("no es una partida de la versión 2");
     if (x.culto !== undefined) { claves(x.culto, CULTO_CLAVES, "culto"); if (typeof x.culto.anio !== "number" || typeof x.culto.prestigio !== "number" || x.culto.prestigio < 0 || x.culto.prestigio > 100) mal("culto: valores"); for (const k of ["actos", "procesiones", "extraordinarias", "eventosImportantes", "relaciones", "historial"]) if (!Array.isArray(x.culto[k])) mal("culto: " + k); }
     if (x.almacen !== undefined) { const e = ManagerAlmacen_.validar(x.almacen); if (e) mal(e); }
-    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final", "culto", "almacen"], "partida");
+    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final", "culto", "almacen", "temporadas"], "partida");
+    if (x.temporadas !== undefined) { if (!Array.isArray(x.temporadas) || x.temporadas.length > 40) mal("temporadas: formato no válido"); const años = x.temporadas.map(t => { if (!obj(t) || !Number.isInteger(t.anio)) mal("temporadas: entrada no válida"); return t.anio; }); if (new Set(años).size !== años.length) mal("temporadas: duplicadas"); }
     if (!["carrera", "temporada"].includes(x.modo)) mal("modo");
     if (!D.dificultades.some(f => f.id === x.dificultad)) mal("dificultad");
     if (!C.escenarios.some(s => s.id === x.escenario)) mal("escenario");
