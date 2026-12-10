@@ -31,4 +31,13 @@ for attrs, cuerpo in re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S):
         csp_ok = False
         print("✘ CSP: falta hash de script inline", h)
 print(("✔" if csp_ok else "✘"), "CSP: todos los scripts inline ejecutables tienen hash")
-sys.exit(0 if (ok and csp_ok) else 1)
+# CSP de estilos: cada bloque <style> de la página debe tener su hash en style-src (si no, el navegador no lo aplica).
+style_ok = True
+shash = set(re.findall(r"'sha256-([^']+)'", re.search(r"style-src([^;]*)", csp).group(1)))
+for cuerpo in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
+    hh = base64.b64encode(hashlib.sha256(cuerpo.encode("utf-8")).digest()).decode()
+    if hh not in shash:
+        style_ok = False
+        print("✘ CSP: falta hash de estilo", hh)
+print(("✔" if style_ok else "✘"), "CSP: todos los bloques <style> tienen hash en style-src")
+sys.exit(0 if (ok and csp_ok and style_ok) else 1)
