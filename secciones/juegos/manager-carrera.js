@@ -167,9 +167,40 @@
     if (c.acciones < 1) throw new Error("sin-acciones");
     if (c.economia.fondos[it.fondo] < it.precio) throw new Error("sin-fondos");
     c.acciones--; fondo(c, it.fondo, -it.precio);
+    if (ManagerAlmacen_.libres(almacenEstado(c), c.economia.inventario) < 1) throw new Error("almacen-lleno");
     c.economia.inventario = (c.economia.inventario || []).concat([it.id]);
-    if (c.economia.inventario.length > 60) throw new Error("almacén lleno");
     anotar(c, "compra", { id: it.id, precio: it.precio });
+    return c;
+  }
+  // Almacén: estado perezoso; ampliaciones y anexo cuestan conservación y acciones (solo en turnos mensuales)
+  const ManagerAlmacen_ = global.ManagerAlmacen;
+  function almacenEstado(c) { return c.almacen ? { nivel: c.almacen.nivel, anexo: c.almacen.anexo, descuidado: c.almacen.descuidado } : ManagerAlmacen_.estadoInicial(); }
+  function almacenAccion(D, C, c0, tipo) {
+    const c = copia(c0);
+    if (!["semanas", "post"].includes(c.etapa)) throw new Error("fuera_de_etapa");
+    const enSem = c.etapa === "semanas" && !!c.temporada;
+    const accAl = () => (enSem ? c.temporada.acciones : c.acciones);
+    const gastarAl = n => { if (enSem) c.temporada.acciones -= n; else c.acciones -= n; };
+    const a = almacenEstado(c);
+    if (tipo === "ampliar") {
+      const x = ManagerAlmacen_.siguienteAmpliacion(a); if (!x) throw new Error("almacen-maximo");
+      if (accAl() < x.acciones) throw new Error("sin-acciones");
+      if (c.economia.fondos.conservacion < x.coste) throw new Error("sin-fondos");
+      gastarAl(x.acciones); fondo(c, "conservacion", -x.coste); a.nivel++; anotar(c, "almacen", { id: x.id });
+    } else if (tipo === "anexo") {
+      if (!ManagerAlmacen_.puedeAnexo(a)) throw new Error("almacen-anexo-no-disponible");
+      const x = ManagerAlmacen_.ANEXO;
+      if (accAl() < x.acciones) throw new Error("sin-acciones");
+      if (c.economia.fondos.conservacion < x.coste) throw new Error("sin-fondos");
+      gastarAl(x.acciones); fondo(c, "conservacion", -x.coste); a.anexo = true; anotar(c, "almacen", { id: x.id });
+    } else if (tipo === "mantener") {
+      if (!a.descuidado) throw new Error("almacen-sin-revisar");
+      const coste = Math.max(5, Math.round(ManagerAlmacen_.mantenimientoAnual(a) * 0.1));
+      if (accAl() < 1) throw new Error("sin-acciones");
+      if (c.economia.fondos.conservacion < coste) throw new Error("sin-fondos");
+      gastarAl(1); fondo(c, "conservacion", -coste); a.descuidado = false; anotar(c, "almacen", { id: "mantenimiento" });
+    } else throw new Error("carga_invalida");
+    c.almacen = a;
     return c;
   }
   function registrarPlan(c, P) {
@@ -643,7 +674,7 @@
     for (const f of C.fichas) {
       if (f.especial) continue;
       const p = c.patrimonio[f.id];
-      let k = 1; if (c.banderas["almacen-mejorado"]) k *= 0.65; if (c.banderas["espacio-cedido"]) k *= 0.9; if (c.banderas["inventario"]) k *= 0.85; if (p.revisada === c.anio) k *= 0.8; if (c.banderas["plan-humedad"]) k *= 0.9;
+      let k = 1; if (c.banderas["almacen-mejorado"]) k *= 0.65; if (c.banderas["espacio-cedido"]) k *= 0.9; if (c.banderas["inventario"]) k *= 0.85; if (p.revisada === c.anio) k *= 0.8; if (c.banderas["plan-humedad"]) k *= 0.9; if (c.almacen && c.almacen.descuidado) k *= 1.2;
       p.cond = r1(lim(p.cond - f.desgaste * k * (0.8 + azar(c) * 0.4), 0, 100));
     }
     // Hermandad (evolución simulada): depende de comunicación, convivencia, acogida y relevo; no es el objetivo
@@ -664,6 +695,8 @@
     c.ind.comunicacion = r1(lim(c.ind.comunicacion - (c.banderas["plan-comunicacion"] ? 3 : 7), 0, 100)); c.ind.coordinacion = r1(lim(c.ind.coordinacion - 6, 0, 100));
     // Economía: lo que sobra de los fondos de uso pasa en parte al año siguiente; la reserva se conserva
     const F = c.economia.fondos, sobra = F.funcionamiento + F.conservacion + F.formacion + F.proyectos;
+    // Almacén: mantenimiento anual desde conservación; si no alcanza, queda descuidado (más desgaste del patrimonio)
+    { const a = almacenEstado(c), m = ManagerAlmacen_.mantenimientoAnual(a); if (m > 0) { const pagado = Math.min(m, Math.max(0, c.economia.fondos.conservacion)); if (pagado) fondo(c, "conservacion", -pagado); c.almacen = { ...a, descuidado: pagado < m }; } }
     const bal = balanceAnual(D, C, c);
     const movA = (c.economia.movs || []).filter(m => m.a === c.anio && m.c !== "reasignacion");
     c.economia.historial.push({ anio: c.anio, ingresos: Math.round(movA.reduce((s, m) => s + (m.v > 0 ? m.v : 0), 0)), gastos: Math.round(movA.reduce((s, m) => s + (m.v < 0 ? -m.v : 0), 0)), cuota: cuotaDe(c), presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
@@ -894,7 +927,8 @@
     const claves = (o, lista, n) => { if (!obj(o)) mal(n); for (const k of Object.keys(o)) if (!lista.includes(k)) mal(`${n}: campo inesperado`); };
     if (!obj(x) || x.v !== VERSION) mal("no es una partida de la versión 2");
     if (x.culto !== undefined) { claves(x.culto, CULTO_CLAVES, "culto"); if (typeof x.culto.anio !== "number" || typeof x.culto.prestigio !== "number" || x.culto.prestigio < 0 || x.culto.prestigio > 100) mal("culto: valores"); for (const k of ["actos", "procesiones", "extraordinarias", "eventosImportantes", "relaciones", "historial"]) if (!Array.isArray(x.culto[k])) mal("culto: " + k); }
-    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final", "culto"], "partida");
+    if (x.almacen !== undefined) { const e = ManagerAlmacen_.validar(x.almacen); if (e) mal(e); }
+    claves(x, ["v", "modo", "dificultad", "semilla", "rng", "escenario", "anio", "etapa", "turno", "reloj", "acciones", "economia", "hermandad", "equipos", "patrimonio", "archivo", "gj", "ind", "proyectos", "documental", "bandeja", "nMsg", "programados", "vistos", "vistosAnio", "banderas", "banderasAnio", "usos", "usosTurno", "mods", "pendTemporada", "temporada", "resultados", "anuales", "stats", "historial", "logros", "objetivos", "anioCont", "aniversario", "final", "culto", "almacen"], "partida");
     if (!["carrera", "temporada"].includes(x.modo)) mal("modo");
     if (!D.dificultades.some(f => f.id === x.dificultad)) mal("dificultad");
     if (!C.escenarios.some(s => s.id === x.escenario)) mal("escenario");
@@ -979,6 +1013,6 @@
     VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, tienda: TIENDA, comprar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
     terminarSemana, faseJueves, decidirJueves, continuar, accionesCarrera, impedimentoCarrera, hacerCarrera, reasignar, terminarTurno, responder, leer,
     puedeIniciar, iniciarProyecto, trabajarProyecto, impedimentoProyecto, delegar, documental, produccion, asistente, actosDisponibles, capacidad, recursosAniversario,
-    celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, cultoAccion, cultoEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia
+    celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, cultoAccion, cultoEstado, almacenAccion, almacenEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia
   });
 })(typeof window !== "undefined" ? window : globalThis);

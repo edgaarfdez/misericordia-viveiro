@@ -38,3 +38,11 @@ Bloqueos y decisiones: ver PENDIENTES.md.
 - Motor jugado generado desde los módulos (`scripts/sincronizar_motor.py`); equivalencia y CSP comprobadas.
 - Pruebas: CAR-CU01..06 (motor), CMG-CUL (navegador: programar, invitar, procesión completa, guardar y recargar).
 - Pendiente: mostrar en la interfaz el coste/efecto de cada decisión antes de confirmar; acontecimientos solo se registran por botón (sin disparo del propio juego); vista móvil sin probar en el visor real.
+
+## Almacenes conectados a la partida (2026-12-10)
+- Motor: `secciones/juegos/manager-almacen.js` (capacidad en plazas: base 12, tres ampliaciones de 6, anexo de 10; el trono del Ecce-Homo ocupa una plaza desde el inicio sin coste). `almacenAccion` en carrera: ampliar, anexo y revisar (acciones de temporada en semanas y de mes en turnos mensuales).
+- Mantenimiento anual desde conservación; si no alcanza, el almacén queda descuidado y el patrimonio se desgasta más.
+- La tienda ya no compra si no hay plaza libre (`almacen-lleno`).
+- Interfaz: departamento «Almacenes» con escena de plazas (2.5D en escritorio, plana en móvil), selección con información y acciones.
+- Pruebas: CAR-AL01..04 y CMG-ALM (navegador: trono presente, selección, ampliación con cobro y persistencia tras recargar).
+- Pendiente: escena con objetos ilustrados propios (ahora plazas con color), estanterías y vitrinas diferenciadas, colocación manual de piezas, casa de hermandad (no iniciada).

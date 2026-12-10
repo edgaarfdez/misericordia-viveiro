@@ -42,7 +42,7 @@ export function datosCarrera(base) {
   }
   return c;
 }
-export const ARCHIVOS_MANAGER = ["manager-motor.js", "manager-calendario.js", "manager-culto.js", "manager-carrera.js"];
+export const ARCHIVOS_MANAGER = ["manager-motor.js", "manager-calendario.js", "manager-culto.js", "manager-almacen.js", "manager-carrera.js"];
 
 export function validarManager(base) {
   const { CofradiaManager: M } = cargarMotor(base);

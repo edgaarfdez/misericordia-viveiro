@@ -351,6 +351,38 @@ prueba("CAR-R01", "Ejercicio en cifras: cada año cerrado guarda la cuota vigent
 // ---------- Culto y relaciones dentro de la partida (ManagerCulto conectado: estado en c.culto, costes por fondo) ----------
 const cultoBase = () => { const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 31, modo: "carrera", escenario: "normal" }); c.etapa = "post"; c.acciones = 3; c.economia.fondos.funcionamiento = 500; return c; };
 const reintento = (f) => { try { return f(); } catch (e) { return e.message; } };
+const almBase = () => { const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 37, modo: "carrera", escenario: "normal" }); c.etapa = "post"; c.acciones = 6; c.economia.fondos.funcionamiento = 500; c.economia.fondos.conservacion = 800; return c; };
+prueba("CAR-AL01", "El almacén empieza con doce plazas: el trono ocupa una desde el inicio sin coste, y comprar ocupa una plaza libre", () => {
+  const c = almBase(), AL = ctx.ManagerAlmacen;
+  ok(AL.ocupacion(K.almacenEstado(c), c.economia.inventario).total === 12, "capacidad inicial incorrecta");
+  ok(AL.ocupacion(K.almacenEstado(c), c.economia.inventario).usadas === 1, "el trono debe ocupar una plaza desde el inicio");
+  const f0 = c.economia.fondos.funcionamiento, r = K.comprar(D, C, c, "hachones");
+  ok(r.economia.inventario.length === 1 && r.economia.fondos.funcionamiento === f0 - 45, "la compra no ocupa plaza o no cobra");
+});
+prueba("CAR-AL02", "Ampliar cuesta conservación y acciones, sube la capacidad y el mantenimiento anual; sin fondos o acciones no cambia nada", () => {
+  const c = almBase(), AL = ctx.ManagerAlmacen;
+  const r = K.almacenAccion(D, C, c, "ampliar");
+  ok(AL.plazasDe(r.almacen) === 18 && r.almacen.nivel === 1, "la ampliación no sube la capacidad");
+  ok(r.economia.fondos.conservacion === 800 - 120 && r.acciones === 5, "coste o acción de la ampliación incorrectos");
+  ok(reintento(() => K.almacenAccion(D, C, { ...almBase(), acciones: 0 }, "ampliar")) === "sin-acciones", "sin acciones debía rechazarse");
+  ok(reintento(() => K.almacenAccion(D, C, { ...almBase(), economia: { ...almBase().economia, fondos: { ...almBase().economia.fondos, conservacion: 10 } } }, "ampliar")) === "sin-fondos", "sin fondos debía rechazarse");
+});
+prueba("CAR-AL03", "El anexo exige una ampliación previa; el almacén lleno no admite compras (sin cambios en fondos)", () => {
+  const c = almBase();
+  ok(reintento(() => K.almacenAccion(D, C, c, "anexo")) === "almacen-anexo-no-disponible", "el anexo debía exigir ampliación");
+  const r1 = K.almacenAccion(D, C, c, "ampliar");
+  const r2 = K.almacenAccion(D, C, r1, "anexo");
+  ok(r2.almacen.anexo === true && ctx.ManagerAlmacen.plazasDe(r2.almacen) === 28, "el anexo no suma sus plazas");
+  const lleno = { ...almBase(), economia: { ...almBase().economia, inventario: Array.from({ length: 11 }, () => "hachones") } };
+  ok(reintento(() => K.comprar(D, C, lleno, "hachones")) === "almacen-lleno", "un almacén lleno debía rechazar la compra");
+});
+prueba("CAR-AL04", "El almacén descuidado por falta de mantenimiento se revisa con una acción y el estado persiste al importar", () => {
+  const c = almBase();
+  const d = K.almacenAccion(D, C, { ...c, almacen: { nivel: 1, anexo: false, descuidado: true } }, "mantener");
+  ok(d.almacen.descuidado === false && d.acciones === c.acciones - 1, "la revisión no quita el descuido o no cuesta acción");
+  const i = K.importar(D, C, K.exportar(d));
+  ok(i.carrera.almacen.nivel === 1 && ctx.ManagerAlmacen.plazasDe(i.carrera.almacen) === 18, "el almacén no persiste al exportar e importar");
+});
 prueba("CAR-CU01", "Programar un acto de culto cobra de la caja, descuenta la acción, deja el movimiento en el libro y guarda el acto en la partida", () => {
   const c = cultoBase(), f0 = c.economia.fondos.funcionamiento, a0 = c.acciones;
   const r = K.cultoAccion(D, C, c, "programar", { id: "besapies", fecha: `${c.anio}-03-01`, simulado: true });

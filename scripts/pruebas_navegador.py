@@ -840,7 +840,7 @@ def manager_carrera(c, n):
     c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza la Cuaresma")
     mg_cerrar_eventos(p)
     deps = p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)")
-    c.debe(len(deps) == 14, f"la carrera no tiene catorce departamentos ({len(deps)})")
+    c.debe(len(deps) == 15, f"la carrera no tiene quince departamentos ({len(deps)})")
     for d in deps:
         p.locator(f'.mg-dep[data-dep="{d}"]').click()
         c.debe(p.locator(".mg-vista h3").count() >= 1, f"{d}: la vista está vacía")
@@ -952,6 +952,29 @@ def manager_cultos(c, n):
     p.locator('[data-k="cargar:1"]').click(); esperar(p, "document.querySelector('.mg-hud')")
     c.debe(p.evaluate("ManagerUI.est.S.culto.actos.length") == 1 and p.evaluate("ManagerUI.est.S.culto.procesiones[0].estado") == "evaluada", "la partida no conserva los cultos tras recargar")
     c.debe(p.evaluate("ManagerUI.est.S.culto.relaciones.find(r => r.id === 'hv-a').confianza") != 30, "la relación no se conserva tras recargar")
+
+@nprueba("CMG-ALM", "Cofradía Manager: almacenes en escena 2.5D jugable: trono desde el inicio, selección de plazas, ampliación que cobra y sube la capacidad, y persistencia tras guardar y recargar")
+def manager_almacen(c, n):
+    p = n.nueva(ruta="juegos/cofradia-manager/", accept_downloads=True); esperar(p, "document.querySelector('.mg-portada')", 8000)
+    mg_elegir(p, dificultad="principiante", semilla="7", tutorial="omitir")
+    p.get_by_role("button", name="Aprobar el plan y empezar la Cuaresma").click()
+    esperar(p, "document.querySelector('.mg-hud')"); mg_cerrar_eventos(p)
+    p.locator('[data-dep="almacen"]').click(); esperar(p, "document.querySelector('.mg-escena')", 5000)
+    c.debe(p.locator(".mg-plaza").count() == 12, "el almacén inicial no tiene doce plazas")
+    c.debe(p.locator(".mg-plaza.trono").count() == 1, "el trono del Ecce-Homo no está en el almacén desde el inicio")
+    p.evaluate("(S => { S.economia.fondos.conservacion = 500; if (S.etapa === 'semanas' && S.temporada) S.temporada.acciones = 4; else S.acciones = 4; })(ManagerUI.est.S)")
+    p.locator('[data-k="almacen-1"]').click()
+    c.debe(p.locator(".mg-escena").locator("[aria-pressed=true]").count() == 1, "la plaza seleccionada no se marca")
+    c.debe(re.search(r"Plaza libre", p.locator("section.mg-sec[aria-live]").inner_text()) is not None, "el panel no muestra la plaza libre")
+    f0 = p.evaluate("ManagerUI.est.S.economia.fondos.conservacion")
+    p.locator('[data-k="almacen-ampliar"]').click()
+    c.debe(p.evaluate("ManagerUI.est.S.almacen.nivel") == 1, "la ampliación no se aplica")
+    c.debe(p.locator(".mg-plaza").count() == 18, "la ampliación no muestra las nuevas plazas")
+    c.debe(p.evaluate("ManagerUI.est.S.economia.fondos.conservacion") == f0 - 120, "la ampliación no cobra de conservación")
+    p.locator(".mg-partida summary").click(); p.locator('[data-k="guardar:1"]').click()
+    n.ir(p, "juegos/cofradia-manager/"); esperar(p, "document.querySelector('.mg-portada')")
+    p.locator('[data-k="cargar:1"]').click(); esperar(p, "document.querySelector('.mg-hud')")
+    c.debe(p.evaluate("ManagerUI.est.S.almacen.nivel") == 1, "la ampliación no persiste tras recargar")
 
 @nprueba("CMG-OPC", "Cofradía Manager: gallego, tres ranuras de guardado solo si se pide, autoguardado opcional, migración de partidas 1.0, recuperación de un guardado dañado, importación con validación estricta y movimiento reducido", grupo="Juegos")
 def manager_opciones(c, n):

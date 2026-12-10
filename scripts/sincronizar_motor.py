@@ -10,7 +10,7 @@ scripts/pruebas_equivalencia.py verifica después el resultado."""
 import base64, hashlib, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PAGINA = RAIZ / "juegos/cofradia-manager/index.html"
-MODULOS = ["manager-motor.js", "manager-calendario.js", "manager-culto.js", "manager-carrera.js"]
+MODULOS = ["manager-motor.js", "manager-calendario.js", "manager-culto.js", "manager-almacen.js", "manager-carrera.js"]
 INI, FIN = "/* Cofradía Manager — Misericordia: motor de simulación", "/* Textos de la interfaz de Cofradía Manager"
 def sha(t): return base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode()
 def motor():
