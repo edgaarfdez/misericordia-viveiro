@@ -13,12 +13,18 @@ Con «Deploy from a branch», el robot nocturno guardaba el Evangelio en `main`,
 | Cuándo se ejecuta | Qué hace |
 |---|---|
 | Cada noche, 22:17 y 23:17 UTC (al menos una cae pasada la medianoche de Madrid, en invierno y en verano) | Ciclo completo |
-| Reintentos a las 04:47 y 10:47 UTC | Ciclo completo; recupera fallos temporales de Vatican News |
+| Intentos de respaldo a las 02:47, 05:47, 08:47, 11:47, 14:47, 17:47 y 20:47 UTC | Primero, el trabajo «decidir» mira la web publicada (`version.json`). Si ya se generó hoy, en el día de Madrid, con el Evangelio de hoy y 6 días más, termina en segundos sin publicar; si no, hace el ciclo completo |
 | Cada push a `main` | Ciclo completo: las noticias se publican al momento |
 | A mano: Actions → Publicar web → Run workflow | Ciclo completo. Con «saltar_evangelio» publica sin consultar Vatican News, útil para una noticia urgente con la fuente caída |
 | Pull requests | Solo construye y comprueba; nunca escribe ni publica |
 
-Las tareas programadas de GitHub pueden retrasarse o descartarse en momentos de carga, y en repositorios públicos se desactivan tras 60 días sin actividad. Los commits diarios del Evangelio mantienen esa actividad; aun así, los 4 horarios y los 7 días guardados por adelantado cubren varios días de fallos.
+Las tareas programadas de GitHub pueden retrasarse o descartarse en momentos de carga. Ocurrió la primera noche (6-7 de diciembre de 2026): no se ejecutó ninguna. Por eso hay nueve intentos al día y basta con que uno llegue a correr.
+
+Además, el Evangelio se guarda con 7 días de adelanto, así que la web lo sigue mostrando aunque falten varios días seguidos. Si quedan menos de 3 días por delante, se abre un aviso.
+
+En repositorios públicos, las tareas programadas se desactivan tras 60 días sin actividad. Los commits diarios del Evangelio mantienen esa actividad.
+
+Si alguna vez se desactivaran, se reactivan en Actions → Publicar web → «Enable workflow».
 
 ### Trabajos y permisos
 
@@ -66,6 +72,35 @@ No se usa ningún token personal. Las acciones de terceros están fijadas por co
 ### La web en hora de Madrid
 
 El «hoy» del Evangelio y de la agenda se calcula con `Intl.DateTimeFormat(…, { timeZone: "Europe/Madrid" })`, así que un visitante de otro huso horario ve el Evangelio del día de Viveiro.
+
+### Tareas programadas: retrasos de GitHub y cómo comprobarlas
+
+Diagnóstico del 7 de diciembre de 2026: la configuración era correcta.
+
+- `main` es la rama predeterminada y el flujo está activo. Las expresiones cron están en UTC.
+- El primer día parecía que no se ejecutaban porque GitHub las **retrasó unas cinco horas**:
+  - la de las 22:17 UTC arrancó a las 03:32;
+  - la de las 23:17 UTC arrancó a las 04:14.
+- Las dos publicaron y la verificación pública salió en verde.
+- Esos retrasos son normales en GitHub, sobre todo a medianoche UTC, y a veces descarta alguna ejecución.
+
+Por eso:
+
+- Hay nueve intentos al día, siempre en minutos que no son el comienzo de la hora.
+- Cada intento empieza por `decidir`, que termina en segundos si la web ya está al día. Así un intento retrasado que se
+  solapa con otro no repite trabajo, y `concurrency` nunca deja dos publicaciones a la vez.
+- Se guardan 7 días de Evangelio por adelantado: un día entero sin ejecuciones no se nota.
+- `decidir` anota en el resumen de cada ejecución qué programación la lanzó y **cuántos minutos tardó GitHub en
+  arrancarla**. Si pasa de 3 horas, lo marca como aviso.
+- `version.json` de la web pública dice de qué ejecución sale lo publicado (`evento`: `schedule`, `push`… · `ejecucion`
+  · `programacion`).
+- Para comprobar desde fuera que una tarea programada llegó a la web, abre
+  `https://edgaarfdez.github.io/misericordia-viveiro/version.json`: tienes que ver `"evento": "schedule"`, una fecha
+  `generado` de hoy y `evangelio_hasta` hoy + 6 días.
+- **Ejecución manual** (no demuestra la automatización, pero publica): Actions → Publicar web → Run workflow.
+- Si un día no se publica nada, el issue «Avisos de la web» no puede avisar, porque nada se ejecutó. La web sigue
+  mostrando el Evangelio guardado, y cuando quedan menos de 3 días el aviso sale en la siguiente ejecución. La revisión
+  semanal de Actions (guía del responsable, apartado 6) cubre ese hueco.
 
 ## Migración (requiere autorización del responsable)
 

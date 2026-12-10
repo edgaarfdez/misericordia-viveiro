@@ -59,7 +59,10 @@ manifiesto = hashlib.sha256("".join(f"{k}\0{v}\n" for k, v in sorted(huellas.ite
 textos = {k: v for k, v in huellas.items() if k.rsplit(".", 1)[-1] in ("html", "xml", "txt", "json")}
 version = {"commit": commit, "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "evangelio_sha256": huella, "evangelio_desde": dias[0] if dias else None, "evangelio_hasta": dias[-1] if dias else None,
-           "manifiesto_sha256": manifiesto, "textos": textos}
+           "manifiesto_sha256": manifiesto, "textos": textos,
+           # De qué ejecución sale lo publicado (permite comprobar desde fuera que una tarea programada llegó a la web)
+           "evento": os.environ.get("GITHUB_EVENT_NAME") or "local", "ejecucion": os.environ.get("GITHUB_RUN_ID") or None,
+           "programacion": os.environ.get("PROGRAMACION") or None}
 (DESTINO / "version.json").write_text(json.dumps(version, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 total, enlaces = 0, []

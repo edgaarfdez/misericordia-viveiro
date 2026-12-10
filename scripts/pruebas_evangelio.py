@@ -178,5 +178,27 @@ r = subprocess.run([sys.executable, str(tmpd / "scripts" / "evangelio.py"), "--c
 prueba("--comprobar-archivo acepta el archivo real", r.returncode == 0, r.stderr)
 shutil.rmtree(tmpd)
 
+# 9. Tareas programadas: ¿hace falta publicar? (GitHub retrasa o descarta algunas; se programan muchas al día)
+import importlib, os as _os
+sys.path.insert(0, str(RAIZ / "scripts"))
+for nombre, ahora_, gen, hasta, evento, esperado in [
+    ("ya publicada hoy con la semana completa: no se repite", "2026-12-07T09:00:00+01:00", "2026-12-07T00:20:00+00:00", "2026-12-13", "schedule", False),
+    ("publicada justo tras la medianoche de Madrid: cuenta como hoy", "2026-12-07T08:00:00+01:00", "2026-12-06T23:10:00+00:00", "2026-12-13", "schedule", False),
+    ("la publicada es de ayer: se publica", "2026-12-07T09:00:00+01:00", "2026-12-06T17:58:00+00:00", "2026-12-13", "schedule", True),
+    ("publicada hoy con la semana incompleta: se reintenta", "2026-12-07T09:00:00+01:00", "2026-12-07T01:00:00+00:00", "2026-12-10", "schedule", True),
+    ("día del cambio de hora (28-03-2027): fecha de Madrid correcta", "2027-03-28T12:00:00+02:00", "2027-03-27T23:30:00+00:00", "2027-04-03", "schedule", False),
+    ("push o ejecución manual: siempre se publica", "2026-12-07T09:00:00+01:00", "2026-12-07T00:20:00+00:00", "2026-12-13", "push", True)]:
+    _os.environ["EVANGELIO_AHORA"] = ahora_
+    import evangelio as _ev, decidir_publicacion as _d; importlib.reload(_ev); importlib.reload(_d)
+    s_, m_ = _d.decidir("x", evento, leer=lambda: {"generado": gen, "evangelio_hasta": hasta})
+    prueba("decidir: " + nombre, s_ == esperado, m_)
+s_, m_ = _d.decidir("x", "schedule", leer=lambda: (_ for _ in ()).throw(OSError("caída")))
+prueba("decidir: web publicada ilegible: se publica (ante la duda, publicar)", s_ is True, m_)
+from datetime import datetime, timezone as _tz
+prueba("retraso de una tarea programada: «17 22 * * *» que arranca a las 03:32 del día siguiente = 315 min", _d.retraso("17 22 * * *", datetime(2026, 12, 7, 3, 32, tzinfo=_tz.utc)) == 315)
+prueba("retraso: elige la hora programada más reciente (02:47 para las 04:14 = 87 min)", _d.retraso("47 2,5,8,11,14,17,20 * * *", datetime(2026, 12, 7, 4, 14, tzinfo=_tz.utc)) == 87)
+prueba("retraso: expresión que no entiende → None, sin romper", _d.retraso("*/5 * * * *", datetime(2026, 12, 7, 4, 14, tzinfo=_tz.utc)) is None)
+_os.environ.pop("EVANGELIO_AHORA", None)
+
 print(f"\n{'✔ Todas las pruebas del Evangelio superadas' if not fallos else f'✘ {len(fallos)} prueba(s) fallida(s)'}")
 sys.exit(1 if fallos else 0)

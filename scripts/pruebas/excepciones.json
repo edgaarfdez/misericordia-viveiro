@@ -1,0 +1,8 @@
+[
+  {
+    "prueba": "LEC-01",
+    "patron": "texto largo de menos de 16 px: .*(«Dejamos el antiguo blog|«Deixamos o antigo blog|«Será la noche del Jueves|«Será a noite do Xoves|«Hora prevista|«Banda Nuestra Señora|«Bandas que acompañaron|«Texto provisional|«Recorrido de 20\\d\\d; pendi|«Percorrido de 20\\d\\d; pend)",
+    "motivo": "Resúmenes de noticias (15,5 px) y avisos «pendiente de confirmación» de Procesión y Aviso legal (13 px). Subirlos a 16 px cambia la maqueta: pendiente de aprobación.",
+    "revisar": "2027-01-31"
+  }
+]

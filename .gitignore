@@ -3,3 +3,6 @@ __pycache__/
 _site/
 scripts/medicion/node_modules/
 informe-rendimiento/
+scripts/accesibilidad/node_modules/
+pruebas-resultados/
+copias/

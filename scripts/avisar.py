@@ -8,7 +8,7 @@ Lo ejecuta el último trabajo de .github/workflows/publicar.yml con el GITHUB_TO
 - Si todo está bien y había un issue abierto, comenta que se ha resuelto y lo cierra.
 
 Entradas por variables de entorno (nunca interpoladas en el script de la tarea):
-  RESULTADO_EVANGELIO, RESULTADO_CONSTRUIR, RESULTADO_NAVEGADOR, RESULTADO_DESPLEGAR, RESULTADO_VERIFICAR  (success/failure/skipped/cancelled)
+  RESULTADO_EVANGELIO, RESULTADO_CONSTRUIR, RESULTADO_NAVEGADOR, RESULTADO_DESPLEGAR, RESULTADO_VERIFICAR, RESULTADO_TRAS_PUBLICAR  (success/failure/skipped/cancelled)
   ESTADO_EVANGELIO (JSON de evangelio.py --estado), VERIFICACION (JSON de verificar_publicacion.py)
   GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, GITHUB_SERVER_URL, GITHUB_RUN_ID, AVISAR_A (opcional)
   --prueba: no llama a GitHub; imprime lo que haría.
@@ -43,7 +43,7 @@ def limpio(t: str) -> str:
     return t[:300]
 
 
-r = {k: E.get(f"RESULTADO_{k.upper()}", "skipped") for k in ("evangelio", "construir", "navegador", "desplegar", "verificar")}
+r = {k: E.get(f"RESULTADO_{k.upper()}", "skipped") for k in ("evangelio", "construir", "navegador", "desplegar", "verificar", "tras_publicar")}
 estado, verif = leer_json("ESTADO_EVANGELIO"), leer_json("VERIFICACION")
 problemas, avisos = [], []
 
@@ -57,6 +57,8 @@ if r["desplegar"] == "failure":
     problemas.append("**El despliegue en GitHub Pages falló.** La web sigue con la versión anterior.")
 if r["verificar"] == "failure":
     problemas.append("**La web pública no sirve lo que se acaba de publicar** (comprobado en la URL pública).")
+if r["tras_publicar"] == "failure":
+    problemas.append("**La web pública falla alguna prueba en el navegador** (secciones, idioma, Evangelio, accesibilidad o conexiones). Lo publicado se queda; revisa la ejecución.")
 for x in verif.get("errores", []):
     problemas.append("Verificación pública: " + limpio(x))
 for x in estado.get("avisos", []):
