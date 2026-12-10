@@ -2,7 +2,7 @@
 """Pruebas de seguridad (regresión). Fallan con código 1 si reaparece cualquiera de los problemas corregidos.
 
     python3 scripts/pruebas_seguridad.py --estatico _site     # paquete publicado: CSP, URLs, sumideros, metadatos (sin dependencias)
-    python3 scripts/pruebas_seguridad.py --repositorio        # tareas de GitHub, secretos e historial de Git (sin dependencias)
+    python3 scripts/pruebas_seguridad.py --repositorio        # tareas de GitHub, secretos e historial de todas las referencias locales
     python3 scripts/pruebas_seguridad.py --navegador _site    # XSS con datos y direcciones manipuladas, CSP y Trusted Types (Playwright)
     python3 scripts/pruebas_seguridad.py --youtube _site      # con red: el vídeo de YouTube funciona con la CSP estricta (aviso)
     python3 scripts/pruebas_seguridad.py --publica URL        # con red: cabeceras y archivos que sirve la web pública (informe)
@@ -161,7 +161,7 @@ def git(*a, binario=False):
     return r.stdout if binario else r.stdout.decode("utf-8", "replace")
 
 
-def repositorio():
+def repositorio(solo_candidato=False):
     # 2a. Tareas de GitHub Actions
     for wf in sorted((RAIZ / ".github/workflows").glob("*.y*ml")):
         t = wf.read_text(); r = wf.relative_to(RAIZ); lineas = t.splitlines()
@@ -195,11 +195,13 @@ def repositorio():
     for f in seguidos:
         if re.search(r"(^|/)(\.env(\..*)?|id_rsa|id_ed25519|.*\.pem|.*\.p12|.*\.pfx|.*\.key|credentials\.json|\.npmrc|\.pypirc)$", f): fallo(f"archivo sensible en el repositorio: {f}")
     if "_site/" not in (RAIZ / ".gitignore").read_text(): fallo(".gitignore debe excluir _site/")
-    # 2c. Secretos, correos y teléfonos en TODO el historial (si el clon lo tiene completo)
+    # 2c. Secretos, correos y teléfonos en el historial completo del ámbito elegido.
+    alcance = ["HEAD"] if solo_candidato else ["--all", "HEAD"]
     sitio = json.loads((RAIZ / "datos/sitio.json").read_text())
     tel_ok = {sitio["contacto"]["whatsapp"][-9:]}
-    objetos = [l.split(" ", 1) for l in git("rev-list", "--objects", "--all").splitlines() if " " in l]
-    if git("rev-parse", "--is-shallow-repository").strip() == "true": aviso("clon superficial: el historial completo no se revisa (usa fetch-depth: 0)")
+    objetos = [l.split(" ", 1) for l in git("rev-list", "--objects", *alcance).splitlines() if " " in l]
+    if git("rev-parse", "--is-shallow-repository").strip() != "false":
+        fallo("no se pudo verificar un historial completo de Git (usa fetch-depth: 0)")
     vistos, n_img = set(), 0
     for sha, ruta in objetos:
         if sha in vistos: continue
@@ -221,10 +223,11 @@ def repositorio():
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
             if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
-    autores = set(git("log", "--all", "--format=%ae%n%ce").split())
+    autores = set(git("log", "--format=%ae%n%ce", *alcance).split())
     for c in autores:
         if not CORREOS_OK.search(c): aviso("autor de commits con correo visible; valor omitido (activa «Keep my email addresses private» en GitHub)")
-    print(f"Repositorio: {len(vistos)} objetos del historial y {n_img} imágenes revisados")
+    ambito = "candidato (HEAD y sus antecesores)" if solo_candidato else "todas las referencias locales"
+    print(f"Repositorio: {len(vistos)} objetos del historial y {n_img} imágenes revisados en {ambito}")
 
 
 TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}   # ficticios, usados en las pruebas
@@ -440,7 +443,9 @@ def publica(url: str):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--estatico" in a: estatico(Path(a[a.index("--estatico") + 1]).resolve())
-    if "--repositorio" in a: repositorio()
+    if "--solo-candidato" in a and "--repositorio" not in a:
+        sys.exit("--solo-candidato requiere --repositorio")
+    if "--repositorio" in a: repositorio(solo_candidato="--solo-candidato" in a)
     if "--navegador" in a: navegador(Path(a[a.index("--navegador") + 1]).resolve())
     if "--youtube" in a: youtube(Path(a[a.index("--youtube") + 1]).resolve())
     if "--publica" in a: publica(a[a.index("--publica") + 1])
