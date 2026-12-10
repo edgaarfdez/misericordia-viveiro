@@ -331,6 +331,23 @@ prueba("CAR-T01", "Tienda: comprar cuesta una acción y sale del fondo indicado,
   let sinFondos = false; try { K.comprar(D, C, Object.assign(copia(c), { economia: Object.assign(copia(c.economia), { fondos: Object.assign(copia(c.economia.fondos), { funcionamiento: 0 }) }) }), it.id); } catch (_) { sinFondos = true; }
   ok(sinFondos, "compra sin fondos");
 });
+prueba("CAR-TI01", "Tienda: un encargo cobra al comprarlo, no entra en inventario hasta su plazo y solo llega si hay plaza", () => {
+  const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 22, modo: "carrera", escenario: "normal" });
+  c.etapa = "post"; c.acciones = 3; c.economia.fondos.proyectos = 5000; c.prestigioCulto = 80; c.culto = Object.assign(copia(c.culto || {}), { prestigio: 80 });
+  const it = K.tienda.find(t => t.id === "candelabro-metal"), r = K.comprar(D, C, c, it.id);
+  ok(r.economia.fondos.proyectos === 5000 - it.precio && r.economia.pedidos.length === 1 && r.economia.pedidos[0].restan === it.plazo, "el encargo no cobra o no crea el pedido");
+  ok(!r.economia.inventario.includes(it.id), "el encargo llega al inventario antes de su plazo");
+  let x = r; for (let i = 0; i < it.plazo; i++) { x = copia(x); x.etapa = "post"; x.acciones = 3; x = K.terminarTurno(D, C, x); }
+  ok(x.economia.inventario.includes(it.id) && x.economia.pedidos.length === 0, "el encargo no llega tras su plazo");
+});
+prueba("CAR-TI02", "Tienda: un producto con requisito de prestigio no se vende por debajo del mínimo", () => {
+  const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 23, modo: "carrera", escenario: "normal" });
+  c.etapa = "post"; c.acciones = 3; c.economia.fondos.proyectos = 9000; c.culto = Object.assign(copia(c.culto || {}), { prestigio: 10 });
+  const it = K.tienda.find(t => t.id === "paso-encargo");
+  let bloqueado = null; try { K.comprar(D, C, c, it.id); } catch (e) { bloqueado = e.message; }
+  ok(bloqueado === "requisito-prestigio", "no bloquea un producto sin el prestigio exigido");
+  ok(K.tiendaCategorias.tronos && K.tienda.every(t => ["tunicas","mantos","orfebreria","enseres","cirios","mobiliario","conservacion","tronos"].includes(t.cat) && ["basica","media","alta"].includes(t.calidad)), "catálogo con categorías o calidades incorrectas");
+});
 prueba("CAR-T02", "Tienda: el inventario se guarda, se importa igual y un producto inventado se rechaza", () => {
   const c = K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 22, modo: "carrera", escenario: "normal" });
   c.etapa = "post"; c.acciones = 1; c.economia.fondos.funcionamiento = 200;

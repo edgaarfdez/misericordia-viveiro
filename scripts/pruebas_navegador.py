@@ -840,7 +840,7 @@ def manager_carrera(c, n):
     c.debe(esperar(p, "document.querySelector('.mg-hud')"), "no empieza la Cuaresma")
     mg_cerrar_eventos(p)
     deps = p.locator(".mg-dep").evaluate_all("l => l.map(b => b.dataset.dep)")
-    c.debe(len(deps) == 15, f"la carrera no tiene quince departamentos ({len(deps)})")
+    c.debe(len(deps) == 16 and "tienda" in deps, f"la carrera no tiene dieciséis departamentos con tienda ({len(deps)})")
     for d in deps:
         p.locator(f'.mg-dep[data-dep="{d}"]').click()
         c.debe(p.locator(".mg-vista h3").count() >= 1, f"{d}: la vista está vacía")

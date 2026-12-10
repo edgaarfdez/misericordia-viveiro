@@ -123,7 +123,7 @@
     const H = C.hermandad;
     const c = {
       v: VERSION, modo, dificultad: dif.id, semilla, rng: (semilla ^ 0x9E3779B9) >>> 0, escenario: modo === "carrera" ? esc.id : "normal", anio, etapa: "plan", turno: 0, reloj: 0, acciones: 0,
-      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, movs: [], inventario: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
+      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, movs: [], inventario: [], pedidos: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
       hermandad: { hermanos: H.hermanos, voluntarios: H.voluntarios, acogida: H.acogida, altas: 0, bajas: 0 },
       equipos: {}, patrimonio: {}, archivo: { documentos: 10, fotos: 40, entrevistas: 0, audiovisual: 0, digitalizado: 10 },
       gj: { miembros: H.grupo_joven_inicial, relevo: 25, logros: 0 }, ind: { comunicacion: 30, coordinacion: 30, seguridad: 25, memoria: 10, convivencia: 50 },
@@ -147,30 +147,75 @@
     if (!v) return; const movs = (c.economia.movs = c.economia.movs || []);
     movs.push({ a: c.anio, r: c.reloj, f, c: cat || (v > 0 ? "otros" : "gasto"), v: Math.round(v) }); while (movs.length > 400) movs.shift();
   }
-  // Tienda de la Cofradía (catálogo ficticio): cada compra cuesta una acción y sale de un fondo; el objeto pasa al inventario
+  // Tienda de la Cofradía: catálogo de simulación (precios ficticios, no de proveedores). Plazo en turnos mensuales; 0 = entrega inmediata.
+  const TIENDA_CATEGORIAS = {"tunicas": {"es": "Túnicas y vestimenta", "gl": "Túnicas e vestimenta"}, "mantos": {"es": "Mantos y bordados", "gl": "Mantos e bordados"}, "orfebreria": {"es": "Orfebrería", "gl": "Ourivaría"}, "enseres": {"es": "Enseres procesionales", "gl": "Enseres procesionais"}, "cirios": {"es": "Cirios y ornamentación", "gl": "Cirios e ornamentación"}, "mobiliario": {"es": "Mobiliario", "gl": "Mobiliario"}, "conservacion": {"es": "Conservación y restauración", "gl": "Conservación e restauración"}, "tronos": {"es": "Tronos y encargos especiales", "gl": "Tronos e encargos especiais"}};
   const TIENDA = [
-    { id: "tunica-nazareno", cat: "tunicas", icono: "mantilla", precio: 30, fondo: "funcionamiento", nombre: { es: "Túnica de nazareno", gl: "Túnica de nazareno" }, desc: { es: "Túnica negra de paño, con la talla que cada hermano elija.", gl: "Túnica negra de pano, coa talla que cada irmán escolla." } },
-    { id: "manto-clemencia-invierno", cat: "mantos", icono: "mantilla", precio: 90, fondo: "conservacion", nombre: { es: "Manto de Clemencia (invierno)", gl: "Manto da Clemencia (inverno)" }, desc: { es: "Manto de terciopelo para los meses fríos, con bordado en oro.", gl: "Manto de veludo para os meses fríos, con bordado en ouro." } },
-    { id: "manto-clemencia-verano", cat: "mantos", icono: "mantilla", precio: 60, fondo: "conservacion", nombre: { es: "Manto de Clemencia (verano)", gl: "Manto da Clemencia (verán)" }, desc: { es: "Manto de tela ligera para la primavera y el verano.", gl: "Manto de tea lixeira para a primavera e o verán." } },
-    { id: "juego-cirios", cat: "cirios", icono: "vela", precio: 25, fondo: "funcionamiento", nombre: { es: "Juego de cirios de procesión", gl: "Xogo de cirios de procesión" }, desc: { es: "Doce cirios de cera para el cortejo.", gl: "Doce cirios de cera para o cortexo." } },
-    { id: "estandarte-cofradia", cat: "estandartes", icono: "estandarte", precio: 120, fondo: "proyectos", nombre: { es: "Estandarte de la Cofradía", gl: "Estandarte da Confraría" }, desc: { es: "Estandarte con el escudo bordado, para abrir el cortejo.", gl: "Estandarte co escudo bordado, para abrir o cortexo." } },
-    { id: "hachones", cat: "enseres", icono: "hachon", precio: 45, fondo: "funcionamiento", nombre: { es: "Juego de hachones", gl: "Xogo de fachóns" }, desc: { es: "Hachones de cera roja para el recorrido nocturno.", gl: "Fachóns de cera vermella para o percorrido nocturno." } },
-    { id: "atril-grupo-joven", cat: "mobiliario", icono: "carpeta", precio: 70, fondo: "formacion", nombre: { es: "Atril del Grupo Joven", gl: "Atril do Grupo Xove" }, desc: { es: "Atril de madera para las sesiones de formación.", gl: "Atril de madeira para as sesións de formación." } },
-    { id: "vitrina-patrimonio", cat: "mobiliario", icono: "trono", precio: 140, fondo: "conservacion", nombre: { es: "Vitrina de exposición", gl: "Vitrina de exposición" }, desc: { es: "Vitrina con cierre y control de humedad para piezas pequeñas.", gl: "Vitrina con peche e control de humidade para pezas pequenas." } }
+    { id: "tunica-nazareno", cat: "tunicas", calidad: "basica", icono: "ti-tunica", precio: 30, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Túnica de nazareno", gl: "Túnica de nazareno" }, desc: { es: "Túnica negra de paño, con la talla que cada hermano elija.", gl: "Túnica negra de paño, coa talla que cada irmán escolla." }, utilidad: { es: "Equipa a un hermano para el cortejo.", gl: "Equipa a un irmán para o cortexo." } },
+    { id: "tunica-acolito", cat: "tunicas", calidad: "basica", icono: "ti-acolito", precio: 18, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Túnica de acólito", gl: "Túnica de acólito" }, desc: { es: "Túnica corta para acólitos y monaguillos del cortejo.", gl: "Túnica curta para acólitos e monaguillos do cortexo." }, utilidad: { es: "Viste a los acólitos del altar y del cortejo.", gl: "Veste aos acólitos do altar e do cortexo." } },
+    { id: "tunica-paño-fino", cat: "tunicas", calidad: "alta", icono: "ti-tunica-fina", precio: 65, fondo: "funcionamiento", plazo: 1, requisito: {"prestigio": 40}, nombre: { es: "Túnica de paño fino", gl: "Túnica de paño fino" }, desc: { es: "Paño de lana fina con forro. Encargo a un taller local.", gl: "Paño de lá fina con forro. Encargo a un taller local." }, utilidad: { es: "Mejora la imagen del cortejo en las procesiones principales.", gl: "Mellora a imaxe do cortexo nas procesións principais." } },
+    { id: "manto-clemencia-invierno", cat: "mantos", calidad: "alta", icono: "ti-manto-inv", precio: 90, fondo: "conservacion", plazo: 0, requisito: null, nombre: { es: "Manto de Clemencia (invierno)", gl: "Manto da Clemencia (inverno)" }, desc: { es: "Manto de terciopelo para los meses fríos, con bordado en oro.", gl: "Manto de veludo para os meses fríos, con bordado en ouro." }, utilidad: { es: "Protege la imagen y realza la salida de Clemencia en invierno.", gl: "Protexe a imaxe e realza a saída da Clemencia no inverno." } },
+    { id: "manto-clemencia-verano", cat: "mantos", calidad: "media", icono: "ti-manto-ver", precio: 60, fondo: "conservacion", plazo: 0, requisito: null, nombre: { es: "Manto de Clemencia (verano)", gl: "Manto da Clemencia (verán)" }, desc: { es: "Manto de tela ligera para la primavera y el verano.", gl: "Manto de tea lixeira para a primavera e o verán." }, utilidad: { es: "Sustituye al de invierno en los cultos de primavera.", gl: "Substitúe o de inverno nos cultos de primavera." } },
+    { id: "bordado-manto", cat: "mantos", calidad: "alta", icono: "ti-bordado", precio: 240, fondo: "conservacion", plazo: 2, requisito: {"prestigio": 55}, nombre: { es: "Bordado de oro para el manto", gl: "Bordado de ouro para o manto" }, desc: { es: "Bordado a mano sobre el manto de Clemencia, por encargo.", gl: "Bordado a man sobre o manto da Clemencia, por encargo." }, utilidad: { es: "Restaura el bordado dañado y eleva el valor patrimonial del manto.", gl: "Restaura o bordado danado e eleva o valor patrimonial do manto." } },
+    { id: "juego-cirios", cat: "cirios", calidad: "basica", icono: "ti-cirios", precio: 25, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Juego de cirios de procesión", gl: "Xogo de cirios de procesión" }, desc: { es: "Doce cirios de cera para el cortejo.", gl: "Doce cirios de cera para o cortexo." }, utilidad: { es: "Ilumina el cortejo y sustituye los cirios gastados.", gl: "Ilumina o cortexo e substitúe os cirios gastados." } },
+    { id: "cirios-altar", cat: "cirios", calidad: "basica", icono: "ti-cirio-altar", precio: 40, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Cirios de altar", gl: "Cirios de altar" }, desc: { es: "Cuatro cirios altos de cera para la capilla.", gl: "Catro cirios altos de cera para a capela." }, utilidad: { es: "Mantiene el altar iluminado en los actos de culto.", gl: "Mantén o altar iluminado nos actos de culto." } },
+    { id: "flores-paso", cat: "cirios", calidad: "basica", icono: "ti-flores", precio: 35, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Ramos de flores para el paso", gl: "Ramos de flores para o paso" }, desc: { es: "Ramos de flores de temporada para adornar el paso.", gl: "Ramos de flores de tempada para adornar o paso." }, utilidad: { es: "Mejora la presencia del paso y la valoración de la procesión.", gl: "Mellora a presenza do paso e a valoración da procesión." } },
+    { id: "estandarte-cofradia", cat: "enseres", calidad: "media", icono: "ti-estandarte", precio: 120, fondo: "proyectos", plazo: 0, requisito: null, nombre: { es: "Estandarte de la Cofradía", gl: "Estandarte da Confraría" }, desc: { es: "Estandarte con el escudo bordado, para abrir el cortejo.", gl: "Estandarte co escudo bordado, para abrir o cortexo." }, utilidad: { es: "Encabeza el cortejo y mejora la imagen pública.", gl: "Encabeza o cortexo e mellora a imaxe pública." } },
+    { id: "hachones", cat: "enseres", calidad: "basica", icono: "ti-hachon", precio: 45, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Juego de hachones", gl: "Xogo de fachóns" }, desc: { es: "Hachones de cera roja para el recorrido nocturno.", gl: "Fachóns de cera vermella para o percorrido nocturno." }, utilidad: { es: "Necesarios para el recorrido nocturno.", gl: "Necesarios para o percorrido nocturno." } },
+    { id: "varas-presidencia", cat: "enseres", calidad: "basica", icono: "ti-varas", precio: 60, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Varas de presidencia", gl: "Varas de presidencia" }, desc: { es: "Varas de madera para los cargos del cortejo.", gl: "Varas de madeira para os cargos do cortexo." }, utilidad: { es: "Ordena el cortejo y marca los puestos de cada tramo.", gl: "Ordena o cortexo e marca os postos de cada tramo." } },
+    { id: "faroles-procesion", cat: "enseres", calidad: "media", icono: "ti-farol", precio: 95, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Faroles de procesión", gl: "Faroles de procesión" }, desc: { es: "Faroles de metal y cristal para el tramo de los hermanos.", gl: "Faroles de metal e cristal para o tramo dos irmáns." }, utilidad: { es: "Iluminan el tramo de los hermanos en el recorrido nocturno.", gl: "Iluminan o tramo dos irmáns no percorrido nocturno." } },
+    { id: "relicario-metal", cat: "orfebreria", calidad: "basica", icono: "ti-relicario", precio: 95, fondo: "proyectos", plazo: 0, requisito: null, nombre: { es: "Relicario de metal", gl: "Relicario de metal" }, desc: { es: "Relicario de metal plateado para exposición en la capilla.", gl: "Relicario de metal prateado para exposición na capela." }, utilidad: { es: "Enriquece la exposición de la capilla.", gl: "Enriquece a exposición da capela." } },
+    { id: "candelabro-metal", cat: "orfebreria", calidad: "media", icono: "ti-candelabro", precio: 180, fondo: "proyectos", plazo: 1, requisito: null, nombre: { es: "Candelabro de metal plateado", gl: "Candelabro de metal prateado" }, desc: { es: "Candelabro de tres brazos para el altar mayor.", gl: "Candelabro de tres brazos para o altar maior." }, utilidad: { es: "Mejora el altar y la valoración de los cultos.", gl: "Mellora o altar e a valoración dos cultos." } },
+    { id: "corona-orfebreria", cat: "orfebreria", calidad: "alta", icono: "ti-corona", precio: 650, fondo: "proyectos", plazo: 3, requisito: {"prestigio": 65}, nombre: { es: "Corona de orfebrería (réplica)", gl: "Coroa de ourivaría (réplica)" }, desc: { es: "Réplica de corona en plata, por encargo a un orfebre.", gl: "Réplica de coroa en prata, por encargo a un ourive." }, utilidad: { es: "Eleva el prestigio de la Cofradía en las grandes ocasiones.", gl: "Eleva o prestixio da Confraría nas grandes ocasións." } },
+    { id: "atril-grupo-joven", cat: "mobiliario", calidad: "basica", icono: "ti-atril", precio: 70, fondo: "formacion", plazo: 0, requisito: null, nombre: { es: "Atril del Grupo Joven", gl: "Atril do Grupo Xove" }, desc: { es: "Atril de madera para las sesiones de formación.", gl: "Atril de madeira para as sesións de formación." }, utilidad: { es: "Facilita las sesiones de formación del Grupo Joven.", gl: "Facilita as sesións de formación do Grupo Xove." } },
+    { id: "sillas-capilla", cat: "mobiliario", calidad: "basica", icono: "ti-sillas", precio: 180, fondo: "funcionamiento", plazo: 0, requisito: null, nombre: { es: "Sillas para la sala de juntas", gl: "Cadeiras para a sala de xuntas" }, desc: { es: "Juego de sillas apilables para asambleas y actos.", gl: "Xogo de cadeiras apilables para asembleas e actos." }, utilidad: { es: "Permite acoger más hermanos en las asambleas.", gl: "Permite acoller máis irmáns nas asembleas." } },
+    { id: "armario-archivo", cat: "mobiliario", calidad: "media", icono: "ti-armario", precio: 320, fondo: "conservacion", plazo: 0, requisito: null, nombre: { es: "Armario de archivo ignífugo", gl: "Armario de arquivo ignífugo" }, desc: { es: "Armario metálico para documentos y fotografías.", gl: "Armario metálico para documentos e fotografías." }, utilidad: { es: "Protege el archivo y reduce el riesgo de pérdida documental.", gl: "Protexe o arquivo e reduce o risco de perda documental." } },
+    { id: "vitrina-patrimonio", cat: "conservacion", calidad: "media", icono: "ti-vitrina", precio: 140, fondo: "conservacion", plazo: 0, requisito: null, nombre: { es: "Vitrina de exposición", gl: "Vitrina de exposición" }, desc: { es: "Vitrina con cierre y control de humedad para piezas pequeñas.", gl: "Vitrina con peche e control de humidade para pezas pequenas." }, utilidad: { es: "Protege las piezas pequeñas del patrimonio.", gl: "Protexe as pezas pequenas do patrimonio." } },
+    { id: "kit-humedad", cat: "conservacion", calidad: "media", icono: "ti-humedad", precio: 110, fondo: "conservacion", plazo: 0, requisito: null, nombre: { es: "Kit de control de humedad", gl: "Kit de control de humidade" }, desc: { es: "Higrómetro y deshumidificador para los almacenes.", gl: "Hixrómetro e desumidificador para os almacéns." }, utilidad: { es: "Reduce el desgaste del patrimonio en el almacén.", gl: "Reduce o desgaste do patrimonio no almacén." } },
+    { id: "restauracion-lienzo", cat: "conservacion", calidad: "alta", icono: "ti-restauracion", precio: 900, fondo: "conservacion", plazo: 3, requisito: {"nivelAlmacen": 1}, nombre: { es: "Restauración de un lienzo", gl: "Restauración dun lenzo" }, desc: { es: "Restauración de un lienzo del archivo por un taller especializado.", gl: "Restauración dun lenzo do arquivo por un taller especializado." }, utilidad: { es: "Recupera una pieza del archivo y mejora su estado de conservación.", gl: "Recupera unha peza do arquivo e mellora o seu estado de conservación." } },
+    { id: "trono-restauracion", cat: "tronos", calidad: "alta", icono: "ti-trono", precio: 2400, fondo: "proyectos", plazo: 4, requisito: {"prestigio": 70}, nombre: { es: "Restauración del trono de Clemencia", gl: "Restauración do trono da Clemencia" }, desc: { es: "Restauración integral del trono, con taller y tiempo de secado.", gl: "Restauración integral do trono, con taller e tempo de secado." }, utilidad: { es: "Devuelve al trono su estado original y mejora la procesión.", gl: "Devolve ao trono o seu estado orixinal e mellora a procesión." } },
+    { id: "paso-encargo", cat: "tronos", calidad: "alta", icono: "ti-paso", precio: 4200, fondo: "proyectos", plazo: 6, requisito: {"prestigio": 80}, nombre: { es: "Paso nuevo por encargo", gl: "Paso novo por encargo" }, desc: { es: "Paso nuevo para el cortejo, con diseño y ejecución por encargo.", gl: "Paso novo para o cortexo, con deseño e execución por encargo." }, utilidad: { es: "Amplía el cortejo con un nuevo paso. Requiere mucho espacio y mantenimiento.", gl: "Amplía o cortexo cun novo paso. Require moito espazo e mantemento." } },
   ];
   const tiendaItem = id => TIENDA.find(t => t.id === id);
+  // Requisitos de compra: prestigio de la Cofradía o nivel del almacén; devuelve el motivo o null
+  function requisitoCompra(c, it) {
+    if (!it.requisito) return null;
+    if (it.requisito.prestigio != null && cultoEstado(c).prestigio < it.requisito.prestigio) return "requisito-prestigio";
+    if (it.requisito.nivelAlmacen != null && almacenEstado(c).nivel < it.requisito.nivelAlmacen) return "requisito-almacen";
+    return null;
+  }
+  // Pedidos (encargos) pendientes de entrega
+  const pedidosActivos = c => (c.economia.pedidos || []).length;
   function comprar(D, C, c0, id) {
     const c = copia(c0);
     if (c.etapa !== "post") throw new Error("solo en los turnos mensuales");
     const it = tiendaItem(id);
     if (!it) throw new Error("producto no válido");
     if (c.acciones < 1) throw new Error("sin-acciones");
+    const req = requisitoCompra(c, it); if (req) throw new Error(req);
     if (c.economia.fondos[it.fondo] < it.precio) throw new Error("sin-fondos");
+    // Cada compra ocupa una plaza, y los encargos ya comprometidos también la reservan
+    if (ManagerAlmacen_.libres(almacenEstado(c), c.economia.inventario) - pedidosActivos(c) < 1) throw new Error("almacen-lleno");
     c.acciones--; fondo(c, it.fondo, -it.precio);
-    if (ManagerAlmacen_.libres(almacenEstado(c), c.economia.inventario) < 1) throw new Error("almacen-lleno");
-    c.economia.inventario = (c.economia.inventario || []).concat([it.id]);
-    anotar(c, "compra", { id: it.id, precio: it.precio });
+    if (it.plazo > 0) {
+      c.economia.pedidos = (c.economia.pedidos || []).concat([{ id: it.id, restan: it.plazo }]);
+      anotar(c, "compra", { id: it.id, precio: it.precio, plazo: it.plazo });
+    } else {
+      c.economia.inventario = (c.economia.inventario || []).concat([it.id]);
+      anotar(c, "compra", { id: it.id, precio: it.precio });
+    }
     return c;
+  }
+  // Al terminar un turno mensual, cada encargo avanza un turno; los que llegan pasan al inventario si hay plaza
+  function entregarPedidos(c) {
+    if (!(c.economia.pedidos || []).length) return;
+    const quedan = [];
+    for (const pd of c.economia.pedidos) {
+      const restan = pd.restan - 1;
+      if (restan > 0) { quedan.push({ id: pd.id, restan }); continue; }
+      if (ManagerAlmacen_.libres(almacenEstado(c), c.economia.inventario) >= 1) { c.economia.inventario = c.economia.inventario.concat([pd.id]); anotar(c, "entrega", { id: pd.id }); }
+      else quedan.push({ id: pd.id, restan: 0, espera: true });
+    }
+    c.economia.pedidos = quedan;
   }
   // Almacén: estado perezoso; ampliaciones y anexo cuestan conservación y acciones (solo en turnos mensuales)
   const ManagerAlmacen_ = global.ManagerAlmacen;
@@ -430,6 +475,7 @@
     const c = copia(c0);
     if (c.etapa !== "post") throw new Error("no hay turno mensual en curso");
     finTurno(D, C, c, false);
+    entregarPedidos(c);
     const lista = turnosAnio(C, c);
     if (c.turno >= lista.length - 1) { cierreAnual(D, C, c); return c; }
     c.turno++;
@@ -935,13 +981,14 @@
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); if (!ANIOS.includes(x.anio)) mal("año");
     if (!["plan", "semanas", "jueves", "informe", "post", "balance", "aniversario", "fin"].includes(x.etapa)) mal("etapa");
     num(x.turno, 0, 5, "turno"); num(x.reloj, 0, 400, "reloj"); num(x.acciones, 0, 10, "acciones"); num(x.nMsg, 0, 100000, "mensajes");
-    claves(x.economia, ["fondos", "presupuesto", "cuota", "movs", "inventario", "reparto", "remanente", "gastado", "historial"], "economía");
+    claves(x.economia, ["fondos", "presupuesto", "cuota", "movs", "inventario", "pedidos", "reparto", "remanente", "gastado", "historial"], "economía");
     claves(x.economia.fondos, FONDOS, "fondos"); for (const f of FONDOS) num(x.economia.fondos[f], -2000, 20000, "fondo");
     claves(x.economia.gastado, FONDOS, "gastado"); for (const f of FONDOS) num(x.economia.gastado[f], 0, 100000, "gastado");
     claves(x.economia.reparto, FONDOS, "reparto"); for (const f of FONDOS) num(x.economia.reparto[f], 0, 100, "reparto");
     num(x.economia.presupuesto, 0, 100000, "presupuesto"); num(x.economia.remanente, 0, 100000, "remanente");
     if (x.economia.cuota != null && !CUOTAS.includes(x.economia.cuota)) mal("cuota");
     if (x.economia.inventario != null && (!Array.isArray(x.economia.inventario) || x.economia.inventario.length > 60 || x.economia.inventario.some(id => !tiendaItem(id)))) mal("inventario");
+    if (x.economia.pedidos != null && (!Array.isArray(x.economia.pedidos) || x.economia.pedidos.length > 30 || x.economia.pedidos.some(pd => typeof pd !== "object" || pd === null || !tiendaItem(pd.id) || !(tiendaItem(pd.id).plazo > 0) || !Number.isInteger(pd.restan) || pd.restan < 0 || pd.restan > 12))) mal("pedidos");
     if (x.economia.movs != null) { if (!Array.isArray(x.economia.movs) || x.economia.movs.length > 400) mal("movimientos"); for (const m of x.economia.movs) { claves(m, ["a", "r", "f", "c", "v"], "movimiento"); if (!ANIOS.includes(m.a) || ![...FONDOS, "presupuesto"].includes(m.f) || typeof m.c !== "string" || m.c.length > 20) mal("movimiento"); num(m.r, 0, 100000, "paso"); num(m.v, -100000, 100000, "cantidad"); } }
     if (!Array.isArray(x.economia.historial) || x.economia.historial.length > 6 || JSON.stringify(x.economia.historial).length > 6000) mal("historial económico");
     claves(x.hermandad, ["hermanos", "voluntarios", "acogida", "altas", "bajas"], "hermandad"); for (const [k, v] of Object.entries(x.hermandad)) num(v, 0, 100000, k);
@@ -1010,7 +1057,7 @@
   }
 
   global.ManagerCarrera = Object.freeze({
-    VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, tienda: TIENDA, comprar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
+    VERSION, ANIOS, FONDOS, validarCarrera, nuevaCarrera, presupuesto, planificar, tienda: TIENDA, tiendaCategorias: TIENDA_CATEGORIAS, requisitoCompra, pedidosActivos, comprar, accionTemporada, resolverTemporada, moverCortejo, grupoJoven, aplazarPropuesta,
     terminarSemana, faseJueves, decidirJueves, continuar, accionesCarrera, impedimentoCarrera, hacerCarrera, reasignar, terminarTurno, responder, leer,
     puedeIniciar, iniciarProyecto, trabajarProyecto, impedimentoProyecto, delegar, documental, produccion, asistente, actosDisponibles, capacidad, recursosAniversario,
     celebrarAniversario, balanceAnual, memoria, exportar, importar, validarEstado, cultoAccion, cultoEstado, almacenAccion, almacenEstado, migrarV1, turnoId, posicion, datos: dA, cumple, disponible, fatigaMedia
