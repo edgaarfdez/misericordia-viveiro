@@ -16,6 +16,21 @@
   const aviso = document.getElementById("mgAviso");
   const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = x => (x && x[lang]) || "";
+  // Cabecera y indicadores del Inicio de la Cuaresma (textos propios de la pantalla)
+  const TS = ({
+    es: { escudo: "Escudo de la Cofradía", fotoAlt: "Fotografía de la Cofradía", jueves: n => n === 1 ? "Falta 1 día para el Jueves Santo" : `Faltan ${n} días para el Jueves Santo`,
+      aniv: n => `Aniversario 2031 en ${n} días`, indicadores: "Indicadores de la Cofradía", acciones: "Puntos de acción", accionesQue: "Lo que te queda esta semana.",
+      tesoreria: "Tesorería", tesoreriaQue: "Todos los fondos juntos.", disponible: "Disponible", disponibleQue: "Lo que puedes gastar en funcionamiento esta semana.",
+      cofrades: "Cofrades", cofradesQue: "Miembros de la Cofradía.", confianza: "Confianza", confianzaQue: "Relación con otras hermandades, de 0 a 100.",
+      prestigio: "Prestigio", prestigioQue: "Reconocimiento de la Cofradía, de 0 a 100.", atencion: "Requiere atención esta semana", sinAtencion: "Esta semana no hay nada urgente.",
+      decisionUrgente: "Hay una decisión de temporada que no puede esperar.", avanzar: "Avanzar semana", recientes: "Actividades recientes" },
+    gl: { escudo: "Escudo da Cofradía", fotoAlt: "Fotografía da Cofradía", jueves: n => n === 1 ? "Falta 1 día para o Xoves Santo" : `Faltan ${n} días para o Xoves Santo`,
+      aniv: n => `Aniversario 2031 en ${n} días`, indicadores: "Indicadores da Cofradía", acciones: "Puntos de acción", accionesQue: "O que che queda esta semana.",
+      tesoreria: "Tesouraría", tesoreriaQue: "Todos os fondos xuntos.", disponible: "Dispoñible", disponibleQue: "O que podes gastar en funcionamento esta semana.",
+      cofrades: "Cofrades", cofradesQue: "Membros da Cofradía.", confianza: "Confianza", confianzaQue: "Relación con outras irmandades, de 0 a 100.",
+      prestigio: "Prestixio", prestigioQue: "Recoñecemento da Cofradía, de 0 a 100.", atencion: "Require atención esta semana", sinAtencion: "Esta semana non hai nada urgente.",
+      decisionUrgente: "Hai unha decisión de temporada que non pode esperar.", avanzar: "Avanzar semana", recientes: "Actividades recentes" }
+  })[lang];
   const U = global.ManagerUI = { M, K, CAL, T, R, L, lang, raiz, quieto, vistas: {}, est: { D: null, C: null, S: null, dep: "inicio", primera: true, focoTras: null, volverFoco: false, filtro: "pendientes", vistosDep: {} } };
   const st = U.est;
 
@@ -290,7 +305,7 @@
     const pend = pendientesBandeja();
     const R0 = sem ? M.resumen(d(), S.temporada) : null;
     return h("header", { class: "mg-hud" },
-      h("div", { class: "mg-hud-fecha" }, h("span", { class: "mg-etapa", text: `${T.temporadaN(S.anio)} · ${T.etapas[S.etapa]}` }), h("b", { tabindex: "-1", text: f.titulo }), h("span", { text: f.texto })),
+      h("div", { class: "mg-hud-fecha" }, h("span", { class: "mg-etapa", text: `${T.temporadaN(S.anio)} · ${T.etapas[S.etapa]}` }), h("b", { tabindex: "-1", class: sem ? "u-sr" : "", text: f.titulo }), h("span", { text: f.texto })),
       h("div", { class: "mg-hud-cuenta" }, h("span", {}, icono("reloj"), T.diasSS(CAL.dias(f.desde, proxJueves))),
         S.modo === "carrera" ? h("span", {}, icono("corona"), T.diasAniv(CAL.dias(f.desde, "2031-04-22"))) : null),
       h("div", { class: "mg-hud-dato" }, h("span", { class: "et" }, icono("rayo"), T.acciones), pips),
@@ -310,7 +325,7 @@
     const S = st.S, sem = S.etapa === "semanas";
     const quedan = sem ? S.temporada.acciones : S.acciones;
     const ultima = sem && S.temporada.semana >= d().temporada.semanas.length;
-    const lbl = sem ? (ultima ? T.irJueves : T.terminarSemana(S.temporada.semana)) : T.terminarTurno(L(CAL.turnosDe(st.C, S.anio)[S.turno].nombre));
+    const lbl = sem ? (ultima ? T.irJueves : TS.avanzar) : T.terminarTurno(L(CAL.turnosDe(st.C, S.anio)[S.turno].nombre));
     return h("div", { class: "mg-fin-sem" }, h("button", { type: "button", class: "btn lleno mg-terminar", onclick: terminar }, icono("calendario"), lbl), menuPartida());
     function terminar() {
       if (quedan > 0 && !raiz.querySelector(".mg-confirma")) {
@@ -470,16 +485,38 @@
   U.vistasTemporada = {
     panel(c) {
       const e = E(), R0 = M.resumen(d(), e), ts = M.tareas(d(), e);
+      const tmp = st.S.temporada, cult = K.cultoEstado(st.S), rel = cult.relaciones || [];
+      const cons = M.consejos(d(), e), ayuda = dif().ayudas;
+      const urgentes = ts.filter(t => !t.hecha && (t.vencida || t.limite - e.semana <= 1));
+      const fondosTot = Math.round(tmp.recursos + Object.values(st.S.economia.fondos).reduce((a, b) => a + (+b || 0), 0));
+      const conf = rel.length ? Math.round(rel.reduce((a, r) => a + r.confianza, 0) / rel.length) : null;
+      const fecha = fechaActual(), jueves = d().temporada.jueves;
+      const indicadores = [
+        { ic: "rayo", nom: TS.acciones, val: `${tmp.acciones} / ${dif().acciones}`, que: TS.accionesQue, dest: true },
+        { ic: "rombo", nom: TS.tesoreria, val: `${fondosTot} €`, que: TS.tesoreriaQue },
+        { ic: "cartera", nom: TS.disponible, val: `${Math.round(tmp.recursos)} €`, que: TS.disponibleQue },
+        { ic: "personas", nom: TS.cofrades, val: String(st.S.hermandad.hermanos), que: TS.cofradesQue },
+        { ic: "escudo", nom: TS.confianza, val: conf == null ? "0 / 100" : `${conf} / 100`, que: TS.confianzaQue },
+        { ic: "corona", nom: TS.prestigio, val: `${Math.round(cult.prestigio)} / 100`, que: TS.prestigioQue }];
+      c.append(h("header", { class: "mgs-cab" },
+        h("div", { class: "mgs-foto" }, foto("cabecera.jpg", TS.fotoAlt, "", "(max-width: 700px) 92vw, 360px")),
+        h("div", { class: "mgs-tit" }, h("p", { class: "mgs-etiq", text: T.temporadaN(st.S.anio) }), h("h3", { class: "mgs-semana", tabindex: "-1", text: fecha.titulo }), h("p", { class: "mgs-rango", text: fecha.texto }),
+          h("p", { class: "mgs-cuenta" }, icono("reloj"), TS.jueves(CAL.dias(fecha.desde, jueves))), h("p", { class: "mgs-aniv" }, icono("corona"), TS.aniv(CAL.dias(fecha.desde, "2031-04-22")))),
+        h("img", { class: "mgs-escudo", src: R + "img/escudo-oficial-320.webp", alt: TS.escudo, width: 80, height: 80 }),
+        h("button", { type: "button", class: "btn lleno mgs-avanzar", onclick: () => { const b = raiz.querySelector(".mg-terminar"); if (b) b.click(); } }, icono("calendario"), TS.avanzar)));
+      c.append(h("ul", { class: "mgs-ind", "aria-label": TS.indicadores }, indicadores.map(i => h("li", { class: "mgs-ind-i" + (i.dest ? " dest" : "") },
+        h("span", { class: "mgs-et" }, icono(i.ic), i.nom), h("b", { text: i.val }), h("small", { text: i.que })))));
+      const atencion = [];
+      if (tmp.pendientes.length) atencion.push(h("li", {}, icono("alerta"), h("span", { text: TS.decisionUrgente }), h("button", { type: "button", class: "btn", onclick: U.mostrarEvento, text: T.abrir })));
+      for (const t of urgentes) atencion.push(h("li", {}, icono("alerta"), h("span", { text: `${L(st.D.tareas.find(x => x.id === t.id).nombre)} — ${t.vencida ? T.vencida : T.hasta(t.limite)}` })));
+      c.append(seccion(TS.atencion, atencion.length ? h("ul", { class: "mg-alertas", "aria-label": TS.atencion }, atencion) : h("p", { class: "mg-nota", text: TS.sinAtencion }),
+        h("div", { class: "mg-rapidas" }, (ayuda ? cons : cons.slice(0, 3)).map(x => botonAccion(x.id, x.obj, etiquetaObj(x.id, x.obj)))),
+        h("p", { class: "mgs-recientes" }, h("button", { type: "button", class: "btn", onclick: () => { const t = raiz.querySelector("#mgsRecientes h3"); if (t) { t.scrollIntoView({ block: "start" }); t.focus(); } }, text: TS.recientes }))));
       const areas = ["equipos", "patrimonio", "bandas", "cortejo", "recorrido", "comunicacion", "gj"];
       const ir = { equipos: "equipos", patrimonio: "patrimonio", bandas: "bandas", cortejo: "procesion", recorrido: "procesion", comunicacion: st.S.modo === "carrera" ? "hermandad" : "inicio", gj: "gj" };
       c.append(seccion(T.estadoGeneral,
         h("div", { class: "mg-estado" }, h("div", { class: "mg-estado-g" }, anillo(R0.general, 120, T.preparacion), h("span", { text: T.preparacion })),
           h("ul", { class: "mg-areas" }, areas.map(a => h("li", { class: "n-" + nivel(R0[a]) }, h("button", { type: "button", class: "mg-area", onclick: () => irDep(ir[a]) }, h("span", { class: "t", text: T.areas[a] }), barra(R0[a], T.areas[a]), h("span", { class: "v", text: Math.round(R0[a]) + " %" }))))))));
-      const cons = M.consejos(d(), e), ayuda = dif().ayudas;
-      const urgentes = ts.filter(t => !t.hecha && (t.vencida || t.limite - e.semana <= 1));
-      c.append(seccion(ayuda ? T.consejos : T.decisiones,
-        h("div", { class: "mg-rapidas" }, (ayuda ? cons : cons.slice(0, 3)).map(x => botonAccion(x.id, x.obj, etiquetaObj(x.id, x.obj)))),
-        urgentes.length ? h("ul", { class: "mg-alertas", "aria-label": T.alertas }, urgentes.map(t => h("li", {}, icono("alerta"), h("span", { text: `${L(st.D.tareas.find(x => x.id === t.id).nombre)} — ${t.vencida ? T.vencida : T.hasta(t.limite)}` })))) : null));
       const prox = d().temporada.semanas.slice(e.semana - 1, e.semana + 2).flatMap(sw => (sw.hitos || []).map(hh => ({ sw, hh })));
       const pv = M.prevision(d(), e);
       c.append(h("div", { class: "mg-dos" },
@@ -487,7 +524,7 @@
         h("div", {},
           seccion(T.proximos, h("ul", { class: "mg-hitos" }, prox.map(({ sw, hh }) => h("li", {}, h("span", { class: "mg-tipo t-" + hh.tipo, text: T.tipos[hh.tipo] }), h("b", { text: rango(sw.inicio, sw.fin) }), h("span", { text: L(hh.texto) })))),
             h("p", { class: "mg-prev" }, icono(pv && pv.p >= 35 ? "lluvia" : pv ? "nube" : "sol"), pv ? T.prevision(pv.p, pv.min, pv.max) : T.sinPrevision)),
-          seccion(T.novedades, tablonTemporada(6)))));
+          h("div", { id: "mgsRecientes" }, seccion(T.novedades, tablonTemporada(6))))));
     },
     equipos(c) {
       c.append(seccion(T.tabs.equipos, h("p", { class: "mg-nota", text: T.noPuntua }),
