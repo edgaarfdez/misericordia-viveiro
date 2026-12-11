@@ -118,16 +118,16 @@
     "Cada actividad gasta puntos de acción y, a veces, euros. Son contadores distintos."
   ],
   [
-    "Qué mensajes atender primero",
-    "Las decisiones tienen plazo. Si lo dejas pasar, se aplica la opción por defecto."
+    "Atiende los mensajes a tiempo",
+    "Cada mensaje tiene un plazo. Si no respondes a tiempo, se aplica la opción por defecto."
   ],
   [
-    "Cómo sacar adelante un proyecto",
-    "Un proyecto avanza por fases. Decides al empezar cada una."
+    "Haz avanzar un proyecto",
+    "El inventario sirve para saber qué piezas tiene la Cofradía y en qué estado están."
   ],
   [
-    "Qué decides el Jueves Santo",
-    "Mira el riesgo y el viento antes de salir. Suspender puede ser lo correcto."
+    "Decide si sale la procesión",
+    "Mira el riesgo antes de decidir. Suspender protege a las personas y a las imágenes."
   ]
 ],
       tutVis: {
@@ -172,7 +172,19 @@
   "decideAqui": "Decides aquí",
   "sigue": "Siguiente paso: Proyectos y documental",
   "juevesEj": "Con riesgo alto, suspender es una decisión responsable: sube la seguridad y la conservación. Salir así limita la nota del año.",
-  "paraVer": "Qué mirar"
+  "paraVer": "Qué mirar",
+  "msgAviso": "Responde antes de terminar el turno",
+  "msgPregunta": "¿Cómo quieres hacer las fichas del inventario?",
+  "opAQue": "Sube la calidad del inventario, pero cuesta más trabajo.",
+  "opBQue": "Es más rápida y no sube la calidad.",
+  "msgConsec": "Si terminas el turno sin responder, se hace la ficha sencilla.",
+  "decideEn1": "Decides aquí: cómo hacer las fichas",
+  "sigueEn": "Consulta el avance en «Proyecto 2031».",
+  "riesgoAlto": "Riesgo alto",
+  "salirQue": "Sale a la hora prevista. Con riesgo alto es la opción más arriesgada.",
+  "aplazarQue": "Esperas un turno a ver cómo cambia el tiempo.",
+  "suspenderQue": "Con riesgo alto, suspender protege a las personas y las imágenes.",
+  "suspenderPasa": "Suspender sube la seguridad y la conservación."
 },
       tutSiguiente: "Siguiente", tutAnterior: "Anterior", tutCerrar: "Empezar a jugar", tutOmitir: "Omitir la introducción", entendido: "Entendido", guia: "Guía del juego", guiaVolver: "Cerrar la guía",
       consejosDepto: {
@@ -496,16 +508,16 @@
     "Cada actividade gasta puntos de acción e, ás veces, euros. Son contadores distintos."
   ],
   [
-    "Que mensaxes atender primeiro",
-    "As decisións teñen prazo. Se o deixas pasar, aplícase a opción por defecto."
+    "Atende as mensaxes a tempo",
+    "Cada mensaxe ten un prazo. Se non respondes a tempo, aplícase a opción por defecto."
   ],
   [
-    "Como sacar adiante un proxecto",
-    "Un proxecto avanza por fases. Decides ao comezar cada unha."
+    "Fai avanzar un proxecto",
+    "O inventario serve para saber que pezas ten a Cofradía e en que estado están."
   ],
   [
-    "Que decides o Xoves Santo",
-    "Mira o risco e o vento antes de saír. Suspender pode ser o correcto."
+    "Decide se sae a procesión",
+    "Mira o risco antes de decidir. Suspender protexe ás persoas e ás imaxes."
   ]
 ],
       tutVis: {
@@ -550,7 +562,19 @@
   "decideAqui": "Decides aquí",
   "sigue": "Seguinte paso: Proxectos e documental",
   "juevesEj": "Con risco alto, suspender é unha decisión responsable: sube a seguridade e a conservación. Saír así limita a nota do ano.",
-  "paraVer": "Que mirar"
+  "paraVer": "Que mirar",
+  "msgAviso": "Responde antes de rematar o quenda",
+  "msgPregunta": "Como queres facer as fichas do inventario?",
+  "opAQue": "Sube a calidade do inventario, pero custa máis traballo.",
+  "opBQue": "É máis rápida e non sube a calidade.",
+  "msgConsec": "Se rematas o quenda sen responder, faise a ficha sinxela.",
+  "decideEn1": "Decides aquí: como facer as fichas",
+  "sigueEn": "Consulta o avance en «Proxecto 2031».",
+  "riesgoAlto": "Risco alto",
+  "salirQue": "Sae á hora prevista. Con risco alto é a opción máis arriscada.",
+  "aplazarQue": "Esperas un quenda a ver como cambia o tempo.",
+  "suspenderQue": "Con risco alto, suspender protexe as persoas e as imaxes.",
+  "suspenderPasa": "Suspender sube a seguridade e a conservación."
 },
       tutSiguiente: "Seguinte", tutAnterior: "Anterior", tutCerrar: "Comezar a xogar", tutOmitir: "Omitir a introdución", entendido: "Entendido", guia: "Guía do xogo", guiaVolver: "Pechar a guía",
       consejosDepto: {

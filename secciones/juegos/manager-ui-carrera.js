@@ -421,39 +421,35 @@
     return dlg;
   }
   U.tutorial = function () {
-    let i = 0; const pasos = T.tutorial, V = T.tutVis, ev = { ...(st.C.eventos_carrera || []).find(x => x.id === "inv-sistema") }, P = (st.C.proyectos || []).find(p => p.id === "inventario");
+    let i = 0; const pasos = T.tutorial, V = T.tutVis, ICO_ETAPA = ["asamblea", "cruz", "vela", "calendario", "grafica"], ICO_TEMA = ["calendario", "rayo", "bandeja", "carpeta", "mapa"];
     const sub = (t, o) => Object.entries(o || {}).reduce((x, [k, v]) => x.replace("{" + k + "}", v), t);
+    const ev = (st.C.eventos_carrera || []).find(x => x.id === "inv-sistema") || { opciones: [{ texto: {} }, { texto: {} }] };
+    const P = (st.C.proyectos || []).find(p => p.id === "inventario") || { fases: [] };
     const dif = st.D.dificultades.find(d => d.id === "experimentado") || st.D.dificultades[0];
     const form = st.D.acciones.find(a => a.id === "formacion") || { coste: {}, nombre: {} };
     const puntos = form.coste.acciones ?? 1, euros = form.coste.recursos || 0;
-    const ICO_ETAPA = ["asamblea", "cruz", "vela", "calendario", "grafica"], ICO_TEMA = ["calendario", "rayo", "bandeja", "carpeta", "mapa"];
     const cont = h("div", {});
     const dlg = dialogo("mgTut", cont, () => { st.volverFoco = true; U.abrir(); });
     const visual = [
       () => h("ol", { class: "mgg-linea mgt-tiempo" }, V.tiempo.map((x, k) => h("li", {}, h("span", { class: "mgg-linea-ic" }, icono(ICO_ETAPA[k])), h("b", { text: x[0] }), h("p", { text: x[1] })))),
       () => h("div", { class: "mgt-flujo", role: "group", "aria-label": V.ejemplo }, h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.tieneN, { n: dif.acciones })), h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }),
-        h("span", { class: "mgt-usa" }, h("b", { text: sub(V.usas, { c: puntos, a: L(form.nombre) }) }), h("span", { class: "mgt-eur" }, icono("billete"), String(euros) + " €")),
+        h("span", { class: "mgt-usa" }, h("b", { text: sub(V.usas, { c: puntos, a: L(form.nombre) }) }), h("span", { class: "mgt-eur" }, icono("billete"), `${euros} €`)),
         h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }), h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.quedan, { n: dif.acciones - puntos })),
         h("p", { class: "mgt-leyenda" }, icono("rayo"), " " + V.puntosLeyenda, h("br"), icono("billete"), " " + V.eurosLeyenda)),
-      () => {
-        const remit = L((st.C.remitentes || {})[ev.remitente]) || ev.remitente;
-        const vence = ev.plazo <= 1 ? V.venceUno : sub(V.venceN, { n: ev.plazo });
-        return h("article", { class: "mgt-msg" },
-          h("header", {}, h("span", { text: remit }), h("span", { class: "mgt-prio", text: V.prio[ev.prioridad] || "" }), h("span", { class: "mgt-plazo", text: vence })),
-          h("h4", { class: "mgt-tit", text: L(ev.titulo) }),
-          h("p", { class: "mgt-q" }, h("b", { text: V.decision + ": " }), (ev.opciones || []).map((o, k) => h("span", { class: "mgt-op" + (k === ev.sin_respuesta ? " mgt-def" : "") }, h("span", { class: "mgt-fake btn", text: L(o.texto) }), k === ev.sin_respuesta ? h("small", { text: " " + V.porDefecto }) : null))));
-      },
-      () => {
-        const ef = (P && P.fases) || [];
-        return h("div", {}, h("p", { class: "mgt-q" }, h("b", { text: L(P ? P.nombre : {}) })),
-          h("ol", { class: "mgt-fases", "aria-label": V.fases }, ef.map(f => h("li", { class: "mgt-fase" + (f.decision ? " mgt-dec" : "") }, h("span", { text: L(f.nombre) }), h("span", { class: "mgt-eur" }, icono("billete"), String(f.coste) + " €"),
-            f.decision ? h("span", { class: "mgt-badge" }, icono("alerta"), V.decideAqui + ": " + L((st.C.eventos_carrera || []).find(x => x.id === f.decision) ? st.C.eventos_carrera.find(x => x.id === f.decision).titulo : {})) : null))),
-          h("p", { class: "mgt-leyenda" }, icono("carpeta"), " " + V.sigue));
-      },
-      () => h("div", { class: "mgt-jue" },
-        h("p", { class: "mgt-cielo" }, icono("nube"), " " + T.riesgo(62)), h("p", { class: "mgt-cielo" }, icono("viento"), " " + T.vientoJ(42)),
-        h("p", { class: "mgt-botones" }, h("span", { class: "btn mgt-fake", text: T.opJ.salir[0] }), h("span", { class: "btn mgt-fake mgt-ok", text: T.opJ.suspender[0] }), h("span", { class: "btn mgt-fake", text: T.aplazar })),
-        h("p", { class: "mgt-leyenda", text: V.juevesEj }))
+      () => h("div", { class: "mgt-tarjeta" },
+        h("p", { class: "mgt-aviso" }, icono("reloj"), V.msgAviso),
+        h("p", { class: "mgt-pregunta", text: V.msgPregunta }),
+        h("ul", { class: "mgt-filas" }, [0, 1].map(k => h("li", { class: k === 0 ? "" : "" }, h("b", { text: L(ev.opciones[k].texto) }), h("span", { text: k === 0 ? V.opAQue : V.opBQue })))),
+        h("p", { class: "mgt-consec" }, icono("alerta"), V.msgConsec)),
+      () => h("div", { class: "mgt-tarjeta" },
+        h("ol", { class: "mgt-fases" }, P.fases.map((f, k) => h("li", { class: k === 0 ? "mgt-primera" : "" }, h("span", { class: "mgt-num", text: String(k + 1) }), h("span", { class: "mgt-nom", text: L(f.nombre) }), h("span", { class: "mgt-eur" }, icono("billete"), `${f.coste} €`),
+          k === 0 ? h("span", { class: "mgt-decide" }, icono("alerta"), V.decideEn1) : null))),
+        h("p", { class: "mgt-leyenda" }, icono("carpeta"), " " + V.sigueEn)),
+      () => h("div", { class: "mgt-tarjeta" },
+        h("p", { class: "mgt-riesgo" }, icono("alerta"), V.riesgoAlto, h("span", { class: "mgt-pct", text: " · 62 %" })),
+        h("p", { class: "mgt-viento" }, icono("viento"), T.vientoJ(42)),
+        h("ul", { class: "mgt-filas" }, [[T.opJ.salir[0], V.salirQue, false], [T.aplazar, V.aplazarQue, false], [T.opJ.suspender[0], V.suspenderQue, true]].map(([n, q, d]) => h("li", { class: d ? "mgt-dest" : "" }, h("b", { text: n }), h("span", { text: q })))),
+        h("p", { class: "mgt-consec" }, icono("check"), V.suspenderPasa))
     ];
     function paso() {
       const ultimo = i === pasos.length - 1;
