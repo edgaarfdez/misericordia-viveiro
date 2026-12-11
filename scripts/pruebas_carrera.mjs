@@ -451,5 +451,61 @@ if (process.argv.includes("--informe")) {
   for (const s of ESTRATEGIAS) { const l = serie(s), f = fin(l); console.log(`  ${s.padEnd(12)} ${media(f).toFixed(1).padStart(5)} ± ${desv(f).toFixed(1).padStart(4)} · ${Math.min(...f)}–${Math.max(...f)} · doc ${media(l.map(c => c.final.legado.documental)).toFixed(0)} · aniv ${media(l.map(c => c.final.legado.aniversario)).toFixed(0)} · proy ${media(l.map(c => Object.values(c.proyectos).filter(p => p.estado === "hecho").length)).toFixed(1)}`); }
   for (const dif of ["principiante", "mayor"]) { const f = fin(serie("equilibrada", dif)); console.log(`  equilibrada (${dif}) ${media(f).toFixed(1)} ± ${desv(f).toFixed(1)}`); }
 }
+// ---------- Economía paso 1: cuota con céntimos, sin doble cobro y saldo ----------
+const nueva = () => K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" });
+const enAsamblea = (cuota, cc = nueva()) => K.planificar(D, C, cc, { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota });
+const cuotasDe = (c, anio) => (c.economia.movs || []).filter(m => m.c === "cuota" && m.a === anio);
+const suma = c => Object.values(c.economia.fondos).reduce((a, b) => a + b, 0) + (c.temporada ? c.temporada.recursos : 0);
+prueba("CAR-F01", "Cuota libre con dos decimales: 21, 21,50, 21,75 y 25 se guardan y se recuperan exactos; 21,755, 14,99 y 30,01 se rechazan", () => {
+  for (const v of [21, 21.5, 21.75, 25]) {
+    const c = enAsamblea(v); ok(c.economia.cuota === v, `no guarda ${v}`);
+    const r = K.importar(D, C, K.exportar(c)).carrera; ok(r.economia.cuota === v, `no recupera ${v} (sale ${r.economia.cuota})`);
+  }
+  for (const v of [21.755, 14.99, 30.01]) { let rechazada = false; try { enAsamblea(v); } catch (_) { rechazada = true; } ok(rechazada, `acepta ${v} €`); }
+});
+prueba("CAR-F02", "Sin doble cobro: 600 cofrades a 25 € dan 15.000 € una sola vez; guardar, reabrir, recalcular y entrar en Cuaresma no lo repiten", () => {
+  const c = enAsamblea(25);
+  ok(cuotasDe(c, 2027).length === 1 && cuotasDe(c, 2027)[0].v === 15000, `cuotas tras Asamblea: ${cuotasDe(c, 2027).map(x => x.v)}`);
+  ok(suma(c) === 25000, `tesorería tras Asamblea ${suma(c)} ≠ 25.000`);
+  const movsAntes = c.economia.movs.length;
+  const r = K.importar(D, C, K.exportar(c)).carrera;                       // guardar y volver a abrir
+  ok(cuotasDe(r, 2027).length === 1 && r.economia.movs.length === movsAntes, "reabrir duplica movimientos");
+  ok(suma(r) === 25000, "reabrir cambia el saldo");
+  K.presupuesto(D, C, r); K.presupuesto(D, C, r);                          // recalcular la previsión
+  ok(cuotasDe(r, 2027).length === 1 && suma(r) === 25000, "recalcular cambia el saldo o el historial");
+  let t = r; for (let i = 0; i < 3; i++) { while (t.temporada && t.temporada.pendientes.length) t = K.resolverTemporada(D, C, t, 0); t = K.terminarSemana(D, C, t); }    // avanzar en Cuaresma
+  ok(cuotasDe(t, 2027).length === 1, "Cuaresma repite la cuota");
+  ok(t.economia.movs.filter(m => m.c === "inicial").length === 1, "los 10.000 € iniciales se abonan más de una vez");
+});
+prueba("CAR-F03", "Ejercicio siguiente: una sola cuota con el censo y la cuota de ese año; 2027 no cambia", () => {
+  let c = enAsamblea(25);
+  c.etapa = "balance"; c = K.continuar(D, C, c); ok(c.anio === 2028 && c.etapa === "plan", "no llega a la Asamblea de 2028");
+  c.hermandad.hermanos = 580;
+  c = K.planificar(D, C, c, { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 21.75 });
+  const c28 = cuotasDe(c, 2028);
+  ok(c28.length === 1 && c28[0].v === Math.round(580 * 21.75), `2028: ${c28.map(x => x.v)} en vez de ${Math.round(580 * 21.75)}`);
+  ok(cuotasDe(c, 2027).length === 1 && cuotasDe(c, 2027)[0].v === 15000, "2027 cambia");
+  ok(c.economia.movs.filter(m => m.c === "inicial").length === 1, "el capital inicial vuelve a abonarse");
+});
+prueba("CAR-F04", "Partida anterior sin modelo v2: conserva su saldo y no recibe los 10.000 € iniciales al abrirse", () => {
+  const vieja = nueva(); delete vieja.economia.modelo; delete vieja.economia.porRepartir; vieja.economia.movs = [];
+  vieja.economia.cuota = 20;
+  const r = K.importar(D, C, K.exportar(vieja)).carrera;
+  ok(r.economia.porRepartir === undefined && r.economia.modelo === undefined, "la partida antigua recibe el modelo nuevo");
+  ok(!(r.economia.movs || []).some(m => m.c === "inicial"), "se abona el capital inicial a una partida antigua");
+  ok(K.presupuesto(D, C, r).porRepartir === undefined, "la partida antigua tiene tesorería por repartir");
+});
+
+prueba("CAR-F05", "Conciliación: en partidas nuevas, la tesorería es la suma del historial de movimientos en cada semana de Cuaresma", () => {
+  let t = enAsamblea(25); const sumaMovs = c => c.economia.movs.reduce((a, m) => a + m.v, 0);
+  ok(suma(t) === sumaMovs(t) && suma(t) === 25000, `tras la Asamblea: fondos ${suma(t)}, movimientos ${sumaMovs(t)}`);
+  for (let i = 0; i < 3; i++) {
+    while (t.temporada && t.temporada.pendientes.length) t = K.resolverTemporada(D, C, t, 0);
+    t = K.terminarSemana(D, C, t);
+    ok(suma(t) === sumaMovs(t), `semana ${i + 1}: fondos ${suma(t)} ≠ movimientos ${sumaMovs(t)}`);
+  }
+  ok(t.economia.movs.some(m => m.c === "ingreso" || m.c === "gasto"), "ningún ingreso o gasto de Cuaresma queda registrado");
+});
+
 console.log(`\n${fallos ? "✘" : "✔"} ${total - fallos} correctas · ${fallos} fallos`);
 process.exit(fallos ? 1 : 0);

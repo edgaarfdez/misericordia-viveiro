@@ -123,7 +123,7 @@
     const H = C.hermandad;
     const c = {
       v: VERSION, modo, dificultad: dif.id, semilla, rng: (semilla ^ 0x9E3779B9) >>> 0, escenario: modo === "carrera" ? esc.id : "normal", anio, etapa: "plan", turno: 0, reloj: 0, acciones: 0,
-      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, modelo: "v2", porRepartir: TESORERIA_INICIAL, movs: [], inventario: [], pedidos: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
+      economia: { fondos: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, presupuesto: 0, cuota: CUOTA_BASE, modelo: "v2", porRepartir: TESORERIA_INICIAL, movs: [{ a: anio, r: 0, f: "presupuesto", c: "inicial", v: TESORERIA_INICIAL }], inventario: [], pedidos: [], reparto: Object.assign({}, C.economia.reparto_inicial), remanente: 0, gastado: { funcionamiento: 0, conservacion: 0, formacion: 0, proyectos: 0, reserva: 0 }, historial: [] },
       hermandad: { hermanos: H.hermanos, voluntarios: H.voluntarios, acogida: H.acogida, altas: 0, bajas: 0 },
       equipos: {}, patrimonio: {}, archivo: { documentos: 10, fotos: 40, entrevistas: 0, audiovisual: 0, digitalizado: 10 },
       gj: { miembros: H.grupo_joven_inicial, relevo: 25, logros: 0 }, ind: { comunicacion: 30, coordinacion: 30, seguridad: 25, memoria: 10, convivencia: 50 },
@@ -318,9 +318,9 @@
   const CUOTA_BASE = 20, CUOTAS = [10, 15, 20, 25, 30, 35, 40];
   const cuotaDe = c => (c.economia && c.economia.cuota) || CUOTA_BASE;
   // Modelo v2 (carreras nuevas): 10.000 € de tesorería inicial, abonados una sola vez; cuota libre de 15 a 30 € (de 0,50 en 0,50)
-  const TESORERIA_INICIAL = 10000, CUOTA_MIN = 15, CUOTA_MAX = 30, CUOTA_PASO = 0.5;
+  const TESORERIA_INICIAL = 10000, CUOTA_MIN = 15, CUOTA_MAX = 30, CUOTA_PASO = 0.01;
   const esV2 = c => !!(c && c.economia && c.economia.modelo === "v2");
-  const cuotaValidaV2 = x => typeof x === "number" && x >= CUOTA_MIN && x <= CUOTA_MAX && Math.abs(x / CUOTA_PASO - Math.round(x / CUOTA_PASO)) < 1e-9;
+  const cuotaValidaV2 = x => typeof x === "number" && x >= CUOTA_MIN && x <= CUOTA_MAX && Math.abs(Math.round(x * 100) - x * 100) < 1e-6;
   const cuotaValida = c => (esV2(c) ? cuotaValidaV2 : x => CUOTAS.includes(x));
   // Presupuesto de la Asamblea. v2: total = tesorería por repartir + cuotas (censo × cuota), sin base ni gastos fijos descontados
   function presupuesto(D, C, c) {
@@ -387,7 +387,7 @@
         else s.oculto = M.azarEstado(e) < (100 - k.cond) / 115 * dif.severidad ? "necesita" : "bien";
       }
       e.recursos = Math.round(c.economia.fondos.funcionamiento); e.historialRecursos = [e.recursos]; c.economia.fondos.funcionamiento = 0;
-      e.ingreso = Math.round(dif.ingreso * 0.6);   // las aportaciones de la Cuaresma ya cuentan en el presupuesto anual
+      e.ingreso = esV2(c) ? 0 : Math.round(dif.ingreso * 0.6);   // v2: las aportaciones del año ya están en el presupuesto de la Asamblea; no se suman otra vez
       for (const i of IND) e.ind[i] = r1(lim(c.ind[i], 0, 100));
       if (c.banderas["plan-seguridad-pro"]) { e.banderas["plan-b"] = true; e.ind.seguridad = lim(e.ind.seguridad + 8, 0, 100); }
       if (c.banderas["plan-seguridad"]) for (const t of Object.keys(e.tramos)) e.tramos[t] = lim(e.tramos[t] + 6, 0, 100);
@@ -407,7 +407,11 @@
   function enTemporada(D, C, c0, f) {
     const c = copia(c0);
     if (!c.temporada || !["semanas", "jueves"].includes(c.etapa)) throw new Error("no hay temporada en curso");
+    const antesI = c.temporada.ingresado, antesG = c.temporada.gastado;
     c.temporada = f(dA(D, C, c), c.temporada, c);
+    // Cada ingreso u gasto de la temporada queda en el historial de movimientos (otros ingresos, gastos)
+    registrar(c, "funcionamiento", c.temporada.ingresado - antesI, "ingreso");
+    registrar(c, "funcionamiento", -(c.temporada.gastado - antesG), "gasto");
     if (c.temporada.fase === "jueves") c.etapa = "jueves";
     if (c.temporada.fase === "fin") cerrarTemporada(D, C, c);
     return c;
@@ -759,7 +763,7 @@
     // Almacén: mantenimiento anual desde conservación; si no alcanza, queda descuidado (más desgaste del patrimonio)
     { const a = almacenEstado(c), m = ManagerAlmacen_.mantenimientoAnual(a); if (m > 0) { const pagado = Math.min(m, Math.max(0, c.economia.fondos.conservacion)); if (pagado) fondo(c, "conservacion", -pagado); c.almacen = { ...a, descuidado: pagado < m }; } }
     const bal = balanceAnual(D, C, c);
-    const movA = (c.economia.movs || []).filter(m => m.a === c.anio && m.c !== "reasignacion");
+    const movA = (c.economia.movs || []).filter(m => m.a === c.anio && !["reasignacion", "inicial"].includes(m.c));
     c.economia.historial.push({ anio: c.anio, ingresos: Math.round(movA.reduce((s, m) => s + (m.v > 0 ? m.v : 0), 0)), gastos: Math.round(movA.reduce((s, m) => s + (m.v < 0 ? -m.v : 0), 0)), cuota: cuotaDe(c), presupuesto: c.economia.presupuesto, gastado: copia(c.economia.gastado), sobrante: Math.round(sobra), reserva: Math.round(F.reserva), reparto: copia(c.economia.reparto) });
     c.economia.remanente = Math.max(0, Math.min(Math.round(sobra * 0.3), Math.round(C.economia.base[c.dificultad] * 0.2)));
     // Registro persistente de temporada: una entrada por año (sustituye la anterior, nunca duplica). Campos sin dato en el estado = null.
