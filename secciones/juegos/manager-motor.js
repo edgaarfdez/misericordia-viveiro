@@ -720,7 +720,7 @@
     if (!d.dificultades.some(f => f.id === x.dificultad)) mal("dificultad desconocida");
     num(x.semilla, 0, 4294967295, "semilla"); num(x.rng, 0, 4294967295, "rng"); num(x.semana, 1, d.temporada.semanas.length, "semana");
     if (!["semana", "jueves", "fin"].includes(x.fase)) mal("fase");
-    num(x.acciones, 0, 12, "acciones"); if (x.ingreso != null) num(x.ingreso, 0, 20, "ingreso"); num(x.recursos, -500, 5000, "recursos"); num(x.gastado, 0, 100000, "gastado"); num(x.ingresado, 0, 100000, "ingresado"); num(x.extraAcciones, -5, 5, "extraAcciones");
+    num(x.acciones, 0, 12, "acciones"); if (x.ingreso != null) num(x.ingreso, 0, 20, "ingreso"); num(x.recursos, -500, 100000, "recursos"); num(x.gastado, 0, 100000, "gastado"); num(x.ingresado, 0, 100000, "ingresado"); num(x.extraAcciones, -5, 5, "extraAcciones");
     const claves = (o, lista, n) => { if (!obj(o)) mal(n); const k = Object.keys(o).sort().join(); if (k !== [...lista].sort().join()) mal(`${n}: claves inesperadas`); };
     claves(x.equipos, d.equipos.map(q => q.id), "equipos");
     for (const [id, q] of Object.entries(x.equipos)) { if (!obj(q)) mal("equipo"); for (const [k, v] of Object.entries(q)) { if (!["miembros", "preparacion", "experiencia", "carga", "disponibilidad", "penal", "ensayos", "ensayoSemana", "descansoSemana", "sobrecarga"].includes(k)) mal(`equipo ${id}: campo ${k}`); num(v, 0, k === "miembros" ? 400 : 100, `${id}.${k}`); } }

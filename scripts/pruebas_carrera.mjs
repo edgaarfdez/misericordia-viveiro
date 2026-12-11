@@ -229,8 +229,8 @@ prueba("CAR-B04", "La seguridad prevalece: salir siempre, aunque haya riesgo gra
   ok(e.flatMap(c => c.resultados).filter(r => r.responsable).every(r => r.global >= 58), "una suspensión responsable se valora como derrota");
 });
 prueba("CAR-B05", "Progresión razonable: hermandad sin crecimiento desbocado, recursos sin infinitos, patrimonio que se desgasta si no se cuida", () => {
-  for (const c of serie("equilibrada")) { const s = c.stats; ok(s[s.length - 1].hermanos / s[0].hermanos < 1.25, `la hermandad crece demasiado (${s[0].hermanos} → ${s[s.length - 1].hermanos})`); ok(c.economia.historial.every(h => h.presupuesto < 220), "presupuesto desbocado"); }
-  for (const c of serie("recursos")) ok(c.economia.historial[c.economia.historial.length - 1].presupuesto < 220 && c.economia.fondos.reserva <= 0.3 * c.economia.presupuesto + 1, "acaparar recursos no tiene límite");
+  for (const c of serie("equilibrada")) { const s = c.stats; ok(s[s.length - 1].hermanos / s[0].hermanos < 1.25, `la hermandad crece demasiado (${s[0].hermanos} → ${s[s.length - 1].hermanos})`); const techo = 10000 + Math.max(...c.stats.map(x => x.hermanos)) * 30 + 1; ok(c.economia.historial.every(h => h.presupuesto <= techo), "presupuesto desbocado"); }
+  for (const c of serie("recursos")) ok(c.economia.historial[c.economia.historial.length - 1].presupuesto <= 10000 + Math.max(...c.stats.map(x => x.hermanos)) * 30 + 1 && c.economia.fondos.reserva <= 0.3 * c.economia.presupuesto + 1, "acaparar recursos no tiene límite");
   for (const c of serie("cortoplazo")) ok(c.stats[c.stats.length - 1].patrimonio < serie("patrimonio")[0].stats[3].patrimonio, "el patrimonio no se desgasta sin conservación");
 });
 prueba("CAR-B06", "Una hermandad pequeña y bien organizada puede superar a una grande mal gestionada", () => {
@@ -266,38 +266,38 @@ prueba("CAR-B08", "Ningún proyecto es imposible: la campaña documental complet
 
 // Cuotas anuales (CMV3 · mecánica de cuota): la Asamblea la fija, afecta a las aportaciones y a las altas y bajas, y se guarda
 const CARRERA_CUOTA = () => K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" });
-prueba("CAR-C01", "Cuota: la Asamblea la fija entre 10 y 40 € en pasos de 5; 30 € aumenta las aportaciones de los hermanos y 22 € se rechaza", () => {
+prueba("CAR-C01", "Cuota v2: la Asamblea acepta de 15 a 30 € de 0,50 en 0,50 (21, 21,50 y 25 sí; 14,50 y 31 no); 30 € aumenta las aportaciones de los hermanos", () => {
   const c0 = CARRERA_CUOTA(), rep = copia(C.economia.reparto_inicial);
   const a = K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 20 });
   const b = K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 30 });
   ok(a.economia.cuota === 20 && b.economia.cuota === 30, "no guarda la cuota elegida");
   ok(K.presupuesto(D, C, b).hermanos > K.presupuesto(D, C, a).hermanos, "la cuota más alta no sube las aportaciones");
-  let rechazada = false; try { K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: 22 }); } catch (_) { rechazada = true; }
-  ok(rechazada, "acepta una cuota fuera de la lista");
+  for (const v of [21, 21.5, 25]) ok(K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: v }).economia.cuota === v, `no acepta ${v} €`);
+  for (const v of [14.5, 31]) { let rechazada = false; try { K.planificar(D, C, c0, { reparto: rep, secundarios: [], proyectos: [], cuota: v }); } catch (_) { rechazada = true; } ok(rechazada, `acepta ${v} €, fuera de 15–30`); }
 });
 prueba("CAR-C02", "Cuota alta en una carrera completa: hay más bajas, pero la hermandad nunca baja de 50 hermanos; la cuota de referencia deja más hermanos", () => {
   const conCuota = cuota => Object.assign({}, K, { planificar: (d, cc, c, op) => K.planificar(d, cc, c, Object.assign({}, op, { cuota })) });
   const fin = cuota => jugarCarrera(M, conCuota(cuota), D, C, { dificultad: "experimentado", semilla: SEM(2), estrategia: "equilibrada" });
-  const alta = fin(40), ref = fin(20);
+  const alta = fin(30), ref = fin(15);
   ok(alta.hermandad.hermanos >= 50, `la hermandad bajó de 50 (${alta.hermandad.hermanos})`);
-  ok(alta.hermandad.hermanos < ref.hermandad.hermanos, `con 40 € hay ${alta.hermandad.hermanos} hermanos y con 20 € ${ref.hermandad.hermanos}`);
+  ok(alta.hermandad.hermanos < ref.hermandad.hermanos, `con 30 € hay ${alta.hermandad.hermanos} hermanos y con 15 € ${ref.hermandad.hermanos}`);
 });
 prueba("CAR-C03", "Persistencia: la cuota elegida se exporta, se importa igual y una cuota no válida en el archivo se rechaza", () => {
-  const c = K.planificar(D, C, CARRERA_CUOTA(), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 35 });
+  const c = K.planificar(D, C, CARRERA_CUOTA(), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 21.5 });
   const r = K.importar(D, C, K.exportar(c)).carrera;
-  ok(r.economia.cuota === 35, "la cuota no sobrevive a exportar e importar");
+  ok(r.economia.cuota === 21.5, "la cuota no sobrevive a exportar e importar");
   ok(K.presupuesto(D, C, r).hermanos === K.presupuesto(D, C, c).hermanos, "las aportaciones cambian al importar");
-  const j = JSON.parse(K.exportar(c)); j.carrera.economia.cuota = 22;
+  const j = JSON.parse(K.exportar(c)); j.carrera.economia.cuota = 31;
   let rechazada = false; try { K.importar(D, C, JSON.stringify(j)); } catch (_) { rechazada = true; }
-  ok(rechazada, "importa una cuota de 22 €");
+  ok(rechazada, "importa una cuota de 31 €, fuera de 15–30");
 });
 
 // Ingresos y gastos (CMV3 · libro de movimientos): cada movimiento tiene año, paso, fuente y cantidad; el histórico los resume y se guardan
-prueba("CAR-E01", "Asamblea: el presupuesto deja en el libro los ingresos (base, cuotas de hermanos, comunicación, remanente) y los gastos fijos", () => {
-  const c = K.planificar(D, C, K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" }), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 30 });
-  const P = K.presupuesto(D, C, c), m = c.economia.movs;
-  ok(m.some(x => x.c === "cuota" && x.v === P.hermanos && x.a === c.anio), "falta el ingreso por cuotas de hermanos");
-  ok(m.some(x => x.c === "fijos" && x.v === -P.fijos), "faltan los gastos fijos");
+prueba("CAR-E01", "Asamblea v2: 600 cofrades a 25 € registran 15.000 € de cuotas una sola vez; no hay gastos fijos ni base en la carrera nueva", () => {
+  const c = K.planificar(D, C, K.nuevaCarrera(D, C, { dificultad: "experimentado", semilla: 7, modo: "carrera", escenario: "normal" }), { reparto: copia(C.economia.reparto_inicial), secundarios: [], proyectos: [], cuota: 25 });
+  const m = c.economia.movs, cuotas = m.filter(x => x.c === "cuota" && x.a === c.anio);
+  ok(c.hermandad.hermanos === 600 && cuotas.length === 1 && cuotas[0].v === 15000, `cuotas registradas: ${cuotas.map(x => x.v).join(",")}`);
+  ok(!m.some(x => x.c === "fijos") && !m.some(x => x.c === "base"), "la carrera nueva no debe registrar gastos fijos ni base");
 });
 prueba("CAR-E02", "Histórico: cada año cierra con ingresos y gastos numéricos, y los gastos de los fondos quedan registrados", () => {
   const f = jugarCarrera(M, K, D, C, { dificultad: "experimentado", semilla: SEM(3), estrategia: "equilibrada" });
