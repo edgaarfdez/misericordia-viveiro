@@ -6,7 +6,7 @@
     es: {
       cargando: "Cargando la temporada…", errorCarga: "No se ha podido cargar el juego. Comprueba la conexión y vuelve a intentarlo.", reintentar: "Volver a intentarlo",
       titulo: "Cofradía Manager", subtitulo: "Misericordia · Temporada 2027",
-      intro: "Te pones en el papel del Hermano Mayor (en los Estatutos, «Cofrade Mayor»). Quedan doce semanas para el Jueves Santo y tienes que preparar la Procesión de la Misericordia: cuadrillas, patrimonio, bandas, cortejo, recorrido y todo lo que surja por el camino. No podrás hacerlo todo: elige bien.",
+      intro: "Te pones en el papel del Cofrade Mayor (en los Estatutos, «Cofrade Mayor»). Quedan doce semanas para el Jueves Santo y tienes que preparar la Procesión de la Misericordia: cuadrillas, patrimonio, bandas, cortejo, recorrido y todo lo que surja por el camino. No podrás hacerlo todo: elige bien.",
       aviso: "Simulador: los equipos, las cifras, los recursos y los acontecimientos son ficticios. Los datos reales (fechas oficiales, Titulares, bandas, recorrido) se señalan como tales.",
       nueva: "Nueva temporada", continuar: "Continuar la partida guardada", importar: "Importar una partida (.json)", eligeDificultad: "Elige la dificultad", empezar: "Empezar la temporada",
       comoSeJuega: "Cómo se juega",
@@ -79,7 +79,7 @@
       },
       sinPreparar: "Sin preparar", todoListo: "Todo preparado.", bandasSinConfirmar: "Sin confirmar (no vendrán)", pocaCoord: "Con poca coordinación", ordenOk: "Orden aprobado.", ordenNo: "El orden no está aprobado.", tramosFlojos: "Tramos con detalles pendientes",
       empiezaLluvia: "Empieza a llover sobre el cortejo.", enTramo: t => `Tramo: ${t}`, salida: h => `Salida: ${h}`, llegada: h => `Llegada a la Capilla: ${h}`, retraso: m => `Retraso acumulado: ${m} minutos`,
-      suspendidaTxt: "La procesión no sale. Los hermanos rezan juntos en el interior de la Capilla ante el Santísimo Ecce-Homo y Nuestra Señora de la Clemencia.", entradaTxt: "Los pasos entran en la Capilla de la Misericordia. Termina la procesión.",
+      suspendidaTxt: "La procesión no sale. Los cofrades rezan juntos en el interior de la Capilla ante el Santísimo Ecce-Homo y Nuestra Señora de la Clemencia.", entradaTxt: "Los pasos entran en la Capilla de la Misericordia. Termina la procesión.",
       verInforme: "Ver el informe de la temporada",
       // Informe
       informe: "Informe de la temporada 2027", niveles: { ejemplar: "Temporada ejemplar", "muy-buena": "Muy buena temporada", buena: "Buena temporada", mejorable: "Temporada mejorable", dificil: "Temporada difícil" },
@@ -94,7 +94,7 @@
     gl: {
       cargando: "Cargando a tempada…", errorCarga: "Non se puido cargar o xogo. Comproba a conexión e volve intentalo.", reintentar: "Volver intentalo",
       titulo: "Cofradía Manager", subtitulo: "Misericordia · Tempada 2027",
-      intro: "Pós no papel do Irmán Maior (nos Estatutos, «Cofrade Maior»). Quedan doce semanas para o Xoves Santo e tes que preparar a Procesión da Misericordia: cuadrillas, patrimonio, bandas, cortexo, percorrido e todo o que xurda polo camiño. Non poderás facelo todo: escolle ben.",
+      intro: "Pós no papel do Cofrade Maior (nos Estatutos, «Cofrade Maior»). Quedan doce semanas para o Xoves Santo e tes que preparar a Procesión da Misericordia: cuadrillas, patrimonio, bandas, cortexo, percorrido e todo o que xurda polo camiño. Non poderás facelo todo: escolle ben.",
       aviso: "Simulador: os equipos, as cifras, os recursos e os acontecementos son ficticios. Os datos reais (datas oficiais, Titulares, bandas, percorrido) sinálanse como tales.",
       nueva: "Nova tempada", continuar: "Continuar a partida gardada", importar: "Importar unha partida (.json)", eligeDificultad: "Escolle a dificultade", empezar: "Comezar a tempada",
       comoSeJuega: "Como se xoga",
@@ -153,13 +153,13 @@
       },
       sinPreparar: "Sen preparar", todoListo: "Todo preparado.", bandasSinConfirmar: "Sen confirmar (non virán)", pocaCoord: "Con pouca coordinación", ordenOk: "Orde aprobada.", ordenNo: "A orde non está aprobada.", tramosFlojos: "Tramos con detalles pendentes",
       empiezaLluvia: "Comeza a chover sobre o cortexo.", enTramo: t => `Tramo: ${t}`, salida: h => `Saída: ${h}`, llegada: h => `Chegada á Capela: ${h}`, retraso: m => `Atraso acumulado: ${m} minutos`,
-      suspendidaTxt: "A procesión non sae. Os irmáns rezan xuntos no interior da Capela ante o Santísimo Ecce-Homo e Nosa Señora da Clemencia.", entradaTxt: "Os pasos entran na Capela da Misericordia. Remata a procesión.",
+      suspendidaTxt: "A procesión non sae. Os cofrades rezan xuntos no interior da Capela ante o Santísimo Ecce-Homo e Nosa Señora da Clemencia.", entradaTxt: "Os pasos entran na Capela da Misericordia. Remata a procesión.",
       verInforme: "Ver o informe da tempada",
       informe: "Informe da tempada 2027", niveles: { ejemplar: "Tempada exemplar", "muy-buena": "Moi boa tempada", buena: "Boa tempada", mejorable: "Tempada mellorable", dificil: "Tempada difícil" },
       indicadores: { organizacion: "Organización", equipos: "Preparación dos equipos", musica: "Coordinación musical", patrimonio: "Conservación patrimonial", recursos: "Xestión responsable de recursos", comunicacion: "Comunicación", grupoJoven: "Participación do Grupo Mozo", imprevistos: "Resposta ante imprevistos", seguridad: "Seguridade", tareas: "Tarefas completadas" },
       resumenSalio: "A procesión saíu e volveu á Capela.", resumenCorto: "A procesión saíu co percorrido curto autorizado.", resumenRegreso: "A chuvia obrigou a regresar antes á Capela: decisión acertada.", resumenResponsable: "Suspender a saída foi unha decisión responsable: a seguridade das persoas e o coidado das imaxes van primeiro.", resumenEvitable: "Suspendeuse cun risco baixo: a próxima vez, valora agardar.", resumenImprudente: "Saíuse cun risco alto: por boa que fose a preparación, a seguridade pesa máis que calquera puntuación.", soloUnPaso: "Só saíu un dos pasos.",
       tareasHechas: (a, b) => `${a} de ${b} tarefas completadas`, decisionesClave: "Decisións importantes", recomendaciones: "Para a próxima tempada", sinClaves: "Ningunha decisión destacada.",
-      reco: { ensayos: "Comeza antes os ensaios e repárteos en varias semanas.", captacion: "Capta portadores antes da Coresma: as cuadrillas necesitan uns 70 por trono.", patrimonio: "Fai pronto a revisión xeral: así hai tempo para o mantemento.", bandas: "Confirma as bandas pronto e ensaia con elas.", cortejo: "Ordena e aproba o cortexo antes da Semana Santa.", recursos: "Equilibra o gasto: nin quedar sen recursos nin gardalos todos.", descansos: "Programa descansos: os equipos esgotados renden menos.", lluvia: "Prepara un plan de chuvia: dá opcións se o tempo empeora.", "grupo-joven": "Dálle espazo ao Grupo Mozo: é o relevo da Confraría.", comunicacion: "Coida a comunicación cos irmáns: axuda a captar e a coordinar.", prudencia: "Ante a chuvia, agardar ou suspender é o responsable." },
+      reco: { ensayos: "Comeza antes os ensaios e repárteos en varias semanas.", captacion: "Capta portadores antes da Coresma: as cuadrillas necesitan uns 70 por trono.", patrimonio: "Fai pronto a revisión xeral: así hai tempo para o mantemento.", bandas: "Confirma as bandas pronto e ensaia con elas.", cortejo: "Ordena e aproba o cortexo antes da Semana Santa.", recursos: "Equilibra o gasto: nin quedar sen recursos nin gardalos todos.", descansos: "Programa descansos: os equipos esgotados renden menos.", lluvia: "Prepara un plan de chuvia: dá opcións se o tempo empeora.", "grupo-joven": "Dálle espazo ao Grupo Mozo: é o relevo da Confraría.", comunicacion: "Coida a comunicación cos cofrades: axuda a captar e a coordinar.", prudencia: "Ante a chuvia, agardar ou suspender é o responsable." },
       otraTemporada: "Xogar outra tempada", otraDificultad: "Cambiar a dificultade", volverJuegos: "Volver aos xogos", puntuacion: "Valoración global",
       nota: "O informe valora a organización, nunca a devoción nin a vida espiritual da Confraría.",
       menuJuego: "Menú do xogo"

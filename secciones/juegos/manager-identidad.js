@@ -1,6 +1,6 @@
 /* Cofradía Manager V3 · identidad de Viveiro (CMV3-14). Módulo de LECTURA/diagnóstico sin DOM: no escribe en el estado de juego, no mueve dinero, acciones, XP ni RNG.
  * Reglas: crédito/autor NO es permiso; foto del museo NO prueba reutilización; sin imagen autorizada → representación neutral rotulada (nunca una falsa fotografía);
- * solo la Misericordia es jugable (otras entidades: contexto, sin cuentas/hermanos/presupuesto/conflictos inventados); un horario histórico no se traslada a otro año;
+ * solo la Misericordia es jugable (otras entidades: contexto, sin cuentas/cofrades/presupuesto/conflictos inventados); un horario histórico no se traslada a otro año;
  * programa «completo» solo si los diez días tienen acto con hora y confirmación (null permanece null); enciclopedia: material previo ≠ fichas verificadas. */
 (function (global) {
   "use strict";
@@ -17,7 +17,7 @@
   const MENSAJES = Object.freeze({
     neutral: { es: "Imagen no disponible: representación neutral (no es una fotografía).", gl: "Imaxe non dispoñible: representación neutral (non é unha fotografía)." },
     temporada: { es: "Una fotografía histórica no ilustra una temporada ficticia.", gl: "Unha fotografía histórica non ilustra unha tempada ficticia." },
-    entidad: { es: "Ficha informativa: sin cuentas, hermanos ni funciones jugables.", gl: "Ficha informativa: sen contas, irmáns nin funcións xogables." },
+    entidad: { es: "Ficha informativa: sin cuentas, cofrades ni funciones jugables.", gl: "Ficha informativa: sen contas, cofrades nin funcións xogables." },
     simulado: { es: "Fecha simulada derivada del calendario; no es un anuncio oficial.", gl: "Data simulada derivada do calendario; non é un anuncio oficial." }
   });
   const msg = (k, i) => MENSAJES[k][i === "gl" ? "gl" : "es"];

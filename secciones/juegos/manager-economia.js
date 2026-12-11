@@ -284,7 +284,7 @@
     return { ingresos, gastos, superavit: ingresos - gastos, asignado, garantizado: false, miembros: d.members };
   }
 
-  // Auditoría de recompensas (§11, §40): son del juego, no ingresos ordinarios de una cofradía real; aquí solo se mide, no se recortan
+  // Auditoría de recompensas (§11, §40): son del juego, no ingresos ordinarios de una Cofradía real; aquí solo se mide, no se recortan
   function auditarRecompensas(premiosLogros, premiosNiveles, ref) {
     for (const [v, n] of [[premiosLogros, "logros"], [premiosNiveles, "niveles"]]) if (!ENT(v) || v < 0) throw new Error("premios de " + n + " no válidos");
     ref = ref || {}; const total = premiosLogros + premiosNiveles;

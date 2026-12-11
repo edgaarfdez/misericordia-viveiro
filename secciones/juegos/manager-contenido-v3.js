@@ -8,7 +8,7 @@
   const T = (es, gl) => ({ es, gl }), PCT = c => Math.round(c * 2 / 100);
   const ob = (id, cap, precio, base, semanas, es, gl, extra) => Object.assign({ id, capacidad: cap, precioCents: precio, mantenimientoCents: PCT(base), semanas, anticipoBps: 3000, name: T(es, gl), baseMantenimientoCents: base, fuente: "D1 · 09/12/2026 (simulación)" }, extra || {});
   const edificios = { version: "v3-obras-2026-12-09", items: [
-    ob("acondicionado", 65, 500000, 500000, 8, "Acondicionamiento de la casa de hermandad", "Acondicionamento da casa da confraría"),
+    ob("acondicionado", 65, 500000, 500000, 8, "Acondicionamiento de la casa de hermandad", "Acondicionamento da casa da Confraría"),
     ob("local", 100, 1500000, 1500000, 12, "Local", "Local"),
     ob("almacen", 180, 3000000, 3000000, 16, "Almacén", "Almacén"),
     ob("ampliado", 260, 1000000, 4000000, 24, "Ampliación del almacén", "Ampliación do almacén", { modo: "ampliacion", requierePrincipal: "almacen" }),

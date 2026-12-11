@@ -74,7 +74,7 @@
   const MIN_PARTICIPANTES = 20;
   const ENSERES = Object.freeze(["cruz-guia", "hachones", "ecce-homo", "clemencia", "estandarte", "cirios", "trono"]);
 
-  // Relaciones con cofradías reales de Viveiro (denominaciones verificadas: docs/cofradia-manager/relaciones-fuentes.md).
+  // Relaciones con Cofradías reales de Viveiro (denominaciones verificadas: docs/cofradia-manager/relaciones-fuentes.md).
   // Los identificadores se conservan para que las partidas guardadas sigan vinculadas. La confianza y las invitaciones son SIMULACIÓN.
   const RELACIONES_BASE = Object.freeze([
     { id: "hv-a", nombre: "Cofradía del Santísimo Cristo de la Piedad", confianza: 30 },
@@ -153,7 +153,7 @@
       { tipo: "acto-programado", actoId, fecha });
   }
 
-  // Ejecutar un acto: asistencia y participación según hermanos, prestigio y la semilla (determinista).
+  // Ejecutar un acto: asistencia y participación según cofrades, prestigio y la semilla (determinista).
   function ejecutarActo(e, { actoId, fecha } = {}) {
     const idx = e.actos.findIndex(x => x.actoId === actoId && x.fecha === fecha && !x.ejecutado);
     if (idx < 0) return no("acto_desconocido");
