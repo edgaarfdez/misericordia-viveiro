@@ -38,6 +38,7 @@
     return el;
   }
   const ICONOS = {
+    cartera: "M3 7.5A2.5 2.5 0 0 1 5.5 5H18v3M3 7.5v10A2.5 2.5 0 0 0 5.5 20H20V8H5.5A2.5 2.5 0 0 1 3 7.5zM16 14h2",
     trono: "M3 15h18M5 15v4M19 15v4M4 12h16v3H4zM8 12V8h8v4M12 3v5M10 5h4", llave: "M14.5 3.5a4.5 4.5 0 0 0-4.2 6.1L3.5 16.4V20h3.6l1-1v-2h2l6.8-6.8a4.5 4.5 0 1 0-2.4-6.7zM16 6.5h.01",
     hachon: "M12 2.5c-1.8 2.2-2 4 0 5.5 2-1.5 1.8-3.3 0-5.5zM10.5 8.5h3l-.7 2h-1.6zM11.3 10.5h1.4V21h-1.4z", mantilla: "M12 3a5 5 0 0 0-5 5c0 4 2 6 2 9h6c0-3 2-5 2-9a5 5 0 0 0-5-5zM7 21h10M8 9c1 1 2.5 1.5 4 1.5S15 10 16 9",
     carpeta: "M3 6.5h6l2 2h10v10.5H3zM3 10h18", megafono: "M4 10v4h3l7 4V6l-7 4zM17 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5h2L10 15",
@@ -161,7 +162,17 @@
       h("p", { class: "mg-nota", text: T.guardarAyuda2 }), h("p", { class: "mg-nota", text: T.sinSonido }));
   }
   U.portada = portada;
-  function guiaContenido() { return h("div", { class: "mg-guia" }, T.guiaSecciones.map(([t, x]) => h("div", {}, h("h4", { text: t }), h("p", { text: x })))); }
+  function guiaContenido() {
+    const G = T.guiaManual, neg = s => s.split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? h("b", { text: p }) : p);
+    const bloque = (t, hijo) => h("section", { class: "mgg-guia-bloque" }, h("h4", {}, h("span", { text: t })), hijo);
+    return h("div", { class: "mg-guia" },
+      h("header", { class: "mgg-guia-cab" }, icono("libro", "grande"), h("div", {}, h("h3", { class: "mgg-guia-tit", text: G.titulo }), h("p", { class: "mgg-guia-intro", text: G.intro }))),
+      bloque(G.primera.titulo, h("ol", { class: "mgg-guia-pasos" }, G.primera.pasos.map(p => h("li", {}, h("b", { text: p.t }), h("p", {}, neg(p.x)))))),
+      bloque(G.tiempo.titulo, h("ol", { class: "mgg-linea" }, G.tiempo.etapas.map(e => h("li", {}, h("span", { class: "mgg-linea-ic" }, icono(e.i)), h("b", { text: e.t }), h("p", { text: e.x }))))),
+      h("div", { class: "mgg-guia-fichas" }, G.fichas.map(f => h("article", { class: "mgg-ficha" }, h("h4", {}, icono(f.icono), h("span", { text: f.t })), h("ul", {}, f.ideas.map(i => h("li", {}, neg(i)))), f.ejemplo ? h("p", { class: "mgg-ejemplo" }, neg(f.ejemplo)) : null, f.detalle ? h("details", { class: "mgg-detalle" }, h("summary", { text: G.masDetalle }), f.detalle.map(([a, b]) => h("p", {}, h("b", { text: a + ": " }), neg(b)))) : null))),
+      bloque(G.guardar.titulo, h("ul", { class: "mgg-guia-lista" }, G.guardar.ideas.map(i => h("li", {}, neg(i))))),
+      bloque(G.palabras.titulo, h("dl", { class: "mgg-palabras" }, G.palabras.lista.map(([a, b]) => [h("dt", { text: a }), h("dd", { text: b })]))));
+  }
   U.guiaContenido = guiaContenido;
   // Borrar pide confirmación con botones propios (no se usan los diálogos del navegador)
   function confirmacion(etiqueta, pregunta, alConfirmar, k) {

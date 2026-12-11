@@ -125,15 +125,213 @@
         equipos: "La fatiga organizativa pasa de un año a otro. Un equipo descansado y formado empieza mejor la Cuaresma.",
         procesion: "Aquí está todo lo que se comprobará el Jueves Santo."
       },
-      guiaSecciones: [
-        ["Cómo avanza el tiempo", "Enero: Asamblea y plan del año. Cuaresma: doce turnos semanales. Jueves Santo: jornada por horas. De abril a diciembre: seis turnos mensuales. En 2031 la carrera termina con el aniversario del 22 de abril."],
-        ["Recursos", "Euros repartidas en cinco fondos. Lo que sobra al final del año vuelve en parte como remanente; la reserva se conserva hasta un límite."],
-        ["Equipos", "Cada equipo tiene personas, experiencia, formación, coordinación y fatiga. Cansarlos mucho un año se paga el siguiente."],
-        ["Patrimonio", "Cada pieza tiene una ficha con su historia documentada y un estado de conservación simulado. Las imágenes nunca se deterioran en el juego: solo se programan revisiones profesionales."],
-        ["Proyectos", "Tienen fases, coste, responsables, dependencias y fecha límite. Las decisiones al empezar cada fase cambian su calidad, su coste o su duración."],
-        ["Evaluación", "Cada año se valora en diez apartados de gestión; al final, la memoria de cinco años suma el legado. Nunca se valoran la fe ni la devoción."],
-        ["Seguridad", "Salir con riesgo grave limita la nota del año y de la carrera. Una suspensión responsable puede tener una valoración excelente."]
+      guiaManual: {
+  "titulo": "Cómo jugar",
+  "intro": "Diriges la Cofradía. Organiza a tus equipos, cuida el presupuesto y prepara la procesión del Jueves Santo.",
+  "primera": {
+    "titulo": "Tu primera partida",
+    "pasos": [
+      {
+        "t": "En la Asamblea",
+        "x": "Elige la **cuota** que pagan los cofrades, reparte el **presupuesto** entre los fondos y marca los proyectos que quieres empezar. Pulsa **Confirmar planificación**."
+      },
+      {
+        "t": "Durante una semana",
+        "x": "Mira el contador de **puntos de acción** y elige actividades. Cada una te dice cuántos puntos cuesta. Cuando no te quedan puntos, las demás aparecen bloqueadas y explican por qué."
+      },
+      {
+        "t": "Antes de avanzar",
+        "x": "Revisa **Tareas pendientes** y las decisiones abiertas. Cuando estés listo, pulsa **Terminar la semana**."
+      }
+    ]
+  },
+  "tiempo": {
+    "titulo": "Cómo avanza el tiempo",
+    "etapas": [
+      {
+        "i": "asamblea",
+        "t": "Asamblea",
+        "x": "Enero: planificas el año con la cuota, el presupuesto y los proyectos."
+      },
+      {
+        "i": "cruz",
+        "t": "Cuaresma",
+        "x": "Doce semanas. Cada semana tienes puntos de acción para equipos, patrimonio y proyectos."
+      },
+      {
+        "i": "vela",
+        "t": "Jueves Santo",
+        "x": "La procesión se vive por horas: tiempo, cortejo y una decisión sobre la salida."
+      },
+      {
+        "i": "calendario",
+        "t": "Resto del año",
+        "x": "De abril a diciembre hay seis turnos mensuales. Cada turno tiene sus propias acciones."
+      },
+      {
+        "i": "grafica",
+        "t": "Balance",
+        "x": "Al cerrar el año se valoran diez apartados de gestión. En 2031, un acto de aniversario y una memoria final."
+      }
+    ]
+  },
+  "fichas": [
+    {
+      "icono": "rayo",
+      "t": "Acciones de la semana",
+      "ideas": [
+        "Empiezas la semana con **5 puntos de acción** en Hermano principiante y Hermano experimentado, o con **3** en Hermano Mayor.",
+        "Cada actividad te dice cuántos **puntos** cuesta. Si tienes 5 y eliges una que cuesta 2, te quedan **3**.",
+        "Algunas actividades también cuestan **euros** del presupuesto."
       ],
+      "detalle": [
+        [
+          "Turnos mensuales",
+          "Después de la Cuaresma, cada turno tiene sus propias **acciones de turno**: 5 en principiante y 4 en experimentado y Hermano Mayor. Cada una cuesta **1 acción**."
+        ],
+        [
+          "Si no te queda ninguna",
+          "La actividad aparece bloqueada con su motivo. Al terminar la semana recuperas todos los puntos: 5, 5 o 3 según la dificultad."
+        ]
+      ]
+    },
+    {
+      "icono": "cartera",
+      "t": "De dónde sale el dinero",
+      "ideas": [
+        "La Cofradía reparte sus euros en **fondos**: funcionamiento, conservación, formación, proyectos y reserva. Cada compra o actividad sale de uno de ellos.",
+        "Los ingresos vienen de la base de la Cofradía, de las cuotas de los cofrades, de la comunicación y del remanente del año anterior. Los gastos fijos se descuentan antes de repartir.",
+        "Si un fondo se queda sin euros, lo que depende de él se para."
+      ],
+      "detalle": [
+        [
+          "Remanente",
+          "Al cerrar el año, el **30 %** de lo que sobra en funcionamiento, conservación, formación y proyectos pasa al año siguiente, con un tope del **20 %** de la base de la dificultad."
+        ],
+        [
+          "Reserva",
+          "Al planificar, la reserva puede tener como máximo el **30 %** del presupuesto. Lo que se pase vuelve a funcionamiento."
+        ]
+      ]
+    },
+    {
+      "icono": "personas",
+      "t": "Equipos y descanso",
+      "ideas": [
+        "Cada equipo tiene **fatiga**. Lo que le pides lo cansa y un equipo muy cansado rinde menos.",
+        "Descansar baja la fatiga. Fuera de la Cuaresma los equipos se recuperan solos en cada turno, y en verano algo más.",
+        "Repetir la misma actividad en el mismo turno rinde menos cada vez."
+      ],
+      "ejemplo": "Ejemplo: el equipo de montaje ha hecho dos formaciones seguidas. La segunda rinde menos: dale un turno de descanso antes de repetirla.",
+      "detalle": [
+        [
+          "Límite del año",
+          "Algunas actividades solo se pueden hacer un número limitado de veces al año."
+        ]
+      ]
+    },
+    {
+      "icono": "escudo",
+      "t": "Patrimonio",
+      "ideas": [
+        "Cada pieza (tronos, mantos, enseres) tiene una ficha con su historia documentada y su estado simulado.",
+        "Con el tiempo las piezas se desgastan. Revisarlas y mantenerlas frena el desgaste.",
+        "Lo que no tiene fuente documentada es simulado, y el juego lo indica."
+      ],
+      "detalle": [
+        [
+          "Revisión profesional",
+          "Las piezas especiales necesitan una revisión profesional cada cierto número de años."
+        ]
+      ]
+    },
+    {
+      "icono": "carpeta",
+      "t": "Proyectos",
+      "ideas": [
+        "Un proyecto tiene **fases**, **coste**, responsables y una **fecha límite**.",
+        "Al empezar cada fase decides cómo hacerla. La decisión cambia su calidad, su coste o su duración."
+      ],
+      "ejemplo": "Antes de elegir un proyecto, mira la fecha límite y si el fondo de proyectos tiene euros para la primera fase.",
+      "detalle": [
+        [
+          "Dependencias",
+          "Algunas etapas, como las del documental, necesitan que otro proyecto esté terminado antes."
+        ]
+      ]
+    },
+    {
+      "icono": "mapa",
+      "t": "Procesión y seguridad",
+      "ideas": [
+        "El Jueves Santo miras el tiempo y el cortejo, y decides si **sales**, **suspendes** la salida o **aplazas** la procesión.",
+        "Salir con riesgo **alto o grave** pide confirmación. Si sales así, la nota del año en la carrera no puede pasar de **50**.",
+        "Suspender con riesgo alto o grave es una decisión responsable: sube la seguridad y la conservación."
+      ],
+      "detalle": [
+        [
+          "Salir con precaución",
+          "Hay opciones como «Salir y extremar la precaución» o «Salir con relevos más cortos». Cada una cambia el resultado de la jornada."
+        ]
+      ]
+    },
+    {
+      "icono": "grafica",
+      "t": "Balance del año",
+      "ideas": [
+        "Al cerrar el año se valoran **diez apartados** de gestión, como la procesión, el patrimonio, los equipos o los recursos.",
+        "La devoción no se valora. Se valora cómo organizas la Cofradía.",
+        "En 2031 eliges un acto para el aniversario del **22 de abril** y la carrera termina con una memoria final."
+      ]
+    }
+  ],
+  "guardar": {
+    "titulo": "Guardar y recuperar",
+    "ideas": [
+      "**Guardar**: pulsa Guardar y elige una ranura. Se guarda solo en este navegador, y solo si lo pides.",
+      "**Exportar la partida (.json)**: descarga un archivo para tener una copia de seguridad.",
+      "**Importar una partida (.json)**: carga un archivo guardado. Si el archivo no es válido, tu partida actual no se pierde."
+    ]
+  },
+  "palabras": {
+    "titulo": "Palabras de la Cofradía",
+    "lista": [
+      [
+        "Asamblea",
+        "La reunión de enero en la que planificas el año."
+      ],
+      [
+        "Cofrades",
+        "Los miembros de la Cofradía. Pagan una cuota."
+      ],
+      [
+        "Cuaresma",
+        "Las semanas entre el Miércoles de Ceniza y el Jueves Santo."
+      ],
+      [
+        "Jueves Santo",
+        "El día de la procesión, en el que decides si sales."
+      ],
+      [
+        "Cortejo",
+        "El orden de quienes acompañan los tronos en la procesión."
+      ],
+      [
+        "Llevadores",
+        "Los cofrades que llevan los tronos."
+      ],
+      [
+        "Fondos",
+        "Las partidas de euros del juego: funcionamiento, conservación, formación, proyectos y reserva."
+      ],
+      [
+        "Fatiga",
+        "El cansancio de un equipo por el trabajo acumulado."
+      ]
+    ]
+  },
+  "masDetalle": "Más detalle"
+},
       sonido: "Sonido", sinSonido: "El juego no tiene sonido: no hay grabaciones propias o autorizadas que se puedan usar.",
       juevesDe: (f, y) => `Jueves Santo · ${f} de ${y}`, informeDe: y => `Informe de la Semana Santa ${y}`, recorridoDe: y => `Recorrido de 2026 (${y === 2027 ? "pendiente de confirmación oficial para 2027" : "en el juego se usa el mismo; el real lo fija la Cofradía cada año"}). Plano esquemático, no a escala.`, subtituloDe: y => `Misericordia · Temporada ${y}`,
       motivosC: { fase: "No es el momento", "sin-acciones": "No quedan acciones en este turno", turno: "Solo en otros meses del año", "sin-fondos": "No hay fondos suficientes", "este-turno": "Ya se ha hecho en este turno", incompatible: "No es compatible con lo ya hecho en este turno", limite: "Ya se ha hecho las veces permitidas este año", "sin-fatiga": "El equipo no lo necesita", agotado: "El equipo está demasiado cansado", "nada-que-digitalizar": "No hay nada nuevo que digitalizar", hecha: "Ya está hecho este año", "no-iniciado": "El proyecto no está en marcha", requisito: "Falta un requisito", acontecimiento: "Resuelve antes el acontecimiento pendiente", hecho: "Terminado", bloqueado: "Esperando un requisito", iniciado: "Ya está en marcha", pronto: "Aún no se puede empezar", desconocido: "No disponible" },
@@ -246,15 +444,213 @@
         equipos: "A fatiga organizativa pasa dun ano a outro. Un equipo descansado e formado comeza mellor a Coresma.",
         procesion: "Aquí está todo o que se comprobará o Xoves Santo."
       },
-      guiaSecciones: [
-        ["Como avanza o tempo", "Xaneiro: Asemblea e plan do ano. Coresma: doce quendas semanais. Xoves Santo: xornada por horas. De abril a decembro: seis quendas mensuais. En 2031 a carreira remata co aniversario do 22 de abril."],
-        ["Recursos", "Euros repartidas en cinco fondos. O que sobra ao final do ano volve en parte como remanente; a reserva consérvase ata un límite."],
-        ["Equipos", "Cada equipo ten persoas, experiencia, formación, coordinación e fatiga. Cansalos moito un ano págase o seguinte."],
-        ["Patrimonio", "Cada peza ten unha ficha coa súa historia documentada e un estado de conservación simulado. As imaxes nunca se deterioran no xogo: só se programan revisións profesionais."],
-        ["Proxectos", "Teñen fases, custo, responsables, dependencias e data límite. As decisións ao comezar cada fase cambian a súa calidade, o seu custo ou a súa duración."],
-        ["Avaliación", "Cada ano valórase en dez apartados de xestión; ao final, a memoria de cinco anos suma o legado. Nunca se valoran a fe nin a devoción."],
-        ["Seguridade", "Saír con risco grave limita a nota do ano e da carreira. Unha suspensión responsable pode ter unha valoración excelente."]
+      guiaManual: {
+  "titulo": "Como xogar",
+  "intro": "Diriges a Confraría. Organiza os teus equipos, coida o orzamento e prepara a procesión do Xoves Santo.",
+  "primera": {
+    "titulo": "A túa primeira partida",
+    "pasos": [
+      {
+        "t": "Na Asemblea",
+        "x": "Escolle a **cota** que pagan os cofrades, reparte o **orzamento** entre os fondos e marca os proxectos que queres comezar. Preme **Confirmar a planificación**."
+      },
+      {
+        "t": "Durante unha semana",
+        "x": "Mira o contador de **puntos de acción** e escolle actividades. Cada unha indícache cantos puntos custa. Cando non che quedan puntos, as demais aparecen bloqueadas e explican por que."
+      },
+      {
+        "t": "Antes de avanzar",
+        "x": "Revisa as **Tarefas pendentes** e as decisións abertas. Cando esteas listo, preme **Rematar a semana**."
+      }
+    ]
+  },
+  "tiempo": {
+    "titulo": "Como avanza o tempo",
+    "etapas": [
+      {
+        "i": "asamblea",
+        "t": "Asemblea",
+        "x": "Xaneiro: planificas o ano coa cota, o orzamento e os proxectos."
+      },
+      {
+        "i": "cruz",
+        "t": "Coresma",
+        "x": "Doce semanas. Cada semana tes puntos de acción para os equipos, o patrimonio e os proxectos."
+      },
+      {
+        "i": "vela",
+        "t": "Xoves Santo",
+        "x": "A procesión vívese por horas: tempo, cortexo e unha decisión sobre a saída."
+      },
+      {
+        "i": "calendario",
+        "t": "Resto do ano",
+        "x": "De abril a decembro hai seis quendas mensuais. Cada quenda ten as súas propias accións."
+      },
+      {
+        "i": "grafica",
+        "t": "Balance",
+        "x": "Ao pechar o ano valóranse dez apartados de xestión. En 2031, un acto de aniversario e unha memoria final."
+      }
+    ]
+  },
+  "fichas": [
+    {
+      "icono": "rayo",
+      "t": "Accións da semana",
+      "ideas": [
+        "Comezas a semana con **5 puntos de acción** en Irmán principiante e Irmán experimentado, ou con **3** en Irmán Maior.",
+        "Cada actividade indícache cantos **puntos** custa. Se tes 5 e escolles unha que custa 2, quedanche **3**.",
+        "Algunhas actividades custan tamén **euros** do orzamento."
       ],
+      "detalle": [
+        [
+          "Quendas mensuais",
+          "Despois da Coresma, cada quenda ten as súas **accións de quenda**: 5 en principiante e 4 en experimentado e Irmán Maior. Cada unha custa **1 acción**."
+        ],
+        [
+          "Se non che queda ningunha",
+          "A actividade aparece bloqueada co seu motivo. Ao rematar a semana recuperas todos os puntos: 5, 5 ou 3 segundo a dificultade."
+        ]
+      ]
+    },
+    {
+      "icono": "cartera",
+      "t": "De onde sae o diñeiro",
+      "ideas": [
+        "A Confraría reparte os seus euros en **fondos**: funcionamento, conservación, formación, proxectos e reserva. Cada compra ou actividade sae dun deles.",
+        "Os ingresos veñen da base da Confraría, das cotas dos cofrades, da comunicación e do remanente do ano anterior. Os gastos fixos descóntanse antes de repartir.",
+        "Se un fondo se queda sen euros, o que depende del para."
+      ],
+      "detalle": [
+        [
+          "Remanente",
+          "Ao pechar o ano, o **30 %** do que sobra en funcionamento, conservación, formación e proxectos pasa ao ano seguinte, cun tope do **20 %** da base da dificultade."
+        ],
+        [
+          "Reserva",
+          "Ao planificar, a reserva pode ter como máximo o **30 %** do orzamento. O que se pase volve a funcionamento."
+        ]
+      ]
+    },
+    {
+      "icono": "personas",
+      "t": "Equipos e descanso",
+      "ideas": [
+        "Cada equipo ten **fatiga**. O que lle pides cánsao e un equipo moi cansado rende menos.",
+        "Descansar baixa a fatiga. Fóra da Coresma os equipos recupéranse sós en cada quenda, e no verán algo máis.",
+        "Repetir a mesma actividade na mesma quenda rende menos cada vez."
+      ],
+      "ejemplo": "Exemplo: o equipo de montaxe fixo dúas formacións seguidas. A segunda rende menos: dálle unha quenda de descanso antes de repetila.",
+      "detalle": [
+        [
+          "Límite do ano",
+          "Algunhas actividades só se poden facer un número limitado de veces ao ano."
+        ]
+      ]
+    },
+    {
+      "icono": "escudo",
+      "t": "Patrimonio",
+      "ideas": [
+        "Cada peza (tronos, mantos, enseres) ten unha ficha coa súa historia documentada e o seu estado simulado.",
+        "Co tempo as pezas desgástanse. Revisalas e mantelas freas o desgaste.",
+        "O que non ten fonte documentada é simulado, e o xogo indícao."
+      ],
+      "detalle": [
+        [
+          "Revisión profesional",
+          "As pezas especiais necesitan unha revisión profesional cada certo número de anos."
+        ]
+      ]
+    },
+    {
+      "icono": "carpeta",
+      "t": "Proxectos",
+      "ideas": [
+        "Un proxecto ten **fases**, **custo**, responsables e unha **data límite**.",
+        "Ao comezar cada fase decides como facela. A decisión cambia a súa calidade, o seu custo ou a súa duración."
+      ],
+      "ejemplo": "Antes de escoller un proxecto, mira a data límite e se o fondo de proxectos ten euros para a primeira fase.",
+      "detalle": [
+        [
+          "Dependencias",
+          "Algunhas etapas, como as do documental, precisan que outro proxecto estea rematado antes."
+        ]
+      ]
+    },
+    {
+      "icono": "mapa",
+      "t": "Procesión e seguridade",
+      "ideas": [
+        "O Xoves Santo miras o tempo e o cortexo, e decides se **saes**, **suspendes** a saída ou **aprazas** a procesión.",
+        "Saír con risco **alto ou grave** pide confirmación. Se sais así, a nota do ano na carreira non pode pasar de **50**.",
+        "Suspender con risco alto ou grave é unha decisión responsable: sobe a seguridade e a conservación."
+      ],
+      "detalle": [
+        [
+          "Saír con precaución",
+          "Hai opcións como «Saír e extremar a precaución» ou «Saír con relevos máis curtos». Cada unha cambia o resultado da xornada."
+        ]
+      ]
+    },
+    {
+      "icono": "grafica",
+      "t": "Balance do ano",
+      "ideas": [
+        "Ao pechar o ano valóranse **dez apartados** de xestión, como a procesión, o patrimonio, os equipos ou os recursos.",
+        "A devoción non se valora. Valórase como organizas a Confraría.",
+        "En 2031 escolles un acto para o aniversario do **22 de abril** e a carreira remata cunha memoria final."
+      ]
+    }
+  ],
+  "guardar": {
+    "titulo": "Gardar e recuperar",
+    "ideas": [
+      "**Gardar**: preme Gardar e escolle unha ranura. Gárdase só neste navegador, e só se o pides.",
+      "**Exportar a partida (.json)**: descarga un ficheiro para ter unha copia de seguridade.",
+      "**Importar unha partida (.json)**: carga un ficheiro gardado. Se o ficheiro non é válido, a túa partida actual non se perde."
+    ]
+  },
+  "palabras": {
+    "titulo": "Palabras da Confraría",
+    "lista": [
+      [
+        "Asemblea",
+        "A reunión de xaneiro na que planificas o ano."
+      ],
+      [
+        "Cofrades",
+        "Os membros da Confraría. Pagan unha cota."
+      ],
+      [
+        "Coresma",
+        "As semanas entre o Mércores de Cinza e o Xoves Santo."
+      ],
+      [
+        "Xoves Santo",
+        "O día da procesión, no que decides se saes."
+      ],
+      [
+        "Cortexo",
+        "A orde de quen acompaña os tronos na procesión."
+      ],
+      [
+        "Portadores",
+        "Os cofrades que levan os tronos."
+      ],
+      [
+        "Fondos",
+        "As partidas de euros do xogo: funcionamento, conservación, formación, proxectos e reserva."
+      ],
+      [
+        "Fatiga",
+        "O cansazo dun equipo polo traballo acumulado."
+      ]
+    ]
+  },
+  "masDetalle": "Máis detalle"
+},
       sonido: "Son", sinSonido: "O xogo non ten son: non hai gravacións propias ou autorizadas que se poidan usar.",
       juevesDe: (f, y) => `Xoves Santo · ${f} de ${y}`, informeDe: y => `Informe da Semana Santa ${y}`, recorridoDe: y => `Percorrido de 2026 (${y === 2027 ? "pendente de confirmación oficial para 2027" : "no xogo úsase o mesmo; o real fíxao a Confraría cada ano"}). Plano esquemático, non a escala.`, subtituloDe: y => `Misericordia · Tempada ${y}`,
       motivosC: { fase: "Non é o momento", "sin-acciones": "Non quedan accións nesta quenda", turno: "Só noutros meses do ano", "sin-fondos": "Non hai fondos suficientes", "este-turno": "Xa se fixo nesta quenda", incompatible: "Non é compatible co xa feito nesta quenda", limite: "Xa se fixo as veces permitidas este ano", "sin-fatiga": "O equipo non o precisa", agotado: "O equipo está demasiado canso", "nada-que-digitalizar": "Non hai nada novo que dixitalizar", hecha: "Xa está feito este ano", "no-iniciado": "O proxecto non está en marcha", requisito: "Falta un requisito", acontecimiento: "Resolve antes o acontecemento pendente", hecho: "Rematado", bloqueado: "Agardando un requisito", iniciado: "Xa está en marcha", pronto: "Aínda non se pode comezar", desconocido: "Non dispoñible" },
