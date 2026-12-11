@@ -109,12 +109,71 @@
       },
       // Tutorial y guía
       tutorial: [
-        ["Bienvenido", "Cada año tiene tres partes: la planificación de enero, la Cuaresma semana a semana hasta el Jueves Santo y, después, turnos mensuales hasta diciembre. Al cerrar el año verás su balance."],
-        ["Acciones y fondos", "En la Cuaresma cada semana tienes puntos de acción: cada actividad gasta 1, 2 o 3 según su coste. En los turnos mensuales tienes acciones de turno, con su propio contador. Cada una gasta recursos de un fondo concreto y cansa a algún equipo. Repetir lo mismo rinde cada vez menos."],
-        ["La bandeja de entrada", "Los responsables de cada área te escriben. Las decisiones tienen plazo: si no respondes, pasa lo que dice el mensaje."],
-        ["Proyectos y documental", "Los proyectos avanzan por fases durante meses o años. Delega hasta dos para que avancen solos. El documental tiene una etapa cada año."],
-        ["El Jueves Santo", "Todo culmina en la jornada procesional. Decide con prudencia: suspender o acortar a tiempo puede ser la mejor decisión de la temporada."]
-      ],
+  [
+    "Así se juega un año",
+    "Cada año tiene cinco etapas. Lo que haces en una prepara la siguiente."
+  ],
+  [
+    "Qué puedes hacer esta semana",
+    "Cada actividad gasta puntos de acción y, a veces, euros. Son contadores distintos."
+  ],
+  [
+    "Qué mensajes atender primero",
+    "Las decisiones tienen plazo. Si lo dejas pasar, se aplica la opción por defecto."
+  ],
+  [
+    "Cómo sacar adelante un proyecto",
+    "Un proyecto avanza por fases. Decides al empezar cada una."
+  ],
+  [
+    "Qué decides el Jueves Santo",
+    "Mira el riesgo y el viento antes de salir. Suspender puede ser lo correcto."
+  ]
+],
+      tutVis: {
+  "tiempo": [
+    [
+      "Asamblea",
+      "Eliges cuota, presupuesto y proyectos."
+    ],
+    [
+      "Cuaresma",
+      "Cada semana gastas puntos de acción."
+    ],
+    [
+      "Jueves Santo",
+      "Decides si la procesión sale."
+    ],
+    [
+      "Resto del año",
+      "Cada mes gastas acciones de turno."
+    ],
+    [
+      "Balance",
+      "Ves cómo quedó el año."
+    ]
+  ],
+  "ejemplo": "Ejemplo",
+  "tieneN": "Tienes {n} puntos",
+  "usas": "Usas {c} en «{a}»",
+  "quedan": "Te quedan {n}",
+  "puntosLeyenda": "Puntos de acción: vuelven cada semana.",
+  "eurosLeyenda": "Euros: salen de un fondo del presupuesto.",
+  "venceUno": "Vence este turno",
+  "venceN": "Vence en {n} turnos",
+  "prio": {
+    "alta": "Prioridad alta",
+    "media": "Prioridad media",
+    "baja": "Prioridad baja"
+  },
+  "decision": "Qué decides",
+  "porDefecto": "Si no respondes",
+  "fases": "Fases del proyecto",
+  "decideAqui": "Decides aquí",
+  "sigue": "Siguiente paso: Proyectos y documental",
+  "juevesEj": "Con riesgo alto, suspender es una decisión responsable: sube la seguridad y la conservación. Salir así limita la nota del año.",
+  "paraVer": "Qué mirar"
+},
       tutSiguiente: "Siguiente", tutAnterior: "Anterior", tutCerrar: "Empezar a jugar", tutOmitir: "Omitir la introducción", entendido: "Entendido", guia: "Guía del juego", guiaVolver: "Cerrar la guía",
       consejosDepto: {
         inicio: "El panel resume el estado de la Cofradía. Los avisos del asistente explican por qué recomiendan cada cosa.",
@@ -428,12 +487,71 @@
         anio: y => `Comeza ${y}.`, logro: x => `Logro: ${x}.`, aniversario: q => `Celébrase o 25.º aniversario (calidade do programa ${q}).`, migrada: "Partida migrada da versión 1.0."
       },
       tutorial: [
-        ["Benvido", "Cada ano ten tres partes: a planificación de xaneiro, a Coresma semana a semana ata o Xoves Santo e, despois, quendas mensuais ata decembro. Ao pechar o ano verás o seu balance."],
-        ["Accións e fondos", "Na Coresma cada semana tes puntos de acción: cada actividade gasta 1, 2 ou 3 segundo o seu custo. Nas quendas mensuais tes accións de quenda, cun contador propio. Cada unha gasta recursos dun fondo concreto e cansa a algún equipo. Repetir o mesmo rende cada vez menos."],
-        ["A caixa de entrada", "Os responsables de cada área escríbenche. As decisións teñen prazo: se non respondes, pasa o que di a mensaxe."],
-        ["Proxectos e documental", "Os proxectos avanzan por fases durante meses ou anos. Delega ata dous para que avancen sós. O documental ten unha etapa cada ano."],
-        ["O Xoves Santo", "Todo culmina na xornada procesional. Decide con prudencia: suspender ou acurtar a tempo pode ser a mellor decisión da tempada."]
-      ],
+  [
+    "Así se xoga un ano",
+    "Cada ano ten cinco etapas. O que fas nunha prepara a seguinte."
+  ],
+  [
+    "Que podes facer esta semana",
+    "Cada actividade gasta puntos de acción e, ás veces, euros. Son contadores distintos."
+  ],
+  [
+    "Que mensaxes atender primeiro",
+    "As decisións teñen prazo. Se o deixas pasar, aplícase a opción por defecto."
+  ],
+  [
+    "Como sacar adiante un proxecto",
+    "Un proxecto avanza por fases. Decides ao comezar cada unha."
+  ],
+  [
+    "Que decides o Xoves Santo",
+    "Mira o risco e o vento antes de saír. Suspender pode ser o correcto."
+  ]
+],
+      tutVis: {
+  "tiempo": [
+    [
+      "Asemblea",
+      "Escolles cota, orzamento e proxectos."
+    ],
+    [
+      "Coresma",
+      "Cada semana gastas puntos de acción."
+    ],
+    [
+      "Xoves Santo",
+      "Decides se a procesión sae."
+    ],
+    [
+      "Resto do ano",
+      "Cada mes gastas accións de quenda."
+    ],
+    [
+      "Balance",
+      "Ves como quedou o ano."
+    ]
+  ],
+  "ejemplo": "Exemplo",
+  "tieneN": "Tes {n} puntos",
+  "usas": "Usas {c} en «{a}»",
+  "quedan": "Quédanche {n}",
+  "puntosLeyenda": "Puntos de acción: volven cada semana.",
+  "eurosLeyenda": "Euros: saen dun fondo do orzamento.",
+  "venceUno": "Vence neste turno",
+  "venceN": "Vence en {n} turnos",
+  "prio": {
+    "alta": "Prioridade alta",
+    "media": "Prioridade media",
+    "baja": "Prioridade baixa"
+  },
+  "decision": "Que decides",
+  "porDefecto": "Se non respondes",
+  "fases": "Fases do proxecto",
+  "decideAqui": "Decides aquí",
+  "sigue": "Seguinte paso: Proxectos e documental",
+  "juevesEj": "Con risco alto, suspender é unha decisión responsable: sube a seguridade e a conservación. Saír así limita a nota do ano.",
+  "paraVer": "Que mirar"
+},
       tutSiguiente: "Seguinte", tutAnterior: "Anterior", tutCerrar: "Comezar a xogar", tutOmitir: "Omitir a introdución", entendido: "Entendido", guia: "Guía do xogo", guiaVolver: "Pechar a guía",
       consejosDepto: {
         inicio: "O panel resume o estado da Confraría. Os avisos do asistente explican por que recomendan cada cousa.",

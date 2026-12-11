@@ -421,14 +421,51 @@
     return dlg;
   }
   U.tutorial = function () {
-    let i = 0; const pasos = T.tutorial;
+    let i = 0; const pasos = T.tutorial, V = T.tutVis, ev = { ...(st.C.eventos_carrera || []).find(x => x.id === "inv-sistema") }, P = (st.C.proyectos || []).find(p => p.id === "inventario");
+    const sub = (t, o) => Object.entries(o || {}).reduce((x, [k, v]) => x.replace("{" + k + "}", v), t);
+    const dif = st.D.dificultades.find(d => d.id === "experimentado") || st.D.dificultades[0];
+    const form = st.D.acciones.find(a => a.id === "formacion") || { coste: {}, nombre: {} };
+    const puntos = form.coste.acciones ?? 1, euros = form.coste.recursos || 0;
+    const ICO_ETAPA = ["asamblea", "cruz", "vela", "calendario", "grafica"], ICO_TEMA = ["calendario", "rayo", "bandeja", "carpeta", "mapa"];
     const cont = h("div", {});
     const dlg = dialogo("mgTut", cont, () => { st.volverFoco = true; U.abrir(); });
+    const visual = [
+      () => h("ol", { class: "mgg-linea mgt-tiempo" }, V.tiempo.map((x, k) => h("li", {}, h("span", { class: "mgg-linea-ic" }, icono(ICO_ETAPA[k])), h("b", { text: x[0] }), h("p", { text: x[1] })))),
+      () => h("div", { class: "mgt-flujo", role: "group", "aria-label": V.ejemplo }, h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.tieneN, { n: dif.acciones })), h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }),
+        h("span", { class: "mgt-usa" }, h("b", { text: sub(V.usas, { c: puntos, a: L(form.nombre) }) }), h("span", { class: "mgt-eur" }, icono("rombo"), String(euros) + " €")),
+        h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }), h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.quedan, { n: dif.acciones - puntos })),
+        h("p", { class: "mgt-leyenda" }, icono("rayo"), " " + V.puntosLeyenda, h("br"), icono("rombo"), " " + V.eurosLeyenda)),
+      () => {
+        const remit = L((st.C.remitentes || {})[ev.remitente]) || ev.remitente;
+        const vence = ev.plazo <= 1 ? V.venceUno : sub(V.venceN, { n: ev.plazo });
+        return h("article", { class: "mgt-msg" },
+          h("header", {}, h("span", { text: remit }), h("span", { class: "mgt-prio", text: V.prio[ev.prioridad] || "" }), h("span", { class: "mgt-plazo", text: vence })),
+          h("h4", { class: "mgt-tit", text: L(ev.titulo) }),
+          h("p", { class: "mgt-q" }, h("b", { text: V.decision + ": " }), (ev.opciones || []).map((o, k) => h("span", { class: "mgt-op" + (k === ev.sin_respuesta ? " mgt-def" : "") }, h("span", { class: "mgt-fake btn", text: L(o.texto) }), k === ev.sin_respuesta ? h("small", { text: " " + V.porDefecto }) : null))));
+      },
+      () => {
+        const ef = (P && P.fases) || [];
+        return h("div", {}, h("p", { class: "mgt-q" }, h("b", { text: L(P ? P.nombre : {}) })),
+          h("ol", { class: "mgt-fases", "aria-label": V.fases }, ef.map(f => h("li", { class: "mgt-fase" + (f.decision ? " mgt-dec" : "") }, h("span", { text: L(f.nombre) }), h("span", { class: "mgt-eur" }, icono("rombo"), String(f.coste) + " €"),
+            f.decision ? h("span", { class: "mgt-badge" }, icono("alerta"), V.decideAqui + ": " + L((st.C.eventos_carrera || []).find(x => x.id === f.decision) ? st.C.eventos_carrera.find(x => x.id === f.decision).titulo : {})) : null))),
+          h("p", { class: "mgt-leyenda" }, icono("carpeta"), " " + V.sigue));
+      },
+      () => h("div", { class: "mgt-jue" },
+        h("p", { class: "mgt-cielo" }, icono("nube"), " " + T.riesgo(62)), h("p", { class: "mgt-cielo" }, icono("viento"), " " + T.vientoJ(42)),
+        h("p", { class: "mgt-botones" }, h("span", { class: "btn mgt-fake", text: T.opJ.salir[0] }), h("span", { class: "btn mgt-fake mgt-ok", text: T.opJ.suspender[0] }), h("span", { class: "btn mgt-fake", text: T.aplazar })),
+        h("p", { class: "mgt-leyenda", text: V.juevesEj }))
+    ];
     function paso() {
-      cont.replaceChildren(h("p", { class: "mg-dlg-tipo", text: `${i + 1} / ${pasos.length}` }), h("h3", { id: "mgTutT", tabindex: "-1", text: pasos[i][0] }), h("p", { text: pasos[i][1] }),
+      const ultimo = i === pasos.length - 1;
+      cont.replaceChildren(
+        h("div", { class: "mgt-cab" }, icono(ICO_TEMA[i], "grande"), h("p", { class: "mg-dlg-tipo", text: `${i + 1} / ${pasos.length}` }),
+          h("ol", { class: "mgt-puntos", "aria-hidden": "true" }, pasos.map((_, k) => h("li", { class: k === i ? "on" : "" })))),
+        h("h3", { id: "mgTutT", tabindex: "-1", text: pasos[i][0] }),
+        h("div", { class: "mgt-vis" }, visual[i]()),
+        h("p", { class: "mgt-texto", text: pasos[i][1] }),
         h("p", { class: "mg-acc" }, i > 0 ? h("button", { type: "button", class: "btn", onclick: () => { i--; paso(); }, text: T.tutAnterior }) : null,
-          i < pasos.length - 1 ? h("button", { type: "button", class: "btn lleno", onclick: () => { i++; paso(); }, text: T.tutSiguiente }) : h("button", { type: "button", class: "btn lleno", onclick: () => dlg.close(), text: T.tutCerrar }),
-          i < pasos.length - 1 ? h("button", { type: "button", class: "btn", onclick: () => dlg.close(), text: T.tutOmitir }) : null));
+          !ultimo ? h("button", { type: "button", class: "btn lleno", onclick: () => { i++; paso(); }, text: T.tutSiguiente }) : h("button", { type: "button", class: "btn lleno", onclick: () => dlg.close(), text: T.tutCerrar }),
+          !ultimo ? h("button", { type: "button", class: "btn", onclick: () => dlg.close(), text: T.tutOmitir }) : null));
       cont.querySelector("h3").focus();
     }
     paso();
