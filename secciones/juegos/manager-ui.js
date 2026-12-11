@@ -66,7 +66,7 @@
     reloj: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2", foto: "M3 7h4l2-2.5h6L17 7h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", gota: "M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z",
     nube: "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z", lluvia: "M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3", sol: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
     mapa: "M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5zM9 3.5v14.5M15 6v14.5", tablon: "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5", calendario: "M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4",
-    rayo: "M13 2.5L5 13.5h6l-1 8 8-11h-6z", rombo: "M12 2.5l7.5 9.5L12 21.5 4.5 12z", panel: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z", subir: "M12 5l-6 7h4v7h4v-7h4z", bajar: "M12 19l6-7h-4V5h-4v7H6z", check: "M5 12.5l4.5 4.5L19 7.5", cruzX: "M6 6l12 12M18 6L6 18", candado: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",
+    rayo: "M13 2.5L5 13.5h6l-1 8 8-11h-6z", billete: "M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6.5 9.5v.01M17.5 14.5v.01", panel: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z", subir: "M12 5l-6 7h4v7h4v-7h4z", bajar: "M12 19l6-7h-4V5h-4v7H6z", check: "M5 12.5l4.5 4.5L19 7.5", cruzX: "M6 6l12 12M18 6L6 18", candado: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",
     bandeja: "M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5", grafica: "M4 20V4M4 20h16M7 15l4-4 3 3 5-6", moneda: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9.5h6M9 14.5h6M12 7v10", bandera: "M5 21V4M5 4h11l-2 4 2 4H5", libro: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13", viento: "M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7", menu: "M4 6h16M4 12h16M4 18h16", info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01", flecha: "M5 12h14M13 6l6 6-6 6"
   };
   const icono = (n, c) => s("svg", { class: "mg-ic " + (c || ""), viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, s("path", { d: ICONOS[n] || ICONOS.tablon }));
@@ -309,7 +309,7 @@
       h("div", { class: "mg-hud-cuenta" }, h("span", {}, icono("reloj"), T.diasSS(CAL.dias(f.desde, proxJueves))),
         S.modo === "carrera" ? h("span", {}, icono("corona"), T.diasAniv(CAL.dias(f.desde, "2031-04-22"))) : null),
       h("div", { class: "mg-hud-dato" }, h("span", { class: "et" }, icono("rayo"), T.acciones), pips),
-      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("rombo"), sem ? T.recursos : T.fondos.funcionamiento[0]), h("b", { class: fondos < 6 ? "mg-rojo" : "", text: `${fondos} €` }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
+      h("div", { class: "mg-hud-dato", title: T.recursosAyuda }, h("span", { class: "et" }, icono("billete"), sem ? T.recursos : T.fondos.funcionamiento[0]), h("b", { class: fondos < 6 ? "mg-rojo" : "", text: `${fondos} €` }), h("span", { class: "u-sr", text: ". " + T.recursosAyuda })),
       R0 ? h("div", { class: "mg-hud-prep" }, anillo(R0.general, 50, T.preparacion), h("span", { text: T.preparacion })) : null,
       S.modo === "carrera" ? h("button", { type: "button", class: "mg-hud-bandeja" + (pend ? " hay" : ""), onclick: () => irDep("bandeja"), "aria-label": `${T.deptos.bandeja}: ${T.decisionesPendientes(pend)}` }, icono("bandeja"), pend ? h("span", { class: "n", text: String(pend) }) : null) : null);
   }
@@ -387,7 +387,7 @@
     const k = id + ":" + (obj || "");
     const b = h("button", { type: "button", class: "mg-acc-b " + (clase || ""), "data-k": k, "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivos[motivo] || ""); return; } hacerTemporada(id, obj, etiqueta || L(a.nombre)); } },
       h("span", { class: "n", text: etiqueta || L(a.nombre) }),
-      h("span", { class: "c" }, ca ? [icono("rayo"), String(ca)] : null, rec ? [icono("rombo"), String(rec)] : null),
+      h("span", { class: "c" }, ca ? [icono("rayo"), T.costeAcc(ca)] : null, rec ? [icono("billete"), `${rec} €`] : null),
       motivo && T.motivos[motivo] ? h("span", { class: "m", text: motivo === "sin-acciones" && T.sinPuntos ? T.sinPuntos(ca, e.acciones) : T.motivos[motivo] }) : null);
     b.title = L(a.desc);
     return b;
@@ -409,7 +409,7 @@
       if (motivo) { anunciar(T.motivosC[motivo] || ""); return; }
       if (hacer(S => K.hacerCarrera(st.D, C, S, id, obj == null ? null : obj), null, k)) { const h0 = st.S.historial[st.S.historial.length - 1]; notificar(T.accionHecha(etiqueta || L(a.nombre)) + (h0 && h0.v != null ? ` (${h0.v})` : "")); }
     } }, h("span", { class: "n", text: etiqueta || L(a.nombre) }),
-      h("span", { class: "c" }, icono("rayo"), "1", cs ? [icono("rombo"), `${cs} · ${T.fondos[a.coste.fondo][0]}`] : null),
+      h("span", { class: "c" }, icono("rayo"), T.costeAcc(1), cs ? [icono("billete"), `${cs} € · ${T.fondos[a.coste.fondo][0]}`] : null),
       motivo ? h("span", { class: "m", text: T.motivosC[motivo] || "" }) : null);
     b.title = L(a.desc);
     return b;
@@ -428,7 +428,7 @@
       h("ul", { class: "mg-ops" }, ev.opciones.map((o, k) => {
         const c = o.coste || {}, falta = (c.recursos || 0) > e.recursos;
         return h("li", {}, h("button", { type: "button", class: "mg-op", "aria-disabled": falta ? "true" : null, onclick: () => { if (falta) { anunciar(T.sinRecursos); return; } elegirOp(k); } },
-          h("span", { class: "n", text: L(o.texto) }), c.recursos || c.acciones ? h("span", { class: "c" }, c.acciones ? [icono("rayo"), String(c.acciones)] : null, c.recursos ? [icono("rombo"), `${c.recursos} €`] : null) : null, falta ? h("span", { class: "m", text: T.sinRecursos }) : null));
+          h("span", { class: "n", text: L(o.texto) }), c.recursos || c.acciones ? h("span", { class: "c" }, c.acciones ? [icono("rayo"), T.costeAcc(c.acciones)] : null, c.recursos ? [icono("billete"), `${c.recursos} €`] : null) : null, falta ? h("span", { class: "m", text: T.sinRecursos }) : null));
       })));
     dlg.append(cuerpo);
     dlg.addEventListener("cancel", ev2 => ev2.preventDefault());   // hay que decidir: Escape no lo cierra sin respuesta
@@ -493,7 +493,7 @@
       const fecha = fechaActual(), jueves = d().temporada.jueves;
       const indicadores = [
         { ic: "rayo", nom: TS.acciones, val: `${tmp.acciones} / ${dif().acciones}`, que: TS.accionesQue, dest: true },
-        { ic: "rombo", nom: TS.tesoreria, val: `${fondosTot} €`, que: TS.tesoreriaQue },
+        { ic: "billete", nom: TS.tesoreria, val: `${fondosTot} €`, que: TS.tesoreriaQue },
         { ic: "cartera", nom: TS.disponible, val: `${Math.round(tmp.recursos)} €`, que: TS.disponibleQue },
         { ic: "personas", nom: TS.cofrades, val: String(st.S.hermandad.hermanos), que: TS.cofradesQue },
         { ic: "escudo", nom: TS.confianza, val: conf == null ? "0 / 100" : `${conf} / 100`, que: TS.confianzaQue },
@@ -606,9 +606,9 @@
         ocupado ? h("p", { class: "mg-aviso" }, icono("estrella"), T.gjSemana) : null,
         ps.length ? h("ul", { class: "mg-cartas" }, ps.map(p => h("li", { class: "mg-carta" }, h("div", { class: "mg-carta-cab" }, icono("estrella", "grande"), h("div", {}, h("h4", { text: L(p.nombre) }), h("p", { text: L(p.desc) }))),
           h("p", { class: "mg-nota", text: `${T.coste}: ${p.coste} · ${T.duracion(p.semanas)}` }),
-          h("div", { class: "mg-carta-acc" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:" + p.id, "aria-disabled": ocupado || p.coste > e.recursos ? "true" : null, onclick: () => { if (!ocupado && p.coste <= e.recursos) gjAcc([p.id]); else anunciar(ocupado ? T.gjSemana : T.motivos["sin-recursos"]); } }, h("span", { class: "n", text: T.aceptar }), h("span", { class: "c" }, icono("rombo"), String(p.coste))),
+          h("div", { class: "mg-carta-acc" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:" + p.id, "aria-disabled": ocupado || p.coste > e.recursos ? "true" : null, onclick: () => { if (!ocupado && p.coste <= e.recursos) gjAcc([p.id]); else anunciar(ocupado ? T.gjSemana : T.motivos["sin-recursos"]); } }, h("span", { class: "n", text: T.aceptar }), h("span", { class: "c" }, icono("billete"), String(p.coste))),
             h("button", { type: "button", class: "mg-acc-b sec", "data-k": "gja:" + p.id, onclick: () => hacer(S => K.aplazarPropuesta(st.D, st.C, S, p.id), T.reg["gj-aplazar"](L(p.nombre))) }, h("span", { class: "n", text: T.aplazar })))))) : h("p", { class: "mg-nota", text: T.sinPropuestas }),
-        comb ? h("p", { class: "mg-comb" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:comb", "aria-disabled": ocupado || costeComb > e.recursos ? "true" : null, onclick: () => { if (!ocupado && costeComb <= e.recursos) gjAcc(ps.map(p => p.id)); } }, h("span", { class: "n", text: T.combinar }), h("span", { class: "c" }, icono("rombo"), String(costeComb))), sin ? h("span", { class: "mg-sinergia" }, icono("estrella"), T.sinergia) : null) : null,
+        comb ? h("p", { class: "mg-comb" }, h("button", { type: "button", class: "mg-acc-b", "data-k": "gj:comb", "aria-disabled": ocupado || costeComb > e.recursos ? "true" : null, onclick: () => { if (!ocupado && costeComb <= e.recursos) gjAcc(ps.map(p => p.id)); } }, h("span", { class: "n", text: T.combinar }), h("span", { class: "c" }, icono("billete"), String(costeComb))), sin ? h("span", { class: "mg-sinergia" }, icono("estrella"), T.sinergia) : null) : null,
         e.gj.activas.length ? [h("h4", { text: T.enMarcha }), h("ul", { class: "mg-lista" }, e.gj.activas.map(a => h("li", { text: `${nombre("grupo_joven", a.id)} — ${T.termina(a.fin)}` })))] : null,
         e.gj.hechas.length ? [h("h4", { text: T.terminadas }), h("ul", { class: "mg-lista ok" }, e.gj.hechas.map(id => h("li", {}, icono("check"), nombre("grupo_joven", id))))] : null));
     }

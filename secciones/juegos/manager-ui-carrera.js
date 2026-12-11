@@ -62,7 +62,7 @@
         return h("li", {}, h("button", { type: "button", class: "mg-op", "data-k": `msg:${m.n}:${k}`, "aria-disabled": falta ? "true" : null, onclick: () => {
           if (falta) { anunciar(T.motivosC["sin-fondos"]); return; }
           if (U.hacer(x => K.responder(st.D, C(), x, m.n, k), null, `msg:${m.n}`)) notificar(L(o.resultado));
-        } }, h("span", { class: "n", text: L(o.texto) }), o.coste ? h("span", { class: "c" }, icono("rombo"), `${o.coste.v} · ${T.fondos[o.coste.fondo][0]}`) : null, falta ? h("span", { class: "m", text: T.motivosC["sin-fondos"] }) : null));
+        } }, h("span", { class: "n", text: L(o.texto) }), o.coste ? h("span", { class: "c" }, icono("billete"), `${o.coste.v} € · ${T.fondos[o.coste.fondo][0]}`) : null, falta ? h("span", { class: "m", text: T.motivosC["sin-fondos"] }) : null));
       })), h("p", { class: "mg-nota" }, h("b", { text: T.sinRespuesta + ": " }), L(ev.opciones[ev.sin_respuesta].texto) + (ev.consecuencia ? ". " + L(ev.consecuencia) : "")));
       else li.append(h("button", { type: "button", class: "btn", "data-k": `msg:${m.n}`, onclick: () => { st.filtro = "pendientes"; U.irDep("bandeja"); }, text: T.abrir }));
     } else if (ev && m.op != null) li.append(h("p", { class: "mg-nota" }, icono(m.estado === "caducado" ? "alerta" : "check"), m.estado === "caducado" ? T.caducado + ": " : T.respondido(""), L(ev.opciones[m.op].texto), " — ", L(ev.opciones[m.op].resultado)));
@@ -251,7 +251,7 @@
       h("details", {}, h("summary", { text: T.ficha }), h("ol", { class: "mg-fases-p" }, def.fases.map((x, i) => h("li", { class: p && (p.estado === "hecho" || i < p.fase) ? "ok" : p && i === p.fase ? "act" : "" }, `${L(x.nombre)} · ${x.coste} €`))),
         deps.length ? h("p", {}, h("b", { text: T.dependencias + ": " }), deps.join(", ")) : null, h("p", {}, h("b", { text: T.beneficios + ": " }), L(def.beneficios_txt)), h("p", {}, h("b", { text: T.riesgos + ": " }), L(def.riesgos_txt))),
       h("div", { class: "mg-carta-acc" },
-        !p ? h("button", { type: "button", class: "mg-acc-b", "data-k": k + ":ini", "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivosC[motivo] || T.estadosP[motivo] || ""); return; } if (U.hacer(x => K.iniciarProyecto(st.D, C(), x, def.id), null, k + ":ini")) notificar(T.hist.proyecto(L(def.nombre))); } }, h("span", { class: "n", text: T.iniciar }), h("span", { class: "c" }, U.icono("rombo"), `${def.fases[0].coste} · ${T.fondos.proyectos[0]}`), motivo ? h("span", { class: "m", text: T.motivosC[motivo] || "" }) : null) : null,
+        !p ? h("button", { type: "button", class: "mg-acc-b", "data-k": k + ":ini", "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivosC[motivo] || T.estadosP[motivo] || ""); return; } if (U.hacer(x => K.iniciarProyecto(st.D, C(), x, def.id), null, k + ":ini")) notificar(T.hist.proyecto(L(def.nombre))); } }, h("span", { class: "n", text: T.iniciar }), h("span", { class: "c" }, U.icono("billete"), `${def.fases[0].coste} · ${T.fondos.proyectos[0]}`), motivo ? h("span", { class: "m", text: T.motivosC[motivo] || "" }) : null) : null,
         p && p.estado !== "hecho" ? h("button", { type: "button", class: "mg-acc-b", "data-k": k + ":trab", "aria-disabled": impT ? "true" : null, onclick: () => { if (impT) { anunciar(T.motivosC[impT] || ""); return; } if (U.hacer(x => K.trabajarProyecto(st.D, C(), x, def.id), null, k + ":trab")) { const hh = S().historial[S().historial.length - 1]; notificar(T.hist.trabajo(L(def.nombre), hh && hh.v)); } } }, h("span", { class: "n", text: T.trabajar }), h("span", { class: "c" }, U.icono("rayo"), "1"), impT ? h("span", { class: "m", text: T.motivosC[impT] || "" }) : null) : null,
         p && p.estado !== "hecho" ? h("button", { type: "button", class: "mg-acc-b sec", "data-k": k + ":del", "aria-pressed": p.delegado ? "true" : "false", onclick: () => { try { st.S = K.delegar(st.D, C(), S(), def.id, !p.delegado); notificar(T.hist.delegar(L(def.nombre), !p.delegado)); st.focoTras = k + ":del"; U.pintar(); } catch (err) { notificar(err.message === "limite-delegados" ? T.limiteDelegados : err.message, "mal"); } } }, h("span", { class: "n", text: p.delegado ? T.dejarDelegar : T.delegar })) : null));
   }
@@ -432,9 +432,9 @@
     const visual = [
       () => h("ol", { class: "mgg-linea mgt-tiempo" }, V.tiempo.map((x, k) => h("li", {}, h("span", { class: "mgg-linea-ic" }, icono(ICO_ETAPA[k])), h("b", { text: x[0] }), h("p", { text: x[1] })))),
       () => h("div", { class: "mgt-flujo", role: "group", "aria-label": V.ejemplo }, h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.tieneN, { n: dif.acciones })), h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }),
-        h("span", { class: "mgt-usa" }, h("b", { text: sub(V.usas, { c: puntos, a: L(form.nombre) }) }), h("span", { class: "mgt-eur" }, icono("rombo"), String(euros) + " €")),
+        h("span", { class: "mgt-usa" }, h("b", { text: sub(V.usas, { c: puntos, a: L(form.nombre) }) }), h("span", { class: "mgt-eur" }, icono("billete"), String(euros) + " €")),
         h("span", { class: "mgt-flecha", "aria-hidden": "true", text: "→" }), h("span", { class: "mgt-pts" }, icono("rayo"), sub(V.quedan, { n: dif.acciones - puntos })),
-        h("p", { class: "mgt-leyenda" }, icono("rayo"), " " + V.puntosLeyenda, h("br"), icono("rombo"), " " + V.eurosLeyenda)),
+        h("p", { class: "mgt-leyenda" }, icono("rayo"), " " + V.puntosLeyenda, h("br"), icono("billete"), " " + V.eurosLeyenda)),
       () => {
         const remit = L((st.C.remitentes || {})[ev.remitente]) || ev.remitente;
         const vence = ev.plazo <= 1 ? V.venceUno : sub(V.venceN, { n: ev.plazo });
@@ -446,7 +446,7 @@
       () => {
         const ef = (P && P.fases) || [];
         return h("div", {}, h("p", { class: "mgt-q" }, h("b", { text: L(P ? P.nombre : {}) })),
-          h("ol", { class: "mgt-fases", "aria-label": V.fases }, ef.map(f => h("li", { class: "mgt-fase" + (f.decision ? " mgt-dec" : "") }, h("span", { text: L(f.nombre) }), h("span", { class: "mgt-eur" }, icono("rombo"), String(f.coste) + " €"),
+          h("ol", { class: "mgt-fases", "aria-label": V.fases }, ef.map(f => h("li", { class: "mgt-fase" + (f.decision ? " mgt-dec" : "") }, h("span", { text: L(f.nombre) }), h("span", { class: "mgt-eur" }, icono("billete"), String(f.coste) + " €"),
             f.decision ? h("span", { class: "mgt-badge" }, icono("alerta"), V.decideAqui + ": " + L((st.C.eventos_carrera || []).find(x => x.id === f.decision) ? st.C.eventos_carrera.find(x => x.id === f.decision).titulo : {})) : null))),
           h("p", { class: "mgt-leyenda" }, icono("carpeta"), " " + V.sigue));
       },
