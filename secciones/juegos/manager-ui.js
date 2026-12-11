@@ -207,17 +207,16 @@
     let modo = "carrera", dific = "experimentado", esc = "normal", anio = 2027;
     const sem = h("input", { type: "text", id: "mgSemilla", inputmode: "numeric", autocomplete: "off", maxlength: "10", pattern: "[0-9]*" });
     const radio = (grupo, id, txt, desc, marcado, on) => h("label", { class: "mg-opcion" + (marcado ? " sel" : "") }, h("input", { type: "radio", name: grupo, value: String(id), checked: marcado, onchange: e => { on(id); e.target.closest(".mg-opciones").querySelectorAll(".mg-opcion").forEach(x => x.classList.toggle("sel", x.contains(e.target))); refrescar(); } }), h("b", { text: txt }), desc ? h("span", { text: desc }) : null);
-    const escenarios = h("fieldset", { class: "mg-campo-g" }, h("legend", { text: T.elegirEscenario }), h("div", { class: "mg-opciones" }));
     const anios = h("fieldset", { class: "mg-campo-g", hidden: true }, h("legend", { text: T.elegirAnio }), h("div", { class: "mg-opciones fila" }, K.ANIOS.map(y => radio("mgAnio", y, String(y), null, y === 2027, v => { anio = v; }))));
     const boton = h("button", { type: "button", class: "btn lleno mg-empezar", onclick: () => empezar() });
-    function refrescar() { escenarios.hidden = modo !== "carrera"; anios.hidden = modo !== "temporada"; boton.textContent = modo === "carrera" ? T.empezarCarrera : T.empezarTemporada; }
+    function refrescar() { anios.hidden = modo !== "temporada"; boton.textContent = modo === "carrera" ? T.empezarCarrera : T.empezarTemporada; }
     pantalla("mg-elegir", T.elegirModo,
       h("fieldset", { class: "mg-campo-g" }, h("legend", { class: "u-sr", text: T.elegirModo }), h("div", { class: "mg-opciones grande" }, ["carrera", "temporada"].map(m => radio("mgModo", m, T.modos[m][0], T.modos[m][1], m === modo, v => { modo = v; })))),
       h("fieldset", { class: "mg-campo-g" }, h("legend", { text: T.eligeDificultad }), h("div", { class: "mg-opciones" }, st.D.dificultades.map(x => radio("mgDif", x.id, L(x.nombre), L(x.desc), x.id === dific, v => { dific = v; })))),
-      escenarios, anios,
+      anios,
       h("p", { class: "mg-campo" }, h("label", { for: "mgSemilla", text: T.semilla }), sem),
       h("p", { class: "mg-acc" }, boton, h("button", { type: "button", class: "btn", onclick: portada, text: T.menuJuego })));
-    asegurarC().then(C => { escenarios.querySelector(".mg-opciones").replaceChildren(...C.escenarios.map(x => radio("mgEsc", x.id, L(x.nombre), L(x.desc), x.id === esc, v => { esc = v; }))); }).catch(() => notificar(T.errorCarrera, "mal"));
+    asegurarC().catch(() => notificar(T.errorCarrera, "mal"));
     refrescar();
     function empezar() {
       const n = /^\d{1,10}$/.test(sem.value || "") ? Number(sem.value) % 4294967296 : null;
