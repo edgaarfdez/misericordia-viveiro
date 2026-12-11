@@ -18,7 +18,16 @@ rutas = set()
 for m in re.finditer(r'(?:img/|\.\./\.\./img/|galeria/|fuentes/)[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp|woff2)', texto):
     r = m.group(0).replace("../../", "")
     rutas.add(r if r.startswith(("img/", "fuentes/")) else "img/" + r)
-rutas |= {"img/logo.png", "img/cabecera-banner.jpg", "img/v/cabecera-banner-1080.webp"}
+rutas |= {"img/logo.png", "img/cabecera-banner.jpg", "img/v/cabecera-banner-1080.webp", "img/escudo-oficial-320.webp", "img/cabecera.jpg"}
+# Variantes responsive: el juego las construye en ejecución desde el mapa IMG (img/v/<foto>-<ancho>.webp)
+mapa = re.search(r"const IMG = (\{.*?\});", texto)
+if mapa:
+    import json
+    for foto, (_w, _h, anchos) in json.loads(mapa.group(1)).items():
+        base = re.sub(r"\.\w+$", "", foto)
+        rutas |= {f"img/v/{base}-{w}.webp" for w in anchos}
+else:
+    print("aviso: no se encontró el mapa IMG; las variantes responsive no se incluirán"); sys.exit(1)
 # El juego pide variantes responsive construidas en ejecución (img/v/galeria/<foto>-<ancho>.webp): se incluyen todas
 rutas |= {str(f.relative_to(RAIZ)) for f in (RAIZ / "img/v/galeria").glob("*.webp")} if (RAIZ / "img/v/galeria").exists() else set()
 rutas |= {str(f.relative_to(RAIZ)) for f in (RAIZ / "img/galeria").glob("*.jpg")}
