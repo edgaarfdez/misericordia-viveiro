@@ -6,7 +6,7 @@
     es: {
       subtitulo2: "Misericordia · El camino hacia 2031",
       intro2: "Te pones en el papel del Cofrade Mayor (en los Estatutos, «Cofrade Mayor»). Dirige la Cofradía desde 2027 hasta el 25.º aniversario de su fundación, el 22 de abril de 2031: cada Cuaresma y cada Jueves Santo, pero también el resto del año —conservación, formación, archivo, Grupo Joven, el documental— con decisiones que se notan en los años siguientes.",
-      modos: { carrera: ["Carrera 2027–2031", "Cinco temporadas con calendario anual completo, proyectos, documental y el gran final del aniversario."], temporada: ["Temporada independiente", "Una sola Cuaresma y su Jueves Santo, como en la versión 1.0."] },
+      modos: { carrera: ["Carrera 2027–2031", "Cinco temporadas con calendario anual completo, proyectos, documental y el gran final del aniversario."], temporada: ["Temporada independiente", "Prepara una Cuaresma y dirige la procesión del Jueves Santo en una partida corta."] },
       elegirModo: "¿Qué quieres jugar?", elegirEscenario: "Escenario", elegirAnio: "Año de la temporada", empezarCarrera: "Empezar la carrera", empezarTemporada: "Empezar la temporada",
       cargandoCarrera: "Preparando la carrera…", errorCarrera: "No se han podido cargar los datos de la carrera. Comprueba la conexión y vuelve a intentarlo.",
       ranuras: "Partidas guardadas", ranura: k => `Ranura ${k}`, ranuraVacia: "Vacía", guardarEn: k => `Guardar en la ranura ${k}`, cargar: "Continuar", borrarRanura: "Borrar", confirmarBorrar: "¿Borrar esta partida guardada? No se puede deshacer.", si: "Sí", no: "No",
@@ -143,7 +143,7 @@
     gl: {
       subtitulo2: "Misericordia · O camiño cara a 2031",
       intro2: "Pós no papel do Cofrade Maior (nos Estatutos, «Cofrade Maior»). Dirixe a Confraría desde 2027 ata o 25.º aniversario da súa fundación, o 22 de abril de 2031: cada Coresma e cada Xoves Santo, pero tamén o resto do ano —conservación, formación, arquivo, Grupo Xove, o documental— con decisións que se notan nos anos seguintes.",
-      modos: { carrera: ["Carreira 2027–2031", "Cinco tempadas con calendario anual completo, proxectos, documental e o gran final do aniversario."], temporada: ["Tempada independente", "Unha soa Coresma e o seu Xoves Santo, como na versión 1.0."] },
+      modos: { carrera: ["Carreira 2027–2031", "Cinco tempadas con calendario anual completo, proxectos, documental e o gran final do aniversario."], temporada: ["Tempada independente", "Prepara unha Coresma e dirixe a procesión do Xoves Santo nunha partida curta."] },
       elegirModo: "Que queres xogar?", elegirEscenario: "Escenario", elegirAnio: "Ano da tempada", empezarCarrera: "Comezar a carreira", empezarTemporada: "Comezar a tempada",
       cargandoCarrera: "Preparando a carreira…", errorCarrera: "Non se puideron cargar os datos da carreira. Comproba a conexión e volve intentalo.",
       ranuras: "Partidas gardadas", ranura: k => `Rañura ${k}`, ranuraVacia: "Baleira", guardarEn: k => `Gardar na rañura ${k}`, cargar: "Continuar", borrarRanura: "Borrar", confirmarBorrar: "Borrar esta partida gardada? Non se pode desfacer.", si: "Si", no: "Non",
