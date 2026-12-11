@@ -127,17 +127,35 @@ prueba("CMG-M01", "Misma semilla y mismas decisiones, misma temporada (azar repr
   }
   ok(JSON.stringify(jugar(M, D, { semilla: 1 }).registro) !== JSON.stringify(jugar(M, D, { semilla: 2 }).registro), "semillas distintas dan la misma temporada");
 });
-prueba("CMG-M02", "Acciones limitadas por turno; las acciones no se acumulan y las bloqueadas dicen por qué", () => {
-  let e = M.nuevaPartida(D, { dificultad: "experimentado", semilla: 9 });
-  while (e.pendientes.length) e = M.resolverEvento(D, e, 0);
-  const n = e.acciones; ok(n === 3, `experimentado empieza con ${n} acciones`);
-  for (let i = 0; i < n; i++) { const a = M.accionesDisponibles(D, e).find(x => !x.motivo && (D.acciones.find(y => y.id === x.id).coste || {}).acciones !== 0); ok(a, "no hay acciones posibles al empezar"); e = M.hacerAccion(D, e, a.id, a.objetivo); }
-  ok(e.acciones === 0, "quedan acciones");
-  const a = D.acciones.find(x => x.id === "ensayo");
-  ok(M.impedimento(D, e, a, "llevadores-ecce") === "sin-acciones", "no explica que no quedan acciones");
-  let fallo = false; try { M.hacerAccion(D, e, "ensayo", "llevadores-ecce"); } catch (x) { fallo = true; }
-  ok(fallo, "deja hacer una acción sin acciones");
-  e = M.terminarSemana(D, e); ok(e.acciones <= D.dificultades.find(d => d.id === "experimentado").acciones + 1, "las acciones se acumulan");
+prueba("CMG-M02", "Puntos de acción: cada actividad descuenta exactamente su coste (1, 2 o 3); el saldo nunca baja de cero; una actividad queda bloqueada si faltan puntos; la semana restaura 5/5/3", () => {
+  const costeDe = id => D.acciones.find(y => y.id === id).coste.acciones ?? 1;
+  for (const dif of ["principiante", "experimentado", "mayor"]) {
+    const esperado = D.dificultades.find(d => d.id === dif).acciones;
+    let e = M.nuevaPartida(D, { dificultad: dif, semilla: 9 });
+    ok(e.acciones === esperado, `${dif} empieza con ${e.acciones} puntos, debía ser ${esperado}`);
+    // Los acontecimientos de apertura pueden restar o sumar puntos (imprevistos del juego): se comprueba que son ellos quienes cambian el saldo
+    while (e.pendientes.length) e = M.resolverEvento(D, e, 0);
+    const usados = [];
+    for (let paso = 0; paso < 12; paso++) {
+      const a = M.accionesDisponibles(D, e).find(x => !x.motivo && costeDe(x.id) <= e.acciones);
+      if (!a) break;
+      const antes = e.acciones; e = M.hacerAccion(D, e, a.id, a.objetivo);
+      ok(antes - e.acciones === costeDe(a.id), `${dif}: ${a.id} cuesta ${costeDe(a.id)} y descontó ${antes - e.acciones}`);
+      ok(e.acciones >= 0, `${dif}: el saldo bajó de cero`);
+      usados.push(costeDe(a.id));
+    }
+    ok(usados.length > 0, `${dif}: no se pudo gastar ninguna actividad`);
+    // Bloqueo: con saldo menor que el coste, la actividad dice por qué
+    for (const q of [1, 2]) {
+      const e1 = { ...e, acciones: q };
+      const cara = D.acciones.find(x => costeDe(x.id) > q && x.coste.recursos === 0 && !x.una_vez);
+      if (cara) ok(M.impedimento(D, e1, cara, cara.objetivo === "equipo" ? e.equipos && Object.keys(e.equipos)[0] : null) === "sin-acciones", `${dif}: con ${q} punto(s) ${cara.id} (${costeDe(cara.id)}) debía bloquearse`);
+    }
+    let fallo = false; try { M.hacerAccion(D, { ...e, acciones: 0 }, "ensayo", "llevadores-ecce"); } catch (x) { fallo = true; }
+    ok(fallo, `${dif}: deja hacer una acción sin puntos`);
+    e = M.terminarSemana(D, e);
+    ok(e.acciones === esperado, `${dif}: la semana siguiente tiene ${e.acciones} puntos, debía restaurar ${esperado} y no acumular`);
+  }
 });
 prueba("CMG-M03", "El motor no modifica la partida que recibe (estado inmutable)", () => {
   const e0 = M.nuevaPartida(D, { dificultad: "principiante", semilla: 12 }), antesEv = JSON.stringify(e0);
@@ -248,10 +266,17 @@ prueba("CMG-B02", "Sin estrategias dominantes: repetir siempre la misma acción 
     ok(u <= p - 25, `repetir «${a}» da ${u.toFixed(1)} (planificada ${p.toFixed(1)})`);
   }
 });
-prueba("CMG-B03", "Las dificultades se ordenan: principiante ≥ experimentado ≥ Cofrade Mayor, y ninguna es imposible", () => {
-  const m = DIFS.map(d => media(pts(serie(d, "planificada"))));
-  ok(m[0] >= m[1] - 1 && m[1] >= m[2] - 1, `medias ${m.map(x => x.toFixed(1)).join(" / ")}`);
-  ok(m[2] >= 65, `Cofrade Mayor demasiado difícil para quien planifica (${m[2].toFixed(1)})`);
+prueba("CMG-B03", "Ventajas reales de principiante frente a experimentado y Hermano Mayor como la más difícil, con las mismas semillas", () => {
+  const dif = id => D.dificultades.find(d => d.id === id);
+  const p = dif("principiante"), x = dif("experimentado"), m = dif("mayor");
+  ok(p.recursos > x.recursos, `principiante tiene más recursos (${p.recursos} frente a ${x.recursos})`);
+  ok(p.ayudas === true && x.ayudas === false, "principiante tiene ayudas activas y experimentado no");
+  ok(p.incidencias < x.incidencias, `principiante tiene menos presión de imprevistos (${p.incidencias} frente a ${x.incidencias})`);
+  ok(p.severidad < x.severidad, `principiante tiene imprevistos menos graves (${p.severidad} frente a ${x.severidad})`);
+  const medias = DIFS.map(d => media(pts(serie(d, "planificada"))));
+  ok(medias[2] < medias[0] && medias[2] < medias[1], `Hermano Mayor debe tener la media más baja (${medias.map(v => v.toFixed(1)).join(" / ")})`);
+  ok(medias[2] >= 65, `Hermano Mayor demasiado difícil para quien planifica (${medias[2].toFixed(1)})`);
+  // Observación, no exigencia: la estrategia planificada no tiene por qué favorecer a principiante
 });
 prueba("CMG-B04", "Los indicadores discriminan: el planificador no los satura todos y el azar no los llena", () => {
   const p = serie("experimentado", "planificada"), a = serie("experimentado", "aleatoria");

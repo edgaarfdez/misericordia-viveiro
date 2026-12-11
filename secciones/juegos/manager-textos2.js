@@ -110,7 +110,7 @@
       // Tutorial y guía
       tutorial: [
         ["Bienvenido", "Cada año tiene tres partes: la planificación de enero, la Cuaresma semana a semana hasta el Jueves Santo y, después, turnos mensuales hasta diciembre. Al cerrar el año verás su balance."],
-        ["Acciones y fondos", "En cada turno tienes pocas acciones. Cada una gasta recursos de un fondo concreto y cansa a algún equipo. Repetir lo mismo rinde cada vez menos."],
+        ["Acciones y fondos", "En la Cuaresma cada semana tienes puntos de acción: cada actividad gasta 1, 2 o 3 según su coste. En los turnos mensuales tienes acciones de turno, con su propio contador. Cada una gasta recursos de un fondo concreto y cansa a algún equipo. Repetir lo mismo rinde cada vez menos."],
         ["La bandeja de entrada", "Los responsables de cada área te escriben. Las decisiones tienen plazo: si no respondes, pasa lo que dice el mensaje."],
         ["Proyectos y documental", "Los proyectos avanzan por fases durante meses o años. Delega hasta dos para que avancen solos. El documental tiene una etapa cada año."],
         ["El Jueves Santo", "Todo culmina en la jornada procesional. Decide con prudencia: suspender o acortar a tiempo puede ser la mejor decisión de la temporada."]
@@ -231,7 +231,7 @@
       },
       tutorial: [
         ["Benvido", "Cada ano ten tres partes: a planificación de xaneiro, a Coresma semana a semana ata o Xoves Santo e, despois, quendas mensuais ata decembro. Ao pechar o ano verás o seu balance."],
-        ["Accións e fondos", "En cada quenda tes poucas accións. Cada unha gasta recursos dun fondo concreto e cansa a algún equipo. Repetir o mesmo rende cada vez menos."],
+        ["Accións e fondos", "Na Coresma cada semana tes puntos de acción: cada actividade gasta 1, 2 ou 3 segundo o seu custo. Nas quendas mensuais tes accións de quenda, cun contador propio. Cada unha gasta recursos dun fondo concreto e cansa a algún equipo. Repetir o mesmo rende cada vez menos."],
         ["A caixa de entrada", "Os responsables de cada área escríbenche. As decisións teñen prazo: se non respondes, pasa o que di a mensaxe."],
         ["Proxectos e documental", "Os proxectos avanzan por fases durante meses ou anos. Delega ata dous para que avancen sós. O documental ten unha etapa cada ano."],
         ["O Xoves Santo", "Todo culmina na xornada procesional. Decide con prudencia: suspender ou acurtar a tempo pode ser a mellor decisión da tempada."]

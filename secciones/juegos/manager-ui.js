@@ -362,7 +362,7 @@
     const b = h("button", { type: "button", class: "mg-acc-b " + (clase || ""), "data-k": k, "aria-disabled": motivo ? "true" : null, onclick: () => { if (motivo) { anunciar(T.motivos[motivo] || ""); return; } hacerTemporada(id, obj, etiqueta || L(a.nombre)); } },
       h("span", { class: "n", text: etiqueta || L(a.nombre) }),
       h("span", { class: "c" }, ca ? [icono("rayo"), String(ca)] : null, rec ? [icono("rombo"), String(rec)] : null),
-      motivo && T.motivos[motivo] ? h("span", { class: "m", text: T.motivos[motivo] }) : null);
+      motivo && T.motivos[motivo] ? h("span", { class: "m", text: motivo === "sin-acciones" && T.sinPuntos ? T.sinPuntos(ca, e.acciones) : T.motivos[motivo] }) : null);
     b.title = L(a.desc);
     return b;
   }

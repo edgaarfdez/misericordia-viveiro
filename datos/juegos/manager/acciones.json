@@ -1,643 +1,663 @@
 {
- "_ayuda": "Acciones que puede hacer el jugador. objetivo: equipo, patrimonio, grupo (de preparación), banda o null. semanas: [desde, hasta]. coste en acciones (1 por defecto) y recursos ficticios. carga: cansancio que suma a cada equipo ($objetivo = el elegido). efectos: operaciones (ver docs/juegos/manual-manager.md). Lo que depende del estado (cuánto sube un ensayo, cuántos se captan…) lo calcula el motor (manager-motor.js, función «especial»).",
- "acciones": [
-  {
-   "id": "ensayo",
-   "nombre": {
-    "es": "Ensayo",
-    "gl": "Ensaio"
-   },
-   "desc": {
-    "es": "Ensayo con el capataz. Sube la preparación según cuántos acudan; cansa al equipo.",
-    "gl": "Ensaio co capataz. Sobe a preparación segundo cantos acudan; cansa o equipo."
-   },
-   "categoria": "equipos",
-   "objetivo": "equipo",
-   "semanas": [
-    6,
-    12
-   ],
-   "coste": {
-    "recursos": 2
-   },
-   "carga": {
-    "$objetivo": 22,
-    "organizacion": 4
-   },
-   "efectos": [],
-   "equipos": [
-    "llevadores-ecce",
-    "llevadores-clemencia",
-    "penitentes",
-    "mantillas"
-   ]
-  },
-  {
-   "id": "formacion",
-   "nombre": {
-    "es": "Formación",
-    "gl": "Formación"
-   },
-   "desc": {
-    "es": "Sesión de formación (técnica, seguridad, normas del Reglamento). Más experiencia para el resto de la temporada.",
-    "gl": "Sesión de formación (técnica, seguridade, normas do Regulamento). Máis experiencia para o resto da tempada."
-   },
-   "categoria": "equipos",
-   "objetivo": "equipo",
-   "semanas": [
-    1,
-    11
-   ],
-   "coste": {
-    "recursos": 6
-   },
-   "carga": {
-    "$objetivo": 10
-   },
-   "efectos": [
+  "_ayuda": "Acciones que puede hacer el jugador. objetivo: equipo, patrimonio, grupo (de preparación), banda o null. semanas: [desde, hasta]. coste en acciones (1 por defecto) y recursos ficticios. carga: cansancio que suma a cada equipo ($objetivo = el elegido). efectos: operaciones (ver docs/juegos/manual-manager.md). Lo que depende del estado (cuánto sube un ensayo, cuántos se captan…) lo calcula el motor (manager-motor.js, función «especial»). coste.acciones: puntos de acción (1, 2 o 3); se calcula con el coste en euros: 1 si cuesta menos de 4 €, 2 si cuesta de 4 a 9 €, 3 si cuesta 10 € o más.",
+  "acciones": [
     {
-     "t": "indicador",
-     "id": "seguridad",
-     "v": 3
-    }
-   ],
-   "equipos": [
-    "llevadores-ecce",
-    "llevadores-clemencia",
-    "montaje",
-    "organizacion",
-    "comunicacion",
-    "grupo-joven",
-    "colaboradores"
-   ]
-  },
-  {
-   "id": "captar",
-   "nombre": {
-    "es": "Captar voluntarios",
-    "gl": "Captar voluntarios"
-   },
-   "desc": {
-    "es": "Llamamiento para sumar personas al equipo. Funciona mejor con buena comunicación y antes de la Cuaresma avanzada.",
-    "gl": "Chamamento para sumar persoas ao equipo. Funciona mellor con boa comunicación e antes da Coresma avanzada."
-   },
-   "categoria": "equipos",
-   "objetivo": "equipo",
-   "semanas": [
-    1,
-    9
-   ],
-   "coste": {
-    "recursos": 3
-   },
-   "carga": {
-    "comunicacion": 8,
-    "organizacion": 5
-   },
-   "efectos": []
-  },
-  {
-   "id": "descanso",
-   "nombre": {
-    "es": "Programar descanso",
-    "gl": "Programar descanso"
-   },
-   "desc": {
-    "es": "Una semana más tranquila para el equipo: baja mucho la carga de trabajo.",
-    "gl": "Unha semana máis tranquila para o equipo: baixa moito a carga de traballo."
-   },
-   "categoria": "equipos",
-   "objetivo": "equipo",
-   "semanas": [
-    1,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {},
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "convivencia",
-     "v": 2
-    }
-   ]
-  },
-  {
-   "id": "repartir",
-   "nombre": {
-    "es": "Repartir responsabilidades",
-    "gl": "Repartir responsabilidades"
-   },
-   "desc": {
-    "es": "Pasar parte de las tareas del equipo a los colaboradores.",
-    "gl": "Pasar parte das tarefas do equipo aos colaboradores."
-   },
-   "categoria": "equipos",
-   "objetivo": "equipo",
-   "semanas": [
-    1,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {},
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "coordinacion",
-     "v": 3
-    }
-   ],
-   "equipos": [
-    "montaje",
-    "organizacion",
-    "comunicacion",
-    "grupo-joven",
-    "mantillas",
-    "penitentes"
-   ]
-  },
-  {
-   "id": "reunion-coordinacion",
-   "nombre": {
-    "es": "Reunión de coordinación",
-    "gl": "Reunión de coordinación"
-   },
-   "desc": {
-    "es": "Reunión de los responsables de cada equipo: todos saben qué hacer y cuándo.",
-    "gl": "Reunión dos responsables de cada equipo: todos saben que facer e cando."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    1,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {
-    "organizacion": 12
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "coordinacion",
-     "v": 12
+      "id": "ensayo",
+      "nombre": {
+        "es": "Ensayo",
+        "gl": "Ensaio"
+      },
+      "desc": {
+        "es": "Ensayo con el capataz. Sube la preparación según cuántos acudan; cansa al equipo.",
+        "gl": "Ensaio co capataz. Sobe a preparación segundo cantos acudan; cansa o equipo."
+      },
+      "categoria": "equipos",
+      "objetivo": "equipo",
+      "semanas": [
+        6,
+        12
+      ],
+      "coste": {
+        "recursos": 2,
+        "acciones": 1
+      },
+      "carga": {
+        "$objetivo": 22,
+        "organizacion": 4
+      },
+      "efectos": [],
+      "equipos": [
+        "llevadores-ecce",
+        "llevadores-clemencia",
+        "penitentes",
+        "mantillas"
+      ]
     },
     {
-     "t": "equipo",
-     "id": "*",
-     "campo": "carga",
-     "v": -4
-    }
-   ]
-  },
-  {
-   "id": "revision-general",
-   "nombre": {
-    "es": "Revisión general del patrimonio",
-    "gl": "Revisión xeral do patrimonio"
-   },
-   "desc": {
-    "es": "Revisar de una vez todo el patrimonio pendiente y descubrir qué necesita mantenimiento.",
-    "gl": "Revisar dunha vez todo o patrimonio pendente e descubrir que necesita mantemento."
-   },
-   "categoria": "patrimonio",
-   "objetivo": null,
-   "semanas": [
-    3,
-    10
-   ],
-   "coste": {
-    "recursos": 3
-   },
-   "carga": {
-    "montaje": 20,
-    "colaboradores": 10
-   },
-   "efectos": [],
-   "una_vez": true
-  },
-  {
-   "id": "mantenimiento",
-   "nombre": {
-    "es": "Mantenimiento",
-    "gl": "Mantemento"
-   },
-   "desc": {
-    "es": "Arreglar lo que la revisión ha detectado (puede llevar más de una sesión). Cuesta recursos según la pieza.",
-    "gl": "Arranxar o que a revisión detectou (pode levar máis dunha sesión). Custa recursos segundo a peza."
-   },
-   "categoria": "patrimonio",
-   "objetivo": "patrimonio",
-   "semanas": [
-    2,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {
-    "montaje": 15
-   },
-   "efectos": [],
-   "patrimonio": [
-    "trono-ecce",
-    "trono-clemencia",
-    "candelabros",
-    "orfebreria",
-    "mantos",
-    "enseres",
-    "cruz-guia",
-    "hachones",
-    "tunicas",
-    "material"
-   ]
-  },
-  {
-   "id": "preparar",
-   "nombre": {
-    "es": "Preparar",
-    "gl": "Preparar"
-   },
-   "desc": {
-    "es": "Dejar listo para la procesión un grupo de piezas ya revisadas, en su ventana del calendario.",
-    "gl": "Deixar listo para a procesión un grupo de pezas xa revisadas, na súa ventá do calendario."
-   },
-   "categoria": "patrimonio",
-   "objetivo": "grupo",
-   "semanas": [
-    5,
-    12
-   ],
-   "coste": {
-    "recursos": 2
-   },
-   "carga": {},
-   "efectos": []
-  },
-  {
-   "id": "revision-especializada",
-   "nombre": {
-    "es": "Pedir una revisión especializada de las imágenes",
-    "gl": "Pedir unha revisión especializada das imaxes"
-   },
-   "desc": {
-    "es": "La hacen profesionales de la conservación con autorización del Obispado; tarda dos semanas. Nunca se interviene en las imágenes de forma improvisada.",
-    "gl": "Fana profesionais da conservación con autorización do Bispado; tarda dúas semanas. Nunca se intervén nas imaxes de forma improvisada."
-   },
-   "categoria": "patrimonio",
-   "objetivo": "patrimonio",
-   "semanas": [
-    1,
-    7
-   ],
-   "coste": {
-    "recursos": 14
-   },
-   "carga": {
-    "organizacion": 6
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "memoria",
-     "v": 3
-    }
-   ],
-   "patrimonio": [
-    "imagenes"
-   ],
-   "una_vez": true
-  },
-  {
-   "id": "reunion-banda",
-   "nombre": {
-    "es": "Reunión con la banda",
-    "gl": "Reunión coa banda"
-   },
-   "desc": {
-    "es": "La primera reunión confirma su participación; las siguientes ajustan horarios, repertorio y ritmo.",
-    "gl": "A primeira reunión confirma a súa participación; as seguintes axustan horarios, repertorio e ritmo."
-   },
-   "categoria": "bandas",
-   "objetivo": "banda",
-   "semanas": [
-    1,
-    11
-   ],
-   "coste": {
-    "recursos": 2
-   },
-   "carga": {
-    "organizacion": 6
-   },
-   "efectos": []
-  },
-  {
-   "id": "ensayo-conjunto",
-   "nombre": {
-    "es": "Ensayo conjunto",
-    "gl": "Ensaio conxunto"
-   },
-   "desc": {
-    "es": "La banda ensaya con la cuadrilla del paso que acompaña: mejora la coordinación de los dos.",
-    "gl": "A banda ensaia coa cuadrilla do paso que acompaña: mellora a coordinación dos dous."
-   },
-   "categoria": "bandas",
-   "objetivo": "banda",
-   "semanas": [
-    8,
-    12
-   ],
-   "coste": {
-    "recursos": 4
-   },
-   "carga": {
-    "organizacion": 6
-   },
-   "efectos": []
-  },
-  {
-   "id": "recaudar",
-   "nombre": {
-    "es": "Actividad de recaudación",
-    "gl": "Actividade de recadación"
-   },
-   "desc": {
-    "es": "Una actividad solidaria (rifa, mercadillo…) que aporta recursos del juego. Cansa a organización y colaboradores.",
-    "gl": "Unha actividade solidaria (rifa, mercadiño…) que achega recursos do xogo. Cansa a organización e os colaboradores."
-   },
-   "categoria": "recursos",
-   "objetivo": null,
-   "semanas": [
-    1,
-    10
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {
-    "organizacion": 12,
-    "colaboradores": 12
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "comunicacion",
-     "v": 2
-    }
-   ]
-  },
-  {
-   "id": "campana-comunicacion",
-   "nombre": {
-    "es": "Campaña de comunicación",
-    "gl": "Campaña de comunicación"
-   },
-   "desc": {
-    "es": "Avisos, redes y carteles: los hermanos se enteran de todo y la captación funciona mejor.",
-    "gl": "Avisos, redes e carteis: os irmáns entéranse de todo e a captación funciona mellor."
-   },
-   "categoria": "comunicacion",
-   "objetivo": null,
-   "semanas": [
-    1,
-    12
-   ],
-   "coste": {
-    "recursos": 4
-   },
-   "carga": {
-    "comunicacion": 18
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "comunicacion",
-     "v": 14
-    }
-   ]
-  },
-  {
-   "id": "actividad-hermandad",
-   "nombre": {
-    "es": "Actividad de hermandad",
-    "gl": "Actividade de irmandade"
-   },
-   "desc": {
-    "es": "Una convivencia de hermanos: descansa a todos, une a los equipos y atrae colaboradores.",
-    "gl": "Unha convivencia de irmáns: descansa a todos, une os equipos e atrae colaboradores."
-   },
-   "categoria": "comunicacion",
-   "objetivo": null,
-   "semanas": [
-    1,
-    11
-   ],
-   "coste": {
-    "recursos": 6
-   },
-   "carga": {},
-   "efectos": [
-    {
-     "t": "equipo",
-     "id": "*",
-     "campo": "carga",
-     "v": -8
+      "id": "formacion",
+      "nombre": {
+        "es": "Formación",
+        "gl": "Formación"
+      },
+      "desc": {
+        "es": "Sesión de formación (técnica, seguridad, normas del Reglamento). Más experiencia para el resto de la temporada.",
+        "gl": "Sesión de formación (técnica, seguridade, normas do Regulamento). Máis experiencia para o resto da tempada."
+      },
+      "categoria": "equipos",
+      "objetivo": "equipo",
+      "semanas": [
+        1,
+        11
+      ],
+      "coste": {
+        "recursos": 6,
+        "acciones": 2
+      },
+      "carga": {
+        "$objetivo": 10
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "seguridad",
+          "v": 3
+        }
+      ],
+      "equipos": [
+        "llevadores-ecce",
+        "llevadores-clemencia",
+        "montaje",
+        "organizacion",
+        "comunicacion",
+        "grupo-joven",
+        "colaboradores"
+      ]
     },
     {
-     "t": "indicador",
-     "id": "convivencia",
-     "v": 12
+      "id": "captar",
+      "nombre": {
+        "es": "Captar voluntarios",
+        "gl": "Captar voluntarios"
+      },
+      "desc": {
+        "es": "Llamamiento para sumar personas al equipo. Funciona mejor con buena comunicación y antes de la Cuaresma avanzada.",
+        "gl": "Chamamento para sumar persoas ao equipo. Funciona mellor con boa comunicación e antes da Coresma avanzada."
+      },
+      "categoria": "equipos",
+      "objetivo": "equipo",
+      "semanas": [
+        1,
+        9
+      ],
+      "coste": {
+        "recursos": 3,
+        "acciones": 1
+      },
+      "carga": {
+        "comunicacion": 8,
+        "organizacion": 5
+      },
+      "efectos": []
     },
     {
-     "t": "equipo",
-     "id": "colaboradores",
-     "campo": "miembros",
-     "v": 2
+      "id": "descanso",
+      "nombre": {
+        "es": "Programar descanso",
+        "gl": "Programar descanso"
+      },
+      "desc": {
+        "es": "Una semana más tranquila para el equipo: baja mucho la carga de trabajo.",
+        "gl": "Unha semana máis tranquila para o equipo: baixa moito a carga de traballo."
+      },
+      "categoria": "equipos",
+      "objetivo": "equipo",
+      "semanas": [
+        1,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {},
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "convivencia",
+          "v": 2
+        }
+      ]
     },
     {
-     "t": "indicador",
-     "id": "coordinacion",
-     "v": 4
-    }
-   ]
-  },
-  {
-   "id": "revisar-recorrido",
-   "nombre": {
-    "es": "Revisar el recorrido",
-    "gl": "Revisar o percorrido"
-   },
-   "desc": {
-    "es": "Recorrer los tramos con organización: pasos estrechos, puntos de relevo, iluminación y apoyo.",
-    "gl": "Percorrer os tramos con organización: pasos estreitos, puntos de relevo, iluminación e apoio."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    4,
-    12
-   ],
-   "coste": {
-    "recursos": 2
-   },
-   "carga": {
-    "organizacion": 15
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "seguridad",
-     "v": 4
-    }
-   ]
-  },
-  {
-   "id": "coordinacion-seguridad",
-   "nombre": {
-    "es": "Coordinar la seguridad",
-    "gl": "Coordinar a seguridade"
-   },
-   "desc": {
-    "es": "Reunión con el Concello, la policía local y Protección Civil: plan de seguridad y un recorrido corto autorizado por si hiciera falta.",
-    "gl": "Reunión co Concello, a policía local e Protección Civil: plan de seguridade e un percorrido curto autorizado por se fixese falla."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    7,
-    12
-   ],
-   "coste": {
-    "recursos": 3
-   },
-   "carga": {
-    "organizacion": 12
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "seguridad",
-     "v": 22
+      "id": "repartir",
+      "nombre": {
+        "es": "Repartir responsabilidades",
+        "gl": "Repartir responsabilidades"
+      },
+      "desc": {
+        "es": "Pasar parte de las tareas del equipo a los colaboradores.",
+        "gl": "Pasar parte das tarefas do equipo aos colaboradores."
+      },
+      "categoria": "equipos",
+      "objetivo": "equipo",
+      "semanas": [
+        1,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {},
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "v": 3
+        }
+      ],
+      "equipos": [
+        "montaje",
+        "organizacion",
+        "comunicacion",
+        "grupo-joven",
+        "mantillas",
+        "penitentes"
+      ]
     },
     {
-     "t": "bandera",
-     "id": "plan-b"
-    }
-   ],
-   "una_vez": true
-  },
-  {
-   "id": "plan-lluvia",
-   "nombre": {
-    "es": "Plan de lluvia",
-    "gl": "Plan de chuvia"
-   },
-   "desc": {
-    "es": "Fundas de protección para los pasos y un protocolo claro para decidir si se sale, se espera o se suspende.",
-    "gl": "Fundas de protección para os pasos e un protocolo claro para decidir se se sae, se espera ou se suspende."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    5,
-    12
-   ],
-   "coste": {
-    "recursos": 8
-   },
-   "carga": {
-    "montaje": 8
-   },
-   "efectos": [
-    {
-     "t": "bandera",
-     "id": "plan-lluvia"
+      "id": "reunion-coordinacion",
+      "nombre": {
+        "es": "Reunión de coordinación",
+        "gl": "Reunión de coordinación"
+      },
+      "desc": {
+        "es": "Reunión de los responsables de cada equipo: todos saben qué hacer y cuándo.",
+        "gl": "Reunión dos responsables de cada equipo: todos saben que facer e cando."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        1,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 12
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "v": 12
+        },
+        {
+          "t": "equipo",
+          "id": "*",
+          "campo": "carga",
+          "v": -4
+        }
+      ]
     },
     {
-     "t": "indicador",
-     "id": "seguridad",
-     "v": 6
-    }
-   ],
-   "una_vez": true
-  },
-  {
-   "id": "aprobar-cortejo",
-   "nombre": {
-    "es": "Aprobar el orden del cortejo",
-    "gl": "Aprobar a orde do cortexo"
-   },
-   "desc": {
-    "es": "Cuando el orden esté bien, se aprueba y se comunica a todos los equipos.",
-    "gl": "Cando a orde estea ben, apróbase e comunícase a todos os equipos."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    9,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {
-    "organizacion": 8
-   },
-   "efectos": [
-    {
-     "t": "indicador",
-     "id": "coordinacion",
-     "v": 6
-    }
-   ],
-   "una_vez": true
-  },
-  {
-   "id": "reunion-final",
-   "nombre": {
-    "es": "Reunión final de organización",
-    "gl": "Reunión final de organización"
-   },
-   "desc": {
-    "es": "La reunión de la Semana Santa: horarios, puestos, relevos, plan de lluvia y seguridad.",
-    "gl": "A reunión da Semana Santa: horarios, postos, relevos, plan de chuvia e seguridade."
-   },
-   "categoria": "organizacion",
-   "objetivo": null,
-   "semanas": [
-    12,
-    12
-   ],
-   "coste": {
-    "recursos": 0
-   },
-   "carga": {
-    "organizacion": 10
-   },
-   "efectos": [
-    {
-     "t": "bandera",
-     "id": "reunion-final"
+      "id": "revision-general",
+      "nombre": {
+        "es": "Revisión general del patrimonio",
+        "gl": "Revisión xeral do patrimonio"
+      },
+      "desc": {
+        "es": "Revisar de una vez todo el patrimonio pendiente y descubrir qué necesita mantenimiento.",
+        "gl": "Revisar dunha vez todo o patrimonio pendente e descubrir que necesita mantemento."
+      },
+      "categoria": "patrimonio",
+      "objetivo": null,
+      "semanas": [
+        3,
+        10
+      ],
+      "coste": {
+        "recursos": 3,
+        "acciones": 1
+      },
+      "carga": {
+        "montaje": 20,
+        "colaboradores": 10
+      },
+      "efectos": [],
+      "una_vez": true
     },
     {
-     "t": "indicador",
-     "id": "coordinacion",
-     "v": 15
+      "id": "mantenimiento",
+      "nombre": {
+        "es": "Mantenimiento",
+        "gl": "Mantemento"
+      },
+      "desc": {
+        "es": "Arreglar lo que la revisión ha detectado (puede llevar más de una sesión). Cuesta recursos según la pieza.",
+        "gl": "Arranxar o que a revisión detectou (pode levar máis dunha sesión). Custa recursos segundo a peza."
+      },
+      "categoria": "patrimonio",
+      "objetivo": "patrimonio",
+      "semanas": [
+        2,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {
+        "montaje": 15
+      },
+      "efectos": [],
+      "patrimonio": [
+        "trono-ecce",
+        "trono-clemencia",
+        "candelabros",
+        "orfebreria",
+        "mantos",
+        "enseres",
+        "cruz-guia",
+        "hachones",
+        "tunicas",
+        "material"
+      ]
     },
     {
-     "t": "indicador",
-     "id": "seguridad",
-     "v": 5
+      "id": "preparar",
+      "nombre": {
+        "es": "Preparar",
+        "gl": "Preparar"
+      },
+      "desc": {
+        "es": "Dejar listo para la procesión un grupo de piezas ya revisadas, en su ventana del calendario.",
+        "gl": "Deixar listo para a procesión un grupo de pezas xa revisadas, na súa ventá do calendario."
+      },
+      "categoria": "patrimonio",
+      "objetivo": "grupo",
+      "semanas": [
+        5,
+        12
+      ],
+      "coste": {
+        "recursos": 2,
+        "acciones": 1
+      },
+      "carga": {},
+      "efectos": []
+    },
+    {
+      "id": "revision-especializada",
+      "nombre": {
+        "es": "Pedir una revisión especializada de las imágenes",
+        "gl": "Pedir unha revisión especializada das imaxes"
+      },
+      "desc": {
+        "es": "La hacen profesionales de la conservación con autorización del Obispado; tarda dos semanas. Nunca se interviene en las imágenes de forma improvisada.",
+        "gl": "Fana profesionais da conservación con autorización do Bispado; tarda dúas semanas. Nunca se intervén nas imaxes de forma improvisada."
+      },
+      "categoria": "patrimonio",
+      "objetivo": "patrimonio",
+      "semanas": [
+        1,
+        7
+      ],
+      "coste": {
+        "recursos": 14,
+        "acciones": 3
+      },
+      "carga": {
+        "organizacion": 6
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "memoria",
+          "v": 3
+        }
+      ],
+      "patrimonio": [
+        "imagenes"
+      ],
+      "una_vez": true
+    },
+    {
+      "id": "reunion-banda",
+      "nombre": {
+        "es": "Reunión con la banda",
+        "gl": "Reunión coa banda"
+      },
+      "desc": {
+        "es": "La primera reunión confirma su participación; las siguientes ajustan horarios, repertorio y ritmo.",
+        "gl": "A primeira reunión confirma a súa participación; as seguintes axustan horarios, repertorio e ritmo."
+      },
+      "categoria": "bandas",
+      "objetivo": "banda",
+      "semanas": [
+        1,
+        11
+      ],
+      "coste": {
+        "recursos": 2,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 6
+      },
+      "efectos": []
+    },
+    {
+      "id": "ensayo-conjunto",
+      "nombre": {
+        "es": "Ensayo conjunto",
+        "gl": "Ensaio conxunto"
+      },
+      "desc": {
+        "es": "La banda ensaya con la cuadrilla del paso que acompaña: mejora la coordinación de los dos.",
+        "gl": "A banda ensaia coa cuadrilla do paso que acompaña: mellora a coordinación dos dous."
+      },
+      "categoria": "bandas",
+      "objetivo": "banda",
+      "semanas": [
+        8,
+        12
+      ],
+      "coste": {
+        "recursos": 4,
+        "acciones": 2
+      },
+      "carga": {
+        "organizacion": 6
+      },
+      "efectos": []
+    },
+    {
+      "id": "recaudar",
+      "nombre": {
+        "es": "Actividad de recaudación",
+        "gl": "Actividade de recadación"
+      },
+      "desc": {
+        "es": "Una actividad solidaria (rifa, mercadillo…) que aporta recursos del juego. Cansa a organización y colaboradores.",
+        "gl": "Unha actividade solidaria (rifa, mercadiño…) que achega recursos do xogo. Cansa a organización e os colaboradores."
+      },
+      "categoria": "recursos",
+      "objetivo": null,
+      "semanas": [
+        1,
+        10
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 12,
+        "colaboradores": 12
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "comunicacion",
+          "v": 2
+        }
+      ]
+    },
+    {
+      "id": "campana-comunicacion",
+      "nombre": {
+        "es": "Campaña de comunicación",
+        "gl": "Campaña de comunicación"
+      },
+      "desc": {
+        "es": "Avisos, redes y carteles: los hermanos se enteran de todo y la captación funciona mejor.",
+        "gl": "Avisos, redes e carteis: os irmáns entéranse de todo e a captación funciona mellor."
+      },
+      "categoria": "comunicacion",
+      "objetivo": null,
+      "semanas": [
+        1,
+        12
+      ],
+      "coste": {
+        "recursos": 4,
+        "acciones": 2
+      },
+      "carga": {
+        "comunicacion": 18
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "comunicacion",
+          "v": 14
+        }
+      ]
+    },
+    {
+      "id": "actividad-hermandad",
+      "nombre": {
+        "es": "Actividad de hermandad",
+        "gl": "Actividade de irmandade"
+      },
+      "desc": {
+        "es": "Una convivencia de hermanos: descansa a todos, une a los equipos y atrae colaboradores.",
+        "gl": "Unha convivencia de irmáns: descansa a todos, une os equipos e atrae colaboradores."
+      },
+      "categoria": "comunicacion",
+      "objetivo": null,
+      "semanas": [
+        1,
+        11
+      ],
+      "coste": {
+        "recursos": 6,
+        "acciones": 2
+      },
+      "carga": {},
+      "efectos": [
+        {
+          "t": "equipo",
+          "id": "*",
+          "campo": "carga",
+          "v": -8
+        },
+        {
+          "t": "indicador",
+          "id": "convivencia",
+          "v": 12
+        },
+        {
+          "t": "equipo",
+          "id": "colaboradores",
+          "campo": "miembros",
+          "v": 2
+        },
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "v": 4
+        }
+      ]
+    },
+    {
+      "id": "revisar-recorrido",
+      "nombre": {
+        "es": "Revisar el recorrido",
+        "gl": "Revisar o percorrido"
+      },
+      "desc": {
+        "es": "Recorrer los tramos con organización: pasos estrechos, puntos de relevo, iluminación y apoyo.",
+        "gl": "Percorrer os tramos con organización: pasos estreitos, puntos de relevo, iluminación e apoio."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        4,
+        12
+      ],
+      "coste": {
+        "recursos": 2,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 15
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "seguridad",
+          "v": 4
+        }
+      ]
+    },
+    {
+      "id": "coordinacion-seguridad",
+      "nombre": {
+        "es": "Coordinar la seguridad",
+        "gl": "Coordinar a seguridade"
+      },
+      "desc": {
+        "es": "Reunión con el Concello, la policía local y Protección Civil: plan de seguridad y un recorrido corto autorizado por si hiciera falta.",
+        "gl": "Reunión co Concello, a policía local e Protección Civil: plan de seguridade e un percorrido curto autorizado por se fixese falla."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        7,
+        12
+      ],
+      "coste": {
+        "recursos": 3,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 12
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "seguridad",
+          "v": 22
+        },
+        {
+          "t": "bandera",
+          "id": "plan-b"
+        }
+      ],
+      "una_vez": true
+    },
+    {
+      "id": "plan-lluvia",
+      "nombre": {
+        "es": "Plan de lluvia",
+        "gl": "Plan de chuvia"
+      },
+      "desc": {
+        "es": "Fundas de protección para los pasos y un protocolo claro para decidir si se sale, se espera o se suspende.",
+        "gl": "Fundas de protección para os pasos e un protocolo claro para decidir se se sae, se espera ou se suspende."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        5,
+        12
+      ],
+      "coste": {
+        "recursos": 8,
+        "acciones": 2
+      },
+      "carga": {
+        "montaje": 8
+      },
+      "efectos": [
+        {
+          "t": "bandera",
+          "id": "plan-lluvia"
+        },
+        {
+          "t": "indicador",
+          "id": "seguridad",
+          "v": 6
+        }
+      ],
+      "una_vez": true
+    },
+    {
+      "id": "aprobar-cortejo",
+      "nombre": {
+        "es": "Aprobar el orden del cortejo",
+        "gl": "Aprobar a orde do cortexo"
+      },
+      "desc": {
+        "es": "Cuando el orden esté bien, se aprueba y se comunica a todos los equipos.",
+        "gl": "Cando a orde estea ben, apróbase e comunícase a todos os equipos."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        9,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 8
+      },
+      "efectos": [
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "v": 6
+        }
+      ],
+      "una_vez": true
+    },
+    {
+      "id": "reunion-final",
+      "nombre": {
+        "es": "Reunión final de organización",
+        "gl": "Reunión final de organización"
+      },
+      "desc": {
+        "es": "La reunión de la Semana Santa: horarios, puestos, relevos, plan de lluvia y seguridad.",
+        "gl": "A reunión da Semana Santa: horarios, postos, relevos, plan de chuvia e seguridade."
+      },
+      "categoria": "organizacion",
+      "objetivo": null,
+      "semanas": [
+        12,
+        12
+      ],
+      "coste": {
+        "recursos": 0,
+        "acciones": 1
+      },
+      "carga": {
+        "organizacion": 10
+      },
+      "efectos": [
+        {
+          "t": "bandera",
+          "id": "reunion-final"
+        },
+        {
+          "t": "indicador",
+          "id": "coordinacion",
+          "v": 15
+        },
+        {
+          "t": "indicador",
+          "id": "seguridad",
+          "v": 5
+        }
+      ],
+      "una_vez": true
     }
-   ],
-   "una_vez": true
-  }
- ]
+  ]
 }
