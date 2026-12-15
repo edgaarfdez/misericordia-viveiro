@@ -99,7 +99,7 @@ const SIZES = {
   "portada.jpg": PORTADA_SIZES,
   "ecce-homo.jpg": "(max-width: 760px) 92vw, 530px", "clemencia.jpg": "(max-width: 760px) 92vw, 530px",
   // accesos de la portada: fotos oscurecidas de fondo, basta con menos resolución
-  "galeria/hachones-calle.jpg": "(max-width: 760px) 60vw, 22vw", "galeria/ecce-homo-rostro.jpg": "(max-width: 760px) 60vw, 22vw", "galeria/capirotes-escudo.jpg": "(max-width: 760px) 60vw, 22vw",
+  "galeria/hachones-calle.jpg": "(max-width: 760px) 50vw, 22vw", "galeria/ecce-homo-rostro.jpg": "(max-width: 760px) 50vw, 22vw", "galeria/capirotes-escudo.jpg": "(max-width: 760px) 50vw, 22vw",
   // fotos de noticias: tarjetas y artículo, con el margen lateral descontado en móvil (como foto() en plantilla.html)
   ...Object.fromEntries(NOTICIAS.filter(n => n.img).map(n => [n.img, "(max-width: 760px) calc(100vw - 36px), 640px"])),
   "sede.jpg": "(max-width: 900px) 90vw, 560px", "itinerario.jpg": "(max-width: 900px) 90vw, 480px"
