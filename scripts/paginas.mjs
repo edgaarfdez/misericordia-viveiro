@@ -286,7 +286,7 @@ function pagina(p, l = "es") {
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
-  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, juegos: JUEGOS_DEV };
+  const SI = { cuota_confirmada: !!SITIO_D.cuota_confirmada, cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, juegos: JUEGOS_DEV };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });
   // Sección visible en esta página
