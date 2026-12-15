@@ -267,22 +267,3 @@ jobs:
           ESTADO_EVANGELIO: ${{ needs.evangelio.outputs.estado }}
           VERIFICACION: ${{ needs.verificar.outputs.resultado }}
         run: python3 scripts/avisar.py
-
-  netlify:
-    name: Disparar despliegue en Netlify (si está configurado)
-    needs: [desplegar]
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: {}
-    steps:
-      - name: Llamar al build hook de Netlify
-        env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
-        run: |
-          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
-            echo "NETLIFY_BUILD_HOOK no configurado: se omite. GitHub Pages sigue siendo la web publicada."
-            exit 0
-          fi
-          curl -fsS -X POST -H "Content-Type: application/json" -d '{}' "$NETLIFY_BUILD_HOOK" > /dev/null
-          echo "Despliegue en Netlify solicitado."

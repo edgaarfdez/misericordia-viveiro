@@ -7,8 +7,8 @@ GitHub Pages sigue activo hasta que se decida lo contrario: no desactivarlo.
 
 - `netlify.toml` en la raíz: comando de compilación, carpeta `_site`, versiones de Node y Python, cabeceras.
   No tiene efecto hasta conectar el repositorio en Netlify.
-- Tarea «Disparar despliegue en Netlify» en `.github/workflows/publicar.yml`: tras publicar en GitHub Pages,
-  llama al build hook solo si el secreto `NETLIFY_BUILD_HOOK` existe. Sin secreto, no hace nada.
+- GitHub no contiene ningún secreto ni llamada a Netlify: la integración de Netlify compila al recibir cada
+  `push` a `main`, también el commit diario del Evangelio.
 - `scripts/pruebas_netlify.py`: comprueba la configuración y el paquete.
 
 ## 1. Crear el sitio en Netlify (panel de Netlify)
@@ -29,14 +29,12 @@ python3 scripts/pruebas_seguridad.py --publica https://NOMBRE.netlify.app/
 
 Y revisar en el navegador: portada, Procesión, Galería, Aviso legal y la versión gallega (`/gl/`).
 
-## 3. Build hook para el Evangelio diario (panel de Netlify y GitHub)
+## 3. Despliegue automático del Evangelio (panel de Netlify)
 
-1. En Netlify: **Site configuration → Build & deploy → Build hooks → Add build hook**. Nombre: «Evangelio diario», rama `main`.
-2. Copiar la URL del hook. **No pegarla en ningún archivo ni en un chat.**
-3. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
-   Nombre: `NETLIFY_BUILD_HOOK`. Valor: la URL copiada.
-4. Al día siguiente de la primera actualización automática del Evangelio, comprobar en Netlify que aparece
-   «Deploy triggered by build hook». Hasta entonces, no darlo por bueno.
+1. En Netlify: **Site configuration → Build & deploy → Continuous deployment**. Comprobar que la rama de producción es **main** y que los despliegues se activan con cada push.
+2. Tras la primera actualización automática del Evangelio, comprobar en **Deploys** que aparece un despliegue
+   nuevo con el commit «Evangelio del día…».
+3. Si no aparece, **no** crear ningún secreto en GitHub: avisar y revisar la integración con GitHub en Netlify.
 
 ## 4. Forzar HTTPS (panel de Netlify)
 

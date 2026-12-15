@@ -27,7 +27,7 @@ if PAQUETE.is_dir():
 else:
     print(f"(paquete {PAQUETE} no existe: se omiten las comprobaciones del paquete)")
 wf = (RAIZ / ".github/workflows/publicar.yml").read_text(encoding="utf-8")
-ok("NETLIFY_BUILD_HOOK" in wf and "secrets.NETLIFY_BUILD_HOOK" in wf, "flujo: el despliegue en Netlify usa el secreto, no un valor escrito")
-ok("github.ref == 'refs/heads/main'" in wf.split("netlify:")[-1], "flujo: el build hook solo se llama desde main")
+ok("NETLIFY" not in wf and "secrets." not in wf, "flujo: GitHub no usa secretos ni llama a Netlify; Netlify despliega solo por su integración con main")
+ok("build hook" not in toml.lower() and "build_hook" not in toml.lower(), "netlify.toml: sin enlaces de build hook")
 print("\n" + ("✔ Pruebas de Netlify superadas" if not fallos else f"✘ {len(fallos)} fallo(s)"))
 sys.exit(1 if fallos else 0)

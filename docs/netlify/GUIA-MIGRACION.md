@@ -18,16 +18,9 @@ Las operaciones manuales están en `docs/netlify/OPERACIONES-MANUALES.md`. La co
 
 ## 2. Evangelio diario y despliegues
 
-Netlify **no programa compilaciones** por sí mismo. El Evangelio se actualiza en GitHub Actions
-(`publicar.yml`, tarea «Evangelio»), y eso debe disparar un despliegue en Netlify:
-
-1. Crear en Netlify un **build hook** (Site configuration → Build & deploy → Build hooks).
-2. Guardar la URL del hook como secreto de GitHub (`NETLIFY_BUILD_HOOK`), nunca en el repositorio.
-3. Tras cada commit automático del Evangelio, la tarea hace `curl -X POST -d '{}' "$NETLIFY_BUILD_HOOK"`.
-4. Comprobar en Netlify que cada día aparece «Deploy triggered by build hook».
-
-Sin este paso, el Evangelio se actualizaría en GitHub pero Netlify seguiría sirviendo la versión anterior.
-Este punto es de los que hay que verificar en el primer ciclo de prueba, no darlo por supuesto.
+El Evangelio se actualiza en GitHub Actions (`publicar.yml`). GitHub no guarda ningún secreto ni llama a Netlify:
+Netlify compila al recibir cada `push` a `main` (integración de GitHub), también el commit diario del Evangelio.
+Este punto se verifica en el primer ciclo real (ver `OPERACIONES-MANUALES.md`, apartado 3).
 
 ## 3. Despliegue y verificación
 
