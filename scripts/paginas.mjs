@@ -8,6 +8,7 @@
 // Uso:  node scripts/paginas.mjs        (tras cambiar plantilla.html, una noticia o las fotos)
 // Si se añaden o cambian fotos, antes:   python3 scripts/imagenes.py
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { generarCalendario, paraPagina, generarIcs } from "./calendario.mjs";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -20,6 +21,11 @@ const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
 const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
+// Calendario perpetuo: fechas calculadas por reglas para tres años a partir de hoy (hora de Viveiro).
+// CALENDARIO_HOY permite fijar la fecha en pruebas; por defecto, el día de Europe/Madrid en la generación.
+const HOY_MADRID = process.env.CALENDARIO_HOY || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const CALENDARIO = generarCalendario({ hoy: HOY_MADRID, cfg: SITIO_D, excepciones: leer("calendario-excepciones.json") });
+const CAL_PAGINA = paraPagina(CALENDARIO);
 const esc0 = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa }))
@@ -283,7 +289,7 @@ function pagina(p, l = "es") {
   const alt = error ? "" : IDIOMAS.map(x => ` data-alt-${x}="${(pref + PRE[x] + p.ruta) || "./"}"`).join("");
   h = h.replace('<html lang="es" data-lang="es">', `<html lang="${l}" data-lang="${l}"${pref ? ` data-raiz="${pref}"` : ""}${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""}${alt}>`);
   h = h.replace("/*IMG*/{}", JSON.stringify(IMG));
-  h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
+  h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, calendario: CAL_PAGINA, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
   const SI = { cuota_confirmada: !!SITIO_D.cuota_confirmada, cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, juegos: JUEGOS_DEV };
@@ -388,6 +394,13 @@ for (const l of IDIOMAS) {
 
 // Mapa de la web para buscadores: cada dirección con sus equivalentes en el otro idioma (hreflang)
 const urls = PAGINAS.filter(p => !p.noindex).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));
+// Calendario descargable en cada idioma (mismos actos, textos en castellano o gallego)
+{
+  const DTSTAMP = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const sede = [SITIO_D.sede.nombre[0] + ", " + SITIO_D.sede.direccion + ", " + SITIO_D.sede.localidad, SITIO_D.sede.nombre[1] + ", " + SITIO_D.sede.direccion + ", " + SITIO_D.sede.localidad];
+  writeFileSync(join(BASE, "calendario.ics"), generarIcs(CALENDARIO, "es", { dtstamp: DTSTAMP, lugarSede: sede, nombre: "Cofradía de la Misericordia · Cultos y actos" }));
+  writeFileSync(join(BASE, "gl", "calendario.ics"), generarIcs(CALENDARIO, "gl", { dtstamp: DTSTAMP, lugarSede: sede, nombre: "Cofradía da Misericordia · Cultos e actos" }));
+}
 writeFileSync(join(BASE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(BASE, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}sitemap.xml\n`);
 writeFileSync(join(BASE, ".nojekyll"), "");
