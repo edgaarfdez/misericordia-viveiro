@@ -1,7 +1,7 @@
 # Guía de migración a Netlify (preparada, no ejecutada)
 
 Estado: **preparada**. No se ha migrado nada, no se ha cambiado el DNS y **GitHub Pages sigue activo**.
-La migración será el siguiente encargo.
+Las operaciones manuales están en `docs/netlify/OPERACIONES-MANUALES.md`. La configuración ya está en `netlify.toml`.
 
 ## 1. Datos del despliegue
 
@@ -10,7 +10,7 @@ La migración será el siguiente encargo.
 | Comando de compilación | `node scripts/paginas.mjs && python3 scripts/empaquetar.py _site` |
 | Directorio de publicación | `_site` |
 | Versiones de entorno | Node 22, Python 3.12 (`NODE_VERSION`, `PYTHON_VERSION` en `netlify.toml`) |
-| Configuración | `docs/netlify/netlify.toml.propuesta` → copiar a la raíz solo en la migración |
+| Configuración | `netlify.toml` (raíz; sin efecto hasta conectar Netlify) |
 | Página 404 | `404.html` del paquete; Netlify la sirve automáticamente |
 | Rutas ES/GL | `/` (castellano) y `/gl/` (gallego), con las mismas rutas internas. Netlify no necesita reglas: son carpetas reales |
 | HTTPS | Certificado automático de Netlify (Let's Encrypt). Activar «Force HTTPS» tras la primera verificación |
@@ -18,16 +18,9 @@ La migración será el siguiente encargo.
 
 ## 2. Evangelio diario y despliegues
 
-Netlify **no programa compilaciones** por sí mismo. El Evangelio se actualiza en GitHub Actions
-(`publicar.yml`, tarea «Evangelio»), y eso debe disparar un despliegue en Netlify:
-
-1. Crear en Netlify un **build hook** (Site configuration → Build & deploy → Build hooks).
-2. Guardar la URL del hook como secreto de GitHub (`NETLIFY_BUILD_HOOK`), nunca en el repositorio.
-3. Tras cada commit automático del Evangelio, la tarea hace `curl -X POST -d '{}' "$NETLIFY_BUILD_HOOK"`.
-4. Comprobar en Netlify que cada día aparece «Deploy triggered by build hook».
-
-Sin este paso, el Evangelio se actualizaría en GitHub pero Netlify seguiría sirviendo la versión anterior.
-Este punto es de los que hay que verificar en el primer ciclo de prueba, no darlo por supuesto.
+El Evangelio se actualiza en GitHub Actions (`publicar.yml`). GitHub no guarda ningún secreto ni llama a Netlify:
+Netlify compila al recibir cada `push` a `main` (integración de GitHub), también el commit diario del Evangelio.
+Este punto se verifica en el primer ciclo real (ver `OPERACIONES-MANUALES.md`, apartado 3).
 
 ## 3. Despliegue y verificación
 

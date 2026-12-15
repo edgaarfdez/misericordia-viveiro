@@ -151,7 +151,7 @@ SECRETOS = {
     "credencial asignada": r"(?i)\b(password|passwd|contraseña|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*[\"'][^\"'\s]{8,}[\"']",
     "credencial en URL": r"https?://[^/\s:@\"']+:[^/\s@\"']+@",
 }
-CORREOS_OK = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com|^noreply@github\.com|@example\.(com|org)|^git@github\.com)$")
+CORREOS_OK = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com|^noreply@github\.com|@example\.(com|org)|^git@github\.com|^miserviveiro@gmail\.com$)")   # miserviveiro@gmail.com: correo oficial de contacto (confirmado el 15-12-2026)
 
 
 def git(*a, binario=False):
