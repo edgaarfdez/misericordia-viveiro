@@ -27,7 +27,7 @@ def ok(c, m="falló"):
 with sync_playwright() as pw:
     nav = getattr(pw, NAVEGADOR).launch(); _nc = nav.new_context; nav.new_context = lambda **k: _nc(**dict({"ignore_https_errors": True}, **k)); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
-        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
+        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) else None); p.on("pageerror", lambda e: errs.append(str(e)) if not ("youtube" in str(e) and "postMessage" in str(e)) else None); return c, p, errs   # el vídeo de YouTube de la portada es de terceros
     def t1():
         c, p, errs = nueva(viewport={"width": 1280, "height": 800}); p.goto(U); p.wait_for_load_state("load")
         ok(p.locator("a[href$='juegos/manager/']").count() >= 1, "enlace al Manager en la portada ES")
