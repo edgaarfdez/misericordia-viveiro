@@ -40,45 +40,6 @@
   "procesion": {
     "inicio": "2027-03-25T23:45:00+01:00",
     "fin": "2027-03-26T03:00:00+01:00",
-    "confirmada": false
-  },
-  "video": {
-    "youtube": "6jA82pseNRE",
-    "clips": [
-      [
-        20,
-        27
-      ],
-      [
-        98,
-        106
-      ],
-      [
-        66,
-        74
-      ],
-      [
-        180,
-        187
-      ],
-      [
-        114,
-        121
-      ],
-      [
-        203,
-        210
-      ],
-      [
-        124,
-        131
-      ],
-      [
-        226,
-        233
-      ]
-    ],
-    "credito": "Vídeo: Xunta de Cofradías de Viveiro",
-    "archivo": ""
+    "confirmada": true
   }
 }

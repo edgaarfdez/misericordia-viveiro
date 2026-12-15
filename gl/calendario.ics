@@ -803,7 +803,7 @@ DTSTART;TZID=Europe/Madrid:20270325T234500
 DURATION:PT3H15M
 SUMMARY:Procesión da Misericordia
 LOCATION:Saída desde a Capela da Misericordia
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:eucaristia-20270327-1900@misericordia-viveiro
