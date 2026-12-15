@@ -54,7 +54,7 @@ main:focus{outline:none}
 
 <style>
 .banner{position:relative;overflow:hidden;background:var(--tunica);color:#f6ede2;border-bottom:1px solid #ffffff14}
-.banner .foto{position:absolute;top:0;right:0;bottom:0;width:min(64%,980px);background:url(img/cabecera-banner.jpg) 60% 32%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.92}
+.banner .foto{position:absolute;top:0;right:0;bottom:0;width:min(64%,980px);background-position:60% 32%;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.92}
 .banner .in{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);min-height:clamp(150px,17vw,210px);padding-block:clamp(14px,2vw,22px)}
 .escudo{width:clamp(62px,8vw,100px);aspect-ratio:3/5;flex:none;color:var(--hachon);display:grid;place-items:center}
 .escudo img,.escudo svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 8px #000a)}
@@ -86,7 +86,7 @@ main:focus{outline:none}
   .burger{display:flex;margin-right:auto}
   html.menu-abierto{overflow:hidden}
   .cajon{display:flex;flex-direction:column;position:fixed;inset:0;z-index:80;background:#0b0808;color:#efe6dc;visibility:hidden;opacity:0;transform:translateX(6%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
-  .cajon::before{content:"";position:absolute;inset:0;background:url(img/galeria/hachones-calle.jpg) center/cover;opacity:.22;filter:blur(2px) saturate(1.2)}
+  .cajon::before{content:"";position:absolute;inset:0;background-image:image-set(url(img/v/galeria/hachones-calle-720.webp) type("image/webp"),url(img/galeria/hachones-calle.jpg) type("image/jpeg"));background-position:center;background-size:cover;opacity:.22;filter:blur(2px) saturate(1.2)}
   .cajon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0808f2 0,#0b0808b0 45%,#0b0808f5 100%)}
   .cajon>*{position:relative;z-index:1}
   .cajon.abierto{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}

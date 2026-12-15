@@ -1,0 +1,41 @@
+# PROPUESTA — no activa. Se copiará a la raíz del repositorio solo en el encargo de migración.
+# Netlify lee este archivo de la raíz al conectar el repositorio; hasta entonces no tiene efecto.
+
+[build]
+  # Mismo proceso que GitHub Pages: genera las páginas y empaqueta solo lo público en _site/.
+  command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PYTHON_VERSION = "3.12"
+
+# Cabeceras complementarias. La CSP estricta ya viaja en <meta> dentro de cada página
+# (no se duplica aquí); estas cabeceras solo añaden lo que la etiqueta <meta> no puede aplicar.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy = "frame-ancestors 'none'"
+
+# Los juegos no están en el paquete público: sus rutas deben dar 404 (la página 404 la sirve Netlify
+# desde /404.html automáticamente). No hay redirecciones que mantener: la web nunca publicó otras rutas.
+# Añadir aquí solo redirecciones aprobadas y verificadas con el paquete real.
+
+[[headers]]
+  # Los archivos de imágenes, fuentes y datos cambian poco: caché larga; el HTML siempre se revalida.
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/fuentes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Las páginas (HTML) se sirven sin extensión (/procesion/); sin caché larga para no quedar desfasadas
+# tras cada actualización del Evangelio. Netlify revalida el HTML por defecto.
