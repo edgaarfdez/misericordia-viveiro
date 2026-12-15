@@ -85,8 +85,11 @@ def prueba(nombre, cond, detalle=""):
         fallos.append(nombre)
 
 
+# El archivo real se reasigna a las fechas de esta prueba (7 de diciembre en adelante): así no depende del día en que se ejecute.
 real = json.loads((RAIZ / "datos" / "evangelio.json").read_text())
 D7 = date(2026, 12, 7)
+_vivos = [real["dias"][k] for k in sorted(real["dias"])]
+real["dias"] = {(D7 + timedelta(i)).isoformat(): v for i, v in enumerate(_vivos)}
 
 # 1. Funcionamiento normal: hoy y 6 días más, en hora de Madrid
 servir(D7)

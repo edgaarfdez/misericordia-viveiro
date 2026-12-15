@@ -4,7 +4,7 @@ teclado/foco, claro/oscuro, movimiento reducido, axe-core, errores de consola y 
 import http.server, threading, socketserver, functools, os, sys
 from playwright.sync_api import sync_playwright
 NAVEGADOR = os.environ.get("NAVEGADOR", "chromium")   # chromium, firefox o webkit
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, "_site"); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, os.environ.get("SITIO", "_site")); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")   # SITIO=_dev para el sitio interno con juegos
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.ThreadingTCPServer.daemon_threads = True
@@ -27,7 +27,7 @@ def ok(c, m="falló"):
 with sync_playwright() as pw:
     nav = getattr(pw, NAVEGADOR).launch(); _nc = nav.new_context; nav.new_context = lambda **k: _nc(**dict({"ignore_https_errors": True}, **k)); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
-        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) else None); p.on("pageerror", lambda e: errs.append(str(e))); return c, p, errs
+        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) and not ("youtube" in m.text and "postMessage" in m.text) else None); p.on("pageerror", lambda e: errs.append(str(e)) if not ("youtube" in str(e) and "postMessage" in str(e)) else None); return c, p, errs   # el vídeo de YouTube de la portada es de terceros
     def t1():
         c, p, errs = nueva(viewport={"width": 1280, "height": 800}); p.goto(U); p.wait_for_load_state("load")
         ok(p.locator("a[href$='juegos/manager/']").count() >= 1, "enlace al Manager en la portada ES")

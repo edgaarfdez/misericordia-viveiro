@@ -3,3 +3,4 @@ __pycache__/
 _site/
 scripts/medicion/node_modules/
 informe-rendimiento/
+_dev/
