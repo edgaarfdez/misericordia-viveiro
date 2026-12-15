@@ -1,7 +1,7 @@
 # Guía de migración a Netlify (preparada, no ejecutada)
 
 Estado: **preparada**. No se ha migrado nada, no se ha cambiado el DNS y **GitHub Pages sigue activo**.
-La migración será el siguiente encargo.
+Las operaciones manuales están en `docs/netlify/OPERACIONES-MANUALES.md`. La configuración ya está en `netlify.toml`.
 
 ## 1. Datos del despliegue
 
@@ -10,7 +10,7 @@ La migración será el siguiente encargo.
 | Comando de compilación | `node scripts/paginas.mjs && python3 scripts/empaquetar.py _site` |
 | Directorio de publicación | `_site` |
 | Versiones de entorno | Node 22, Python 3.12 (`NODE_VERSION`, `PYTHON_VERSION` en `netlify.toml`) |
-| Configuración | `docs/netlify/netlify.toml.propuesta` → copiar a la raíz solo en la migración |
+| Configuración | `netlify.toml` (raíz; sin efecto hasta conectar Netlify) |
 | Página 404 | `404.html` del paquete; Netlify la sirve automáticamente |
 | Rutas ES/GL | `/` (castellano) y `/gl/` (gallego), con las mismas rutas internas. Netlify no necesita reglas: son carpetas reales |
 | HTTPS | Certificado automático de Netlify (Let's Encrypt). Activar «Force HTTPS» tras la primera verificación |

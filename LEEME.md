@@ -169,3 +169,8 @@ No hay PDF oficial publicado: el botón pide el formulario por WhatsApp (mensaje
 - Noticias (`datos/noticias.json`): comunicados con fecha; campos opcionales `actualizado` y `origen`. Se agrupan por año. La información permanente (cuota, horarios fijos) va en su sección, no como noticia.
 - Cuenta atrás: durante la procesión muestra «Procesión en curso» y al terminar un agradecimiento; nunca salta sola al año siguiente. Para la próxima Semana Santa, cambia `procesion` en `datos/sitio.json`.
 - Aviso legal y privacidad (`/aviso-legal/`): texto provisional pendiente de validar por la Cofradía y de revisión jurídica.
+
+
+## Créditos
+
+Diseño y desarrollo web: Edgar Fernández Díaz. Aparece en el pie de página y en el aviso legal (ES y GL).
