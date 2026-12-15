@@ -21,6 +21,8 @@ const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
 const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
+// La confirmación de horario y bandas vale solo para el año indicado en «anio_confirmada». Otros años quedan pendientes.
+SITIO_D.procesion.confirmada = SITIO_D.procesion.confirmada === true && SITIO_D.procesion.anio_confirmada === +SITIO_D.procesion.inicio.slice(0, 4);
 // Calendario perpetuo: fechas calculadas por reglas para tres años a partir de hoy (hora de Viveiro).
 // CALENDARIO_HOY permite fijar la fecha en pruebas; por defecto, el día de Europe/Madrid en la generación.
 const HOY_MADRID = process.env.CALENDARIO_HOY || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -271,7 +273,7 @@ function paginaJuego(p, l) {
   const cuerpo = esManager ? `<div id="app"><noscript><main id="principal" tabindex="-1"><p>${T.sinjs}</p></main></noscript></div>` : `<main id="principal" class="portada-juegos" tabindex="-1"><h1>${T.h1}</h1><p>${T.intro}</p><p>${T.desc}</p><a class="jugar" href="manager/">${T.jugar}</a></main>`;
   const pie = `<footer class="pie-web"><p>${T.pie}</p><p><a href="${pref}${PRE[l]}aviso-legal/">${T.legal}</a></p></footer>`;
   const huella = x => `'sha256-${createHash("sha256").update(x, "utf8").digest("base64")}'`;
-  const csp = ["default-src 'none'", `script-src ${js ? huella(js) : "'none'"}`, `style-src ${huella(css)}`, "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'", "frame-src https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "upgrade-insecure-requests", "require-trusted-types-for 'script'"].join("; ");
+  const csp = ["default-src 'none'", `script-src ${js ? huella(js) : "'none'"}`, `style-src ${huella(css)}`, "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "upgrade-insecure-requests", "require-trusted-types-for 'script'"].join("; ");
   const cab = cabeza(p, url, l);
   return `<!doctype html>\n<html lang="${l}" data-lang="${l}"${PRE[l] ? ` data-rutas="${PRE[l]}"` : ""} data-raiz="${pref}"${alt}>\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${cab}\n<style>${css}</style>\n</head>\n<body>\n<a class="salto" href="#principal">${T.saltar}</a>\n${barra}\n${cuerpo}\n${pie}\n${js ? `<script>${js}</script>\n` : ""}</body>\n</html>\n`;
 }
@@ -359,7 +361,6 @@ function pagina(p, l = "es") {
   // Política de seguridad del contenido (CSP). GitHub Pages no permite cabeceras propias, así que va en una
   // etiqueta <meta> (ahí no funcionan frame-ancestors, report-uri ni sandbox: ver docs/seguridad.md).
   // Todo prohibido salvo lo que se lista: scripts y estilos solo de esta página (por su huella sha256),
-  // y de YouTube solo el cargador del reproductor y los archivos del propio reproductor.
   const huella = t => `'sha256-${createHash("sha256").update(t, "utf8").digest("base64")}'`;
   if (/<(script|style)\s[^>]*>/.test(h.replace(/<script type="application\/ld\+json">/g, ""))) throw new Error("Las etiquetas <script> y <style> deben ir sin atributos (la CSP las autoriza por su huella)");
   if (/\sstyle="/.test(h.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>/g, ""))) throw new Error("No se permiten atributos style=\"…\" (la CSP no admite estilos en línea): usa una clase");
@@ -367,10 +368,9 @@ function pagina(p, l = "es") {
   const huellasCSS = [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => huella(m[1]));
   const csp = [
     "default-src 'none'",
-    `script-src ${huellasJS.join(" ")} https://www.youtube.com/iframe_api https://www.youtube.com/s/player/`,
+    `script-src ${huellasJS.join(" ")}`,
     `style-src ${huellasCSS.join(" ")}`,
     "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'",
-    "frame-src https://www.youtube-nocookie.com",
     "object-src 'none'", "base-uri 'none'", "form-action 'none'",
     "upgrade-insecure-requests", "require-trusted-types-for 'script'"
   ].join("; ");

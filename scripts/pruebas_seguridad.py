@@ -4,7 +4,6 @@
     python3 scripts/pruebas_seguridad.py --estatico _site     # paquete publicado: CSP, URLs, sumideros, metadatos (sin dependencias)
     python3 scripts/pruebas_seguridad.py --repositorio        # tareas de GitHub, secretos e historial de todas las referencias locales
     python3 scripts/pruebas_seguridad.py --navegador _site    # XSS con datos y direcciones manipuladas, CSP y Trusted Types (Playwright)
-    python3 scripts/pruebas_seguridad.py --youtube _site      # con red: el vídeo de YouTube funciona con la CSP estricta (aviso)
     python3 scripts/pruebas_seguridad.py --publica URL        # con red: cabeceras y archivos que sirve la web pública (informe)
 
 Las dos primeras y la tercera son bloqueantes en GitHub Actions; las dos últimas dependen de terceros y solo informan.
@@ -22,17 +21,16 @@ def aviso(m): avisos.append(m)
 # ---------------------------------------------------------------- política esperada
 CSP_EXACTA = {   # directiva → fuentes permitidas además de las huellas sha256
     "default-src": {"'none'"},
-    "script-src": {"https://www.youtube.com/iframe_api", "https://www.youtube.com/s/player/"},
+    "script-src": set(),
     "style-src": set(),
     "img-src": {"'self'"}, "font-src": {"'self'"}, "connect-src": {"'self'"}, "media-src": {"'self'"},
-    "frame-src": {"https://www.youtube-nocookie.com"},
     "object-src": {"'none'"}, "base-uri": {"'none'"}, "form-action": {"'none'"},
     "upgrade-insecure-requests": set(), "require-trusted-types-for": {"'script'"},
 }
 CON_HUELLAS = {"script-src", "style-src"}
 # Dominios externos revisados a los que enlaza la web (un dominio nuevo debe revisarse y añadirse aquí)
 DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "www.google.com", "edgaarfdez.github.io",
-                   "schema.org", "www.youtube.com", "www.youtube-nocookie.com", "policies.google.com", "www.vaticannews.va",
+                   "schema.org", "policies.google.com", "www.vaticannews.va",
                    "github.com", "creativecommons.org"}
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
 EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}
@@ -272,7 +270,6 @@ def web_envenenada() -> Path:
     s = json.loads((d / "sitio.json").read_text())
     for i, e in enumerate(s["semanal"]): e["es"], e["gl"], e["lugar"] = c(i + 4), c(i + 5), [c(i + 6), c(i + 7)]
     s["sede"]["nombre"] = [c(3), c(4)]; s["sede"]["direccion"] = c(5); s["sede"]["localidad"] = c(6); s["cuota"] = c(7)
-    s["video"]["credito"] = c(8)
     (d / "sitio.json").write_text(json.dumps(s, ensure_ascii=False))
     r = json.loads((d / "recorrido.json").read_text())
     for i, t in enumerate(r["tramos"]): t["es"], t["gl"] = c(i), c(i + 1)
@@ -289,7 +286,7 @@ def web_envenenada() -> Path:
 VIGILA = """(() => { window.__violaciones = []; document.addEventListener('securitypolicyviolation', e => window.__violaciones.push(e.violatedDirective + ' ' + (e.blockedURI || ''))); })()"""
 ESTADO = """() => ({ xss: window.__xss === 1, lista: window.__webLista === true,
   manejadores: [...document.querySelectorAll('*')].flatMap(e => [...e.attributes].filter(a => /^on/i.test(a.name)).map(a => e.tagName + ' ' + a.name)),
-  scripts: [...document.scripts].filter(s => s.type !== 'application/ld+json' && !s.src.startsWith('https://www.youtube.com/')).length,
+  scripts: [...document.scripts].filter(s => s.type !== 'application/ld+json' && true).length,
   peligrosas: [...document.querySelectorAll('[href],[src]')].map(e => e.getAttribute('href') || e.getAttribute('src')).filter(u => /^\\s*(javascript|data|vbscript):/i.test(u)),
   violaciones: window.__violaciones || [] })"""
 
@@ -375,38 +372,6 @@ def navegador(sitio: Path):
     print(f"Navegador: {len(rutas) * 2} páginas con datos manipulados, 10 direcciones manipuladas y 4 valores de localStorage revisados")
 
 
-def youtube(sitio: Path):
-    """Con red real: el reproductor de YouTube arranca con la CSP estricta y sin violaciones."""
-    from playwright.sync_api import sync_playwright
-    B, srv = servir(sitio)
-    with sync_playwright() as p:
-        try: br = p.chromium.launch(channel="chrome", args=["--autoplay-policy=no-user-gesture-required"]); navegador_usado = "Google Chrome"   # con códecs H.264
-        except Exception: br = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); navegador_usado = "Chromium"
-        ctx = br.new_context(); ctx.add_init_script(VIGILA)
-        pg = ctx.new_page(); consola = []; peticiones = set()
-        pg.on("console", lambda m: consola.append(m.text) if m.type in ("error", "warning") else None)
-        pg.on("pageerror", lambda e: consola.append("pageerror: " + str(e)))
-        pg.on("request", lambda r: peticiones.add(urlparse(r.url).scheme + "://" + urlparse(r.url).netloc) if not r.url.startswith(B[:20]) else None)
-        pg.goto(B, wait_until="domcontentloaded")
-        listo = reproduce = False   # listo: la API respondió (onReady); reproduce: estado 1 (reproduciendo)
-        for _ in range(60):
-            pg.wait_for_timeout(500)
-            st = pg.evaluate("window.__cinePlayer && typeof window.__cinePlayer.getPlayerState === 'function' ? window.__cinePlayer.getPlayerState() : null")
-            listo = listo or st is not None
-            if st == 1: reproduce = True; break
-        estado = pg.evaluate("window.__cinePlayer && window.__cinePlayer.getPlayerState ? window.__cinePlayer.getPlayerState() : null")
-        marco = pg.evaluate("(document.querySelector('.yt iframe') || {}).src || ''")
-        viol = pg.evaluate("window.__violaciones")
-        br.close()
-    srv.shutdown()
-    print(f"YouTube ({navegador_usado}): reproductor listo={listo} reproduciendo={reproduce} estado={estado} marco={urlparse(marco).netloc} violaciones CSP={viol}")
-    print("YouTube: orígenes contactados por la página:", sorted(peticiones))
-    for c in consola[:15]: print("  consola:", c[:200])
-    if not listo: fallo("el reproductor de YouTube no arrancó con la CSP")
-    if listo and not reproduce: aviso("el reproductor está listo pero no llegó a reproducir (puede ser el entorno de pruebas sin red de vídeo o sin códecs)")
-    if viol: fallo(f"violaciones de CSP con YouTube: {viol[:5]}")
-    if marco and urlparse(marco).netloc != "www.youtube-nocookie.com": fallo(f"el reproductor no usa youtube-nocookie.com: {marco[:80]}")
-
 
 def publica(url: str):
     """Con red: qué cabeceras pone GitHub Pages y qué archivos sirve. Informe (no falla por cabeceras que Pages no permite)."""
@@ -446,7 +411,6 @@ if __name__ == "__main__":
         sys.exit("--solo-candidato requiere --repositorio")
     if "--repositorio" in a: repositorio(solo_candidato="--solo-candidato" in a)
     if "--navegador" in a: navegador(Path(a[a.index("--navegador") + 1]).resolve())
-    if "--youtube" in a: youtube(Path(a[a.index("--youtube") + 1]).resolve())
     if "--publica" in a: publica(a[a.index("--publica") + 1])
     if not a: sys.exit(__doc__)
     for x in avisos: print("AVISO ", x)

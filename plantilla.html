@@ -176,30 +176,19 @@ main:focus{outline:none}
 <section class="vista" data-vista="inicio" id="inicio">
 <style>
 .cine{--cine-h:min(82vh,56.25vw);position:relative;background:#000;color:#fff;overflow:hidden;width:100%;height:var(--cine-h);min-height:340px}
-.cine .medio,.cine .medio>*{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cine video{object-fit:cover}
-.cine .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:opacity .8s ease}.cine .poster.fuera{opacity:0}
-.cine .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}.cine .yt.ve{opacity:1}
-.cine .yt iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;transform:translate(-50%,-50%) scale(var(--esc,1))}
+.cine .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:opacity .8s ease}
 .cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a 0,transparent 26%,transparent 70%,#000b)}
 .cine .rotulo{position:absolute;left:clamp(14px,3vw,40px);top:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:12px;z-index:2;text-shadow:0 1px 8px #000}
 .cine .rotulo .sello{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px #0008}
 .cine .rotulo .sello img{width:34px;height:auto}
 .cine .rotulo b{display:block;font:700 clamp(18px,2.2vw,28px)/1.1 Montserrat,sans-serif}
 .cine .h1cine{margin:0;font:inherit;line-height:1.2}.cine .rotulo h1>span{display:block;font:500 clamp(12px,1.2vw,15px)/1.3 Montserrat,sans-serif;color:#e9dedb}
-.cine{cursor:pointer}.cine .pausa{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
-.cine .pausa:focus-visible{width:auto;height:44px;margin:0;clip:auto;overflow:visible;left:50%;bottom:20px;translate:-50% 0;z-index:3;padding:0 18px;border-radius:999px;background:#000b;color:#fff;border:1px solid #fff9;font:600 14px Montserrat,sans-serif}
-.aviso-video{position:absolute;left:12px;bottom:12px;max-width:min(420px,calc(100% - 24px));display:grid;gap:4px;padding:10px 12px;background:#000c;font:500 12.5px/1.45 Montserrat,sans-serif;color:#efe6e3;z-index:2}.aviso-video a{color:#fff;font-weight:600}
-.cine .cred{position:absolute;right:14px;bottom:10px;z-index:2;font:500 11px Montserrat,sans-serif;color:#d8cfcc}
 @media(max-width:600px){.cine{--cine-h:min(46vh,78vw);min-height:220px}.cine .rotulo .sello{width:42px;height:42px}.cine .rotulo .sello img{width:28px}}
 @media(orientation:landscape) and (max-height:500px){.cine{--cine-h:min(62vh,56.25vw);min-height:180px}.banner .in{min-height:0;padding-block:6px}.escudo{width:34px}.nombre .l2{font-size:26px}.nombre .l1{font-size:10px}.nombre .l3{display:none}.menu .in{min-height:44px}.nav a{min-height:44px}}
 </style>
-<section class="cine" id="cine" aria-label="Vídeo de la procesión" data-es-label="Vídeo de la procesión" data-gl-label="Vídeo da procesión">
+<section class="cine" id="cine" aria-label="Fotografía de la procesión" data-es-label="Fotografía de la procesión" data-gl-label="Fotografía da procesión">
   <img class="poster" id="cinePoster" src="img/portada.jpg" alt="" fetchpriority="high" decoding="async">
-  <div class="medio" id="cineMedio"></div>
   <div class="rotulo"><span class="sello"><img src="img/logo.png" alt="" data-fallo="quitar"></span><h1 class="h1cine" tabindex="-1"><b><span class="es">Misericordia · Jueves Santo</span><span class="gl">Misericordia · Xoves Santo</span></b><span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></h1></div>
-  <button class="pausa" id="cinePausa" aria-label="Pausar">❚❚</button>
-  <span class="cred" id="cineCred"></span>
 </section>
   <div class="franja"><div class="in">
     <div class="que"><b><span class="es">Procesión de la Misericordia</span><span class="gl">Procesión da Misericordia</span></b><span id="fechaCorta" role="status"><!--fechaCorta--></span></div>
@@ -383,7 +372,7 @@ h2.h3{font-size:25px}
         <li><span class="a">2007</span><span class="es">Primera Procesión de la Misericordia, desde entonces parte de la Semana Santa de Viveiro.</span><span class="gl">Primeira Procesión da Misericordia, desde entón parte da Semana Santa de Viveiro.</span></li>
         <li><span class="a">2008</span><span class="es">Nace la Banda Nuestra Señora de la Misericordia, vinculada a la Cofradía.</span><span class="gl">Nace a Banda Nosa Señora da Misericordia, vinculada á Confraría.</span></li>
         <li><span class="a">2010</span><span class="es">Se incorpora Nuestra Señora de la Clemencia, que completa los Sagrados Titulares.</span><span class="gl">Incorpórase Nosa Señora da Clemencia, que completa os Sagrados Titulares.</span></li>
-        <li><span class="a">2026</span><span class="es">Más de 600 hermanos (dato de marzo de 2026).</span><span class="gl">Máis de 600 irmáns (dato de marzo de 2026).</span></li>
+        <li><span class="a">2026</span><span class="es">Más de 630 cofrades.</span><span class="gl">Máis de 630 confrades.</span></li>
       </ol>
     </div>
     <div class="bloque" id="titulares">
@@ -428,7 +417,7 @@ h2.h3{font-size:25px}
     <div class="bloque dos" id="dia-hora">
       <div class="dato"><div class="etq"><span class="es">Salida</span><span class="gl">Saída</span></div><div class="g"><span class="es" id="diaES"><!--diaES--></span><span class="gl" id="diaGL"><!--diaGL--></span></div><div class="h" id="horaTxt"><!--horaTxt--></div>
         <p class="es u-m0">Desde la Capilla de la Misericordia.</p><p class="gl u-m0">Desde a Capela da Misericordia.</p>
-        <p class="pendiente" data-provisional><span class="es">Hora prevista (la de 2026), pendiente de confirmación oficial.</span><span class="gl">Hora prevista (a de 2026), pendente de confirmación oficial.</span></p></div>
+        </div>
       <div><p class="es">La noche del Jueves Santo, la Cofradía acompaña por las calles de Viveiro al Santísimo Ecce-Homo y a Nuestra Señora de la Clemencia, junto a cofrades, vecinos y visitantes.</p>
         <p class="gl">A noite do Xoves Santo, a Confraría acompaña polas rúas de Viveiro ao Santísimo Ecce-Homo e a Nosa Señora da Clemencia, xunto a confrades, veciños e visitantes.</p></div>
     </div>
@@ -460,7 +449,6 @@ h2.h3{font-size:25px}
         <li><span class="m"><svg><use href="#corona"/></svg></span><div><b><span class="es">Santísimo Ecce-Homo de la Misericordia</span><span class="gl">Santísimo Ecce-Homo da Misericordia</span></b><span class="bd"><span class="es">Banda Nuestra Señora de la Misericordia de Viveiro (fundada en 2008)</span><span class="gl">Banda Nosa Señora da Misericordia de Viveiro (fundada en 2008)</span></span></div></li>
         <li><span class="m"><svg><use href="#halo"/></svg></span><div><b><span class="es">Nuestra Señora de la Clemencia</span><span class="gl">Nosa Señora da Clemencia</span></b><span class="bd"><span class="es">Banda de Cornetas y Tambores Naval de Viveiro</span><span class="gl">Banda de Cornetas e Tambores Naval de Viveiro</span></span></div></li>
       </ol>
-      <p class="pendiente"><span class="es">Bandas que acompañaron la procesión en 2026; pendiente de confirmar para {{proc_anio}}.</span><span class="gl">Bandas que acompañaron a procesión en 2026; pendente de confirmar para {{proc_anio}}.</span></p>
     </div>
   </div>
 </section>
@@ -478,7 +466,7 @@ h2.h3{font-size:25px}
 
 <section class="vista" data-vista="galeria" id="galeria" hidden>
   <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Galería</span><span class="gl">Galería</span></div><h1 tabindex="-1"><span class="es">Galería</span><span class="gl">Galería</span></h1></div></div>
-  <div class="in bloque"><div id="galeriaGrid"><!--galeriaGrid--></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong>, salvo cinco cuyo autor está pendiente de identificar (se indica al ampliarlas). Todos los derechos reservados.</span><span class="gl">Fotografías: <strong>María Simón</strong>, agás cinco cuxo autor está pendente de identificar (indícase ao amplialas). Todos os dereitos reservados.</span></p></div>
+  <div class="in bloque"><div id="galeriaGrid"><!--galeriaGrid--></div><p class="nota u-mt18"><span class="es">Fotografías: <strong>María Simón</strong> y <strong>archivo fotográfico de la Cofradía de la Misericordia de Viveiro</strong>. Todos los derechos reservados.</span><span class="gl">Fotografías: <strong>María Simón</strong> e <strong>arquivo fotográfico da Confraría da Misericordia de Viveiro</strong>. Todos os dereitos reservados.</span></p></div>
 </section>
 
 <section class="vista" data-vista="hermandad" id="hermandad" hidden>
@@ -495,8 +483,8 @@ h2.h3{font-size:25px}
           <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
           <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
         </ol></div>
-      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n"><!--si:cuota_confirmada--><span>{{cuota}}</span><!--/si:cuota_confirmada--><!--si:cuota_pendiente--><span class="es">Por confirmar</span><span class="gl">Por confirmar</span><!--/si:cuota_pendiente--></div>
-        <p><span class="es">La fija la Asamblea General de hermanos.</span><span class="gl">Fíxaa a Asemblea Xeral de irmáns.</span><!--si:cuota_pendiente--><br><span class="es">Importe pendiente de confirmación oficial.</span><span class="gl">Importe pendente de confirmación oficial.</span><!--/si:cuota_pendiente--></p>
+      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n"><!--si:cuota_confirmada--><span>{{cuota}}</span><!--/si:cuota_confirmada--></div>
+        <p><span class="es">La fija la Asamblea General de cofrades.</span><span class="gl">Fíxaa a Asemblea Xeral de confrades.</span></p>
         <a class="btn lleno es" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/{{whatsapp}}?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
         <p class="nota u-notatel">{{telefono}}</p></div>
     </div>
@@ -522,18 +510,18 @@ h2.h3{font-size:25px}
     <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte hermano), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como hermano. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
     <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
     <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
-    <p class="es">La web no instala cookies propias. Para funcionar usa estos servicios de terceros:</p>
-    <p class="gl">A web non instala cookies propias. Para funcionar usa estes servizos de terceiros:</p>
+    <p class="es">La web no instala cookies ni carga vídeos, scripts, fuentes ni imágenes de terceros: todo se sirve desde la propia web. Solo usa estos servicios:</p>
+    <p class="gl">A web non instala cookies nin carga vídeos, scripts, tipos de letra nin imaxes de terceiros: todo se serve desde a propia web. Só usa estes servizos:</p>
     <ul class="servicios">
-      <li><b>YouTube</b> <span class="es">— el vídeo de la portada se carga al abrir Inicio desde youtube-nocookie.com (modo de privacidad mejorada de Google). Aun así, YouTube recibe tu dirección IP y puede guardar datos en tu navegador cuando el vídeo se reproduce.</span><span class="gl">— o vídeo da portada cárgase ao abrir Inicio desde youtube-nocookie.com (modo de privacidade mellorada de Google). Aínda así, YouTube recibe o teu enderezo IP e pode gardar datos no teu navegador cando o vídeo se reproduce.</span></li>
       <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
       <li><b><span class="es">Preferencia de idioma</span><span class="gl">Preferencia de lingua</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span><span class="gl">— se escolles castelán ou galego, gárdase só no teu navegador (almacenamento local, non é unha cookie) para lembralo a próxima vez.</span></li>
     </ul>
     <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
     <p class="gl">As ligazóns a Instagram, Facebook, X, WhatsApp e Google Maps levan a eses servizos, que teñen as súas propias políticas.</p>
     <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
-    <p class="es">Fotografías: María Simón, salvo cinco fotos de la galería cuyo autor está pendiente de identificar. Vídeo de la portada: Xunta de Cofradías de la Semana Santa de Viveiro (YouTube). Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
-    <p class="gl">Fotografías: María Simón, agás cinco fotos da galería cuxo autor está pendente de identificar. Vídeo da portada: Xunta de Cofradías da Semana Santa de Viveiro (YouTube). Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="es">Fotografías: María Simón y el archivo fotográfico de la Cofradía de la Misericordia de Viveiro. Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="gl">Fotografías: María Simón e o arquivo fotográfico da Confraría da Misericordia de Viveiro. Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="es">Diseño y desarrollo web: Edgar Fernández Díaz.</p><p class="gl">Deseño e desenvolvemento web: Edgar Fernández Díaz.</p>
   </div>
 </section>
 <section class="vista" data-vista="contacto" id="contacto" hidden>
@@ -594,6 +582,7 @@ h2.h3{font-size:25px}
 .redes2 a:hover{background:var(--terciopelo);border-color:var(--terciopelo);transform:translateY(-3px)}
 .redes2 svg{width:21px;height:21px}
 .pie-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px;padding-block:clamp(30px,4vw,48px)}
+.pie-dev{margin:0;padding:0 0 22px;text-align:center;font:500 12px/1.4 Montserrat,sans-serif;opacity:.85}
 .tarj{position:relative;background:linear-gradient(160deg,#1c1414,#110c0c);border:1px solid #ffffff12;border-top:2px solid var(--terciopelo);padding:24px 24px 26px;box-shadow:0 14px 30px #0006}
 .tarj h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .tarj h2 svg{width:20px;height:20px;color:var(--hachon)}
@@ -618,7 +607,7 @@ h2.h3{font-size:25px}
 :root{--t-meta:13px;--t-dato:14px}
 .leyenda,.icsb,.evg figcaption,.cabpag .miga,.prox small{font-size:var(--t-meta)}
 .prox .f,.prox .pend{font-size:12px}
-.cine .cred,.reloj .t{font-size:12px}
+.reloj .t{font-size:12px}
 .legal{font-size:var(--t-dato)}
 .icsb{text-transform:none;letter-spacing:.02em;line-height:1.3;height:auto;padding-block:10px}
 #notFecha{text-transform:none;letter-spacing:.02em;font-size:var(--t-dato)}
@@ -627,7 +616,7 @@ h2.h3{font-size:25px}
 @media (max-width:760px){.nombre .l1,.nombre .l3{font-size:12px;letter-spacing:.16em}}
 
 /* Sin JavaScript: menú visible como lista, sin controles que no funcionarían */
-html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .cal,html:not(.js) .reloj,html:not(.js) .pausa{display:none!important}
+html:not(.js) .menu{position:relative;top:auto}html:not(.js) .burger,html:not(.js) .cal,html:not(.js) .reloj{display:none!important}
 @media (max-width:1020px){html:not(.js) .cajon{position:static;display:block;visibility:visible;opacity:1;transform:none;background:none;width:100%}
  html:not(.js) .cajon::before,html:not(.js) .cajon::after,html:not(.js) .cajon-cab,html:not(.js) .cajon-pie{display:none}
  html:not(.js) .nav>li{opacity:1;transform:none}html:not(.js) .menu .in{flex-wrap:wrap}
@@ -708,8 +697,9 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
         <a class="btn lleno u-mt8" href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
       </section>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Archivo fotográfico de la Cofradía</span><span class="gl">Fotografías: María Simón · Arquivo fotográfico da Confraría</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
   </div>
+  <p class="pie-dev"><span class="es">Diseño y desarrollo web: Edgar Fernández Díaz</span><span class="gl">Deseño e desenvolvemento web: Edgar Fernández Díaz</span></p>
 </footer>
 
 <script>
@@ -722,13 +712,15 @@ const D = /*DATOS*/{};
 function PROCESION_FECHA(p) { return p.inicio.slice(0, 10); }   // la hora de "inicio" ya es la de Viveiro
 const PROCESION = D.sitio.procesion, RECORRIDO = D.recorrido,
   // La procesión entra sola en la agenda a partir de "procesion" (fecha y hora se escriben una sola vez)
-  AGENDA = D.calendario.map(e => ({ ...e, hora: e.horas.join(" · ") })), VIDEO = D.sitio.video;
+  AGENDA = D.calendario.map(e => ({ ...e, hora: e.horas.join(" · ") }));
 const NOTICIAS = D.noticias;
 const GALERIA = D.galeria.fotos.map(f => [f.archivo, f.cat]);
 const ALT_GAL = Object.fromEntries(D.galeria.fotos.map(f => [f.archivo, f.alt]));
 const TIT_GAL = Object.fromEntries(D.galeria.fotos.map(f => [f.archivo, f.titulo]));
 const AUTOR_GAL = Object.fromEntries(D.galeria.fotos.map(f => [f.archivo, f.autor]));
 const OTRAS = D.galeria.fotos.filter(f => f.autor !== D.galeria.autor_principal).map(f => f.archivo);
+// Crédito de cada foto: María Simón, o el archivo de la Cofradía (con su versión en gallego)
+const textoAutor = f => { const a = AUTOR_GAL[f]; if (!a) return ""; return "Foto: " + (Array.isArray(a) ? a[lang() === "gl" ? 1 : 0] : a); };
 const CATS = D.galeria.categorias;
 let filtro = "todas";
 /* =================================================== */
@@ -758,12 +750,8 @@ const srcset = p => { const m = IMG[p]; return m ? m[2].map(w => `${R}img/v/${p.
 const pic = (p, attrs, sizes) => { const m = IMG[p]; return `<picture>${m ? `<source type="image/webp" data-srcset="${srcset(p)}" sizes="${sizes}">` : ""}<img data-src="${R}img/${esc(p)}"${m ? ` width="${m[0]}" height="${m[1]}"` : ""} ${attrs}></picture>`; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // Trusted Types (la CSP exige require-trusted-types-for 'script'): todo HTML que se escribe con innerHTML pasa por
-// html(), y cada dato que va dentro se escapa antes con esc(). El único script externo permitido es el de YouTube.
-const YT_API = "https://www.youtube.com/iframe_api";
-const TT = window.trustedTypes && trustedTypes.createPolicy ? trustedTypes.createPolicy("web", {
-  createHTML: s => s,
-  createScriptURL: u => { if (u !== YT_API) throw new TypeError("Script externo no permitido: " + u); return u; }
-}) : { createHTML: s => s, createScriptURL: u => u };
+// html(), y cada dato que va dentro se escapa antes con esc().
+const TT = window.trustedTypes && trustedTypes.createPolicy ? trustedTypes.createPolicy("web", { createHTML: s => s }) : { createHTML: s => s };
 const html = s => TT.createHTML(s);
 // Partes de la dirección escritas a mano (#%, %E0…) no deben romper la página
 const decodificar = s => { try { return decodeURIComponent(s); } catch (e) { return s; } };
@@ -789,7 +777,7 @@ $("estrellas").innerHTML = html(est);
 const ini = new Date(PROCESION.inicio), fin = new Date(PROCESION.fin);
 const pm = new Intl.DateTimeFormat("en", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).reduce((o, p) => (o[p.type] = +p.value, o), {});
 const hora = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(ini);
-$("horaTxt").textContent = hora + " h"; if (PROCESION.confirmada) document.querySelectorAll("[data-provisional]").forEach(e => e.hidden = true);
+$("horaTxt").textContent = hora + " h";
 
 // Cuenta atrás
 const pad = n => String(n).padStart(2, "0");
@@ -861,7 +849,7 @@ const verFoto = i => {
   $("vtit").textContent = (gl ? "Foto " : "Foto ") + (vi + 1) + (gl ? " de " : " de ") + vista.length;
   const tit = (TIT_GAL[f] || ["", ""])[gl ? 1 : 0], autor = AUTOR_GAL[f];
   $("vtit").textContent = tit + " · " + $("vtit").textContent;
-  $("vdesc").textContent = alt + " · " + (autor ? "Foto: " + autor : (gl ? "Autor da foto pendente de identificar" : "Autor de la foto pendiente de identificar"));
+  $("vdesc").textContent = alt + " · " + textoAutor(f);
   if (caja.hidden) { caja.hidden = false; fondoInerte(true); $("vcerrar").focus(); }
 };
 const cerrarVisor = () => { if (caja.hidden) return; caja.hidden = true; fondoInerte(false); if (origen && document.contains(origen)) origen.focus(); };
@@ -932,7 +920,7 @@ $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++;
   if ($("evFoto").dataset.foto !== f) {
   $("evSrc").dataset.srcset = srcset("galeria/" + f); $("evFoto").dataset.src = R + "img/galeria/" + f; $("evFoto").alt = ALT[cat] || "";
   if (IMG["galeria/" + f]) { const [w, h] = IMG["galeria/" + f]; $("evFoto").width = w; $("evFoto").height = h; $("evFoto").classList.add(h > w ? "vert" : "hor"); }
-  $("evCred").textContent = OTRAS.includes(f) ? "" : "Foto: María Simón";
+  $("evCred").textContent = textoAutor(f);
   }
 }
 // Evangelio del día: datos/evangelio.json trae hoy y los próximos días (lo prepara cada noche la tarea de GitHub)
@@ -965,92 +953,6 @@ const pintarEvangelio = () => {
   $("evFuente").textContent = texto.length ? (gl ? "Texto en castelán · Biblia de Torres Amat (1836)" : "Biblia de Torres Amat (1836)") : "";
 };
 fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
-
-
-// Vídeo de la portada
-{
-  const cine = $("cine"), medio = $("cineMedio"), btn = $("cinePausa");
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let parado = false, alternar = () => {};
-  const ponerBoton = () => { const gl = lang() === "gl"; btn.textContent = parado ? (gl ? "▶ Reproducir vídeo" : "▶ Reproducir vídeo") : (gl ? "❚❚ Pausar vídeo" : "❚❚ Pausar vídeo"); btn.removeAttribute("aria-label"); btn.setAttribute("aria-pressed", parado); cine.classList.toggle("parado", parado); };
-  if (VIDEO.archivo) {
-    const v = document.createElement("video");
-    Object.assign(v, { src: VIDEO.archivo, muted: true, loop: true, playsInline: true, autoplay: !quieto, preload: "metadata" });
-    v.poster = R + "img/portada.jpg"; medio.append(v); parado = quieto;
-    alternar = () => { parado ? v.play() : v.pause(); parado = !parado; };
-  } else if (VIDEO.youtube) {
-    const caja = document.createElement("div"); caja.className = "yt"; medio.append(caja);
-    const hueco = document.createElement("div"); caja.append(hueco);
-    const clips = VIDEO.clips && VIDEO.clips.length ? VIDEO.clips : [[0, 1e9]];
-    // El reproductor se crea a 1920×1080 y se escala para cubrir la franja: así YouTube sirve la versión Full HD
-    const escalar = () => caja.style.setProperty("--esc", (Math.max(cine.clientWidth / 1920, cine.clientHeight / 1080) * 1.14).toFixed(4));
-    new ResizeObserver(escalar).observe(cine);   // se calcula cuando ya hay maquetación (no la fuerza durante la carga)
-    let n = 0, yt = null, vigila = null;
-    const arrancarYT = () => {
-      yt = window.__cinePlayer = new YT.Player(hueco, {
-        host: "https://www.youtube-nocookie.com", videoId: VIDEO.youtube,
-        width: 1920, height: 1080,
-        playerVars: { autoplay: quieto ? 0 : 1, mute: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1, iv_load_policy: 3, fs: 0, vq: "hd1080", start: clips[0][0] },
-        events: {
-          onReady: e => { e.target.mute(); try { e.target.setPlaybackQuality("hd1080"); } catch (_) {} e.target.seekTo(clips[0][0], true); if (!quieto) e.target.playVideo(); else e.target.pauseVideo(); },
-          onStateChange: e => {
-            if (e.data === 1) { setTimeout(() => { caja.classList.add("ve"); $("cinePoster").classList.add("fuera"); }, 180); $("cineCred").textContent = VIDEO.credito || ""; }
-            if (e.data === 0) { caja.classList.remove("ve"); n = (n + 1) % clips.length; yt.seekTo(clips[n][0], true); yt.playVideo(); }
-          }
-        }
-      });
-      vigila = setInterval(() => {
-        if (!yt || !yt.getCurrentTime || parado) return;
-        const t = yt.getCurrentTime();
-        if (t >= clips[n][1] - 0.5 && caja.classList.contains("ve")) caja.classList.remove("ve");   // fundido a negro entre clips
-        if (t >= clips[n][1] || t < clips[n][0] - 2) { n = (t >= clips[n][1]) ? (n + 1) % clips.length : n; yt.seekTo(clips[n][0], true); setTimeout(() => { if (yt.getPlayerState() === 1) caja.classList.add("ve"); }, 700); }
-      }, 250);
-    };
-    // YouTube solo se carga cuando se muestra Inicio (en el resto de secciones no se descarga nada de YouTube)
-    let cargado = false;
-    const cargarYT = () => {
-    if (cargado || $("inicio").hidden) return; cargado = true;
-    // Si YouTube no llega a cargar (p. ej. en la vista previa de Claude, que lo bloquea), avisar en lugar de dejar la franja en negro
-    setTimeout(() => {
-      if (caja.classList.contains("ve")) return;
-      const av = document.createElement("div"); av.className = "aviso-video";
-      const enPub = /github\.io$/.test(location.hostname);
-      av.innerHTML = html(enPub ? "" : '<span class="es">Vista previa: el vídeo de YouTube se reproduce en la web publicada</span><span class="gl">Vista previa: o vídeo de YouTube reprodúcese na web publicada</span><a href="https://edgaarfdez.github.io/misericordia-viveiro/">edgaarfdez.github.io/misericordia-viveiro</a>');
-      if (!enPub) medio.append(av);
-    }, 6000);
-    if (window.YT && YT.Player) arrancarYT();
-    else { window.onYouTubeIframeAPIReady = arrancarYT; const sc = document.createElement("script"); sc.src = TT.createScriptURL(YT_API); document.head.append(sc); }
-    };
-    addEventListener("vista", cargarYT);
-    // Primero la foto de portada (lo primero que se ve); en cuanto está pintada, YouTube. Nunca más de 2,5 s de espera.
-    const poster = $("cinePoster");
-    Promise.race([poster.complete ? Promise.resolve() : new Promise(r => { poster.addEventListener("load", r, { once: true }); poster.addEventListener("error", r, { once: true }); }),
-                  new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(() => setTimeout(cargarYT, 0)));
-    parado = quieto;
-    alternar = () => { if (!yt || !yt.pauseVideo) return; parado ? yt.playVideo() : yt.pauseVideo(); parado = !parado; };
-  } else {
-    // Sin vídeo configurado: una sola imagen fija (sin pase de fotos)
-    const im = new Image(); im.alt = ""; im.src = R + "img/portada.jpg"; im.style.cssText = "width:100%;height:100%;object-fit:cover"; medio.append(im);
-    btn.hidden = true; cine.style.cursor = "default";
-  }
-  // Pausar al salir de Inicio o al quedar fuera de pantalla; reanudar al volver (siempre el mismo reproductor)
-  let visible = true;
-  const ajustar = () => {
-    const activo = !$("inicio").hidden && visible && !document.hidden;
-    if (typeof yt !== "undefined") {}
-    if (!pausadoPorUsuario && window.__cinePlayer && window.__cinePlayer.getPlayerState) { activo ? window.__cinePlayer.playVideo() : window.__cinePlayer.pauseVideo(); }
-  };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; ajustar(); }, { threshold: .15 }).observe(cine);
-  addEventListener("vista", () => setTimeout(ajustar, 50));
-  document.addEventListener("visibilitychange", ajustar);
-  window.ponerBotonCine = ponerBoton;
-  ponerBoton();
-  // Se pausa y reanuda haciendo clic en el propio vídeo (el botón queda oculto, solo para teclado y lectores de pantalla)
-  let pausadoPorUsuario = false;
-  const pulsar = () => { alternar(); pausadoPorUsuario = parado; ponerBoton(); };
-  btn.addEventListener("click", e => { e.stopPropagation(); pulsar(); });
-  cine.addEventListener("click", pulsar);
-}
 
 
 // Plano del recorrido: elegir un tramo, o recorrerlo entero con una luz que avanza
@@ -1174,7 +1076,6 @@ const ponerIdioma = l => {
   if (noticiaActual) pintarNoticia(noticiaActual);
   activar();
   if (window.__repintarRecorrido) window.__repintarRecorrido();
-  if (typeof ponerBotonCine === "function") ponerBotonCine();
   const sec = vistas.find(x => !x.hidden), h1 = sec && sec.querySelector("h1"), nombre = l === "gl" ? "Confraría da Misericordia · Viveiro" : "Cofradía de la Misericordia · Viveiro";
   if (sec) document.title = sec.dataset.vista === "inicio" || !h1 ? nombre : h1.innerText.trim() + " · " + nombre;
 };

@@ -268,7 +268,10 @@
         "Paso del Santísimo Ecce-Homo en una calle con balcones engalanados",
         "Paso do Santísimo Ecce-Homo nunha rúa con balcóns engalanados"
       ],
-      "autor": null
+      "autor": [
+        "Archivo fotográfico de la Cofradía de la Misericordia de Viveiro",
+        "Arquivo fotográfico da Confraría da Misericordia de Viveiro"
+      ]
     },
     {
       "archivo": "clemencia-rostro.jpg",
@@ -281,7 +284,10 @@
         "Rostro de una Dolorosa con la corona de espinas en las manos y halo de estrellas",
         "Rostro dunha Dolorosa coa coroa de espiñas nas mans e halo de estrelas"
       ],
-      "autor": null
+      "autor": [
+        "Archivo fotográfico de la Cofradía de la Misericordia de Viveiro",
+        "Arquivo fotográfico da Confraría da Misericordia de Viveiro"
+      ]
     },
     {
       "archivo": "nazarenos-cirios.jpg",
@@ -320,7 +326,10 @@
         "Paso del Santísimo Ecce-Homo entre el público, de noche",
         "Paso do Santísimo Ecce-Homo entre o público, de noite"
       ],
-      "autor": null
+      "autor": [
+        "Archivo fotográfico de la Cofradía de la Misericordia de Viveiro",
+        "Arquivo fotográfico da Confraría da Misericordia de Viveiro"
+      ]
     },
     {
       "archivo": "capilla-velas.jpg",
@@ -333,7 +342,10 @@
         "Sala de velas rojas de los devotos ante una imagen del Santísimo Ecce-Homo",
         "Sala de velas vermellas dos devotos ante unha imaxe do Santísimo Ecce-Homo"
       ],
-      "autor": null
+      "autor": [
+        "Archivo fotográfico de la Cofradía de la Misericordia de Viveiro",
+        "Arquivo fotográfico da Confraría da Misericordia de Viveiro"
+      ]
     },
     {
       "archivo": "velas.jpg",
@@ -346,7 +358,10 @@
         "Cientos de velas rojas encendidas por los devotos",
         "Centos de velas vermellas acesas polos devotos"
       ],
-      "autor": null
+      "autor": [
+        "Archivo fotográfico de la Cofradía de la Misericordia de Viveiro",
+        "Arquivo fotográfico da Confraría da Misericordia de Viveiro"
+      ]
     }
   ]
 }

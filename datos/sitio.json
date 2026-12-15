@@ -19,7 +19,7 @@
     "mapa": "https://www.google.com/maps/search/?api=1&query=Capilla%20del%20Ecce%20Homo%2C%20R%C3%BAa%20Misericordia%2C%20Viveiro&query_place_id=ChIJOxzDoc8aMg0RPXZBfMN8hPs"
   },
   "cuota": "20 €",
-  "cuota_confirmada": false,
+  "cuota_confirmada": true,
   "semanal": [
     {
       "dia": 6,
@@ -40,45 +40,7 @@
   "procesion": {
     "inicio": "2027-03-25T23:45:00+01:00",
     "fin": "2027-03-26T03:00:00+01:00",
-    "confirmada": false
-  },
-  "video": {
-    "youtube": "6jA82pseNRE",
-    "clips": [
-      [
-        20,
-        27
-      ],
-      [
-        98,
-        106
-      ],
-      [
-        66,
-        74
-      ],
-      [
-        180,
-        187
-      ],
-      [
-        114,
-        121
-      ],
-      [
-        203,
-        210
-      ],
-      [
-        124,
-        131
-      ],
-      [
-        226,
-        233
-      ]
-    ],
-    "credito": "Vídeo: Xunta de Cofradías de Viveiro",
-    "archivo": ""
+    "confirmada": true,
+    "anio_confirmada": 2027
   }
 }
