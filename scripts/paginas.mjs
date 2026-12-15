@@ -396,7 +396,8 @@ for (const l of IDIOMAS) {
 const urls = PAGINAS.filter(p => !p.noindex).flatMap(p => IDIOMAS.map(l => `  <url><loc>${SITIO}${PRE[l]}${p.ruta}</loc>${p.noticia ? `<lastmod>${p.noticia.actualizado || p.noticia.fecha}</lastmod>` : ""}${IDIOMAS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITIO}${PRE[x]}${p.ruta}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${p.ruta}"/></url>`));
 // Calendario descargable en cada idioma (mismos actos, textos en castellano o gallego)
 {
-  const DTSTAMP = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  // Sello estable (día de Madrid, no la hora exacta): así dos generaciones del mismo día dan el mismo paquete
+  const DTSTAMP = HOY_MADRID.replace(/-/g, "") + "T000000Z";
   const sede = [SITIO_D.sede.nombre[0] + ", " + SITIO_D.sede.direccion + ", " + SITIO_D.sede.localidad, SITIO_D.sede.nombre[1] + ", " + SITIO_D.sede.direccion + ", " + SITIO_D.sede.localidad];
   writeFileSync(join(BASE, "calendario.ics"), generarIcs(CALENDARIO, "es", { dtstamp: DTSTAMP, lugarSede: sede, nombre: "Cofradía de la Misericordia · Cultos y actos" }));
   writeFileSync(join(BASE, "gl", "calendario.ics"), generarIcs(CALENDARIO, "gl", { dtstamp: DTSTAMP, lugarSede: sede, nombre: "Cofradía da Misericordia · Cultos e actos" }));
