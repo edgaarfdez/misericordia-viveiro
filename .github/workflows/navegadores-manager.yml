@@ -4,7 +4,7 @@ name: Manager 3.0 en navegadores
 
 on:
   pull_request:
-    paths: ["secciones/juegos/**", "scripts/v3-dev/**", "scripts/paginas.mjs", "plantilla.html", "scripts/pruebas_sitio_v3.py", "scripts/pruebas_publico_v3.py", ".github/workflows/navegadores-manager.yml"]
+    paths: ["secciones/juegos/**", "scripts/v3-dev/**", "scripts/paginas.mjs", "plantilla.html", "scripts/pruebas_sitio_v3.py", "scripts/pruebas_publico_v3.py", "scripts/empaquetar.py", ".github/workflows/navegadores-manager.yml"]
   workflow_dispatch:
 
 permissions: {}
@@ -31,10 +31,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
-      - name: Generar el sitio
+      - name: Generar el sitio público (sin juegos) y comprobar que no los contiene
         run: |
           node scripts/paginas.mjs
           python scripts/empaquetar.py _site
+          test ! -e _site/juegos && test ! -e _site/gl/juegos
+          ! grep -ril "juegos/manager" _site
+      - name: Generar el sitio interno con juegos (_dev, nunca se publica)
+        run: |
+          JUEGOS_DEV=1 node scripts/paginas.mjs
+          python scripts/empaquetar.py _dev --incluir-juegos
       - name: Instalar navegador (versiones y huellas fijadas)
         env:
           NAVEGADOR: ${{ matrix.navegador }}
@@ -45,10 +51,10 @@ jobs:
       - name: Pruebas del sitio generado
         env:
           NAVEGADOR: ${{ matrix.navegador }}
-        run: python scripts/pruebas_sitio_v3.py
+        run: SITIO=_dev python scripts/pruebas_sitio_v3.py
       - name: Compilación pública en castellano y gallego
         env:
           NAVEGADOR: ${{ matrix.navegador }}
         run: |
-          SITIO=_site RUTA=juegos/manager/ python scripts/pruebas_publico_v3.py
-          SITIO=_site RUTA=gl/juegos/manager/ python scripts/pruebas_publico_v3.py
+          SITIO=_dev RUTA=juegos/manager/ python scripts/pruebas_publico_v3.py
+          SITIO=_dev RUTA=gl/juegos/manager/ python scripts/pruebas_publico_v3.py

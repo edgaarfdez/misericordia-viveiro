@@ -42,6 +42,8 @@ const NOMBRE = "Cofradía de la Misericordia · Viveiro";
 // Dos idiomas con direcciones propias: castellano en la raíz y gallego bajo gl/ (mismas rutas). Cada página lleva
 // solo su idioma, su canonical y hreflang recíprocos (docs/seo.md).
 const IDIOMAS = ["es", "gl"];
+// Los juegos solo se generan en entornos internos (JUEGOS_DEV=1). En la web pública no existen ni aparecen en menús ni sitemap.
+const JUEGOS_DEV = process.env.JUEGOS_DEV === "1";
 const PRE = { es: "", gl: "gl/" };
 const NOMBRES = { es: NOMBRE, gl: "Confraría da Misericordia · Viveiro" };
 const MESES_GL = ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"];
@@ -72,10 +74,12 @@ const PAGINAS = [
     desc: "Cómo contactar con la Cofradía de la Misericordia de Viveiro: WhatsApp, redes sociales y sede en la Capilla de la Misericordia." },
   { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio", gl: { titulo: "Aviso legal e privacidade", desc: "Aviso legal, privacidade e servizos externos da web da Confraría da Misericordia de Viveiro." },
     desc: "Aviso legal, privacidad y servicios externos de la web de la Cofradía de la Misericordia de Viveiro." },
+  ...(JUEGOS_DEV ? [
   { ruta: "juegos/", vista: "juegos", titulo: "Juegos", og: "la-cofradia", gl: { titulo: "Xogos", desc: "Cofradía Manager 3.0: simulación de gestión de la Cofradía de la Misericordia de Viveiro. Sin registro ni publicidad." },
     desc: "Cofradía Manager 3.0: simulación de gestión de la Cofradía de la Misericordia de Viveiro. Sin registro ni publicidad." },
   { ruta: "juegos/manager/", vista: "manager", titulo: "Cofradía Manager 3.0", og: "la-cofradia", gl: { titulo: "Cofradía Manager 3.0", desc: "Xoga unha carreira de xestión da Confraría da Misericordia de Viveiro: tenda, obras, actividades, acontecementos e Xoves Santo. Simulación sen datos persoais." },
     desc: "Juega una carrera de gestión de la Cofradía de la Misericordia de Viveiro: tienda, obras, actividades, acontecimientos y Jueves Santo. Simulación sin datos personales." },
+  ] : []),
   ...NOTICIAS.map(n => ({
     ruta: `noticias/${n.id}/`, vista: "noticia", noticia: n, titulo: n.es.t, desc: n.es.r, gl: { titulo: n.gl.t, desc: n.gl.r },
     og: n.img && existsSync(join(BASE, "img/og", n.img.replace(/\.\w+$/, ".jpg"))) ? n.img.replace(/\.\w+$/, "") : "noticias"
@@ -282,7 +286,7 @@ function pagina(p, l = "es") {
   h = h.replace("/*DATOS*/{}", JSON.stringify({ sitio: SITIO_D, noticias: NOTICIAS, galeria: GALERIA, recorrido: RECORRIDO.tramos.map(({ id, es, gl, foto, puntos }) => ({ id, es, gl, foto, puntos })) }).replace(/</g, "\\u003c"));
   h = h.replace(/<!--(portadaNoticias|todasNoticias|galeriaGrid|fechaCorta|calles|plano|horaTxt|diaES|diaGL)-->/g, (t, k) => ESTATICOS[l][k]);
   // Bloques condicionales <!--si:clave-->…<!--/si:clave-->: se quitan cuando la condición no se cumple
-  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada };
+  const SI = { cuota_pendiente: !SITIO_D.cuota_confirmada, proc_pendiente: !SITIO_D.procesion.confirmada, juegos: JUEGOS_DEV };
   h = h.replace(/<!--si:(\w+)-->([\s\S]*?)<!--\/si:\1-->/g, (t, k, c) => { if (!(k in SI)) throw new Error("Condición desconocida: " + k); return SI[k] ? c : ""; });
   h = h.replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in MARCAS)) throw new Error("Marca desconocida en plantilla.html: " + t); return esc0(MARCAS[k]); });
   // Sección visible en esta página

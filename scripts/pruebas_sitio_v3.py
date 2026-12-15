@@ -4,7 +4,7 @@ teclado/foco, claro/oscuro, movimiento reducido, axe-core, errores de consola y 
 import http.server, threading, socketserver, functools, os, sys
 from playwright.sync_api import sync_playwright
 NAVEGADOR = os.environ.get("NAVEGADOR", "chromium")   # chromium, firefox o webkit
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, "_site"); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAIZ = os.path.join(BASE, os.environ.get("SITIO", "_site")); AXE = os.environ.get("AXE", "/tmp/axe/node_modules/axe-core/axe.min.js")   # SITIO=_dev para el sitio interno con juegos
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.ThreadingTCPServer.daemon_threads = True

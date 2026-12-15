@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara en una carpeta (por defecto _site/) exactamente lo que se publica en GitHub Pages.
 
-    python3 scripts/empaquetar.py [_site]
+    python3 scripts/empaquetar.py [_site] [--incluir-juegos]
 
 - Solo entra lo público: páginas generadas, 404, sitemap, robots, imágenes, fuentes y datos/evangelio.json.
 - Quedan fuera scripts/, docs/, plantilla.html, LEEME.md, la Biblia en bruto y el resto de datos/.
@@ -19,14 +19,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DESTINO = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site").resolve()
+INCLUIR_JUEGOS = "--incluir-juegos" in sys.argv   # solo entornos internos (generado con JUEGOS_DEV=1)
+argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
+DESTINO = Path(argumentos[0] if argumentos else RAIZ / "_site").resolve()
 CARPETAS = ["img", "fuentes"]
 ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json"]
-EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "node_modules"}
+EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "_dev", "node_modules"} | ({"juegos"} if not INCLUIR_JUEGOS else set())
+# Los juegos se retiran de la web pública (se migran a la aplicación): sus rutas no entran en el paquete, en ningún idioma
+EXCLUIR_RUTAS = ["juegos", "gl/juegos"]
 LIMITE = 900 * 1024 * 1024        # muy por debajo del límite de Pages; avisa de algo anómalo
 
 errores = []
-if DESTINO == RAIZ or RAIZ in DESTINO.parents and DESTINO.name != "_site":
+if DESTINO == RAIZ or RAIZ in DESTINO.parents and DESTINO.name not in ("_site", "_dev"):
     sys.exit("destino no permitido")
 if DESTINO.exists():
     shutil.rmtree(DESTINO)
@@ -46,6 +50,10 @@ for d in sorted(RAIZ.iterdir()):
     if d.is_dir() and d.name not in EXCLUIR_RAIZ and not d.name.startswith(".") and (d / "index.html").exists():
         shutil.copytree(d, DESTINO / d.name, symlinks=True, ignore=shutil.ignore_patterns(".*"))
 
+for r in ([] if INCLUIR_JUEGOS else EXCLUIR_RUTAS):
+    quitar = DESTINO / r
+    if quitar.exists():
+        shutil.rmtree(quitar)
 ev = (DESTINO / "datos" / "evangelio.json")
 huella = hashlib.sha256(ev.read_bytes()).hexdigest() if ev.exists() else None
 dias = sorted(json.loads(ev.read_text(encoding="utf-8"))["dias"]) if ev.exists() else []
