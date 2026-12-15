@@ -35,7 +35,7 @@ DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "w
                    "schema.org", "www.youtube.com", "www.youtube-nocookie.com", "policies.google.com", "www.vaticannews.va",
                    "github.com", "creativecommons.org"}
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
-EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2"}
+EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}
 
 
 # ---------------------------------------------------------------- utilidades
@@ -270,7 +270,6 @@ def web_envenenada() -> Path:
     for k in g["categorias"]: g["categorias"][k] = [c(1), c(2)]
     (d / "galeria.json").write_text(json.dumps(g, ensure_ascii=False))
     s = json.loads((d / "sitio.json").read_text())
-    for i, e in enumerate(s["agenda"]): e["es"], e["gl"], e["lugar"] = c(i), c(i + 1), [c(i + 2), c(i + 3)]
     for i, e in enumerate(s["semanal"]): e["es"], e["gl"], e["lugar"] = c(i + 4), c(i + 5), [c(i + 6), c(i + 7)]
     s["sede"]["nombre"] = [c(3), c(4)]; s["sede"]["direccion"] = c(5); s["sede"]["localidad"] = c(6); s["cuota"] = c(7)
     s["video"]["credito"] = c(8)

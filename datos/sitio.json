@@ -42,18 +42,6 @@
     "fin": "2027-03-26T03:00:00+01:00",
     "confirmada": false
   },
-  "agenda": [
-    {
-      "fecha": "2027-03-05",
-      "pendiente": true,
-      "es": "Tres Gracias · Devoción al Santísimo Ecce-Homo",
-      "gl": "Tres Grazas · Devoción ao Santísimo Ecce-Homo",
-      "lugar": [
-        "Capilla de la Misericordia",
-        "Capela da Misericordia"
-      ]
-    }
-  ],
   "video": {
     "youtube": "6jA82pseNRE",
     "clips": [

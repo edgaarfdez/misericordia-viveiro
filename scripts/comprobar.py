@@ -49,10 +49,16 @@ def comprobar_datos():
         if ini.utcoffset() is None or fin <= ini: fallo("sitio.json: procesion.inicio/fin deben llevar zona horaria (+01:00) y fin ser posterior")
         if ini.weekday() != 3: aviso(f"sitio.json: la procesión ({p['inicio'][:10]}) no cae en jueves")
     except ValueError: fallo("sitio.json: procesion.inicio o fin no son fechas válidas")
-    for e in s["agenda"]:
-        if not fecha_ok(e.get("fecha", "")): fallo(f"sitio.json: acto con fecha no válida: {e}")
-        if "hora" in e and not hora_ok(e["hora"]): fallo(f"sitio.json: acto con hora no válida: {e}")
-        if not (e.get("es") and e.get("gl")): fallo(f"sitio.json: acto sin texto en los dos idiomas: {e}")
+    # Calendario: los actos salen de reglas (scripts/calendario.mjs). Aquí solo se validan las excepciones manuales;
+    # una excepción que no corresponde a ningún acto ya hace fallar la generación.
+    exc = json.loads((Path(__file__).resolve().parent.parent / "datos" / "calendario-excepciones.json").read_text(encoding="utf-8"))
+    for e in exc:
+        if not fecha_ok(e.get("fecha", "")): fallo(f"calendario-excepciones.json: fecha no válida: {e}")
+        if e.get("accion") == "anadir" and not (e.get("es") and e.get("gl") and hora_ok(e.get("hora", ""))): fallo(f"calendario-excepciones.json: un acto añadido necesita es, gl y hora: {e}")
+        if e.get("hora") and not hora_ok(e["hora"]): fallo(f"calendario-excepciones.json: hora no válida: {e}")
+    for ics in ["calendario.ics", "gl/calendario.ics"]:   # calendario descargable en los dos idiomas
+        t = (SITIO / ics).read_text(encoding="utf-8", errors="replace") if (SITIO / ics).is_file() else ""
+        if "BEGIN:VCALENDAR" not in t or "END:VCALENDAR" not in t: fallo(f"falta el calendario {ics} o no es un .ics válido")
     v = s.get("video", {})   # seguridad: solo un identificador de YouTube o un archivo propio, nunca una dirección
     if v.get("youtube") and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]): fallo("sitio.json: video.youtube debe ser solo el identificador de 11 caracteres")
     if v.get("archivo") and not re.fullmatch(r"(img|video)/[a-z0-9][a-z0-9/_-]*\.(mp4|webm)", v["archivo"]): fallo("sitio.json: video.archivo debe ser un archivo propio .mp4/.webm")

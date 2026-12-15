@@ -316,7 +316,7 @@ main:focus{outline:none}
         <div class="dias" id="dias"></div>
         <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, {{misa_dias_es}} {{misa_hora}} (punto)</span><span class="gl">Eucaristía, {{misa_dias_gl}} {{misa_hora}} (punto)</span></span></div>
         <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
-        <button type="button" class="btn icsb" id="ics" hidden><span class="es">Añadir la Eucaristía de los {{misa_dias_es}} al calendario</span><span class="gl">Engadir a Eucaristía dos {{misa_dias_gl}} ao calendario</span></button></div></div>
+        <a class="btn icsb" id="ics" href="calendario.ics" download hidden><span class="es">Descargar el calendario de cultos y actos (.ics)</span><span class="gl">Descargar o calendario de cultos e actos (.ics)</span></a></div></div>
     </aside>
   </div>
 </section>
@@ -722,7 +722,7 @@ const D = /*DATOS*/{};
 function PROCESION_FECHA(p) { return p.inicio.slice(0, 10); }   // la hora de "inicio" ya es la de Viveiro
 const PROCESION = D.sitio.procesion, RECORRIDO = D.recorrido,
   // La procesión entra sola en la agenda a partir de "procesion" (fecha y hora se escriben una sola vez)
-  AGENDA = [...D.sitio.agenda, { fecha: PROCESION_FECHA(D.sitio.procesion), hora: D.sitio.procesion.inicio.slice(11, 16), pendiente: !D.sitio.procesion.confirmada, es: "Procesión de la Misericordia", gl: "Procesión da Misericordia", lugar: ["Salida desde la " + D.sitio.sede.nombre[0], "Saída desde a " + D.sitio.sede.nombre[1]] }].sort((a, b) => a.fecha.localeCompare(b.fecha)), SEMANAL = D.sitio.semanal, SIN_CULTO = D.sitio.sin_culto, VIDEO = D.sitio.video;
+  AGENDA = D.calendario.map(e => ({ ...e, hora: e.horas.join(" · ") })), VIDEO = D.sitio.video;
 const NOTICIAS = D.noticias;
 const GALERIA = D.galeria.fotos.map(f => [f.archivo, f.cat]);
 const ALT_GAL = Object.fromEntries(D.galeria.fotos.map(f => [f.archivo, f.alt]));
@@ -891,19 +891,18 @@ const pintarCal = () => {
   const evs = AGENDA.filter(e => { const f = ymd(e.fecha); return f.y === cy && f.m === cm; });
   let h = cabe.map(c => `<span class="ds">${c}</span>`).join("") + "<span></span>".repeat(primero);
   for (let d = 1; d <= total; d++) {
-    const ev = evs.filter(e => ymd(e.fecha).d === d), wd = new Date(cy, cm, d).getDay();
-    const iso = `${cy}-${pad(cm + 1)}-${pad(d)}`, sem = SEMANAL.filter(x => x.dia === wd && !SIN_CULTO.includes(iso));
-    const todos = [...ev.map(e => e[lang()] + (e.hora ? " · " + e.hora : "")), ...sem.map(x => x[lang()] + " · " + x.hora)];
+    const todoDia = evs.filter(e => ymd(e.fecha).d === d), ev = todoDia.filter(e => !e.semanal), sem = todoDia.filter(e => e.semanal);
+    const todos = todoDia.map(e => e[lang()] + (e.hora ? " · " + e.hora + " h" : ""));
     const esHoy = d === hoy.getDate() && cm === hoy.getMonth() && cy === hoy.getFullYear();
     h += `<span class="${ev.length ? "ev" : sem.length ? "sem" : ""} ${esHoy ? "hoy" : ""}" ${todos.length ? `title="${esc(todos.join(" · "))}"` : ""}>${d}</span>`;
   }
   $("dias").innerHTML = html(h);
   const ymdStr = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
   const hoyStr = hoyMadrid;
-  const lista = AGENDA.filter(e => e.fecha >= hoyStr).map(e => ({ ...e }));
-  SEMANAL.forEach(x => {   // próximo culto semanal que no sea una excepción
-    for (let k = 0; k < 21; k++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k); if (d.getDay() === x.dia && !SIN_CULTO.includes(ymdStr(d))) { lista.push({ ...x, fecha: ymdStr(d), semanal: true }); break; } }
-  });
+  // Los actos puntuales, más el próximo culto semanal (sin repetir cada sábado de la lista)
+  const lista = AGENDA.filter(e => e.fecha >= hoyStr && !e.semanal).map(e => ({ ...e }));
+  const siguienteSemanal = AGENDA.find(e => e.semanal && e.fecha >= hoyStr);
+  if (siguienteSemanal) lista.push({ ...siguienteSemanal });
   const prox = lista.sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 4);
   const abrev = gl ? MESES_GL : MESES_ES;
   const DS = gl ? ["domingo","luns","martes","mércores","xoves","venres","sábado"] : ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -915,18 +914,10 @@ const pintarCal = () => {
   }).join("")
     : `<li class="sub u-block">${gl ? "Sen actos próximos." : "Sin actos próximos."}</li>`);
   const conf = prox.filter(e => !e.pendiente);
+  // Cada idioma descarga su propio calendario (ES en la raíz, GL en /gl/): la ruta sale de la raíz de esta página
+  $("ics").href = RR + "calendario.ics";
   $("ics").hidden = !conf.length;
 };
-$("ics").addEventListener("click", () => {
-  const x = SEMANAL[0]; const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ((x.dia - hoy.getDay() + 7) % 7));
-  const f = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, [h, m] = x.hora.split(":");
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cofradia de la Misericordia Viveiro//ES","BEGIN:VEVENT",
-    `UID:culto-semanal-${x.dia}@misericordia-viveiro`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-    `DTSTART;TZID=Europe/Madrid:${f}T${h}${m}00`, `DURATION:PT1H`, `RRULE:FREQ=WEEKLY;BYDAY=${["SU","MO","TU","WE","TH","FR","SA"][x.dia]}`,
-    ...SIN_CULTO.map(e => `EXDATE;TZID=Europe/Madrid:${e.replace(/-/g, "")}T${h}${m}00`),
-    `SUMMARY:${x.es} · ${D.sitio.sede.nombre[0]}`, `LOCATION:${[D.sitio.sede.nombre[0], D.sitio.sede.direccion, D.sitio.sede.localidad].join(", ").replace(/,/g, "\\,")}`, "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "eucaristia-misericordia.ics"; a.click();
-});
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
 $("mesSig").addEventListener("click", () => { cm++; if (cm > 11) { cm = 0; cy++; } pintarCal(); });
 

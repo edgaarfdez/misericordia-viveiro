@@ -23,7 +23,7 @@ INCLUIR_JUEGOS = "--incluir-juegos" in sys.argv   # solo entornos internos (gene
 argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
 DESTINO = Path(argumentos[0] if argumentos else RAIZ / "_site").resolve()
 CARPETAS = ["img", "fuentes"]
-ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json"]
+ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json", "calendario.ics", "gl/calendario.ics"]
 EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "_dev", "node_modules"} | ({"juegos"} if not INCLUIR_JUEGOS else set())
 # Los juegos se retiran de la web pública (se migran a la aplicación): sus rutas no entran en el paquete, en ningún idioma
 EXCLUIR_RUTAS = ["juegos", "gl/juegos"]
@@ -48,7 +48,7 @@ for c in CARPETAS:
 # Cada carpeta de primer nivel con index.html es una página generada (la-cofradia/, procesion/, noticias/…)
 for d in sorted(RAIZ.iterdir()):
     if d.is_dir() and d.name not in EXCLUIR_RAIZ and not d.name.startswith(".") and (d / "index.html").exists():
-        shutil.copytree(d, DESTINO / d.name, symlinks=True, ignore=shutil.ignore_patterns(".*"))
+        shutil.copytree(d, DESTINO / d.name, symlinks=True, ignore=shutil.ignore_patterns(".*"), dirs_exist_ok=True)
 
 for r in ([] if INCLUIR_JUEGOS else EXCLUIR_RUTAS):
     quitar = DESTINO / r
@@ -85,7 +85,7 @@ for prohibido in ["scripts", "docs", "plantilla.html", "LEEME.md", "datos/biblia
         errores.append(f"no debe publicarse: {prohibido}")
 paginas = sorted(str(p.relative_to(DESTINO)) for p in DESTINO.rglob("index.html"))
 # Solo tipos de archivo esperados y ningún archivo oculto (.env, .git…)
-PERMITIDOS = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2"}
+PERMITIDOS = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}   # ics: calendario descargable (texto, sin código)
 for p in DESTINO.rglob("*"):
     r = p.relative_to(DESTINO)
     if any(x.startswith(".") for x in r.parts):
