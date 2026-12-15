@@ -372,7 +372,7 @@ h2.h3{font-size:25px}
         <li><span class="a">2007</span><span class="es">Primera Procesión de la Misericordia, desde entonces parte de la Semana Santa de Viveiro.</span><span class="gl">Primeira Procesión da Misericordia, desde entón parte da Semana Santa de Viveiro.</span></li>
         <li><span class="a">2008</span><span class="es">Nace la Banda Nuestra Señora de la Misericordia, vinculada a la Cofradía.</span><span class="gl">Nace a Banda Nosa Señora da Misericordia, vinculada á Confraría.</span></li>
         <li><span class="a">2010</span><span class="es">Se incorpora Nuestra Señora de la Clemencia, que completa los Sagrados Titulares.</span><span class="gl">Incorpórase Nosa Señora da Clemencia, que completa os Sagrados Titulares.</span></li>
-        <li><span class="a">2026</span><span class="es">Más de 600 hermanos (dato de marzo de 2026).</span><span class="gl">Máis de 600 irmáns (dato de marzo de 2026).</span></li>
+        <li><span class="a">2026</span><span class="es">Más de 630 cofrades.</span><span class="gl">Máis de 630 confrades.</span></li>
       </ol>
     </div>
     <div class="bloque" id="titulares">
@@ -483,8 +483,8 @@ h2.h3{font-size:25px}
           <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
           <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
         </ol></div>
-      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n"><!--si:cuota_confirmada--><span>{{cuota}}</span><!--/si:cuota_confirmada--><!--si:cuota_pendiente--><span class="es">Por confirmar</span><span class="gl">Por confirmar</span><!--/si:cuota_pendiente--></div>
-        <p><span class="es">La fija la Asamblea General de hermanos.</span><span class="gl">Fíxaa a Asemblea Xeral de irmáns.</span><!--si:cuota_pendiente--><br><span class="es">Importe pendiente de confirmación oficial.</span><span class="gl">Importe pendente de confirmación oficial.</span><!--/si:cuota_pendiente--></p>
+      <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n"><!--si:cuota_confirmada--><span>{{cuota}}</span><!--/si:cuota_confirmada--></div>
+        <p><span class="es">La fija la Asamblea General de cofrades.</span><span class="gl">Fíxaa a Asemblea Xeral de confrades.</span></p>
         <a class="btn lleno es" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/{{whatsapp}}?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
         <p class="nota u-notatel">{{telefono}}</p></div>
     </div>
@@ -521,6 +521,7 @@ h2.h3{font-size:25px}
     <h2 id="creditos"><span class="es">Créditos</span><span class="gl">Créditos</span></h2>
     <p class="es">Fotografías: María Simón y el archivo fotográfico de la Cofradía de la Misericordia de Viveiro. Texto del evangelio: Biblia de Torres Amat (1836), dominio público.</p>
     <p class="gl">Fotografías: María Simón e o arquivo fotográfico da Confraría da Misericordia de Viveiro. Texto do evanxeo: Biblia de Torres Amat (1836), dominio público.</p>
+    <p class="es">Diseño y desarrollo web: Edgar Fernández Díaz.</p><p class="gl">Deseño e desenvolvemento web: Edgar Fernández Díaz.</p>
   </div>
 </section>
 <section class="vista" data-vista="contacto" id="contacto" hidden>
@@ -581,6 +582,7 @@ h2.h3{font-size:25px}
 .redes2 a:hover{background:var(--terciopelo);border-color:var(--terciopelo);transform:translateY(-3px)}
 .redes2 svg{width:21px;height:21px}
 .pie-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:22px;padding-block:clamp(30px,4vw,48px)}
+.pie-dev{margin:0;padding:0 0 22px;text-align:center;font:500 12px/1.4 Montserrat,sans-serif;opacity:.85}
 .tarj{position:relative;background:linear-gradient(160deg,#1c1414,#110c0c);border:1px solid #ffffff12;border-top:2px solid var(--terciopelo);padding:24px 24px 26px;box-shadow:0 14px 30px #0006}
 .tarj h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .tarj h2 svg{width:20px;height:20px;color:var(--hachon)}
@@ -695,8 +697,9 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
         <a class="btn lleno u-mt8" href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
       </section>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span><span class="gl">Fotografías: María Simón · Vídeo: Xunta de Cofradías de Viveiro</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
+    <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Archivo fotográfico de la Cofradía</span><span class="gl">Fotografías: María Simón · Arquivo fotográfico da Confraría</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
   </div>
+  <p class="pie-dev"><span class="es">Diseño y desarrollo web: Edgar Fernández Díaz</span><span class="gl">Deseño e desenvolvemento web: Edgar Fernández Díaz</span></p>
 </footer>
 
 <script>

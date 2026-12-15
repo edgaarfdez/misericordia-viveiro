@@ -21,6 +21,8 @@ const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
 const IMG = JSON.parse(readFileSync(join(BASE, "datos/imagenes.json"), "utf8"));
 const leer = f => JSON.parse(readFileSync(join(BASE, "datos", f), "utf8"));
 const SITIO_D = leer("sitio.json"), NOTICIAS = leer("noticias.json"), GALERIA = leer("galeria.json"), RECORRIDO = leer("recorrido.json");
+// La confirmación de horario y bandas vale solo para el año indicado en «anio_confirmada». Otros años quedan pendientes.
+SITIO_D.procesion.confirmada = SITIO_D.procesion.confirmada === true && SITIO_D.procesion.anio_confirmada === +SITIO_D.procesion.inicio.slice(0, 4);
 // Calendario perpetuo: fechas calculadas por reglas para tres años a partir de hoy (hora de Viveiro).
 // CALENDARIO_HOY permite fijar la fecha en pruebas; por defecto, el día de Europe/Madrid en la generación.
 const HOY_MADRID = process.env.CALENDARIO_HOY || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
