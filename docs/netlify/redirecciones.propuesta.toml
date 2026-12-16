@@ -1,0 +1,102 @@
+# PROPUESTA — no activa. Se copiará a netlify.toml solo en el encargo de migración del dominio.
+# Origen: sitemap del WordPress actual (misericordiaviveiro.wordpress.com/sitemap.xml, 25 páginas, leído el 16-12-2026).
+# Redirecciones 301 para conservar el posicionamiento. Las marcadas «revisar» son propuestas que la Cofradía debe confirmar.
+
+[[redirects]]
+from = "/hazte-hermano/"
+to = "/hermandad/"
+status = 301
+
+[[redirects]]
+from = "/formulario/"
+to = "/hermandad/"
+status = 301
+
+[[redirects]]
+from = "/como-unirse/"
+to = "/hermandad/"
+status = 301
+
+[[redirects]]
+from = "/grupo-joven/"
+to = "/hermandad/"
+status = 301
+
+[[redirects]]
+from = "/avisos/"
+to = "/noticias/"
+status = 301
+
+[[redirects]]
+from = "/comunicados/"
+to = "/noticias/"
+status = 301
+
+[[redirects]]
+from = "/actividades/"
+to = "/noticias/"
+status = 301
+
+[[redirects]]
+from = "/archivo-historico/"
+to = "/noticias/archivo/"
+status = 301
+
+[[redirects]]
+from = "/historia/"
+to = "/la-cofradia/"
+status = 301
+
+[[redirects]]
+from = "/que-es/"
+to = "/la-cofradia/"
+status = 301
+
+[[redirects]]
+from = "/ventajas/"
+to = "/hermandad/"
+status = 301
+# revisar: no hay página equivalente publicada
+
+[[redirects]]
+from = "/titulares/"
+to = "/procesion/"
+status = 301
+# revisar
+
+[[redirects]]
+from = "/bandas/"
+to = "/procesion/"
+status = 301
+# revisar
+
+[[redirects]]
+from = "/itinerario/"
+to = "/procesion/"
+status = 301
+
+[[redirects]]
+from = "/dia-y-hora/"
+to = "/procesion/"
+status = 301
+
+[[redirects]]
+from = "/sede/"
+to = "/contacto/"
+status = 301
+
+[[redirects]]
+from = "/contacto-2/"
+to = "/contacto/"
+status = 301
+
+[[redirects]]
+from = "/fotografias/"
+to = "/galeria/"
+status = 301
+
+[[redirects]]
+from = "/videos/"
+to = "/galeria/"
+status = 301
+# revisar: el vídeo se retiró de la portada
