@@ -13,7 +13,9 @@ srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, dir
 import ssl, subprocess, tempfile
 _d = tempfile.mkdtemp(); subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", _d + "/k.pem", "-out", _d + "/c.pem", "-days", "1", "-subj", "/CN=127.0.0.1"], check=True, capture_output=True)
 _cx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); _cx.load_cert_chain(_d + "/c.pem", _d + "/k.pem"); srv.socket = _cx.wrap_socket(srv.socket, server_side=True); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"https://127.0.0.1:{P}/"
+# Firefox: status=2152398850 es NS_BINDING_ABORTED (descarga de fuente cancelada al cambiar de página); no es un fallo
 res = []
+ultimo = [""]
 # Errores de consola propios: los que vienen de este sitio. Los de terceros (el vídeo de YouTube de la portada, fuera del Manager) no cuentan;
 # las páginas del Manager no cargan nada de fuera (CSP connect-src/img-src 'self'), así que ahí no se descarta nada.
 def propio(m):
@@ -21,13 +23,18 @@ def propio(m):
     return not u or u.startswith(U)
 def prueba(i, d, f):
     try: f(); res.append(True); print(f"✔ {i}  {d}")
-    except Exception as e: res.append(False); print(f"✘ {i}  {d}\n    {str(e)[:500]}")
+    except Exception as e: res.append(False); ultimo[0] = str(e)[:900]; print(f"✘ {i}  {d}\n    {str(e)[:500]}")
+    if res and not res[-1] and os.environ.get("GITHUB_ACTIONS"): print(f"::error::{NAVEGADOR} {i}: {d} — " + ultimo[0].replace("%", "%25").replace("\r", " ").replace("\n", " "))
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
     nav = getattr(pw, NAVEGADOR).launch(); _nc = nav.new_context; nav.new_context = lambda **k: _nc(**dict({"ignore_https_errors": True}, **k)); print("Navegador:", NAVEGADOR, nav.version)
     def nueva(**k):
-        c = nav.new_context(**k); p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) and not ("youtube" in m.text and "postMessage" in m.text) else None); p.on("pageerror", lambda e: errs.append(str(e)) if not ("youtube" in str(e) and "postMessage" in str(e)) else None); return c, p, errs   # el vídeo de YouTube de la portada es de terceros
+        c = nav.new_context(**k)
+        # La fuente diaria del Evangelio está en GitHub: aquí se simula para que la prueba no dependa de la red
+        for remota in ("https://edgaarfdez.github.io/**/evangelio.json", "https://raw.githubusercontent.com/**/evangelio.json"):
+            c.route(remota, lambda r: r.fulfill(status=200, body='{"dias":{}}', content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}))
+        p = c.new_page(); errs = []; p.on("console", lambda m: errs.append(m.text) if m.type == "error" and propio(m) and not ("youtube" in m.text and "postMessage" in m.text) and not ("downloadable font" in m.text and "status=2152398850" in m.text) else None); p.on("pageerror", lambda e: errs.append(str(e)) if not ("youtube" in str(e) and "postMessage" in str(e)) else None); return c, p, errs   # el vídeo de YouTube de la portada es de terceros
     def t1():
         c, p, errs = nueva(viewport={"width": 1280, "height": 800}); p.goto(U); p.wait_for_load_state("load")
         ok(p.locator("a[href$='juegos/manager/']").count() >= 1, "enlace al Manager en la portada ES")

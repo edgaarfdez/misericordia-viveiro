@@ -373,7 +373,7 @@ function pagina(p, l = "es") {
     "default-src 'none'",
     `script-src ${huellasJS.join(" ")}`,
     `style-src ${huellasCSS.join(" ")}`,
-    "img-src 'self'", "font-src 'self'", "connect-src 'self'", "media-src 'self'",
+    "img-src 'self'", "font-src 'self'", "connect-src 'self' https://edgaarfdez.github.io https://raw.githubusercontent.com", "media-src 'self'",
     "object-src 'none'", "base-uri 'none'", "form-action 'none'",
     "upgrade-insecure-requests", "require-trusted-types-for 'script'"
   ].join("; ");
