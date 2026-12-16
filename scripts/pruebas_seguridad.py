@@ -154,6 +154,19 @@ SECRETOS = {
 CORREOS_OK = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com|^noreply@github\.com|@example\.(com|org)|^git@github\.com|^miserviveiro@gmail\.com$)")   # miserviveiro@gmail.com: correo oficial de contacto (confirmado el 15-12-2026)
 
 
+def texto_pdf(b, ruta):
+    """Texto visible de un PDF (pdftotext). Sin herramienta o con error, falla en cerrado."""
+    import shutil, subprocess, tempfile
+    if not shutil.which("pdftotext"):
+        fallo(f"falta pdftotext: no se puede revisar el texto de {ruta}"); return ""
+    with tempfile.TemporaryDirectory() as d:
+        ruta_pdf = Path(d) / "x.pdf"; ruta_pdf.write_bytes(b)
+        r = subprocess.run(["pdftotext", "-layout", str(ruta_pdf), "-"], capture_output=True, text=True, errors="replace")
+    if r.returncode != 0:
+        fallo(f"pdftotext no pudo leer {ruta}"); return ""
+    return r.stdout
+
+
 def git(*a, binario=False):
     r = subprocess.run(["git", *a], cwd=RAIZ, capture_output=True)
     return r.stdout if binario else r.stdout.decode("utf-8", "replace")
@@ -211,7 +224,10 @@ def repositorio(solo_candidato=False):
             elif m: aviso(f"historial: {ruta} ({sha[:7]}) lleva metadatos {m}")
             continue
         if re.search(r"\.(woff2?|ico)$", ruta) or ruta.startswith("datos/biblia/"): continue
-        t = b.decode("utf-8", "replace")
+        if ruta.lower().endswith(".pdf"):
+            t = texto_pdf(b, ruta)   # los bytes de un PDF están comprimidos: se revisa su texto visible
+        else:
+            t = b.decode("utf-8", "replace")
         for nombre, patron in SECRETOS.items():
             for x in re.findall(patron, t):
                 fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}); valor omitido")
@@ -220,7 +236,7 @@ def repositorio(solo_candidato=False):
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")) and ruta != FORMULARIO_PDF: fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
     autores = set(git("log", "--format=%ae%n%ce", *alcance).split())
     for c in autores:
         if not CORREOS_OK.search(c): aviso("autor de commits con correo visible; valor omitido (activa «Keep my email addresses private» en GitHub)")
@@ -229,8 +245,6 @@ def repositorio(solo_candidato=False):
 
 
 TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}
-# Excepción documentada: el formulario de inscripción (PDF oficial) imprime la cuenta bancaria de la Cofradía, que el patrón de teléfono detecta. Solo se exime la comprobación de teléfonos en ese archivo; el resto del historial se revisa igual.
-FORMULARIO_PDF = "documentos/solicitud-inscripcion-cofradia.pdf"   # ficticios, usados en las pruebas
 PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
 
 
