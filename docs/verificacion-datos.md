@@ -48,3 +48,8 @@ Datos identificativos y fiscales (NIF, responsable): solicitados, pendientes de 
 - Datos identificativos y fiscales (NIF, responsable del tratamiento).
 - Confirmar si «Dolorosa» de la galería (`clemencia-rostro.jpg`) es Nuestra Señora de la Clemencia.
 - Autor de las cinco fotos sin autor identificado y autorización de uso de todas las fotografías.
+
+## Decisiones de la fase final (16 de diciembre de 2026)
+
+- **Fotografía de portada:** se mantiene la fotografía actual de María Simón, con su composición y sin modificaciones. Crédito en el aviso legal (ES y GL). Motivo: preferencia expresa del responsable. **No se ha verificado por escrito la autorización de publicación de la autora.** Si no existe, sustituir por la fotografía autorizada del archivo de la Cofradía que se elija.
+- **Dominio canónico:** las etiquetas canónicas, el mapa del sitio y los datos estructurados apuntan todavía a `edgaarfdez.github.io/misericordia-viveiro/`. Cambiarlos a `misericordiaviveiro.com` requiere revisar a la vez las comprobaciones de rutas y el flujo de publicación (ver PR de cambio de dominio, pendiente del DNS).
