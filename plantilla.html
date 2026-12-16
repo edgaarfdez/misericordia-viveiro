@@ -43,6 +43,9 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Antes eran atributos style="…" en línea: como clases, la CSP no necesita 'unsafe-inline'. !important reproduce la prioridad que tenía el estilo en línea */
 .u-abs{position:absolute!important}.u-obj25{object-position:50% 25%!important}.u-obj12{object-position:50% 12%!important}.u-ft43{aspect-ratio:4/3!important;margin-bottom:18px!important}.u-mdir{margin:8px 0 18px!important}.u-m0{margin:0!important}.u-notfecha{color:var(--hachon)!important;margin-top:10px!important}.u-mt18{margin-top:18px!important}.u-hachon{color:var(--hachon)!important}.u-notatel{margin:12px auto 0!important;color:#cdbfba!important}.u-mb8{margin-bottom:8px!important}.u-m8{margin:8px 0!important}.u-escudo{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 6px 16px #000)!important}.u-mt8{margin-top:8px!important}.u-block{display:block!important}
+/* Foco visible también en el botón de menú y en los enlaces de idioma (WCAG 2.4.7) */
+:is(.burger,.idiomas a,.lang a,a,button):focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
+.ics-ayuda{margin-top:14px;font-size:14px}.ics-ayuda summary{cursor:pointer;font-weight:600}.ics-ayuda ul{padding-left:20px;margin:10px 0}.ics-ayuda li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -142,8 +145,8 @@ main:focus{outline:none}
       <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
       <li><a href="galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
       <!--si:juegos--><li><a href="juegos/manager/"><span class="es">Manager</span><span class="gl">Manager</span></a></li><!--/si:juegos-->
-      <li><a href="hermandad/"><span class="es">Hermandad</span><span class="gl">Irmandade</span> <span class="flecha">▼</span></a>
-        <ul><li><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li><li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
+      <li><a href="hermandad/"><span class="es">Cofrades</span><span class="gl">Confrades</span> <span class="flecha">▼</span></a>
+        <ul><li><a href="hermandad/#hazte-cofrade"><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></a></li><li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li></ul></li>
       <li><a href="contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
     </ul>
     <div class="cajon-pie">
@@ -247,7 +250,7 @@ main:focus{outline:none}
 <nav class="accesos" aria-label="Accesos" data-es-label="Accesos" data-gl-label="Accesos">
   <a class="acceso" href="procesion/"><img src="img/galeria/hachones-calle.jpg" alt="" loading="lazy"><div><b><span class="es">Procesión</span><span class="gl">Procesión</span></b><span><span class="es">Horario, itinerario y cortejo</span><span class="gl">Horario, itinerario e cortexo</span></span></div></a>
   <a class="acceso" href="la-cofradia/#titulares"><img class="u-obj25" src="img/galeria/ecce-homo-rostro.jpg" alt="" loading="lazy"><div><b>Sagrados Titulares</b><span>Santísimo Ecce-Homo<br>Nuestra Señora de la Clemencia</span></div></a>
-  <a class="acceso" href="hermandad/#hazte-hermano"><img src="img/galeria/capirotes-escudo.jpg" alt="" loading="lazy"><div><b><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></b><span><span class="es">Únete a la Cofradía</span><span class="gl">Únete á Confraría</span></span></div></a>
+  <a class="acceso" href="hermandad/#hazte-cofrade"><img src="img/galeria/capirotes-escudo.jpg" alt="" loading="lazy"><div><b><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></b><span><span class="es">Únete a la Cofradía</span><span class="gl">Únete á Confraría</span></span></div></a>
 </nav>
 <style>
 .cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3.4vw,44px);padding-block:clamp(36px,5vw,64px)}
@@ -303,9 +306,19 @@ main:focus{outline:none}
       <div class="caja cal"><h2 class="cajah"><span class="es">Agenda y cultos</span><span class="gl">Axenda e cultos</span></h2><div class="pad">
         <div class="cab"><button type="button" id="mesAnt" aria-label="Mes anterior" data-es-label="Mes anterior" data-gl-label="Mes anterior">‹</button><b id="mesTit"></b><button type="button" id="mesSig" aria-label="Mes siguiente" data-es-label="Mes siguiente" data-gl-label="Mes seguinte">›</button></div>
         <div class="dias" id="dias"></div>
-        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, {{misa_dias_es}} {{misa_hora}} (punto)</span><span class="gl">Eucaristía, {{misa_dias_gl}} {{misa_hora}} (punto)</span></span></div>
+        <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, {{misa_dias_es}} {{misa_hora}}</span><span class="gl">Eucaristía, {{misa_dias_gl}} {{misa_hora}}</span></span></div>
         <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
         <a class="btn icsb" id="ics" href="calendario.ics" download hidden><span class="es">Descargar el calendario de cultos y actos (.ics)</span><span class="gl">Descargar o calendario de cultos e actos (.ics)</span></a></div></div>
+    <details class="ics-ayuda"><summary><span class="es">Suscribirse al calendario (se actualiza solo)</span><span class="gl">Subscribirse ao calendario (actualízase só)</span></summary>
+      <p><span class="es">La descarga copia el calendario una sola vez y no recibe cambios. Suscribirse lo mantiene al día: la aplicación vuelve a leerlo sola, con la frecuencia que decida cada aplicación.</span><span class="gl">A descarga copia o calendario unha soa vez e non recibe cambios. Subscribirse mantena ao día: a aplicación volve lelo sola, coa frecuencia que decida cada aplicación.</span></p>
+      <ul>
+        <li><b>iPhone y iPad:</b> <span class="es">pulsa «Suscribirse» en el enlace (abre Safari o Calendario) y confirma. Alternativa: Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito, y pega la dirección.</span><span class="gl">preme «Subscribirse» na ligazón (abre Safari ou Calendario) e confirma. Alternativa: Axustes → Calendario → Contas → Engadir conta → Outra → Engadir calendario subscrito, e pega o enderezo.</span></li>
+        <li><b>Mac:</b> <span class="es">en Calendario, menú Archivo → Nueva suscripción a calendario, y pega la dirección.</span><span class="gl">en Calendario, menú Arquivo → Nova subscrición a calendario, e pega o enderezo.</span></li>
+        <li><b>Android, Google Calendar:</b> <span class="es">Google Calendar no permite suscribirse desde la app; hazlo desde el navegador: Otros calendarios → + → Desde URL, y pega la dirección de descarga (https).</span><span class="gl">Google Calendar non permite subscribirse desde a app; faino desde o navegador: Outros calendarios → + → Desde URL, e pega o enderezo de descarga (https).</span></li>
+        <li><b>Outlook:</b> <span class="es">Añadir calendario → Suscribirse desde la web, y pega la dirección de descarga (https).</span><span class="gl">Engadir calendario → Subscribirse desde a web, e pega o enderezo de descarga (https).</span></li>
+      </ul>
+      <p><a id="suscribir" href="#"><span class="es">Dirección para suscribirse (webcal)</span><span class="gl">Enderezo para subscribirse (webcal)</span></a> · <a id="ics-https" href="#"><span class="es">Dirección de descarga (https)</span><span class="gl">Enderezo de descarga (https)</span></a></p>
+    </details>
     </aside>
   </div>
 </section>
@@ -361,11 +374,11 @@ h2.h3{font-size:25px}
     <div class="bloque dos" id="historia">
       <div>
         <svg class="orn"><use href="#orn"/></svg>
-        <h2><span class="es">Una hermandad joven para una devoción antigua</span><span class="gl">Unha irmandade nova para unha devoción antiga</span></h2>
+        <h2><span class="es">Una cofradía joven para una devoción antigua</span><span class="gl">Unha confraría nova para unha devoción antiga</span></h2>
         <p class="es">La Cofradía de la Misericordia nace para vivir y transmitir la Misericordia acompañando a sus Sagrados Titulares. Es una tradición de fe, servicio y compromiso que no se limita a la Semana Santa: se mantiene viva durante todo el año.</p>
         <p class="gl">A Confraría da Misericordia nace para vivir e transmitir a Misericordia acompañando aos seus Sagrados Titulares. É unha tradición de fe, servizo e compromiso que non se limita á Semana Santa: mantense viva durante todo o ano.</p>
-        <p class="es">La fundó en 2006 un grupo de jóvenes de Viveiro que estudiaban en Santiago de Compostela. Querían dar mayor protagonismo devocional al Santísimo Ecce-Homo de la Misericordia, una talla anónima del siglo XVII ya venerada en su capilla, sacándolo en procesión por las calles de la ciudad. En marzo de 2026 superaba los 600 hermanos.</p>
-        <p class="gl">Fundouna en 2006 un grupo de mozos de Viveiro que estudaban en Santiago de Compostela. Querían darlle maior protagonismo devocional ao Santísimo Ecce-Homo da Misericordia, unha talla anónima do século XVII xa venerada na súa capela, sacándoo en procesión polas rúas da cidade. En marzo de 2026 superaba os 600 irmáns.</p>
+        <p class="es">La fundó en 2006 un grupo de jóvenes de Viveiro que estudiaban en Santiago de Compostela. Querían dar mayor protagonismo devocional al Santísimo Ecce-Homo de la Misericordia, una talla anónima del siglo XVII ya venerada en su capilla, sacándolo en procesión por las calles de la ciudad. En marzo de 2026 superaba los 600 cofrades.</p>
+        <p class="gl">Fundouna en 2006 un grupo de mozos de Viveiro que estudaban en Santiago de Compostela. Querían darlle maior protagonismo devocional ao Santísimo Ecce-Homo da Misericordia, unha talla anónima do século XVII xa venerada na súa capela, sacándoo en procesión polas rúas da cidade. En marzo de 2026 superaba os 600 confrades.</p>
       </div>
       <ol class="linea">
         <li><span class="a">2006</span><span class="es">Fundación de la Cofradía por estudiantes vivarienses en Santiago.</span><span class="gl">Fundación da Confraría por estudantes viveirenses en Santiago.</span></li>
@@ -395,8 +408,8 @@ h2.h3{font-size:25px}
       <div>
         <svg class="orn"><use href="#orn"/></svg>
         <h2><span class="es">Capilla de la Misericordia</span><span class="gl">Capela da Misericordia</span></h2>
-        <p class="es">Situada en el corazón de Viveiro, la capilla es lugar de oración y encuentro de la hermandad. Guarda imágenes y enseres de valor histórico y espiritual, acoge los actos de la Cofradía durante todo el año y, cada Jueves Santo, ve salir la Procesión de la Misericordia.</p>
-        <p class="gl">Situada no corazón de Viveiro, a capela é lugar de oración e encontro da irmandade. Garda imaxes e enseres de valor histórico e espiritual, acolle os actos da Confraría durante todo o ano e, cada Xoves Santo, ve saír a Procesión da Misericordia.</p>
+        <p class="es">Situada en el corazón de Viveiro, la capilla es lugar de oración y encuentro de la cofradía. Guarda imágenes y enseres de valor histórico y espiritual, acoge los actos de la Cofradía durante todo el año y, cada Jueves Santo, ve salir la Procesión de la Misericordia.</p>
+        <p class="gl">Situada no corazón de Viveiro, a capela é lugar de oración e encontro da confraría. Garda imaxes e enseres de valor histórico e espiritual, acolle os actos da Confraría durante todo o ano e, cada Xoves Santo, ve saír a Procesión da Misericordia.</p>
         <p class="es"><strong>Eucaristía todos los {{misa_dias_es}} a las {{misa_hora}}</strong> en la capilla.</p>
         <p class="gl"><strong>Eucaristía todos os {{misa_dias_gl}} ás {{misa_hora}}</strong> na capela.</p>
         <p class="es">Las velas que encienden los devotos dan testimonio de la devoción al Santísimo Ecce-Homo, especialmente intensa el primer viernes de marzo, día de las «Tres Gracias».</p>
@@ -470,22 +483,22 @@ h2.h3{font-size:25px}
 </section>
 
 <section class="vista" data-vista="hermandad" id="hermandad" hidden>
-  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Hermandad</span><span class="gl">Irmandade</span></div>
-    <h1><span class="es">Hermandad</span><span class="gl">Irmandade</span></h1>
-    <div class="subnav"><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></div></div></div>
+  <div class="cabpag"><div class="in"><div class="miga"><a href="./">Inicio</a> › <span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></div>
+    <h1><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></h1>
+    <div class="subnav"><a href="hermandad/#hazte-cofrade"><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></a><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></div></div></div>
   <div class="in">
-    <div class="bloque dos" id="hazte-hermano">
-      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></h2>
-        <p class="es">Ser hermano es participar en la vida de la Cofradía: en sus cultos, en sus actos y, cada Jueves Santo, en la Procesión de la Misericordia. Es compartir fe y fraternidad con cientos de hermanos.</p>
-        <p class="gl">Ser irmán é participar na vida da Confraría: nos seus cultos, nos seus actos e, cada Xoves Santo, na Procesión da Misericordia. É compartir fe e fraternidade con centos de irmáns.</p>
+    <div class="bloque dos" id="hazte-cofrade">
+      <div><svg class="orn"><use href="#orn"/></svg><h2><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></h2>
+        <p class="es">Ser cofrade es participar en la vida de la Cofradía: en sus cultos, en sus actos y, cada Jueves Santo, en la Procesión de la Misericordia. Es compartir fe y fraternidad con cientos de cofrades.</p>
+        <p class="gl">Ser confrade é participar na vida da Confraría: nos seus cultos, nos seus actos e, cada Xoves Santo, na Procesión da Misericordia. É compartir fe e fraternidade con centos de confrades.</p>
         <ol class="pasos">
-          <li><span class="k"><span>1</span></span><span><strong><span class="es">Pide el formulario</span><span class="gl">Pide o formulario</span></strong><br><span class="es">Escríbenos por WhatsApp y te enviaremos la solicitud de inscripción.</span><span class="gl">Escríbenos por WhatsApp e enviarémosche a solicitude de inscrición.</span></span></li>
-          <li><span class="k"><span>2</span></span><span><strong><span class="es">Entrégalo relleno</span><span class="gl">Entrégao cuberto</span></strong><br><span class="es">La Cofradía te indicará cómo hacérselo llegar.</span><span class="gl">A Confraría indicarache como facerllo chegar.</span></span></li>
-          <li><span class="k"><span>3</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como hermano.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como irmán.</span></span></li>
+          <li><span class="k"><span>1</span></span><span><strong><span class="es">Descárgalo</span><span class="gl">Descárgao</span></strong><br><span class="es">Descarga el formulario de solicitud de inscripción en PDF.</span><span class="gl">Descarga o formulario de solicitude de inscrición en PDF.</span></span></li>
+          <li><span class="k"><span>2</span></span><span><strong><span class="es">Imprímelo y rellénalo</span><span class="gl">Imprímeo e cubre</span></strong><br><span class="es">Completa tus datos y la forma de pago, y fírmalo.</span><span class="gl">Completa os teus datos e a forma de pago, e asína.</span></span></li><li><span class="k"><span>3</span></span><span><strong><span class="es">Entrégalo impreso</span><span class="gl">Entrégao impreso</span></strong><br><span class="es">Llévalo impreso a la Capilla de la Misericordia.</span><span class="gl">Lévao impreso á Capela da Misericordia.</span></span></li>
+          <li><span class="k"><span>4</span></span><span><strong><span class="es">Cuota y confirmación</span><span class="gl">Cota e confirmación</span></strong><br><span class="es">Recibirás las instrucciones para abonar la cuota anual y la confirmación de tu alta como cofrade.</span><span class="gl">Recibirás as instrucións para aboar a cota anual e a confirmación da túa alta como confrade.</span></span></li>
         </ol></div>
       <div class="promo"><div class="etq u-hachon"><span class="es">Cuota anual</span><span class="gl">Cota anual</span></div><div class="n"><!--si:cuota_confirmada--><span>{{cuota}}</span><!--/si:cuota_confirmada--></div>
         <p><span class="es">La fija la Asamblea General de cofrades.</span><span class="gl">Fíxaa a Asemblea Xeral de confrades.</span></p>
-        <a class="btn lleno es" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20hacerme%20hermano/a%20de%20la%20Cofrad%C3%ADa%20de%20la%20Misericordia.%20%C2%BFMe%20pod%C3%A9is%20enviar%20el%20formulario%20de%20inscripci%C3%B3n%3F">Solicitar formulario por WhatsApp</a><a class="btn lleno gl" href="https://wa.me/{{whatsapp}}?text=Ola%2C%20quero%20facerme%20irm%C3%A1n/irm%C3%A1%20da%20Confrar%C3%ADa%20da%20Misericordia.%20Podedes%20enviarme%20o%20formulario%20de%20inscrici%C3%B3n%3F">Solicitar formulario por WhatsApp</a>
+        <a class="btn lleno es" href="documentos/solicitud-inscripcion-cofradia.pdf" download>Descargar formulario (PDF)</a><a class="btn lleno gl" href="documentos/solicitud-inscripcion-cofradia.pdf" download>Descargar formulario (PDF)</a>
         <p class="nota u-notatel">{{telefono}}</p></div>
     </div>
     <div class="bloque dos" id="grupo-joven">
@@ -507,13 +520,13 @@ h2.h3{font-size:25px}
     <p class="es">Esta web es de la Cofradía de la Misericordia de Viveiro, con sede en la Capilla de la Misericordia, {{direccion}}, {{localidad}}. Contacto: WhatsApp <a href="https://wa.me/{{whatsapp}}">{{telefono}}</a>, correo electrónico <a href="mailto:miserviveiro@gmail.com">miserviveiro@gmail.com</a>.</p>
     <p class="gl">Esta web é da Confraría da Misericordia de Viveiro, con sede na Capela da Misericordia, {{direccion}}, {{localidad}}. Contacto: WhatsApp <a href="https://wa.me/{{whatsapp}}">{{telefono}}</a>, correo electrónico <a href="mailto:miserviveiro@gmail.com">miserviveiro@gmail.com</a>.</p>
     <h2 id="privacidad"><span class="es">Privacidad</span><span class="gl">Privacidade</span></h2>
-    <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte hermano), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como hermano. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
-    <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte irmán), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como irmán. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
+    <p class="es">La web no tiene formularios ni pide datos personales. Si escribes a la Cofradía por WhatsApp (por ejemplo, para hacerte cofrade), la Cofradía recibe tu número y tu mensaje y los usa solo para atender tu petición y, en su caso, gestionar tu alta como cofrade. WhatsApp es un servicio de Meta con su propia política de privacidad. Para consultar, corregir o borrar tus datos, escribe por ese mismo canal.</p>
+    <p class="gl">A web non ten formularios nin pide datos persoais. Se lle escribes á Confraría por WhatsApp (por exemplo, para facerte confrade), a Confraría recibe o teu número e a túa mensaxe e úsaos só para atender a túa petición e, se é o caso, xestionar a túa alta como confrade. WhatsApp é un servizo de Meta coa súa propia política de privacidade. Para consultar, corrixir ou borrar os teus datos, escribe por esa mesma canle.</p>
     <h2 id="cookies"><span class="es">Cookies y servicios externos</span><span class="gl">Cookies e servizos externos</span></h2>
     <p class="es">La web no instala cookies ni carga vídeos, scripts, fuentes ni imágenes de terceros: todo se sirve desde la propia web. Solo usa estos servicios:</p>
     <p class="gl">A web non instala cookies nin carga vídeos, scripts, tipos de letra nin imaxes de terceiros: todo se serve desde a propia web. Só usa estes servizos:</p>
     <ul class="servicios">
-      <li><b>GitHub Pages</b> <span class="es">— aloja la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— aloxa a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
+      <li><b>Alojamiento de la web</b> <span class="es">— el servicio que sirve la web; como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP).</span><span class="gl">— o servizo que serve a web; como calquera servidor, rexistra datos técnicos das visitas (como o enderezo IP).</span></li>
       <li><b><span class="es">Preferencia de idioma</span><span class="gl">Preferencia de lingua</span></b> <span class="es">— si eliges castellano o gallego, se guarda solo en tu navegador (almacenamiento local, no es una cookie) para recordarlo la próxima vez.</span><span class="gl">— se escolles castelán ou galego, gárdase só no teu navegador (almacenamento local, non é unha cookie) para lembralo a próxima vez.</span></li>
     </ul>
     <p class="es">Los enlaces a Instagram, Facebook, X, WhatsApp y Google Maps llevan a esos servicios, que tienen sus propias políticas.</p>
@@ -531,7 +544,7 @@ h2.h3{font-size:25px}
       <h2><span class="es">¿Por dónde contactar?</span><span class="gl">Por onde contactar?</span></h2>
       <dl class="canales">
         <dt><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp · <a href="https://wa.me/{{whatsapp}}">{{telefono}}</a></dt>
-        <dd><span class="es">Inscripciones de hermanos, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span><span class="gl">Inscricións de irmáns, Grupo mozo e calquera consulta á Confraría. É a canle de contacto directo.</span></dd>
+        <dd><span class="es">Inscripciones de cofrades, Grupo joven y cualquier consulta a la Cofradía. Es el canal de contacto directo.</span><span class="gl">Inscricións de confrades, Grupo mozo e calquera consulta á Confraría. É a canle de contacto directo.</span></dd>
         <dt>Correo electrónico</dt><dd><a href="mailto:miserviveiro@gmail.com">miserviveiro@gmail.com</a></dd>
         <dt><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="es">Redes sociales</span><span class="gl">Redes sociais</span></dt>
         <dd><span class="es">Fotos, actualidad y avisos del día a día:</span><span class="gl">Fotos, actualidade e avisos do día a día:</span><br><a href="{{instagram}}">Instagram · @cofradiamisericordiaviveiro</a><br><a href="{{facebook}}">Facebook · coframisericordia</a><br><a href="{{x}}">X · @eccehomoviveiro</a></dd>
@@ -686,7 +699,7 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
           <li><a href="noticias/"><span class="es">Noticias</span><span class="gl">Novas</span></a></li>
           <li><a href="galeria/"><span class="es">Galería</span><span class="gl">Galería</span></a></li>
           <!--si:juegos--><li><a href="juegos/manager/"><span class="es">Cofradía Manager 3.0</span><span class="gl">Cofradía Manager 3.0</span></a></li><!--/si:juegos-->
-          <li><a href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a></li>
+          <li><a href="hermandad/#hazte-cofrade"><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></a></li>
           <li><a href="hermandad/#grupo-joven"><span class="es">Grupo joven</span><span class="gl">Grupo mozo</span></a></li>
           <li><a href="contacto/"><span class="es">Contacto</span><span class="gl">Contacto</span></a></li>
           <li><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></li>
@@ -696,7 +709,7 @@ html:not(.js) .tramos button{cursor:default}html:not(.js) #recPlay{display:none}
         <h2><svg><use href="#i-wa"/></svg><span class="es">Contacto</span><span class="gl">Contacto</span></h2>
         <a class="wa2" href="https://wa.me/{{whatsapp}}"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>{{telefono}}</b><span class="es">Escríbenos por WhatsApp</span><span class="gl">Escríbenos por WhatsApp</span></span></a>
         <p><span class="es">Inscripciones, Grupo joven o cualquier consulta sobre la Cofradía.</span><span class="gl">Inscricións, Grupo mozo ou calquera consulta sobre a Confraría.</span></p>
-        <a class="btn lleno u-mt8" href="hermandad/#hazte-hermano"><span class="es">Hazte hermano</span><span class="gl">Faite irmán</span></a>
+        <a class="btn lleno u-mt8" href="hermandad/#hazte-cofrade"><span class="es">Hazte cofrade</span><span class="gl">Fai-te confrade</span></a>
       </section>
     </div>
     <div class="legal"><span>© <span id="anio"></span> <span class="es">Cofradía de la Misericordia · Viveiro</span><span class="gl">Confraría da Misericordia · Viveiro</span></span><span><span class="es">Fotografías: María Simón · Archivo fotográfico de la Cofradía</span><span class="gl">Fotografías: María Simón · Arquivo fotográfico da Confraría</span></span><a href="aviso-legal/#privacidad"><span class="es">Aviso legal y privacidad</span><span class="gl">Aviso legal e privacidade</span></a></div>
@@ -906,6 +919,8 @@ const pintarCal = () => {
   const conf = prox.filter(e => !e.pendiente);
   // Cada idioma descarga su propio calendario (ES en la raíz, GL en /gl/): la ruta sale de la raíz de esta página
   $("ics").href = RR + "calendario.ics";
+  $("ics-https").href = new URL(RR + "calendario.ics", location.href).href;
+  $("suscribir").href = $("ics-https").href.replace(/^https:/, "webcal:");
   $("ics").hidden = !conf.length;
 };
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });

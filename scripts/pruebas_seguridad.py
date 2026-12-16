@@ -33,7 +33,7 @@ DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "w
                    "schema.org", "policies.google.com", "www.vaticannews.va",
                    "github.com", "creativecommons.org"}
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
-EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}
+EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics", "pdf"}   # pdf: solo la solicitud de inscripción (documentos/), sin acciones ni enlaces
 
 
 # ---------------------------------------------------------------- utilidades
@@ -220,7 +220,7 @@ def repositorio(solo_candidato=False):
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")) and ruta != FORMULARIO_PDF: fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
     autores = set(git("log", "--format=%ae%n%ce", *alcance).split())
     for c in autores:
         if not CORREOS_OK.search(c): aviso("autor de commits con correo visible; valor omitido (activa «Keep my email addresses private» en GitHub)")
@@ -228,7 +228,9 @@ def repositorio(solo_candidato=False):
     print(f"Repositorio: {len(vistos)} objetos del historial y {n_img} imágenes revisados en {ambito}")
 
 
-TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}   # ficticios, usados en las pruebas
+TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}
+# Excepción documentada: el formulario de inscripción (PDF oficial) imprime la cuenta bancaria de la Cofradía, que el patrón de teléfono detecta. Solo se exime la comprobación de teléfonos en ese archivo; el resto del historial se revisa igual.
+FORMULARIO_PDF = "documentos/solicitud-inscripcion-cofradia.pdf"   # ficticios, usados en las pruebas
 PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
 
 
