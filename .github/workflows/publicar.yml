@@ -187,6 +187,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Comprobaciones en navegador (secciones, idioma, menú, visor, plano, CSP)
         run: python scripts/comprobar.py --sitio _site
+      - name: Evangelio en la página (fuente remota, respaldo y copia local)
+        run: python scripts/pruebas_evangelio_web.py _site
       - name: Seguridad en navegador (XSS con datos y direcciones manipuladas, CSP y Trusted Types aplicadas)
         run: python scripts/pruebas_seguridad.py --navegador _site
       - name: "[Aviso] El vídeo de YouTube funciona con la CSP estricta (red real)"
@@ -199,6 +201,29 @@ jobs:
       - name: "[Informe] Cabeceras y archivos que sirve la web pública"
         continue-on-error: true
         run: python scripts/pruebas_seguridad.py --publica "https://misericordiaviveiro.com/"
+
+  promover:
+    # La rama «produccion» solo avanza con un commit que ha pasado TODAS las pruebas, también las de navegador.
+    # Para que Netlify publique únicamente lo probado: Project configuration → Build & deploy → Production branch.
+    name: Avanzar la rama produccion (solo lo probado)
+    needs: [construir, navegador]
+    if: ${{ !cancelled() && needs.construir.result == 'success' && needs.navegador.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write            # solo avanza la rama produccion, sin forzar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: ${{ needs.construir.outputs.commit }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Avanzar produccion sin reescribir historial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::add-mask::$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/produccion
 
   desplegar:
     name: Publicar en GitHub Pages
@@ -249,8 +274,8 @@ jobs:
         run: python scripts/verificar_publicacion.py --url "$URL" --commit "$COMMIT" --sha256 "$HUELLA" --manifiesto "$MANIFIESTO" --espera 600
 
   produccion:
-    # Netlify publica por su cuenta y puede saltarse días (scripts/netlify_ignorar.py): aquí se vigila que el
-    # dominio oficial siga sirviendo el Evangelio de hoy. Si falla, GitHub avisa por correo al responsable.
+    # El dominio oficial no se vuelve a publicar por el Evangelio (scripts/netlify_ignorar.py): la página lo lee de
+    # GitHub. Aquí se vigila que la web pública pida esa fuente y que la fuente tenga el día de hoy.
     name: Vigilar el dominio oficial
     if: github.event_name == 'schedule'
     runs-on: ubuntu-24.04
@@ -267,8 +292,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
-      - name: El dominio oficial trae el Evangelio de hoy
-        run: python scripts/verificar_publicacion.py --url https://misericordiaviveiro.com/ --solo-evangelio --espera 300
+      - name: La web oficial lee la fuente diaria
+        run: curl -fsS --retry 5 --retry-delay 20 https://misericordiaviveiro.com/ | grep -q "https://edgaarfdez.github.io/misericordia-viveiro/datos/evangelio.json"
+      - name: La fuente diaria trae el Evangelio de hoy
+        run: python scripts/verificar_publicacion.py --url https://edgaarfdez.github.io/misericordia-viveiro/ --solo-evangelio --espera 300
 
   avisar:
     name: Avisar al responsable

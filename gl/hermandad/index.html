@@ -2,7 +2,7 @@
 <html lang="gl" data-lang="gl" data-raiz="../../" data-rutas="gl/" data-alt-es="../../hermandad/" data-alt-gl="../../gl/hermandad/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-PyP39cJJtCCEVu1IXdbqpKfaksOb+jNYO/eqZOaFwQo='; style-src 'sha256-fHfHlmKD2VX1GsHZdvxgQzsi7grt7j7Ox8LDFFRADT0=' 'sha256-4bj4ekCCBDD/ohPC/hmcylDpvk3tthNdi325l2bQEr0=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-lgQymTjkqcamDq4PIZF6VfyXe+JT2qNGg59g92FGCV0=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-/JEP2YuU3U8trvp7hiTSEOJ7c3crtT47kC2ezABoq/o=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-pFaxenDCi5ayy3Z6XEbZtywNK1ZKMpnzb4G1UgHUGzM='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-AmD1Y/4WDCd+T4V/V378bybknBWV9slj2sa/VqIxwlI='; style-src 'sha256-fHfHlmKD2VX1GsHZdvxgQzsi7grt7j7Ox8LDFFRADT0=' 'sha256-4bj4ekCCBDD/ohPC/hmcylDpvk3tthNdi325l2bQEr0=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-lgQymTjkqcamDq4PIZF6VfyXe+JT2qNGg59g92FGCV0=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-/JEP2YuU3U8trvp7hiTSEOJ7c3crtT47kC2ezABoq/o=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-pFaxenDCi5ayy3Z6XEbZtywNK1ZKMpnzb4G1UgHUGzM='; img-src 'self'; font-src 'self'; connect-src 'self' https://edgaarfdez.github.io https://raw.githubusercontent.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q!=="es"&&q!=="gl")q=null;if(r.dataset.altEs){if(q&&q!==r.dataset.lang){var s=new URLSearchParams(location.search);s.delete("lang");s=s.toString();location.replace(new URL(r.getAttribute("data-alt-"+q),location.href).pathname+(s?"?"+s:"")+location.hash)}}else{var l=q||(location.pathname.indexOf((r.dataset.raiz||"/")+"gl/")===0?"gl":"es");r.dataset.lang=l;r.lang=l;r.dataset.rutas=l==="gl"?"gl/":""}})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
@@ -1008,7 +1008,27 @@ const pintarEvangelio = () => {
   });
   $("evFuente").textContent = texto.length ? (gl ? "Texto en castelán · Biblia de Torres Amat (1836)" : "Biblia de Torres Amat (1836)") : "";
 };
-fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
+// Fuentes: la copia publicada con la web (respaldo sin terceros) y la que la tarea diaria actualiza en GitHub,
+// que no gasta publicaciones del alojamiento. Se pinta lo local enseguida y se completa al llegar lo remoto.
+const EV_REMOTA = "https://edgaarfdez.github.io/misericordia-viveiro/datos/evangelio.json";
+const EV_RESPALDO = "https://raw.githubusercontent.com/edgaarfdez/misericordia-viveiro/main/datos/evangelio.json";
+// Solo se aceptan días con la forma esperada; el resto se descarta (todo se pinta con textContent)
+const evDias = x => Object.fromEntries(Object.entries((x && x.dias) || {}).filter(([k, d]) =>
+  /^\d{4}-\d\d-\d\d$/.test(k) && d && typeof d.cita === "string" && d.cita.length > 0 && d.cita.length < 120 &&
+  (d.liturgia == null || typeof d.liturgia === "string") &&
+  Array.isArray(d.texto) && d.texto.length < 200 && d.texto.every(t => typeof t === "string" && t.length < 5000)));
+const evLeer = url => {
+  const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 6000);
+  return fetch(url, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: corte.signal })
+    .then(r => r.ok ? r.json() : null).then(evDias).catch(() => ({})).finally(() => clearTimeout(reloj));
+};
+let evLocal = {}, evFuera = {};
+const evJuntar = () => { EV = { dias: { ...evLocal, ...evFuera } }; pintarEvangelio(); };
+const evPrimero = evLeer(R + "datos/evangelio.json").then(d => { evLocal = d; evJuntar(); });
+evLeer(EV_REMOTA).then(async d => {
+  if (!d[hoyMadrid]) d = { ...(await evLeer(EV_RESPALDO)), ...d };
+  evFuera = d; await evPrimero; evJuntar();
+});
 
 
 // Plano del recorrido: elegir un tramo, o recorrerlo entero con una luz que avanza

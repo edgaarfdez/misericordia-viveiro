@@ -12,7 +12,9 @@ def ok(c, m):
     if not c: fallos.append(m)
 
 toml = (RAIZ / "netlify.toml").read_text(encoding="utf-8")
-ok('command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site"' in toml, "netlify.toml: compilación igual que GitHub Pages")
+ok('command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site && ' in toml, "netlify.toml: compilación igual que GitHub Pages")
+for prueba in ("comprobar.py --sitio _site --sin-navegador", "pruebas_netlify.py _site", "pruebas_netlify_ignorar.py", "pruebas_calendario.test.mjs", "pruebas_evangelio.py"):
+    ok(prueba in re.search(r'^\s*command = "(.*)"$', toml, re.M).group(1), f"netlify.toml: no publica si falla {prueba}")
 ok('publish = "_site"' in toml, "netlify.toml: publica la carpeta _site")
 ok('NODE_VERSION = "22"' in toml and 'PYTHON_VERSION = "3.12"' in toml, "netlify.toml: versiones de Node y Python fijadas")
 ok("X-Frame-Options" in toml and "nosniff" in toml, "netlify.toml: cabeceras de seguridad presentes")

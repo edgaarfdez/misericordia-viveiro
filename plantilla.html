@@ -969,7 +969,27 @@ const pintarEvangelio = () => {
   });
   $("evFuente").textContent = texto.length ? (gl ? "Texto en castelán · Biblia de Torres Amat (1836)" : "Biblia de Torres Amat (1836)") : "";
 };
-fetch(R + "datos/evangelio.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(x => { EV = x; pintarEvangelio(); }).catch(() => pintarEvangelio());
+// Fuentes: la copia publicada con la web (respaldo sin terceros) y la que la tarea diaria actualiza en GitHub,
+// que no gasta publicaciones del alojamiento. Se pinta lo local enseguida y se completa al llegar lo remoto.
+const EV_REMOTA = "https://edgaarfdez.github.io/misericordia-viveiro/datos/evangelio.json";
+const EV_RESPALDO = "https://raw.githubusercontent.com/edgaarfdez/misericordia-viveiro/main/datos/evangelio.json";
+// Solo se aceptan días con la forma esperada; el resto se descarta (todo se pinta con textContent)
+const evDias = x => Object.fromEntries(Object.entries((x && x.dias) || {}).filter(([k, d]) =>
+  /^\d{4}-\d\d-\d\d$/.test(k) && d && typeof d.cita === "string" && d.cita.length > 0 && d.cita.length < 120 &&
+  (d.liturgia == null || typeof d.liturgia === "string") &&
+  Array.isArray(d.texto) && d.texto.length < 200 && d.texto.every(t => typeof t === "string" && t.length < 5000)));
+const evLeer = url => {
+  const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 6000);
+  return fetch(url, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: corte.signal })
+    .then(r => r.ok ? r.json() : null).then(evDias).catch(() => ({})).finally(() => clearTimeout(reloj));
+};
+let evLocal = {}, evFuera = {};
+const evJuntar = () => { EV = { dias: { ...evLocal, ...evFuera } }; pintarEvangelio(); };
+const evPrimero = evLeer(R + "datos/evangelio.json").then(d => { evLocal = d; evJuntar(); });
+evLeer(EV_REMOTA).then(async d => {
+  if (!d[hoyMadrid]) d = { ...(await evLeer(EV_RESPALDO)), ...d };
+  evFuera = d; await evPrimero; evJuntar();
+});
 
 
 // Plano del recorrido: elegir un tramo, o recorrerlo entero con una luz que avanza

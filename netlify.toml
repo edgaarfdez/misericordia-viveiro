@@ -1,10 +1,11 @@
 # Configuración activa de Netlify (https://misericordiaviveiro.com). Netlify publica la rama main.
 
 [build]
-  # Mismo proceso que GitHub Pages: genera las páginas y empaqueta solo lo público en _site/.
-  command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site"
+  # Genera, empaqueta solo lo público en _site/ y pasa las pruebas sin conexión: si una falla, no se publica
+  # y sigue en línea la versión anterior.
+  command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site && python3 scripts/comprobar.py --sitio _site --sin-navegador && python3 scripts/pruebas_netlify.py _site && python3 scripts/pruebas_netlify_ignorar.py && node --test scripts/pruebas_calendario.test.mjs && python3 scripts/pruebas_evangelio.py"
   publish = "_site"
-  # Salida 0 = no publicar. Ahorra créditos cuando el único cambio es el Evangelio y la copia publicada aún tiene días.
+  # Salida 0 = no publicar. Ahorra créditos cuando no cambia la web (Evangelio del robot, documentación, tareas).
   ignore = "python3 scripts/netlify_ignorar.py"
 
 [build.environment]

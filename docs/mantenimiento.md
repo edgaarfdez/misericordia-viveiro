@@ -10,13 +10,22 @@
 | WordPress.com | Registrador del dominio y DNS. A `75.2.60.5`; CNAME `www` → `misericordiaviveiro.netlify.app` |
 
 **Cambiar algo:** crear una rama, abrir un pull request, esperar las pruebas en verde, revisar la vista previa de Netlify y fusionar.
-Las pruebas de GitHub **no frenan a Netlify**: un cambio subido directamente a `main` se publica aunque fallen (Netlify solo
-se detiene si falla la compilación; entonces sigue la versión anterior). Por eso, siempre pull request.
+
+**Freno a publicaciones defectuosas.** La compilación de Netlify pasa las pruebas sin conexión (`netlify.toml`): si fallan,
+sigue en línea la versión anterior. Las pruebas de navegador y de seguridad corren en GitHub y avanzan la rama
+`produccion` solo cuando pasan **todas**. Para que Netlify publique únicamente esa rama: Netlify → Project configuration →
+Build & deploy → Continuous deployment → Branches and deploy contexts → **Production branch: `produccion`**.
+Mientras siga en `main`, las pruebas de navegador no frenan a Netlify: usar siempre pull request.
+
+**Evangelio sin publicaciones.** La tarea diaria guarda `datos/evangelio.json` y lo publica en GitHub Pages. La web lo lee
+desde allí (respaldo: `raw.githubusercontent.com`; último recurso: la copia publicada con la web, que muestra el último día
+disponible con un aviso). El Evangelio no gasta créditos de Netlify. No desactivar GitHub Pages ni hacer privado el
+repositorio: la web perdería la fuente diaria.
 
 **Créditos de Netlify.** En el plan gratuito por créditos, cada publicación en producción cuesta 15 de 300 al mes (las vistas
-previas, 0) y al agotarse se pausan las webs. Compruébalo en Netlify → Usage & billing. `scripts/netlify_ignorar.py` evita
-publicar cuando solo cambia el Evangelio y la web publicada aún tiene 2 días o más por delante (publica cada 5 días, aprox.).
-Cada pull request fusionado es una publicación: agrupa los cambios.
+previas, 0) y al agotarse se pausan las webs. También consumen el tráfico y las peticiones. Compruébalo en Netlify →
+Usage & billing. `scripts/netlify_ignorar.py` no publica si solo cambian el Evangelio, la documentación o las tareas de
+GitHub. Cada pull request que cambie la web es una publicación: agrupa los cambios.
 
 ## Tareas habituales
 
@@ -40,9 +49,9 @@ Después de cualquier cambio en datos o plantilla: `node scripts/paginas.mjs` y 
 
 | Síntoma | Dónde mirar |
 |---|---|
-| La web no cambia | Netlify → Deploys. «Canceled» tras un commit del Evangelio es normal (ahorro) |
+| La web no cambia | Netlify → Deploys. «Canceled» tras un commit del Evangelio o de documentación es normal (ahorro) |
 | Publicación fallida | Netlify → Deploys → registro; y GitHub → Actions → «Publicar web» |
-| No aparece el Evangelio de hoy | GitHub → Actions → «Publicar web» (trabajos «Evangelio» y «Vigilar el dominio oficial»). Luego Netlify → Trigger deploy |
+| No aparece el Evangelio de hoy | GitHub → Actions → «Publicar web» (trabajos «Evangelio» y «Vigilar el dominio oficial»). Comprobar que https://edgaarfdez.github.io/misericordia-viveiro/datos/evangelio.json tiene el día |
 | Web pausada | Netlify → Usage & billing (créditos agotados) |
 
 Las tareas programadas de GitHub se desactivan tras 60 días sin actividad en el repositorio y avisan por correo antes.

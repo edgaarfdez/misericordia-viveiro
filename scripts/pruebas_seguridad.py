@@ -23,7 +23,7 @@ CSP_EXACTA = {   # directiva → fuentes permitidas además de las huellas sha25
     "default-src": {"'none'"},
     "script-src": set(),
     "style-src": set(),
-    "img-src": {"'self'"}, "font-src": {"'self'"}, "connect-src": {"'self'"}, "media-src": {"'self'"},
+    "img-src": {"'self'"}, "font-src": {"'self'"}, "connect-src": {"'self'", "https://edgaarfdez.github.io", "https://raw.githubusercontent.com"}, "media-src": {"'self'"},
     "object-src": {"'none'"}, "base-uri": {"'none'"}, "form-action": {"'none'"},
     "upgrade-insecure-requests": set(), "require-trusted-types-for": {"'script'"},
 }
@@ -245,7 +245,7 @@ def repositorio(solo_candidato=False):
 
 
 TELEFONOS_DE_PRUEBA = {"600000000", "600123456"}
-PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
+PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "promover": {"contents"}, "desplegar": {"pages", "id-token"}, "avisar": {"issues"}}}
 
 
 # ---------------------------------------------------------------- 3. navegador
