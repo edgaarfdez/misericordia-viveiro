@@ -81,6 +81,18 @@ No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no de
 - Museo Digital: partir de la copia, catalogando cada foto (año, acto, autor, autorización) con los campos de `datos/galeria.json`
   antes de publicarla.
 
+## Copias de seguridad (16-12-2026)
+
+Guardadas y verificadas en el ordenador del administrador, carpeta «Copias web Cofradia 2026-12-16»: repositorio completo,
+código, web publicada, webs antiguas, exportación de WordPress y biblioteca multimedia. La copia del repositorio es
+privada (contiene datos antiguos): no subirla a carpetas compartidas. `SUMAS-SHA256.txt` permite comprobar que están íntegras.
+
+## Créditos de Netlify
+
+Cada publicación en producción cuesta 15 de los 300 créditos mensuales; las pruebas de ramas y pull requests no cuestan.
+El 16-12-2026 quedaban 56,7 hasta la renovación del 22-12-2026. Si se agotan, la web se pausa (no hay cargos).
+Juntar los cambios en una sola publicación. Los cambios que solo tocan el Evangelio o la documentación no publican.
+
 ## Google y Bing
 
 Configurados el 16-12-2026: propiedad verificada en Search Console, sitemap leído (20 páginas) e importación en Bing.
@@ -96,7 +108,7 @@ Para repetirlo desde cero, sin tocar el DNS:
 El 16-12-2026 se retiró una rama antigua que contenía datos de contacto que no debían ser públicos; antes se guardó una copia
 privada completa del repositorio. `scripts/historico-revisado.txt` ya no contiene excepciones para datos reales, y la
 auditoría revisa también los teléfonos de las páginas HTML. Las copias internas de los pull requests cerrados solo puede
-retirarlas el soporte de GitHub (solicitado aparte).
+retirarlas el soporte de GitHub (solicitado el 16-12-2026, caso #5162289; comprobar su respuesta).
 
 Si la auditoría sale en rojo, es un hallazgo nuevo: retirar el dato, no apuntarlo como excepción.
 
