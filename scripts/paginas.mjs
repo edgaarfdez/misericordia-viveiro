@@ -76,8 +76,8 @@ const PAGINAS = [
     desc: "Avisos, comunicados y actualidad de la Cofradía de la Misericordia de Viveiro." },
   { ruta: "galeria/", vista: "galeria", titulo: "Galería", og: "galeria", gl: { titulo: "Galería", desc: "Fotografías do Santísimo Ecce-Homo, Nosa Señora da Clemencia, o cortexo e a Capela da Misericordia na Semana Santa de Viveiro." },
     desc: "Fotografías del Santísimo Ecce-Homo, Nuestra Señora de la Clemencia, el cortejo y la Capilla de la Misericordia en la Semana Santa de Viveiro." },
-  { ruta: "hermandad/", vista: "hermandad", titulo: "Hermandad", og: "hermandad", gl: { titulo: "Irmandade", desc: "Como facerse irmán da Confraría da Misericordia de Viveiro e Grupo mozo." },
-    desc: "Cómo hacerse hermano de la Cofradía de la Misericordia de Viveiro y Grupo joven." },
+  { ruta: "hermandad/", vista: "hermandad", titulo: "Hazte cofrade", og: "hermandad", gl: { titulo: "Fai-te confrade", desc: "Como facerse confrade da Confraría da Misericordia de Viveiro e Grupo mozo." },
+    desc: "Cómo hacerse cofrade de la Cofradía de la Misericordia de Viveiro y Grupo joven." },
   { ruta: "contacto/", vista: "contacto", titulo: "Contacto", og: "contacto", gl: { titulo: "Contacto", desc: "Como contactar coa Confraría da Misericordia de Viveiro: WhatsApp, redes sociais e sede na Capela da Misericordia." },
     desc: "Cómo contactar con la Cofradía de la Misericordia de Viveiro: WhatsApp, redes sociales y sede en la Capilla de la Misericordia." },
   { ruta: "aviso-legal/", vista: "legal", titulo: "Aviso legal y privacidad", og: "inicio", gl: { titulo: "Aviso legal e privacidade", desc: "Aviso legal, privacidade e servizos externos da web da Confraría da Misericordia de Viveiro." },
@@ -95,8 +95,8 @@ const PAGINAS = [
   { ruta: "404.html", vista: "error", titulo: "Página no encontrada", og: "inicio", noindex: true,
     desc: "La dirección que buscas no existe o ha cambiado." }
 ];
-const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Hermandad", contacto: "Contacto", legal: "Aviso legal y privacidad", juegos: "Juegos", manager: "Cofradía Manager 3.0" },
-  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Irmandade", contacto: "Contacto", legal: "Aviso legal e privacidade", juegos: "Xogos", manager: "Cofradía Manager 3.0" } };
+const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion: "Procesión", noticias: "Noticias", galeria: "Galería", hermandad: "Cofrades", contacto: "Contacto", legal: "Aviso legal y privacidad", juegos: "Juegos", manager: "Cofradía Manager 3.0" },
+  gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Confrades", contacto: "Contacto", legal: "Aviso legal e privacidade", juegos: "Xogos", manager: "Cofradía Manager 3.0" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
 const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";

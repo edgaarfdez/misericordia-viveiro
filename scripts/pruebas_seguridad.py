@@ -33,7 +33,7 @@ DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "w
                    "schema.org", "policies.google.com", "www.vaticannews.va",
                    "github.com", "creativecommons.org"}
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
-EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}
+EXTENSIONES = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics", "pdf"}   # pdf: solo la solicitud de inscripción (documentos/), sin acciones ni enlaces
 
 
 # ---------------------------------------------------------------- utilidades

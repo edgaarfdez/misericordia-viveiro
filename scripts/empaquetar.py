@@ -22,7 +22,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 INCLUIR_JUEGOS = "--incluir-juegos" in sys.argv   # solo entornos internos (generado con JUEGOS_DEV=1)
 argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
 DESTINO = Path(argumentos[0] if argumentos else RAIZ / "_site").resolve()
-CARPETAS = ["img", "fuentes"]
+CARPETAS = ["img", "fuentes", "documentos"]   # documentos: solicitud de inscripción en PDF
 ARCHIVOS = ["index.html", "404.html", "sitemap.xml", "robots.txt", "datos/evangelio.json", "calendario.ics", "gl/calendario.ics"]
 EXCLUIR_RAIZ = {"scripts", "docs", "datos", "img", "fuentes", ".git", ".github", "_site", "_dev", "node_modules"} | ({"juegos"} if not INCLUIR_JUEGOS else set())
 # Los juegos se retiran de la web pública (se migran a la aplicación): sus rutas no entran en el paquete, en ningún idioma
@@ -85,7 +85,7 @@ for prohibido in ["scripts", "docs", "plantilla.html", "LEEME.md", "datos/biblia
         errores.append(f"no debe publicarse: {prohibido}")
 paginas = sorted(str(p.relative_to(DESTINO)) for p in DESTINO.rglob("index.html"))
 # Solo tipos de archivo esperados y ningún archivo oculto (.env, .git…)
-PERMITIDOS = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics"}   # ics: calendario descargable (texto, sin código)
+PERMITIDOS = {"html", "xml", "txt", "json", "jpg", "jpeg", "png", "webp", "woff2", "ics", "pdf"}   # ics: calendario descargable; pdf: solo documentos/ (solicitud de inscripción, sin acciones ni enlaces)
 for p in DESTINO.rglob("*"):
     r = p.relative_to(DESTINO)
     if any(x.startswith(".") for x in r.parts):

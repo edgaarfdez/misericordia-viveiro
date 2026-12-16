@@ -171,7 +171,8 @@ def comprobar_enlaces():
     if not re.search(r'id="reloj"[^>]*data-inicio="\d{4}-', ini): fallo("portada: la cuenta atrás necesita data-inicio para pintarse antes del arranque")
     if "fuentes/source-serif" in ini or 'family:"Source Serif' in ini: fallo("se usa la fuente original sin recortar (debe ser Serif Misericordia)")
     herm = (SITIO / "hermandad/index.html").read_text()
-    if not re.search(r'href="https://wa\.me/\d+\?text=[^"]+"', herm): fallo("hermandad: falta el enlace de inscripción por WhatsApp")
+    if not re.search(r'href="(\.\./)?documentos/solicitud-inscripcion-cofradia\.pdf"', herm): fallo("hermandad: falta el enlace de descarga del formulario de inscripción")
+    if not (SITIO / "documentos/solicitud-inscripcion-cofradia.pdf").is_file(): fallo("falta el PDF del formulario de inscripción en el paquete")
 
 # ---------- 3. Navegador ----------
 def servidor():
