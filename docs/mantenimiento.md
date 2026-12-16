@@ -27,6 +27,9 @@ previas, 0) y al agotarse se pausan las webs. También consumen el tráfico y la
 Usage & billing. `scripts/netlify_ignorar.py` no publica si solo cambian el Evangelio, la documentación o las tareas de
 GitHub. Cada pull request que cambie la web es una publicación: agrupa los cambios.
 
+**Semana Santa.** Netlify gratuito aguanta, según cálculo, unas 17.000 páginas vistas al mes sin publicar nada (ver
+`cloudflare.md`, que compara la alternativa sin límite de tráfico). Revisar Usage & billing en febrero y en Semana Santa.
+
 ## Tareas habituales
 
 Después de cualquier cambio en datos o plantilla: `node scripts/paginas.mjs` y `python3 scripts/comprobar.py`.
@@ -73,7 +76,7 @@ No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no de
 
 - WordPress (`misericordiaviveiro.wordpress.com`) y el blog (`misericordiaviveiro.blogspot.com`): no borrar.
 - Copia: GitHub → Actions → «Copia de la web antigua» → ejecución → artefacto `copia-web-antigua`. **Caduca a los 90 días:
-  descárgalo y guárdalo en el archivo de la Cofradía.** Para la biblioteca completa, además: WordPress → Herramientas → Exportar.
+  descárgalo y guárdalo en Drive → Cofradía Misericordia → «Archivo histórico web».** Para la biblioteca completa, además: WordPress → Herramientas → Exportar.
 - Redirecciones de las direcciones antiguas: `netlify.toml`.
 - Museo Digital: partir de la copia, catalogando cada foto (año, acto, autor, autorización) con los campos de `datos/galeria.json`
   antes de publicarla.
