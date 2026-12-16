@@ -6,6 +6,7 @@ El informe completo con mediciones, del 6 de diciembre de 2026, está en el info
 
 | Medida | Por qué | Dónde |
 |---|---|---|
+| **El arranque va en tareas cortas** (`await ceder()` en `iniciar`) | Menos bloqueo del hilo principal en móvil: en laboratorio, el 16-12-2026, TBT de 276 a 97 ms y rendimiento móvil de 92 a 97 (mediana de 5 pasadas); ordenador 100 | `plantilla.html` |
 | **Primero se pinta, después se arranca.** El JavaScript principal se ejecuta justo después del primer pintado | La foto de portada no espera a que se rellenen noticias, agenda o calendario | `plantilla.html` (`iniciar`) |
 | El idioma se fija en la cabecera, antes de pintar | Evita que el gallego aparezca un instante en castellano | Primer `<script>` de `plantilla.html` |
 | La foto del Evangelio y la cuenta atrás ya vienen en el HTML | Su hueco existe desde el primer pintado: nada se desplaza (CLS 0) | `paginas.mjs` y el script junto a `#reloj` |

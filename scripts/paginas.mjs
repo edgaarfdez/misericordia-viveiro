@@ -341,7 +341,9 @@ function pagina(p, l = "es") {
       .format(process.env.EVANGELIO_AHORA ? new Date(process.env.EVANGELIO_AHORA) : new Date()).split("-").map(Number);
     const fotos = GALERIA.fotos, n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(2026, 0, 1)) / 86400000);
     const f = fotos[((n % fotos.length) + fotos.length) % fotos.length], ruta = "galeria/" + f.archivo, m = IMG[ruta];
-    const ALT = { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
+    const ALT = l === "gl"
+      ? { ecce: "Santísimo Ecce-Homo da Misericordia", clemencia: "Nosa Señora da Clemencia", cortejo: "Procesión da Misericordia", capilla: "Capela da Misericordia" }
+      : { ecce: "Santísimo Ecce-Homo de la Misericordia", clemencia: "Nuestra Señora de la Clemencia", cortejo: "Procesión de la Misericordia", capilla: "Capilla de la Misericordia" };
     if (m && h.includes('<img id="evFoto"')) {
       const visible = !/<section class="vista" data-vista="inicio"[^>]*\shidden>/.test(h);   // en Inicio: se carga ya
       h = h.replace('<source type="image/webp" id="evSrc" ', `<source type="image/webp" id="evSrc" ${visible ? "srcset" : "data-srcset"}="${srcset(ruta)}" `);
