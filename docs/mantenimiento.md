@@ -83,7 +83,22 @@ No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no de
 
 ## Google y Bing
 
-1. https://search.google.com/search-console → Añadir propiedad → **Dominio** → `misericordiaviveiro.com`.
-2. Copiar el registro TXT que muestre y añadirlo en WordPress.com → Domains → DNS records (sin tocar los demás) → Verificar.
+Sin tocar el DNS:
+
+1. https://search.google.com/search-console → Añadir propiedad → **Prefijo de URL** → `https://misericordiaviveiro.com/`.
+2. Elegir «Etiqueta HTML», copiar solo el valor de `content="…"` en `datos/sitio.json` → `verificacion.google`, publicar y pulsar Verificar.
 3. Sitemaps → enviar `https://misericordiaviveiro.com/sitemap.xml`.
-4. Bing: https://www.bing.com/webmasters → **Import from Google Search Console**.
+4. Bing: https://www.bing.com/webmasters → **Import from Google Search Console** (o su etiqueta en `verificacion.bing`).
+
+## Historial de Git
+
+La tarea «Auditar referencias de Git» sale en rojo (diciembre de 2026). `main` y `produccion` están limpias: lo señalado está solo en
+la rama `cmv3-fase-01-identidad` (páginas generadas con una dirección de correo antigua y teléfonos de prueba). Los pull
+requests antiguos (#10 a #19) conservan copias que solo el soporte de GitHub puede retirar. Opciones, ninguna aplicada:
+dejarlo así; guardar una copia de la rama y borrarla (destructivo, y contiene trabajo de Misericordia Manager que no está en
+`main`); o una excepción para esas versiones concretas. No reescribir historial ni añadir excepciones sin decidirlo.
+
+## Cambiar la rama de producción en Netlify
+
+Project configuration → Build & deploy → Continuous deployment → Branches and deploy contexts: **Production branch**
+`produccion`, y en **Branch deploys** añadir `main` (si no, los pull requests hacia `main` dejan de tener vista previa).

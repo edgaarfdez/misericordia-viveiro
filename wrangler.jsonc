@@ -1,0 +1,7 @@
+// Cloudflare (Workers static assets), solo para la prueba: Netlify no lee este archivo. Ver docs/cloudflare.md.
+{
+  "name": "misericordiaviveiro",
+  "compatibility_date": "2026-09-01",
+  "build": { "command": "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site && python3 scripts/cloudflare_archivos.py _site" },
+  "assets": { "directory": "_site", "not_found_handling": "404-page" }
+}
