@@ -18,7 +18,18 @@ ok('NODE_VERSION = "22"' in toml and 'PYTHON_VERSION = "3.12"' in toml, "netlify
 ok("X-Frame-Options" in toml and "nosniff" in toml, "netlify.toml: cabeceras de seguridad presentes")
 ok("Content-Security-Policy" in toml and "frame-ancestors 'none'" in toml, "netlify.toml: frame-ancestors 'none' (la CSP completa va en <meta>)")
 ok("youtube" not in toml.lower(), "netlify.toml: sin orígenes de YouTube")
-ok("[[redirects]]" not in toml, "netlify.toml: sin redirecciones no aprobadas")
+import tomllib
+reglas = tomllib.loads(toml).get("redirects", [])
+ok(len(reglas) == len({r["from"] for r in reglas}) and all(r["status"] == 301 for r in reglas), "redirecciones: 301 y sin orígenes repetidos")
+ok(all(r["to"] not in ("/", "https://misericordiaviveiro.com/") for r in reglas), "redirecciones: ninguna manda a Inicio")
+ok('ignore = "python3 scripts/netlify_ignorar.py"' in toml, "netlify.toml: omite publicaciones que solo gastarían créditos")
+if PAQUETE.is_dir():
+    for r in reglas:
+        if not r["to"].startswith("/"):
+            continue
+        ruta, _, ancla = r["to"].partition("#")
+        f = PAQUETE / ruta.lstrip("/") / ("index.html" if ruta.endswith("/") else "")
+        ok(f.is_file() and (not ancla or f'id="{ancla}"' in f.read_text(encoding="utf-8")), f"redirección {r['from']} → {r['to']}: el destino existe")
 if PAQUETE.is_dir():
     ok((PAQUETE / "404.html").is_file(), "paquete: 404.html presente")
     ok(not (PAQUETE / "juegos").exists(), "paquete: no contiene juegos")

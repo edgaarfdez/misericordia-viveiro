@@ -1,10 +1,11 @@
-# PROPUESTA — no activa. Se copiará a la raíz del repositorio solo en el encargo de migración.
-# Netlify lee este archivo de la raíz al conectar el repositorio; hasta entonces no tiene efecto.
+# Configuración activa de Netlify (https://misericordiaviveiro.com). Netlify publica la rama main.
 
 [build]
   # Mismo proceso que GitHub Pages: genera las páginas y empaqueta solo lo público en _site/.
   command = "node scripts/paginas.mjs && python3 scripts/empaquetar.py _site"
   publish = "_site"
+  # Salida 0 = no publicar. Ahorra créditos cuando el único cambio es el Evangelio y la copia publicada aún tiene días.
+  ignore = "python3 scripts/netlify_ignorar.py"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -22,9 +23,7 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Content-Security-Policy = "frame-ancestors 'none'"
 
-# Los juegos no están en el paquete público: sus rutas deben dar 404 (la página 404 la sirve Netlify
-# desde /404.html automáticamente). No hay redirecciones que mantener: la web nunca publicó otras rutas.
-# Añadir aquí solo redirecciones aprobadas y verificadas con el paquete real.
+# Los juegos no están en el paquete público: sus rutas dan 404 (Netlify sirve /404.html).
 
 [[headers]]
   # Los archivos de imágenes, fuentes y datos cambian poco: caché larga; el HTML siempre se revalida.
@@ -39,3 +38,96 @@
 
 # Las páginas (HTML) se sirven sin extensión (/procesion/); sin caché larga para no quedar desfasadas
 # tras cada actualización del Evangelio. Netlify revalida el HTML por defecto.
+
+# La copia en netlify.app redirige al dominio oficial para no duplicar contenido (www lo redirige Netlify).
+[[redirects]]
+  from = "https://misericordiaviveiro.netlify.app/*"
+  to = "https://misericordiaviveiro.com/:splat"
+  status = 301
+  force = true
+
+# Direcciones de la antigua web de WordPress → página equivalente (nunca todo a Inicio).
+[[redirects]]
+  from = "/que-es"
+  to = "/la-cofradia/"
+  status = 301
+[[redirects]]
+  from = "/historia"
+  to = "/la-cofradia/#historia"
+  status = 301
+[[redirects]]
+  from = "/titulares"
+  to = "/la-cofradia/#titulares"
+  status = 301
+[[redirects]]
+  from = "/sede"
+  to = "/la-cofradia/#sede"
+  status = 301
+[[redirects]]
+  from = "/dia-y-hora"
+  to = "/procesion/#dia-hora"
+  status = 301
+[[redirects]]
+  from = "/itinerario"
+  to = "/procesion/#itinerario"
+  status = 301
+[[redirects]]
+  from = "/bandas"
+  to = "/procesion/#bandas"
+  status = 301
+[[redirects]]
+  from = "/hazte-hermano"
+  to = "/hermandad/#hazte-cofrade"
+  status = 301
+[[redirects]]
+  from = "/como-unirse"
+  to = "/hermandad/#hazte-cofrade"
+  status = 301
+[[redirects]]
+  from = "/formulario"
+  to = "/hermandad/#hazte-cofrade"
+  status = 301
+[[redirects]]
+  from = "/ventajas"
+  to = "/hermandad/#hazte-cofrade"
+  status = 301
+[[redirects]]
+  from = "/grupo-joven"
+  to = "/hermandad/#grupo-joven"
+  status = 301
+[[redirects]]
+  from = "/avisos"
+  to = "/noticias/"
+  status = 301
+[[redirects]]
+  from = "/comunicados"
+  to = "/noticias/"
+  status = 301
+[[redirects]]
+  from = "/actividades"
+  to = "/noticias/"
+  status = 301
+[[redirects]]
+  from = "/archivo-historico"
+  to = "/noticias/"
+  status = 301
+[[redirects]]
+  from = "/fotografias"
+  to = "/galeria/"
+  status = 301
+[[redirects]]
+  from = "/videos"
+  to = "/galeria/"
+  status = 301
+[[redirects]]
+  from = "/contacto-2"
+  to = "/contacto/"
+  status = 301
+[[redirects]]
+  from = "/feed"
+  to = "/noticias/"
+  status = 301
+[[redirects]]
+  from = "/wp-content/uploads/2026/03/solicitude-de-inscripcion-.pdf"
+  to = "/documentos/solicitud-inscripcion-cofradia.pdf"
+  status = 301

@@ -1,3 +1,5 @@
+> **Documento histórico:** la migración a Netlify ya está hecha. El procedimiento vigente es `docs/mantenimiento.md`.
+
 # Guía paso a paso: lanzamiento de la web en Netlify
 
 Esta guía es para hacerla tú, sin conocimientos técnicos. Cada paso dice dónde pulsar, qué escribir y cómo comprobar que ha salido bien.

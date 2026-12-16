@@ -1,3 +1,5 @@
+> **Documento histórico:** la migración a Netlify ya está hecha. El procedimiento vigente es `docs/mantenimiento.md`.
+
 # Guía de migración a Netlify (preparada, no ejecutada)
 
 Estado: **preparada**. No se ha migrado nada, no se ha cambiado el DNS y **GitHub Pages sigue activo**.

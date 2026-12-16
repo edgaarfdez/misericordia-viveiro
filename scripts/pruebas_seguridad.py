@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 RAIZ = Path(__file__).resolve().parent.parent
-PREFIJO = "/misericordia-viveiro/"
+PREFIJO = "/"
 fallos, avisos = [], []
 def fallo(m): fallos.append(m)
 def aviso(m): avisos.append(m)
@@ -29,7 +29,7 @@ CSP_EXACTA = {   # directiva → fuentes permitidas además de las huellas sha25
 }
 CON_HUELLAS = {"script-src", "style-src"}
 # Dominios externos revisados a los que enlaza la web (un dominio nuevo debe revisarse y añadirse aquí)
-DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "www.google.com", "edgaarfdez.github.io",
+DOMINIOS_ENLACE = {"wa.me", "www.instagram.com", "www.facebook.com", "x.com", "www.google.com", "misericordiaviveiro.com",
                    "schema.org", "policies.google.com", "www.vaticannews.va",
                    "github.com", "creativecommons.org"}
 HTTP_PERMITIDOS = {"http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"}
@@ -250,7 +250,7 @@ PERMISOS_ESCRITURA = {"publicar.yml": {"evangelio": {"contents"}, "desplegar": {
 
 # ---------------------------------------------------------------- 3. navegador
 def servir(sitio: Path):
-    tmp = Path(tempfile.mkdtemp()); (tmp / PREFIJO.strip("/")).symlink_to(sitio)
+    tmp = sitio
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
         def send_error(self, code, message=None, explain=None):

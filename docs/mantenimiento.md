@@ -1,0 +1,77 @@
+# Mantenimiento de misericordiaviveiro.com
+
+## Cómo se publica
+
+| Pieza | Función |
+|---|---|
+| GitHub `edgaarfdez/misericordia-viveiro`, rama `main` | Fuente de la web |
+| Netlify, proyecto `misericordiaviveiro` | Sirve https://misericordiaviveiro.com al recibir cambios en `main` |
+| GitHub Actions «Publicar web» | Evangelio diario, pruebas y copia de respaldo en GitHub Pages |
+| WordPress.com | Registrador del dominio y DNS. A `75.2.60.5`; CNAME `www` → `misericordiaviveiro.netlify.app` |
+
+**Cambiar algo:** crear una rama, abrir un pull request, esperar las pruebas en verde, revisar la vista previa de Netlify y fusionar.
+Las pruebas de GitHub **no frenan a Netlify**: un cambio subido directamente a `main` se publica aunque fallen (Netlify solo
+se detiene si falla la compilación; entonces sigue la versión anterior). Por eso, siempre pull request.
+
+**Créditos de Netlify.** En el plan gratuito por créditos, cada publicación en producción cuesta 15 de 300 al mes (las vistas
+previas, 0) y al agotarse se pausan las webs. Compruébalo en Netlify → Usage & billing. `scripts/netlify_ignorar.py` evita
+publicar cuando solo cambia el Evangelio y la web publicada aún tiene 2 días o más por delante (publica cada 5 días, aprox.).
+Cada pull request fusionado es una publicación: agrupa los cambios.
+
+## Tareas habituales
+
+Después de cualquier cambio en datos o plantilla: `node scripts/paginas.mjs` y `python3 scripts/comprobar.py`.
+
+| Tarea | Qué editar |
+|---|---|
+| Publicar una noticia | `datos/noticias.json`, al principio, con `es` y `gl` (ver LEEME.md) |
+| Añadir fotografías | Original en `img/galeria/`, ficha en `datos/galeria.json`, `python3 scripts/imagenes.py`. Solo fotos autorizadas |
+| Horario de cultos | `datos/sitio.json` → `semanal` y `sin_culto` |
+| Nueva Semana Santa | `datos/sitio.json` → `procesion` (inicio, fin, confirmada, anio_confirmada); `datos/recorrido.json` si cambia el itinerario; una noticia |
+| Calendario | Se calcula solo (`docs/calendario.md`); cambios puntuales en `datos/calendario-excepciones.json` |
+
+## Recuperar una versión anterior
+
+1. Netlify → Deploys → elegir un despliegue que funcionaba → **Publish deploy** (no gasta créditos).
+2. Para que no vuelva a publicarse el fallo, revertir el cambio en GitHub (botón **Revert** del pull request).
+3. Netlify bloquea la publicación automática tras restaurar si se pulsa **Lock**; recuerda desbloquearla.
+
+## Si algo falla
+
+| Síntoma | Dónde mirar |
+|---|---|
+| La web no cambia | Netlify → Deploys. «Canceled» tras un commit del Evangelio es normal (ahorro) |
+| Publicación fallida | Netlify → Deploys → registro; y GitHub → Actions → «Publicar web» |
+| No aparece el Evangelio de hoy | GitHub → Actions → «Publicar web» (trabajos «Evangelio» y «Vigilar el dominio oficial»). Luego Netlify → Trigger deploy |
+| Web pausada | Netlify → Usage & billing (créditos agotados) |
+
+Las tareas programadas de GitHub se desactivan tras 60 días sin actividad en el repositorio y avisan por correo antes.
+
+## Dominio
+
+Registrado en WordPress.com el 04-03-2026. **Caduca el 04-03-2027**, tres semanas antes del Jueves Santo (25-03-2027).
+Comprobar en WordPress.com → Upgrades → Domains que la renovación automática está activa y la tarjeta vigente.
+No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no dependen de él.
+
+## Salud general, una vez al mes
+
+- La portada muestra el Evangelio de hoy y el candado HTTPS.
+- GitHub → Actions en verde; Issues sin avisos abiertos.
+- Netlify → Usage: créditos restantes.
+- Search Console: errores de cobertura.
+
+## Webs anteriores
+
+- WordPress (`misericordiaviveiro.wordpress.com`) y el blog (`misericordiaviveiro.blogspot.com`): no borrar.
+- Copia: GitHub → Actions → «Copia de la web antigua» → ejecución → artefacto `copia-web-antigua`. **Caduca a los 90 días:
+  descárgalo y guárdalo en el archivo de la Cofradía.** Para la biblioteca completa, además: WordPress → Herramientas → Exportar.
+- Redirecciones de las direcciones antiguas: `netlify.toml`.
+- Museo Digital: partir de la copia, catalogando cada foto (año, acto, autor, autorización) con los campos de `datos/galeria.json`
+  antes de publicarla.
+
+## Google y Bing
+
+1. https://search.google.com/search-console → Añadir propiedad → **Dominio** → `misericordiaviveiro.com`.
+2. Copiar el registro TXT que muestre y añadirlo en WordPress.com → Domains → DNS records (sin tocar los demás) → Verificar.
+3. Sitemaps → enviar `https://misericordiaviveiro.com/sitemap.xml`.
+4. Bing: https://www.bing.com/webmasters → **Import from Google Search Console**.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://edgaarfdez.github.io/misericordia-viveiro/sitemap.xml
+Sitemap: https://misericordiaviveiro.com/sitemap.xml

@@ -127,6 +127,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils && pdftotext -v
       - name: Pruebas del Evangelio sin conexión (fallos de la fuente, respuestas manipuladas, cambios de hora)
         run: python scripts/pruebas_evangelio.py
+      - name: Pruebas del ahorro de publicaciones en Netlify
+        run: python scripts/pruebas_netlify_ignorar.py
       - name: evangelio.json válido e íntegro
         run: python scripts/evangelio.py --comprobar-archivo
       - name: Seguridad del candidato (tareas, acciones fijadas, secretos e historial)
@@ -141,6 +143,8 @@ jobs:
       - name: Empaquetar lo que se publica
         id: paquete
         run: python scripts/empaquetar.py _site
+      - name: Configuración de Netlify y redirecciones
+        run: python scripts/pruebas_netlify.py _site
       - name: Datos y enlaces del paquete
         run: python scripts/comprobar.py --sitio _site --sin-navegador
       - name: Seguridad del paquete (CSP, URLs, sumideros de XSS, metadatos de las fotos)
@@ -194,7 +198,7 @@ jobs:
         run: python scripts/evangelio.py --solo-comprobar --estado estado-pr.json && cat estado-pr.json
       - name: "[Informe] Cabeceras y archivos que sirve la web pública"
         continue-on-error: true
-        run: python scripts/pruebas_seguridad.py --publica "https://edgaarfdez.github.io/misericordia-viveiro/"
+        run: python scripts/pruebas_seguridad.py --publica "https://misericordiaviveiro.com/"
 
   desplegar:
     name: Publicar en GitHub Pages
@@ -243,6 +247,28 @@ jobs:
           HUELLA: ${{ needs.construir.outputs.evangelio_sha256 }}
           MANIFIESTO: ${{ needs.construir.outputs.manifiesto }}
         run: python scripts/verificar_publicacion.py --url "$URL" --commit "$COMMIT" --sha256 "$HUELLA" --manifiesto "$MANIFIESTO" --espera 600
+
+  produccion:
+    # Netlify publica por su cuenta y puede saltarse días (scripts/netlify_ignorar.py): aquí se vigila que el
+    # dominio oficial siga sirviendo el Evangelio de hoy. Si falla, GitHub avisa por correo al responsable.
+    name: Vigilar el dominio oficial
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            datos/biblia
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: El dominio oficial trae el Evangelio de hoy
+        run: python scripts/verificar_publicacion.py --url https://misericordiaviveiro.com/ --solo-evangelio --espera 300
 
   avisar:
     name: Avisar al responsable
