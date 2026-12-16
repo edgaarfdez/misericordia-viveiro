@@ -25,14 +25,14 @@ Orden tras cualquier cambio: `python3 scripts/imagenes.py` (solo si hay fotos nu
 
 Los enlaces antiguos con `#` (`…/#procesion`, `…/#noticia-nueva-web`) siguen funcionando: llevan a la dirección nueva. Dentro de la web se cambia de sección sin recargar, pero cada dirección existe como archivo y se puede compartir o abrir directamente.
 
-La dirección pública está en `SITIO`, al principio de `scripts/paginas.mjs`. Si la Cofradía estrena dominio propio, cambia esa línea y vuelve a generar: se actualizan las direcciones canónicas, las de redes sociales y el mapa de la web.
+La dirección oficial está en `SITIO`, al principio de `scripts/paginas.mjs`. De ella salen las direcciones canónicas, las de redes sociales y el mapa de la web.
 
 ## Buscadores y redes sociales
 
 - Cada página tiene su título, descripción, dirección canónica (siempre sin `?lang=` ni otros parámetros, para que no cuenten como páginas distintas) e imagen para compartir de 1200×630 (`img/og/`).
 - Datos estructurados (schema.org) solo con lo que ya publica la web: nombre, logotipo, redes sociales, Capilla de la Misericordia en Viveiro, migas de pan y fecha de las noticias. **No** se marca la procesión como evento mientras la hora no esté confirmada.
-- `sitemap.xml` lista todas las páginas. Se puede enviar en Google Search Console (propiedad de prefijo de URL `https://edgaarfdez.github.io/misericordia-viveiro/`).
-- `robots.txt`: los buscadores solo lo leen en la raíz de un dominio, así que en `github.io/misericordia-viveiro/` no tiene efecto (no impide nada: todo es indexable). Empezará a contar si la web pasa a un dominio propio.
+- `sitemap.xml` lista todas las páginas. Se puede enviar en Google Search Console (propiedad de prefijo de URL `https://misericordiaviveiro.com/`).
+- `robots.txt` apunta al mapa de la web en el dominio oficial.
 
 ## Fotos y velocidad
 
@@ -107,16 +107,9 @@ La web tiene una dirección por idioma: castellano en la raíz y galego bajo `gl
 
 Ver `docs/rendimiento.md`: qué hace rápida la primera pantalla, qué tener en cuenta al añadir fotos o contenido a Inicio, cómo medir (Actions → **Medir rendimiento**) y lo que se evaluó y no se aplicó.
 
-## Publicar gratis en GitHub Pages
+## Publicación y mantenimiento
 
-1. Crea un repositorio en GitHub (por ejemplo `misericordiaviveiro`) y sube todos estos archivos.
-2. En el repositorio: Settings → Pages → Source: «Deploy from a branch» → rama `main`, carpeta `/ (root)`.
-3. En un par de minutos estará en `https://TU-USUARIO.github.io/misericordiaviveiro/`.
-4. Dominio propio (opcional): en Settings → Pages → Custom domain escribe, por ejemplo, `misericordiaviveiro.es` y en tu proveedor del dominio crea los registros DNS que indica GitHub.
-
-## Al cerrar el blog antiguo
-
-En WordPress.com, deja una última entrada fija con el enlace a la nueva web antes de hacerlo privado. Así no se pierden las visitas que lleguen desde buscadores.
+La web oficial es https://misericordiaviveiro.com (Netlify). Ver `docs/mantenimiento.md`. No borres las webs antiguas (WordPress y blog): son parte del archivo de la Cofradía.
 
 ## Evangelio del día y publicación
 
@@ -158,7 +151,7 @@ No hay PDF oficial publicado: el botón pide el formulario por WhatsApp (mensaje
 
 ## Idiomas y accesibilidad
 
-- Enlace directo en gallego: `https://edgaarfdez.github.io/misericordia-viveiro/?lang=gl` (se puede combinar con una sección, p. ej. `/galeria/?lang=gl`). La dirección manda sobre la preferencia guardada.
+- Enlace directo en gallego: `https://misericordiaviveiro.com/?lang=gl` (se puede combinar con una sección, p. ej. `/galeria/?lang=gl`). La dirección manda sobre la preferencia guardada.
 - Galería: cada foto tiene descripción en castellano y gallego (`alt` en `datos/galeria.json`). Al añadir fotos, añade también su descripción.
 - Hay enlace «Saltar al contenido», menú y visor de fotos manejables con teclado (Tab, Escape, flechas) y títulos de página por sección.
 

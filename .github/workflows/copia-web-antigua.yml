@@ -1,0 +1,32 @@
+# Copia de seguridad de la antigua web de WordPress y del blog. Solo lee; el resultado queda como artefacto
+# descargable de la ejecución (no se guarda en el repositorio para no volver a publicar fotos ni datos).
+name: Copia de la web antigua
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["scripts/copiar_web_antigua.py"]
+
+permissions: {}
+
+jobs:
+  copiar:
+    name: Descargar WordPress y blog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python scripts/copiar_web_antigua.py copia-web-antigua
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: copia-web-antigua
+          path: copia-web-antigua/
+          retention-days: 90

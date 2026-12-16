@@ -72,7 +72,7 @@ jobs:
         run: |
           mkdir -p informe-rendimiento
           # shellcheck disable=SC2086
-          python scripts/medir_rendimiento.py $SITIOS --url publicada=https://edgaarfdez.github.io/misericordia-viveiro/ \
+          python scripts/medir_rendimiento.py $SITIOS --url publicada=https://misericordiaviveiro.com/ \
             --pasadas "$PASADAS" --salida informe-rendimiento --chrome "$(command -v google-chrome)" \
             --lighthouse scripts/medicion/node_modules/.bin/lighthouse | tee informe-rendimiento/registro.txt
           sed -n '/^| versión/,$p' informe-rendimiento/registro.txt >> "$GITHUB_STEP_SUMMARY"

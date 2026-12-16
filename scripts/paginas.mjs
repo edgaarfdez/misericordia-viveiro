@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 // Dirección pública de la web. Si la Cofradía estrena dominio propio, basta con cambiarla aquí y volver a generar.
-const SITIO = "https://edgaarfdez.github.io/misericordia-viveiro/";
+const SITIO = "https://misericordiaviveiro.com/";
 
 const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const plantilla = readFileSync(join(BASE, "plantilla.html"), "utf8");
@@ -59,7 +59,7 @@ const MESES_GL = ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xul
 // Solo datos que ya publica la propia web
 const ORGANIZACION = {
   "@type": "Organization", "@id": SITIO + "#cofradia",
-  name: "Cofradía de la Misericordia", alternateName: ["Confraría da Misericordia", "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia"],
+  name: "Cofradía de la Misericordia", alternateName: ["Cofradía de la Misericordia de Viveiro", "Confraría da Misericordia de Viveiro", "Confraría da Misericordia", "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia"],
   url: SITIO, logo: SITIO + "img/logo.png",
   sameAs: Object.values(SITIO_D.redes),
   location: { "@type": "Place", name: SITIO_D.sede.nombre[0], address: { "@type": "PostalAddress", streetAddress: SITIO_D.sede.direccion, addressLocality: "Viveiro", addressRegion: "Lugo", addressCountry: "ES" } }
@@ -269,7 +269,7 @@ function paginaJuego(p, l) {
     js = [...MODULOS_MANAGER.map(m => readFileSync(join(DIR_JUEGOS, m + ".js"), "utf8")), readFileSync(join(BASE, "scripts/v3-dev/app.js"), "utf8")].join("\n;\n");
     if (/<\/script/i.test(js) || /fixtures-dev/.test(js)) throw new Error("Cofradía Manager: el script contiene </script> o referencias a fixtures");
   }
-  const barra = `<header class="barra-web"><a href="${pref}${PRE[l] ? PRE[l] : ""}" lang="${l}">${T.volver}</a><nav class="idioma" role="group" aria-label="${T.idioma}"><a href="${pref}${p.ruta}" hreflang="es" lang="es" aria-label="Castellano"${l === "es" ? ' aria-current="true"' : ""}>ES</a><a href="${pref}gl/${p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${l === "gl" ? ' aria-current="true"' : ""}>GL</a></nav></header>`;
+  const barra = `<header class="barra-web"><a href="${pref}${PRE[l] ? PRE[l] : ""}" lang="${l}">${T.volver}</a><nav class="idioma" role="group" aria-label="${T.idioma}"><a href="${pref}${p.ruta}" hreflang="es" lang="es" aria-label="ES, castellano"${l === "es" ? ' aria-current="true"' : ""}>ES</a><a href="${pref}gl/${p.ruta}" hreflang="gl" lang="gl" aria-label="GL, galego"${l === "gl" ? ' aria-current="true"' : ""}>GL</a></nav></header>`;
   const cuerpo = esManager ? `<div id="app"><noscript><main id="principal" tabindex="-1"><p>${T.sinjs}</p></main></noscript></div>` : `<main id="principal" class="portada-juegos" tabindex="-1"><h1>${T.h1}</h1><p>${T.intro}</p><p>${T.desc}</p><a class="jugar" href="manager/">${T.jugar}</a></main>`;
   const pie = `<footer class="pie-web"><p>${T.pie}</p><p><a href="${pref}${PRE[l]}aviso-legal/">${T.legal}</a></p></footer>`;
   const huella = x => `'sha256-${createHash("sha256").update(x, "utf8").digest("base64")}'`;
@@ -353,7 +353,7 @@ function pagina(p, l = "es") {
   if (PRE[l]) h = h.replace(/\shref="([^"]*)"/g, (t, v) => RUTA_PAGINA.test(v) ? ` href="${PRE[l]}${v === "./" ? "" : v}"` : t);
   // Selector de idioma: enlaces de verdad a la página equivalente (funcionan sin JavaScript)
   const actual = x => !error && x === l ? ' aria-current="page"' : "";
-  h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="Castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="Galego"${actual("gl")}>GL</a></div>`);
+  h = h.replace("<!--idioma-->", `<div class="idioma" role="group" aria-label="Idioma · Lingua"><a href="${error ? "./" : p.ruta || "./"}" hreflang="es" lang="es" aria-label="ES, castellano"${actual("es")}>ES</a><a href="${error ? "gl/" : "gl/" + p.ruta}" hreflang="gl" lang="gl" aria-label="GL, galego"${actual("gl")}>GL</a></div>`);
   // Rutas relativas a la raíz de la web
   if (pref) {
     const fuera = /^(https?:|mailto:|tel:|data:|#|\$|\/|javascript:)/;

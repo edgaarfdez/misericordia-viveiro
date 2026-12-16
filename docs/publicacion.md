@@ -1,5 +1,7 @@
 # Publicación de la web y Evangelio del día
 
+> El dominio oficial lo sirve Netlify (ver `mantenimiento.md`). Lo que sigue describe la tarea de GitHub y la copia de respaldo en GitHub Pages; la migración de más abajo ya está hecha.
+
 ## Por qué cambia la publicación
 
 GitHub documenta dos limitaciones de `GITHUB_TOKEN`:

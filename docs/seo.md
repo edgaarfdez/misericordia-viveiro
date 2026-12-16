@@ -33,10 +33,6 @@ Las rutas son las mismas en los dos idiomas. Así el cambio de idioma es inmedia
 - **En cada página:** `WebPage`, o `NewsArticle` en las noticias, con migas de pan en su idioma.
 - **En Procesión, cuando proceda:** un `Event` con la fecha y el lugar. Solo se publica cuando `procesion.confirmada` es `true` en `datos/sitio.json`, para que una hora «prevista» no aparezca en Google como dato cierto.
 
-## Lo que GitHub Pages en un subdirectorio no permite
+## Dominio oficial
 
-- **El `robots.txt` que cuenta es el de la raíz del dominio** (`edgaarfdez.github.io/robots.txt`), que no existe y no depende de este repositorio. El de `/misericordia-viveiro/robots.txt` lo ignoran los buscadores, así que el sitemap **hay que enviarlo a mano** en Search Console y Bing.
-- **No hay redirecciones 301:** GitHub Pages no las admite.
-- **La herramienta «Cambio de dirección» de Search Console** no funciona con propiedades de ruta (`…github.io/misericordia-viveiro/`).
-
-Las tres limitaciones desaparecen con un dominio propio, que está en la fase 2 del plan.
+https://misericordiaviveiro.com. La copia de GitHub Pages declara la misma dirección canónica y `netlify.app` redirige con 301. Alta en Search Console y Bing: `docs/mantenimiento.md`.

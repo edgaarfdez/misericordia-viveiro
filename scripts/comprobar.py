@@ -20,7 +20,7 @@ from urllib.parse import urlparse, unquote
 RAIZ = Path(__file__).resolve().parent.parent
 # --sitio DIR: revisa enlaces y navegador sobre la carpeta que se va a publicar (p. ej. _site/ de empaquetar.py)
 SITIO = Path(sys.argv[sys.argv.index("--sitio") + 1]).resolve() if "--sitio" in sys.argv else RAIZ
-PREFIJO = "/misericordia-viveiro/"   # ruta de la web en GitHub Pages (ver SITIO en scripts/paginas.mjs)
+PREFIJO = "/"   # ruta de la web en su dominio (ver SITIO en scripts/paginas.mjs)
 fallos, avisos = [], []
 def fallo(m): fallos.append(m)
 def aviso(m): avisos.append(m)
@@ -176,8 +176,8 @@ def comprobar_enlaces():
 
 # ---------- 3. Navegador ----------
 def servidor():
-    """Sirve la web bajo /misericordia-viveiro/ y responde 404.html en direcciones inexistentes, como GitHub Pages."""
-    tmp = Path(tempfile.mkdtemp()); (tmp / PREFIJO.strip("/")).symlink_to(SITIO)
+    """Sirve la web en la raíz y responde 404.html en direcciones inexistentes, como Netlify."""
+    tmp = SITIO
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
         def send_error(self, code, message=None, explain=None):
@@ -237,11 +237,11 @@ def comprobar_navegador():
             pg.evaluate("window.__sinRecarga = 1"); pg.locator('#nav > li > a[href$="noticias/"]').click()
             debe(pg.url.endswith("/gl/noticias/") and pg.evaluate("window.__sinRecarga") == 1 and pg.evaluate("document.documentElement.lang") == "gl", "dentro del gallego, el menú no lleva a Novas sin recargar")
             pg.locator('.idioma a[hreflang="es"]').click(); pg.wait_for_load_state("networkidle")
-            debe(pg.url.endswith("/misericordia-viveiro/noticias/") and pg.evaluate("document.documentElement.lang") == "es", "el enlace ES no vuelve a la página en castellano")
+            debe(urlparse(pg.url).path == "/noticias/" and pg.evaluate("document.documentElement.lang") == "es", "el enlace ES no vuelve a la página en castellano")
             pg.goto(B + "?lang=gl#procesion", wait_until="networkidle")
             debe(pg.url.endswith("/gl/procesion/") and pg.evaluate("document.documentElement.lang") == "gl", f"el enlace antiguo ?lang=gl#procesion no lleva a gl/procesion/ ({pg.url})")
             pg.goto(B + "gl/?lang=es", wait_until="networkidle")
-            debe(pg.url.endswith("/misericordia-viveiro/") and pg.evaluate("document.documentElement.lang") == "es", "?lang=es en una página gallega no vuelve al castellano")
+            debe(urlparse(pg.url).path == "/" and pg.evaluate("document.documentElement.lang") == "es", "?lang=es en una página gallega no vuelve al castellano")
         paso('idioma', f1)
         # Visor de fotos
         def f2():

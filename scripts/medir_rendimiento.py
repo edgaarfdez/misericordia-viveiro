@@ -4,7 +4,7 @@
     python3 scripts/medir_rendimiento.py --sitio antes=/ruta/_site --sitio despues=_site [--url publica=https://…/] \
         [--pasadas 5] [--salida informe-rendimiento] [--chrome /ruta/chrome] [--lighthouse /ruta/lighthouse]
 
-- Cada sitio se sirve como lo hace GitHub Pages: bajo /misericordia-viveiro/, con gzip en los textos y
+- Cada sitio se sirve como lo hace GitHub Pages: en la raíz, con gzip en los textos y
   Cache-Control: max-age=600. Así el tamaño transferido del HTML es comparable con el real.
 - Lighthouse se usa con su configuración por defecto (móvil: Moto G Power simulado, 4× CPU, red 4G lenta
   simulada; escritorio: --preset=desktop). NO se bloquea YouTube: el coste del vídeo cuenta.
@@ -13,12 +13,11 @@
 import argparse, functools, gzip, http.server, json, os, shutil, statistics, subprocess, sys, tempfile, threading
 from pathlib import Path
 
-PREFIJO = "misericordia-viveiro"
 TEXTO = (".html", ".css", ".js", ".json", ".xml", ".txt", ".svg")
 
 
 def servidor(sitio: Path):
-    raiz = Path(tempfile.mkdtemp()); (raiz / PREFIJO).symlink_to(sitio.resolve())
+    raiz = sitio.resolve()
 
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -37,7 +36,7 @@ def servidor(sitio: Path):
             return super().send_head()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(raiz)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return f"http://127.0.0.1:{srv.server_address[1]}/{PREFIJO}/", srv
+    return f"http://127.0.0.1:{srv.server_address[1]}/", srv
 
 
 def lighthouse(lh, chrome, url, movil, destino: Path):
