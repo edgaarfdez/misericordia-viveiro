@@ -41,7 +41,7 @@ Este punto **no está garantizado todavía**. Se verifica en el primer ciclo rea
 
 1. En Netlify, entra en tu sitio → **Site configuration** → **Build & deploy** → **Continuous deployment**.
 2. Comprueba que aparece **Branch to deploy: main** y que los despliegues se activan con cada cambio en la rama.
-3. Espera a que se actualice el Evangelio. Ocurre cada día hacia las 00:00, 01:00, 05:45 y 11:45 (hora de Madrid).
+3. Espera a que se actualice el Evangelio. Se intenta varias veces al día, hacia las 23:17, 00:17, 06:47 y 12:47 (hora de Madrid, en invierno).
 4. Entra en **Deploys** y comprueba que aparece un despliegue nuevo, con un texto que empieza por «Evangelio del día» o con la fecha de hoy.
 5. Si **no aparece** ningún despliegue nuevo tras la primera actualización, **no hagas nada en GitHub**: avísame con el día y la hora.
 
