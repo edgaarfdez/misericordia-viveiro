@@ -129,6 +129,8 @@ jobs:
         run: python scripts/pruebas_evangelio.py
       - name: Pruebas del ahorro de publicaciones en Netlify
         run: python scripts/pruebas_netlify_ignorar.py
+      - name: Pruebas de la lista de objetos antiguos revisados (no tapa código actual ni secretos)
+        run: python scripts/pruebas_historial.py
       - name: evangelio.json válido e íntegro
         run: python scripts/evangelio.py --comprobar-archivo
       - name: Seguridad del candidato (tareas, acciones fijadas, secretos e historial)

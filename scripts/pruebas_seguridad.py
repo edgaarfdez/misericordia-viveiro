@@ -172,6 +172,20 @@ def git(*a, binario=False):
     return r.stdout if binario else r.stdout.decode("utf-8", "replace")
 
 
+def revisados():
+    """Objetos antiguos ya revisados a mano: {(huella completa, "correo"|"telefono")}. No permite ninguna
+    dirección ni número: solo ese contenido exacto, porque la huella cambia con un solo byte."""
+    f = RAIZ / "scripts/historico-revisado.txt"
+    if not f.is_file(): return set()
+    lista = set()
+    for n, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if not linea.strip() or linea.startswith("#"): continue
+        m = re.match(r"([0-9a-f]{40})\s+(correo|telefono)(\s|$)", linea)
+        if m: lista.add((m.group(1), m.group(2)))
+        else: fallo(f"lista de revisados: línea {n} mal escrita (huella de 40 caracteres y «correo» o «telefono»)")
+    return lista
+
+
 def repositorio(solo_candidato=False):
     # 2a. Tareas de GitHub Actions
     for wf in sorted((RAIZ / ".github/workflows").glob("*.y*ml")):
@@ -213,6 +227,16 @@ def repositorio(solo_candidato=False):
     objetos = [l.split(" ", 1) for l in git("rev-list", "--objects", *alcance).splitlines() if " " in l]
     if git("rev-parse", "--is-shallow-repository").strip() != "false":
         fallo("no se pudo verificar un historial completo de Git (usa fetch-depth: 0)")
+    # La lista de revisados solo vale para objetos que NO forman parte del código actual ni de su historial
+    # (HEAD), y nunca para la comprobación del candidato a publicar. Los secretos no se pueden apuntar.
+    lista = set() if solo_candidato else revisados()
+    if lista:
+        actuales = {l.split(" ", 1)[0] for l in git("rev-list", "--objects", "HEAD").splitlines()}
+        lista = {(s, k) for s, k in lista if s not in actuales}
+    aceptados = set()
+    def dato_personal(tipo, sha, mensaje):
+        if (sha, tipo) in lista: aceptados.add(sha)
+        else: fallo(mensaje)
     vistos, n_img = set(), 0
     for sha, ruta in objetos:
         if sha in vistos: continue
@@ -232,11 +256,12 @@ def repositorio(solo_candidato=False):
             for x in re.findall(patron, t):
                 fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}); valor omitido")
         for c in set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", t)):
-            if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): fallo(f"historial: correo no previsto en {ruta} ({sha[:7]}); valor omitido")
+            if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): dato_personal("correo", sha, f"historial: correo no previsto en {ruta} ({sha[:7]}); valor omitido")
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): fallo(f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): dato_personal("telefono", sha, f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
+    if aceptados: aviso(f"historial: {len(aceptados)} objetos antiguos ya revisados (scripts/historico-revisado.txt)")
     autores = set(git("log", "--format=%ae%n%ce", *alcance).split())
     for c in autores:
         if not CORREOS_OK.search(c): aviso("autor de commits con correo visible; valor omitido (activa «Keep my email addresses private» en GitHub)")
