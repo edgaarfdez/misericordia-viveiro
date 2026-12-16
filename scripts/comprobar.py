@@ -291,6 +291,15 @@ def comprobar_navegador():
             z.goto(B + "contacto/")
             debe(z.locator('.vista:not([hidden]) a[href*="wa.me"]').first.is_visible() and z.locator('#nav > li > a').first.is_visible(), "sin JavaScript no se ven el menú o el contacto")
         paso('sin JavaScript', f6)
+        # En gallego no quedan textos alternativos ni rótulos visibles en castellano
+        def f7():
+            for r in ("gl/", "gl/la-cofradia/", "gl/procesion/", "gl/hermandad/"):
+                pg.goto(B + r, wait_until="networkidle")
+                resto = pg.evaluate("""() => [...[...document.querySelectorAll('img[alt], [aria-label]')].map(e => e.getAttribute('aria-label') || e.alt),
+                    ...[...document.querySelectorAll('.vista:not([hidden]) .accesos a')].map(e => e.innerText)]
+                    .filter(t => /Nuestra|Cofrad[ií]a|Capilla|Cerrar|siguiente|de la /i.test(t))""")
+                debe(not resto, f"/{r} tiene textos en castellano: {resto[:3]}")
+        paso('gallego completo', f7)
         for e in errores: fallo("navegador: error de JavaScript o CSP → " + e[:160])
         for x in rotas: fallo("navegador: recurso no encontrado → " + x)
         br.close()

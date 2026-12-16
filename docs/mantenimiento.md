@@ -92,11 +92,16 @@ Sin tocar el DNS:
 
 ## Historial de Git
 
-La tarea «Auditar referencias de Git» sale en rojo (diciembre de 2026). `main` y `produccion` están limpias: lo señalado está solo en
-la rama `cmv3-fase-01-identidad` (páginas generadas con una dirección de correo antigua y teléfonos de prueba). Los pull
-requests antiguos (#10 a #19) conservan copias que solo el soporte de GitHub puede retirar. Opciones, ninguna aplicada:
-dejarlo así; guardar una copia de la rama y borrarla (destructivo, y contiene trabajo de Misericordia Manager que no está en
-`main`); o una excepción para esas versiones concretas. No reescribir historial ni añadir excepciones sin decidirlo.
+Hay archivos antiguos, fuera de `main`, con una dirección de correo que la Cofradía ya no usa y teléfonos de prueba
+(rama `cmv3-fase-01-identidad` y pull requests cerrados #10 a #19). No se borran ramas ni se reescribe el historial.
+`scripts/historico-revisado.txt` apunta, una por una, las versiones ya revisadas:
+
+- cada línea acepta solo ese contenido exacto (huella SHA-1); cualquier archivo nuevo o modificado vuelve a fallar;
+- no vale para nada de `main` ni para la comprobación de lo que se va a publicar;
+- los secretos (claves, contraseñas) no se pueden apuntar: fallan siempre.
+
+Si la auditoría vuelve a salir en rojo, es un hallazgo nuevo: hay que revisarlo, no añadirlo sin más. Las copias de los
+pull requests antiguos siguen en GitHub; solo su soporte puede retirarlas.
 
 ## Cambiar la rama de producción en Netlify
 
