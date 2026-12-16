@@ -14,6 +14,7 @@ import ssl, subprocess, tempfile
 _d = tempfile.mkdtemp(); subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", _d + "/k.pem", "-out", _d + "/c.pem", "-days", "1", "-subj", "/CN=127.0.0.1"], check=True, capture_output=True)
 _cx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); _cx.load_cert_chain(_d + "/c.pem", _d + "/k.pem"); srv.socket = _cx.wrap_socket(srv.socket, server_side=True); P = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"https://127.0.0.1:{P}/"
 res = []
+ultimo = [""]
 # Errores de consola propios: los que vienen de este sitio. Los de terceros (el vídeo de YouTube de la portada, fuera del Manager) no cuentan;
 # las páginas del Manager no cargan nada de fuera (CSP connect-src/img-src 'self'), así que ahí no se descarta nada.
 def propio(m):
@@ -21,7 +22,8 @@ def propio(m):
     return not u or u.startswith(U)
 def prueba(i, d, f):
     try: f(); res.append(True); print(f"✔ {i}  {d}")
-    except Exception as e: res.append(False); print(f"✘ {i}  {d}\n    {str(e)[:500]}")
+    except Exception as e: res.append(False); ultimo[0] = str(e)[:900]; print(f"✘ {i}  {d}\n    {str(e)[:500]}")
+    if res and not res[-1] and os.environ.get("GITHUB_ACTIONS"): print(f"::error::{NAVEGADOR} {i}: {d} — " + ultimo[0].replace("%", "%25").replace("\r", " ").replace("\n", " "))
 def ok(c, m="falló"):
     if not c: raise AssertionError(m)
 with sync_playwright() as pw:
