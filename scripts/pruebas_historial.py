@@ -32,6 +32,10 @@ def repo(d, antiguo, actual="limpio\n"):
     return sha
 
 
+def pagina(d, texto):
+    (d / "pagina.html").write_text(texto); git(d, "add", "-A"); git(d, "commit", "-qm", "página")
+
+
 def auditar(d, lista=None, solo_candidato=False):
     if lista is not None: (d / "scripts/historico-revisado.txt").write_text(lista)
     seg.RAIZ = d; seg.fallos.clear(); seg.avisos.clear()
@@ -68,6 +72,10 @@ with tempfile.TemporaryDirectory() as t:
 with tempfile.TemporaryDirectory() as t:
     d = Path(t); repo(d, "nada\n", actual="0" * 40 + "  llama al " + "612" + " 345 678\n")
     caso("un teléfono junto a una huella sigue fallando", any("teléfono no previsto" in f for f in auditar(d)))
+
+with tempfile.TemporaryDirectory() as t:
+    d = Path(t); repo(d, "nada\n"); pagina(d, "<p>llama al " + "612" + " 345 678</p>\n")
+    caso("un teléfono dentro de una página HTML también falla", any("teléfono no previsto" in f for f in auditar(d)))
 
 print(f"\n{sum(casos)}/{len(casos)} pruebas de la lista de revisados")
 sys.exit(0 if all(casos) else 1)

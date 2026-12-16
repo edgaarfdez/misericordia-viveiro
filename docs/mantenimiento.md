@@ -93,16 +93,12 @@ Para repetirlo desde cero, sin tocar el DNS:
 
 ## Historial de Git
 
-Hay archivos antiguos, fuera de `main`, con datos de contacto antiguos
-(rama `cmv3-fase-01-identidad` y pull requests cerrados #10 a #19). No se borran ramas ni se reescribe el historial.
-`scripts/historico-revisado.txt` apunta, una por una, las versiones ya revisadas:
+El 16-12-2026 se retiró una rama antigua que contenía datos de contacto que no debían ser públicos; antes se guardó una copia
+privada completa del repositorio. `scripts/historico-revisado.txt` ya no contiene excepciones para datos reales, y la
+auditoría revisa también los teléfonos de las páginas HTML. Las copias internas de los pull requests cerrados solo puede
+retirarlas el soporte de GitHub (solicitado aparte).
 
-- cada línea acepta solo ese contenido exacto (huella SHA-1); cualquier archivo nuevo o modificado vuelve a fallar;
-- no vale para nada de `main` ni para la comprobación de lo que se va a publicar;
-- los secretos (claves, contraseñas) no se pueden apuntar: fallan siempre.
-
-Si la auditoría vuelve a salir en rojo, es un hallazgo nuevo: hay que revisarlo, no añadirlo sin más. Las copias de los
-pull requests antiguos siguen en GitHub; solo su soporte puede retirarlas.
+Si la auditoría sale en rojo, es un hallazgo nuevo: retirar el dato, no apuntarlo como excepción.
 
 ## Cambiar la rama de producción en Netlify
 

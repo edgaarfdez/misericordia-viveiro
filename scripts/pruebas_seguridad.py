@@ -261,7 +261,7 @@ def repositorio(solo_candidato=False):
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG
-            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith((".html", "recorrido.json")): dato_personal("telefono", sha, f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
+            if n not in tel_ok and n not in TELEFONOS_DE_PRUEBA and not ruta.endswith("recorrido.json"): dato_personal("telefono", sha, f"historial: teléfono no previsto en {ruta} ({sha[:7]}); valor omitido")
     if aceptados: aviso(f"historial: {len(aceptados)} objetos antiguos ya revisados (scripts/historico-revisado.txt)")
     autores = set(git("log", "--format=%ae%n%ce", *alcance).split())
     for c in autores:
