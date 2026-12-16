@@ -10,6 +10,7 @@ la única que incluye borradores y la biblioteca de medios completa.
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -117,6 +118,8 @@ def main(destino):
                f"Archivos descargados: {sum(1 for v in medios.values() if v)}\nNo descargados: {len(fallos)}\n")
     (destino / "RESUMEN.txt").write_text(resumen + "\n".join(fallos) + "\n", encoding="utf-8")
     print(resumen)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::notice::" + resumen.strip().replace("\n", " · "))
     return 0 if paginas and entradas else 1
 
 
