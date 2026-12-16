@@ -24,5 +24,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
+      - name: Instalar pdftotext (revisión del texto de los PDF)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils && pdftotext -v
       - name: Comprobar todas las referencias descargadas
         run: python scripts/pruebas_seguridad.py --repositorio

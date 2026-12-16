@@ -123,6 +123,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
+      - name: Instalar pdftotext (revisión del texto de los PDF)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils && pdftotext -v
       - name: Pruebas del Evangelio sin conexión (fallos de la fuente, respuestas manipuladas, cambios de hora)
         run: python scripts/pruebas_evangelio.py
       - name: evangelio.json válido e íntegro
