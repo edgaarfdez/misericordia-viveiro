@@ -315,7 +315,8 @@ function pagina(p, l = "es") {
     const src = (attrs.match(/\ssrc="img\/([^"]+)"/) || [])[1];
     if (!src || !IMG[src]) return todo;
     const t = tramos.filter(x => x.i < pos).pop();
-    const oculta = (t && pos < finMain && t.oculta) || pos > finMain;
+    // La foto del hero (cinePoster) se ve al abrir cualquier página: nunca se difiere ni se activa con JavaScript
+    const oculta = !/id="cinePoster"/.test(attrs) && ((t && pos < finMain && t.oculta) || pos > finMain);
     let a = attrs;
     if (!/\swidth=/.test(a)) a += ` width="${IMG[src][0]}" height="${IMG[src][1]}"`;
     if (oculta && pos < finMain) a = a.replace(/\s(loading|fetchpriority)="[^"]*"/g, "").replace(' src="', ' data-src="') + ' loading="lazy"';
@@ -343,6 +344,8 @@ function pagina(p, l = "es") {
     }
   }
   // La foto principal de la portada, cuanto antes
+  // Cabecera de las subpáginas: fondo CSS, así que se precarga aquí para que no tarde en descubrirse
+  if (p.vista !== "inicio" && h.includes('class="cabpag"')) h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" href="img/v/cabecera-1080.webp" fetchpriority="high">`);
   if (p.vista === "inicio") h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="${PORTADA_SIZES}" fetchpriority="high">`);
   // Solo el idioma de esta página (la 404 sirve para los dos: elige idioma por la dirección)
   if (!error) h = quitarIdioma(h, l === "es" ? "gl" : "es");
