@@ -257,6 +257,7 @@ def repositorio(solo_candidato=False):
                 fallo(f"historial: posible {nombre} en {ruta} ({sha[:7]}); valor omitido")
         for c in set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", t)):
             if not CORREOS_OK.search(c) and not c.endswith((".png", ".jpg", ".webp")): dato_personal("correo", sha, f"historial: correo no previsto en {ruta} ({sha[:7]}); valor omitido")
+        t = re.sub(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", "·", t)   # las huellas de Git no son teléfonos
         for m in re.finditer(r"(?<![\d.])(?:\+?34[\s.]?)?([6789]\d{2})[\s.]?(\d{3})[\s.]?(\d{3})(?![\d])", t):
             n = "".join(m.groups())
             if re.search(r"[MLCSQTAHVmlcsqtahv]-?\d", t[max(0, m.start() - 14):m.start() + 1]): continue   # coordenadas de un trazado SVG

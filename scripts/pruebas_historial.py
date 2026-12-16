@@ -60,5 +60,14 @@ with tempfile.TemporaryDirectory() as t:
     d = Path(t); sha = repo(d, CORREO + "\n" + CLAVE + "\n")
     caso("un secreto en un objeto apuntado sigue fallando", any("clave de AWS" in f for f in auditar(d, f"{sha}  correo  vieja.txt\n")))
 
+with tempfile.TemporaryDirectory() as t:
+    # Una huella de Git puede contener nueve cifras seguidas: no es un teléfono. Uno de verdad al lado, sí.
+    huella = "ab612345678cd" + "0" * 27
+    d = Path(t); repo(d, "nada\n", actual=huella + "  correo  x\n")
+    caso("las cifras dentro de una huella no son un teléfono", not auditar(d))
+with tempfile.TemporaryDirectory() as t:
+    d = Path(t); repo(d, "nada\n", actual="0" * 40 + "  llama al " + "612" + " 345 678\n")
+    caso("un teléfono junto a una huella sigue fallando", any("teléfono no previsto" in f for f in auditar(d)))
+
 print(f"\n{sum(casos)}/{len(casos)} pruebas de la lista de revisados")
 sys.exit(0 if all(casos) else 1)
