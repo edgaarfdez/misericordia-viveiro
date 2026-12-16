@@ -1,6 +1,6 @@
 {
   "_ayuda": "Datos de la web. Tras cambiarlos: node scripts/paginas.mjs (y python3 scripts/comprobar.py). Explicación de cada campo en LEEME.md. La procesión se añade sola a la agenda a partir de «procesion».",
-  "verificacion": { "google": "", "bing": "" },
+  "verificacion": { "google": "r7OAGHhUXWHLGPxSa-6cO_J-ujVB8jDxWaYXCe1XLpA", "bing": "" },
   "contacto": {
     "whatsapp": "34622259734",
     "telefono": "+34 622 259 734"
