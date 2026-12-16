@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import sys
 import unicodedata
 import urllib.parse
@@ -109,6 +110,7 @@ def main(destino):
         {"origen": "wordpress", "titulo": p.get("title", ""), "publicada": p.get("date", ""), "actualizada": p.get("modified", ""),
          "url": p.get("URL", ""), "contenido": p.get("content", "")} for p in paginas]
     ordenar(destino, fichas, medios)
+    shutil.rmtree(destino / "medios")   # cada archivo ya está junto a su entrada (y su origen en ficha.json)
     fechas = sorted(e["publicada"][:10] for e in entradas)
     resumen = (f"WordPress: {len(paginas)} páginas y entradas\nBlog: {len(entradas)} entradas"
                f" ({fechas[0] if fechas else '-'} a {fechas[-1] if fechas else '-'})\n"
