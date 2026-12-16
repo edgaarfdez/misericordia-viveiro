@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -47,6 +48,7 @@ def red(total="2", en_mapa=()):
     return falso
 
 
+os.environ.pop("GITHUB_ACTIONS", None)   # las ejecuciones simuladas no deben dejar anotaciones
 casos = []
 with tempfile.TemporaryDirectory() as d:
     d = Path(d) / "copia"

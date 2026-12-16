@@ -34,6 +34,12 @@ for (const [k, v] of Object.entries({ ...SITIO_D.redes, mapa: SITIO_D.sede.mapa 
   if (!/^https:\/\/[^\s"<>]+$/.test(v)) throw new Error(`datos/sitio.json: el enlace «${k}» debe empezar por https:// (${v})`);
 if (!/^\d{9,15}$/.test(SITIO_D.contacto.whatsapp)) throw new Error("datos/sitio.json: whatsapp debe ser solo cifras, con prefijo de país (p. ej. 34600000000)");
 const misa = SITIO_D.semanal[0] || { hora: "", dias: ["", ""] };
+// Códigos de verificación de Search Console y Bing (públicos). Con ellos no hace falta tocar el DNS.
+const VERIFICACION = Object.entries({ google: "google-site-verification", bing: "msvalidate.01" }).map(([k, nombre]) => {
+  const v = (SITIO_D.verificacion || {})[k] || "";
+  if (v && !/^[\w-]{10,100}$/.test(v)) throw new Error(`datos/sitio.json: verificacion.${k} debe ser solo el código (el valor de content="…")`);
+  return v ? `\n<meta name="${nombre}" content="${v}">` : "";
+}).join("");
 // Marcas {{…}} de plantilla.html: cada dato se escribe una sola vez, en datos/sitio.json
 const MARCAS = {
   whatsapp: SITIO_D.contacto.whatsapp, telefono: SITIO_D.contacto.telefono,
@@ -346,7 +352,7 @@ function pagina(p, l = "es") {
   // La foto principal de la portada, cuanto antes
   // Cabecera de las subpáginas: fondo CSS, así que se precarga aquí para que no tarde en descubrirse
   if (p.vista !== "inicio" && h.includes('class="cabpag"')) h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" href="img/v/cabecera-1080.webp" fetchpriority="high">`);
-  if (p.vista === "inicio") h = h.replace("</title>", `</title>\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="${PORTADA_SIZES}" fetchpriority="high">`);
+  if (p.vista === "inicio") h = h.replace("</title>", `</title>${VERIFICACION}\n<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset("portada.jpg")}" imagesizes="${PORTADA_SIZES}" fetchpriority="high">`);
   // Solo el idioma de esta página (la 404 sirve para los dos: elige idioma por la dirección)
   if (!error) h = quitarIdioma(h, l === "es" ? "gl" : "es");
   // En gallego, los enlaces a páginas apuntan a las páginas en gallego (los de imágenes y datos, no)

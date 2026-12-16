@@ -225,6 +225,8 @@ def main(destino):
         print("::notice::" + " · ".join(resumen))
         for a in avisos:
             print("::warning::" + a.replace("\n", " "))
+        for pub, u, motivo in perdidos[:10]:
+            print(f"::warning::no recuperado: {u} (en {pub}): {motivo[:80]}".replace("\n", " "))
         for e in errores:
             print("::error::" + e.replace("\n", " "))
     return 1 if errores or not entradas or not wordpress else 0

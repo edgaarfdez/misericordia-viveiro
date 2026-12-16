@@ -18,6 +18,8 @@ IMG = RAIZ / "img"
 ANCHOS = [400, 720, 860, 1080, 1600]   # 860: móviles de densidad media (412 px × 1,75 = 721 px no cabían en 720)
 EXTRA = {"portada.jpg": [1400]}          # portada en móviles de densidad 3 (390 px × 3 con el recorte del vídeo ≈ 1370 px)
 NO = {"favicon.png", "apple-touch-icon.png"}
+# La portada va oscurecida y es lo que más tarda en pintarse en móvil: admite más compresión sin que se note
+CALIDAD = {"portada.jpg": 58}
 
 # Imágenes para compartir en redes: nombre -> (foto de origen, punto de interés vertical 0-1)
 OG = {
@@ -58,7 +60,7 @@ def variantes(forzar=False):
             r = im if a == w else im.resize((a, round(h * a / w)), Image.LANCZOS)
             if r.mode not in ("RGB", "RGBA"):
                 r = r.convert("RGBA" if "A" in r.getbands() else "RGB")
-            r.save(dest, "WEBP", quality=80 if p.suffix == ".png" else 74, method=6)
+            r.save(dest, "WEBP", quality=80 if p.suffix == ".png" else CALIDAD.get(rel, 74), method=6)
         manifiesto[rel] = [w, h, lista]
     return manifiesto
 
