@@ -2,7 +2,7 @@
 <html lang="es" data-lang="es" data-raiz="../" data-alt-es="../procesion/" data-alt-gl="../gl/procesion/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-pQb9rSUzShIzs4m+eQz1V1xa56GjaVyXbrst26tVvew='; style-src 'sha256-yp0C6jjfqNknzQu278Fr9JKDrx7rQLwEitgJ6Vgs3To=' 'sha256-8E+Ru9W2PZHfQEMH0lHLo2BtqMKQVG23PhG0T6YtOUM=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-lgQymTjkqcamDq4PIZF6VfyXe+JT2qNGg59g92FGCV0=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-RE5Q0Vk1Jrsh61i8zjRUvY+Lnoan+aEjSZBarnEkSF4=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-XeV3Yj0xO5uxIpSwVi3w3DHaG3jxGdcTlcOYXZo7arg='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTCbeKwMP0XZqEpv3rT26RlSvSb/0RTotqVNcj++qKU=' 'sha256-YhtERT6DhQugoBUFYgVzs12z1yOt0MTa6X38p+gNBPU=' 'sha256-+Msp+PJUsRVcQ7P8HgmU2FYdIBdNA8BmavYPP6xSZ9g='; style-src 'sha256-GEb8ZvOEtMlKQtBJE8iie69+zLi7BkyQm+OwqwAFce0=' 'sha256-8E+Ru9W2PZHfQEMH0lHLo2BtqMKQVG23PhG0T6YtOUM=' 'sha256-NFB2+feJnj2SAIc7fvV0XYtfKK26dVrqI9a/fK2CnPM=' 'sha256-lgQymTjkqcamDq4PIZF6VfyXe+JT2qNGg59g92FGCV0=' 'sha256-Nob6u2kvh61wR+bKBRV+vf9FwtFEUZOU6MTb0hq60nc=' 'sha256-I/8mMB8LegYobl90biGF40IZsxmyQ/slCoVsbxGPrOk=' 'sha256-V1r8Fm8j1Q/mT+FdLwemNt8+em3v1id0xbcSuBASYjM=' 'sha256-RE5Q0Vk1Jrsh61i8zjRUvY+Lnoan+aEjSZBarnEkSF4=' 'sha256-6GjY92gxBuvKh2FHV2s61hYR1ZsKn1cSi3GbmtmUfCg=' 'sha256-XeV3Yj0xO5uxIpSwVi3w3DHaG3jxGdcTlcOYXZo7arg='; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get("lang");if(q!=="es"&&q!=="gl")q=null;if(r.dataset.altEs){if(q&&q!==r.dataset.lang){var s=new URLSearchParams(location.search);s.delete("lang");s=s.toString();location.replace(new URL(r.getAttribute("data-alt-"+q),location.href).pathname+(s?"?"+s:"")+location.hash)}}else{var l=q||(location.pathname.indexOf((r.dataset.raiz||"/")+"gl/")===0?"gl":"es");r.dataset.lang=l;r.lang=l;r.dataset.rutas=l==="gl"?"gl/":""}})();addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.fallo){var c=t.closest("picture")||t;if(t.dataset.fallo==="emblema"){var n="http://www.w3.org/2000/svg",g=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#corona");g.appendChild(u);c.replaceWith(g)}else c.remove();return}if(!window.__webLista&&e.filename===location.href)document.documentElement.classList.remove("js")},true)</script>
@@ -57,6 +57,9 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Antes eran atributos style="…" en línea: como clases, la CSP no necesita 'unsafe-inline'. !important reproduce la prioridad que tenía el estilo en línea */
 .u-abs{position:absolute!important}.u-obj25{object-position:50% 25%!important}.u-obj12{object-position:50% 12%!important}.u-ft43{aspect-ratio:4/3!important;margin-bottom:18px!important}.u-mdir{margin:8px 0 18px!important}.u-m0{margin:0!important}.u-notfecha{color:var(--hachon)!important;margin-top:10px!important}.u-mt18{margin-top:18px!important}.u-hachon{color:var(--hachon)!important}.u-notatel{margin:12px auto 0!important;color:#cdbfba!important}.u-mb8{margin-bottom:8px!important}.u-m8{margin:8px 0!important}.u-escudo{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 6px 16px #000)!important}.u-mt8{margin-top:8px!important}.u-block{display:block!important}
+/* Foco visible también en el botón de menú y en los enlaces de idioma (WCAG 2.4.7) */
+:is(.burger,.idiomas a,.lang a,a,button):focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
+.ics-ayuda{margin-top:14px;font-size:14px}.ics-ayuda summary{cursor:pointer;font-weight:600}.ics-ayuda ul{padding-left:20px;margin:10px 0}.ics-ayuda li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -320,6 +323,16 @@ main:focus{outline:none}
         <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span></span><span><i class="o"></i><span class="es">Eucaristía, sábados 19:00 (punto)</span></span></div>
         <h3 class="proxh"><span class="es">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
         <a class="btn icsb" id="ics" href="../calendario.ics" download hidden><span class="es">Descargar el calendario de cultos y actos (.ics)</span></a></div></div>
+    <details class="ics-ayuda"><summary><span class="es">Suscribirse al calendario (se actualiza solo)</span></summary>
+      <p><span class="es">Descargar copia el calendario una sola vez: no recibe cambios. Suscribirse lo mantiene al día: la aplicación vuelve a leerlo sola, con la frecuencia que decida cada aplicación.</span></p>
+      <ul>
+        <li><b>iPhone y iPad:</b> <span class="es">pulsa «Suscribirse» en el enlace (abre Safari o Calendario) y confirma. Alternativa: Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito, y pega la dirección.</span></li>
+        <li><b>Mac:</b> <span class="es">en Calendario, menú Archivo → Nueva suscripción a calendario, y pega la dirección.</span></li>
+        <li><b>Android, Google Calendar:</b> <span class="es">Google Calendar no permite suscribirse desde la app; hazlo desde el navegador: Otros calendarios → + → Desde URL, y pega la dirección de descarga (https).</span></li>
+        <li><b>Outlook:</b> <span class="es">Añadir calendario → Suscribirse desde la web, y pega la dirección de descarga (https).</span></li>
+      </ul>
+      <p><a id="suscribir" href="#"><span class="es">Dirección para suscribirse (webcal)</span></a> · <a id="ics-https" href="#"><span class="es">Dirección de descarga (https)</span></a></p>
+    </details>
     </aside>
   </div>
 </section>
@@ -944,6 +957,8 @@ const pintarCal = () => {
   const conf = prox.filter(e => !e.pendiente);
   // Cada idioma descarga su propio calendario (ES en la raíz, GL en /gl/): la ruta sale de la raíz de esta página
   $("ics").href = RR + "calendario.ics";
+  $("ics-https").href = new URL(RR + "calendario.ics", location.href).href;
+  $("suscribir").href = $("ics-https").href.replace(/^https:/, "webcal:");
   $("ics").hidden = !conf.length;
 };
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
