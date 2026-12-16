@@ -51,5 +51,5 @@ Datos identificativos y fiscales (NIF, responsable): solicitados, pendientes de 
 
 ## Decisiones de la fase final (16 de diciembre de 2026)
 
-- **Fotografía de portada:** se mantiene la fotografía actual de María Simón, con su composición y sin modificaciones. Crédito en el aviso legal (ES y GL). Motivo: preferencia expresa del responsable. **No se ha verificado por escrito la autorización de publicación de la autora.** Si no existe, sustituir por la fotografía autorizada del archivo de la Cofradía que se elija.
+- **Fotografía de portada:** se mantiene la fotografía actual de María Simón, con su composición y sin modificaciones. Crédito en el aviso legal (ES y GL). Motivo: preferencia expresa del responsable. **Autorización de publicación: confirmada por el responsable de la web (16-12-2026), existe autorización escrita de la autora.** No es necesario sustituir la fotografía.
 - **Dominio canónico:** las etiquetas canónicas, el mapa del sitio y los datos estructurados apuntan todavía a `edgaarfdez.github.io/misericordia-viveiro/`. Cambiarlos a `misericordiaviveiro.com` requiere revisar a la vez las comprobaciones de rutas y el flujo de publicación (ver PR de cambio de dominio, pendiente del DNS).
