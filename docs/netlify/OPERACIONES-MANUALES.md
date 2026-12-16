@@ -1,65 +1,90 @@
-# Operaciones manuales para Netlify y DNS
+# Guía paso a paso: lanzamiento de la web en Netlify
 
-Documento único. Todo lo que hay que hacer a mano, en orden. Lo demás ya está preparado en el repositorio.
-GitHub Pages sigue activo hasta que se decida lo contrario: no desactivarlo.
+Esta guía es para hacerla tú, sin conocimientos técnicos. Cada paso dice dónde pulsar, qué escribir y cómo comprobar que ha salido bien.
+**GitHub Pages sigue activo como respaldo.** No lo apagues en ningún momento.
 
-## Qué ya está preparado en el repositorio
+Antes de empezar necesitas: acceso a tu cuenta de GitHub, la cuenta de Netlify de la Cofradía y el acceso al panel donde se gestiona el dominio misericordiaviveiro.com (el proveedor donde lo compraste).
 
-- `netlify.toml` en la raíz: comando de compilación, carpeta `_site`, versiones de Node y Python, cabeceras.
-  No tiene efecto hasta conectar el repositorio en Netlify.
-- GitHub no contiene ningún secreto ni llamada a Netlify: la integración de Netlify compila al recibir cada
-  `push` a `main`, también el commit diario del Evangelio.
-- `scripts/pruebas_netlify.py`: comprueba la configuración y el paquete.
+---
 
-## 1. Crear el sitio en Netlify (panel de Netlify)
+## Parte 1. Crear el sitio en Netlify (≈ 15 minutos)
 
-1. Entrar en Netlify con la cuenta de la Cofradía y elegir **Add new site → Import an existing project**.
-2. Elegir GitHub y el repositorio `edgaarfdez/misericordia-viveiro`, rama **main**.
-3. Netlify leerá `netlify.toml`. Comprobar que muestra:
-   - Build command: `node scripts/paginas.mjs && python3 scripts/empaquetar.py _site`
-   - Publish directory: `_site`
-4. Pulsar **Deploy**. Se obtiene una URL `*.netlify.app`. **No añadir todavía el dominio propio.**
-5. Revisar el registro de compilación: debe terminar sin errores.
+1. Abre **https://app.netlify.com** e inicia sesión.
+2. Pulsa **Add new project** → **Import an existing project**.
+3. Pulsa **Deploy with GitHub** y autoriza a Netlify si te lo pide.
+4. Busca y elige el repositorio **edgaarfdez/misericordia-viveiro**.
+5. En la pantalla de configuración comprueba que aparecen estos valores (no los cambies):
+   - **Branch to deploy:** `main`
+   - **Build command:** `node scripts/paginas.mjs && python3 scripts/empaquetar.py _site`
+   - **Publish directory:** `_site`
+6. Pulsa **Deploy misericordia-viveiro** (o **Deploy site**).
+7. Espera a que el estado pase a **Published** (suele tardar 1–3 minutos).
+8. Anota la dirección que aparece arriba, de la forma `https://algo.netlify.app`. La usaremos para comprobar.
 
-## 2. Verificar el despliegue de prueba (en tu equipo, con la URL de Netlify)
+**Comprobación:** abre esa dirección en el móvil y en el ordenador. Deben verse la portada, la procesión, la galería y el aviso legal, en castellano y en gallego (`/gl/`).
 
-```
-python3 scripts/pruebas_seguridad.py --publica https://NOMBRE.netlify.app/
-```
+Si el estado aparece como **Failed**, pulsa el despliegue fallido, copia el texto rojo y envíamelo.
 
-Y revisar en el navegador: portada, Procesión, Galería, Aviso legal y la versión gallega (`/gl/`).
+---
 
-## 3. Despliegue automático del Evangelio (panel de Netlify)
+## Parte 2. Forzar HTTPS en la dirección de prueba
 
-1. En Netlify: **Site configuration → Build & deploy → Continuous deployment**. Comprobar que la rama de producción es **main** y que los despliegues se activan con cada push.
-2. Tras la primera actualización automática del Evangelio, comprobar en **Deploys** que aparece un despliegue
-   nuevo con el commit «Evangelio del día…».
-3. Si no aparece, **no** crear ningún secreto en GitHub: avisar y revisar la integración con GitHub en Netlify.
+1. En Netlify, entra en tu sitio → **Domain management**.
+2. Pulsa **Options** junto a tu dirección `*.netlify.app`.
+3. Activa **Force HTTPS** si no está activo.
 
-## 4. Forzar HTTPS (panel de Netlify)
+---
 
-1. Cuando el sitio de prueba esté verificado: **Domain management → HTTPS → Force HTTPS** (activar).
+## Parte 3. Comprobar que el Evangelio diario publica en Netlify
 
-## 5. Dominio propio y DNS (solo en el encargo de migración)
+Este punto **no está garantizado todavía**. Se verifica en el primer ciclo real.
 
-Estas acciones cambian la web en directo. Hacerlas en una ventana acordada, con GitHub Pages activo.
+1. En Netlify, entra en tu sitio → **Site configuration** → **Build & deploy** → **Continuous deployment**.
+2. Comprueba que aparece **Branch to deploy: main** y que los despliegues se activan con cada cambio en la rama.
+3. Espera a que se actualice el Evangelio. Se intenta varias veces al día, hacia las 23:17, 00:17, 06:47 y 12:47 (hora de Madrid, en invierno).
+4. Entra en **Deploys** y comprueba que aparece un despliegue nuevo, con un texto que empieza por «Evangelio del día» o con la fecha de hoy.
+5. Si **no aparece** ningún despliegue nuevo tras la primera actualización, **no hagas nada en GitHub**: avísame con el día y la hora.
 
-1. En Netlify: **Domain management → Add a domain → misericordiaviveiro.com** (y `www`, si se usa).
-2. Netlify indicará los registros. En el panel DNS del proveedor del dominio:
-   - Registro **A** del dominio raíz hacia la IP que indique Netlify.
-   - Registro **CNAME** de `www` hacia el subdominio `*.netlify.app` del sitio.
-   - Usar exactamente los valores que muestre Netlify, no estos ejemplos.
-3. Esperar la propagación (puede tardar horas). Comprobar el certificado en Netlify.
-4. Activar **Force HTTPS** para el dominio propio.
-5. Comprobar la web real en `https://misericordiaviveiro.com/` y `/gl/`.
-6. **No desactivar GitHub Pages** hasta confirmar varios días de funcionamiento estable en Netlify.
+---
 
-## 6. Vuelta atrás
+## Parte 4. Conectar el dominio propio (el día del lanzamiento)
 
-- En Netlify: en **Deploys**, abrir un despliegue anterior y pulsar **Publish deploy**.
-- En DNS: volver a apuntar los registros a GitHub Pages (valores que indique GitHub en la configuración de Pages).
+Hazlo **solo** cuando las Partes 1 a 3 estén comprobadas.
 
-## 7. Datos que faltan para completar la web
+1. En Netlify, entra en tu sitio → **Domain management** → pulsa **Add a domain**.
+2. Escribe `misericordiaviveiro.com` y confirma. Netlify te pedirá también `www.misericordiaviveiro.com`: añádelo.
+3. Netlify te mostrará los registros DNS que hay que poner. **Copia exactamente lo que te muestre Netlify**: los valores de estos pasos son ejemplos.
+4. Entra en el panel de tu proveedor del dominio (donde lo compraste) → busca **Zona DNS** o **DNS records**.
+5. Sustituye los registros que apuntan a GitHub Pages por los que indica Netlify:
+   - Registro **A** para el dominio sin `www` → la IP que muestre Netlify.
+   - Registro **CNAME** para `www` → la dirección `*.netlify.app` que muestre Netlify.
+6. Guarda los cambios. **No borres nada que no sea de la web** (correo, por ejemplo).
+7. Vuelve a Netlify → **Domain management** y pulsa **Verify DNS configuration**. Puede tardar entre unos minutos y unas horas.
+8. Cuando Netlify muestre el dominio como verificado, espera a que emita el certificado HTTPS (aparece como **Certificate provisioned**).
+9. Activa **Force HTTPS** para el dominio propio (en el mismo menú).
 
-- Datos identificativos y fiscales (NIF, responsable). Pendientes de recibir.
-- Autor y autorización de la fotografía de portada. Pendiente de confirmar. Mientras tanto, no tiene atribución.
+**Comprobación:** abre `https://misericordiaviveiro.com` y `https://misericordiaviveiro.com/gl/`. Deben cargar la web con candado.
+
+**Si algo falla:** no toques más registros. Vuelve a poner los valores anteriores de GitHub Pages y avísame.
+
+---
+
+## Parte 5. Volver atrás (si hace falta)
+
+- **En Netlify:** entra en **Deploys**, abre un despliegue anterior que funcionara y pulsa **Publish deploy**. Vuelve en segundos.
+- **En el DNS:** vuelve a poner los registros de GitHub Pages (la configuración de Pages de GitHub te indica los valores).
+- **No apagues GitHub Pages** hasta que la web en Netlify haya funcionado varios días sin problemas.
+
+---
+
+## Lo que solo puedes hacer tú
+
+| Paso | Dónde | Cuándo |
+|---|---|---|
+| Crear el sitio en Netlify (Parte 1) | app.netlify.com | Hoy, antes de las 20:00 |
+| Forzar HTTPS en la dirección de prueba (Parte 2) | Netlify | Tras la Parte 1 |
+| Comprobar el primer Evangelio automático en Netlify (Parte 3) | Netlify | Tras la primera actualización |
+| Cambiar los registros DNS (Parte 4) | Panel de tu proveedor del dominio | Solo el día del lanzamiento |
+| Confirmar los datos identificativos y fiscales (NIF, responsable) | Cuando los tengas | Pendiente de recibirlos |
+
+Yo no tengo acceso a tu cuenta de Netlify ni al panel del dominio, por eso estos pasos son tuyos.
