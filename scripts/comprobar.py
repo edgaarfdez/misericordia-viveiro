@@ -265,7 +265,7 @@ def comprobar_navegador():
         # Inscripción
         def f3():
             pg.goto(B + "hermandad/", wait_until="networkidle")
-            debe(pg.evaluate("""[...document.querySelectorAll('#hazte-hermano a[href*="wa.me/"][href*="text="]')].some(a => a.offsetParent)"""), "no se ve el botón de inscripción por WhatsApp")
+            debe(pg.evaluate("""[...document.querySelectorAll('#hazte-cofrade a[href*="solicitud-inscripcion-cofradia.pdf"]')].some(a => a.offsetParent)"""), "no se ve el botón de descarga del formulario de inscripción (PDF)")
         paso('inscripción', f3)
         # Direcciones antiguas y página no encontrada
         def f4():
