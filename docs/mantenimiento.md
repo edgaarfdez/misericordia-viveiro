@@ -5,7 +5,7 @@
 | Pieza | Función |
 |---|---|
 | GitHub `edgaarfdez/misericordia-viveiro`, rama `main` | Fuente de la web |
-| Netlify, proyecto `misericordiaviveiro` | Sirve https://misericordiaviveiro.com al recibir cambios en `main` |
+| Netlify, proyecto `misericordiaviveiro` | Sirve https://misericordiaviveiro.com al avanzar la rama `produccion` |
 | GitHub Actions «Publicar web» | Evangelio diario, pruebas y copia de respaldo en GitHub Pages |
 | WordPress.com | Registrador del dominio y DNS. A `75.2.60.5`; CNAME `www` → `misericordiaviveiro.netlify.app` |
 
@@ -13,9 +13,8 @@
 
 **Freno a publicaciones defectuosas.** La compilación de Netlify pasa las pruebas sin conexión (`netlify.toml`): si fallan,
 sigue en línea la versión anterior. Las pruebas de navegador y de seguridad corren en GitHub y avanzan la rama
-`produccion` solo cuando pasan **todas**. Para que Netlify publique únicamente esa rama: Netlify → Project configuration →
-Build & deploy → Continuous deployment → Branches and deploy contexts → **Production branch: `produccion`**.
-Mientras siga en `main`, las pruebas de navegador no frenan a Netlify: usar siempre pull request.
+`produccion` solo cuando pasan **todas**. Netlify publica únicamente esa rama (configurado el 16-12-2026); `main` genera
+vistas previas de rama. El distintivo «Powered by Netlify» está desactivado.
 
 **Evangelio sin publicaciones.** La tarea diaria guarda `datos/evangelio.json` y lo publica en GitHub Pages. La web lo lee
 desde allí (respaldo: `raw.githubusercontent.com`; último recurso: la copia publicada con la web, que muestra el último día
@@ -62,7 +61,8 @@ Las tareas programadas de GitHub se desactivan tras 60 días sin actividad en el
 ## Dominio
 
 Registrado en WordPress.com el 04-03-2026. **Caduca el 04-03-2027**, tres semanas antes del Jueves Santo (25-03-2027).
-Comprobar en WordPress.com → Upgrades → Domains que la renovación automática está activa y la tarjeta vigente.
+La renovación automática está activada (16-12-2026; cargo previsto el 02-02-2027, 13 € más impuestos).
+Antes de esa fecha, comprobar que la tarjeta sigue vigente.
 No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no dependen de él.
 
 ## Salud general, una vez al mes
@@ -83,7 +83,8 @@ No cancelar el plan de WordPress.com sin confirmar antes que dominio y DNS no de
 
 ## Google y Bing
 
-Sin tocar el DNS:
+Configurados el 16-12-2026: propiedad verificada en Search Console, sitemap leído (20 páginas) e importación en Bing.
+Para repetirlo desde cero, sin tocar el DNS:
 
 1. https://search.google.com/search-console → Añadir propiedad → **Prefijo de URL** → `https://misericordiaviveiro.com/`.
 2. Elegir «Etiqueta HTML», copiar solo el valor de `content="…"` en `datos/sitio.json` → `verificacion.google`, publicar y pulsar Verificar.
@@ -92,7 +93,7 @@ Sin tocar el DNS:
 
 ## Historial de Git
 
-Hay archivos antiguos, fuera de `main`, con una dirección de correo que la Cofradía ya no usa y teléfonos de prueba
+Hay archivos antiguos, fuera de `main`, con datos de contacto antiguos
 (rama `cmv3-fase-01-identidad` y pull requests cerrados #10 a #19). No se borran ramas ni se reescribe el historial.
 `scripts/historico-revisado.txt` apunta, una por una, las versiones ya revisadas:
 
