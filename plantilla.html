@@ -43,6 +43,9 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Antes eran atributos style="…" en línea: como clases, la CSP no necesita 'unsafe-inline'. !important reproduce la prioridad que tenía el estilo en línea */
 .u-abs{position:absolute!important}.u-obj25{object-position:50% 25%!important}.u-obj12{object-position:50% 12%!important}.u-ft43{aspect-ratio:4/3!important;margin-bottom:18px!important}.u-mdir{margin:8px 0 18px!important}.u-m0{margin:0!important}.u-notfecha{color:var(--hachon)!important;margin-top:10px!important}.u-mt18{margin-top:18px!important}.u-hachon{color:var(--hachon)!important}.u-notatel{margin:12px auto 0!important;color:#cdbfba!important}.u-mb8{margin-bottom:8px!important}.u-m8{margin:8px 0!important}.u-escudo{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 6px 16px #000)!important}.u-mt8{margin-top:8px!important}.u-block{display:block!important}
+/* Foco visible también en el botón de menú y en los enlaces de idioma (WCAG 2.4.7) */
+:is(.burger,.idiomas a,.lang a,a,button):focus-visible{outline:2px solid #ff8a80;outline-offset:3px}
+.ics-ayuda{margin-top:14px;font-size:14px}.ics-ayuda summary{cursor:pointer;font-weight:600}.ics-ayuda ul{padding-left:20px;margin:10px 0}.ics-ayuda li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -306,6 +309,16 @@ main:focus{outline:none}
         <div class="leyenda"><span><i></i><span class="es">Actos (fondo rojo)</span><span class="gl">Actos (fondo vermello)</span></span><span><i class="o"></i><span class="es">Eucaristía, {{misa_dias_es}} {{misa_hora}} (punto)</span><span class="gl">Eucaristía, {{misa_dias_gl}} {{misa_hora}} (punto)</span></span></div>
         <h3 class="proxh"><span class="es">Próximos actos</span><span class="gl">Próximos actos</span></h3><ul class="prox" id="prox"></ul>
         <a class="btn icsb" id="ics" href="calendario.ics" download hidden><span class="es">Descargar el calendario de cultos y actos (.ics)</span><span class="gl">Descargar o calendario de cultos e actos (.ics)</span></a></div></div>
+    <details class="ics-ayuda"><summary><span class="es">Suscribirse al calendario (se actualiza solo)</span><span class="gl">Subscribirse ao calendario (actualízase só)</span></summary>
+      <p><span class="es">Descargar copia el calendario una sola vez: no recibe cambios. Suscribirse lo mantiene al día: la aplicación vuelve a leerlo sola, con la frecuencia que decida cada aplicación.</span><span class="gl">Descargar copia o calendario unha soa vez: non recibe cambios. Subscribirse mantena ao día: a aplicación volve lelo sola, coa frecuencia que decida cada aplicación.</span></p>
+      <ul>
+        <li><b>iPhone y iPad:</b> <span class="es">pulsa «Suscribirse» en el enlace (abre Safari o Calendario) y confirma. Alternativa: Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito, y pega la dirección.</span><span class="gl">preme «Subscribirse» na ligazón (abre Safari ou Calendario) e confirma. Alternativa: Axustes → Calendario → Contas → Engadir conta → Outra → Engadir calendario subscrito, e pega o enderezo.</span></li>
+        <li><b>Mac:</b> <span class="es">en Calendario, menú Archivo → Nueva suscripción a calendario, y pega la dirección.</span><span class="gl">en Calendario, menú Arquivo → Nova subscrición a calendario, e pega o enderezo.</span></li>
+        <li><b>Android, Google Calendar:</b> <span class="es">Google Calendar no permite suscribirse desde la app; hazlo desde el navegador: Otros calendarios → + → Desde URL, y pega la dirección de descarga (https).</span><span class="gl">Google Calendar non permite subscribirse desde a app; faino desde o navegador: Outros calendarios → + → Desde URL, e pega o enderezo de descarga (https).</span></li>
+        <li><b>Outlook:</b> <span class="es">Añadir calendario → Suscribirse desde la web, y pega la dirección de descarga (https).</span><span class="gl">Engadir calendario → Subscribirse desde a web, e pega o enderezo de descarga (https).</span></li>
+      </ul>
+      <p><a id="suscribir" href="#"><span class="es">Dirección para suscribirse (webcal)</span><span class="gl">Enderezo para subscribirse (webcal)</span></a> · <a id="ics-https" href="#"><span class="es">Dirección de descarga (https)</span><span class="gl">Enderezo de descarga (https)</span></a></p>
+    </details>
     </aside>
   </div>
 </section>
@@ -906,6 +919,8 @@ const pintarCal = () => {
   const conf = prox.filter(e => !e.pendiente);
   // Cada idioma descarga su propio calendario (ES en la raíz, GL en /gl/): la ruta sale de la raíz de esta página
   $("ics").href = RR + "calendario.ics";
+  $("ics-https").href = new URL(RR + "calendario.ics", location.href).href;
+  $("suscribir").href = $("ics-https").href.replace(/^https:/, "webcal:");
   $("ics").hidden = !conf.length;
 };
 $("mesAnt").addEventListener("click", () => { cm--; if (cm < 0) { cm = 11; cy--; } pintarCal(); });
