@@ -1,13 +1,6 @@
 {
  "texto": "Biblia de Torres Amat (1836), dominio público",
  "dias": {
-  "2026-12-16": {
-   "liturgia": "Miércoles de la tercera semana de Adviento",
-   "cita": "Lucas 7, 19-23",
-   "texto": [
-    "Y Juan llamando á dos de ellos, enviólos á Jesus para que le hiciesen esta pregunta: ¿Eres tú aquel que ha de venir á salvar al mundo, ó debemos esperar á otro? Llegados á él los tales, le dijeron: Juan el Bautista nos ha enviado á tí para preguntarte: ¿Eres tú aquel que ha de venir, ó debemos esperar á otro? (En la misma hora curó Jesus á muchos de sus enfermedades y llagas, y de espíritus malignos, y dió vista á muchos ciegos.) Respondióles pues diciendo: Id y contad a Juan las cosas que habeis oido y visto: cómo los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan, á los pobres se les anuncia el Evangelio: y bienaventurado aquel que no se escandalizáre de mi proceder."
-   ]
-  },
   "2026-12-17": {
    "liturgia": "Jueves de la tercera semana de Adviento",
    "cita": "Mateo 1, 1-17",
@@ -69,6 +62,13 @@
    "cita": "Lucas 2, 1-14",
    "texto": [
     "Por aquellos dias se promulgó un edicto de César Augusto, mandando empadronar á todo el mundo. Este fue el primer empadronamiento hecho por Cyrino, que despues fue gobernador de la Syria; y todos iban á empadronarse, cada cual á la ciudad de su estirpe. Joseph pues, como era de la casa y familia de David, vino desde Nazareth ciudad de Galilea, á la ciudad de David llamada Bethlehem, en Judea, para empadronarse con María su esposa, la cual estaba en cinta. Y sucedió que hallándose allí, le llegó la hora del parto. Y parió á su hijo primogénito, y envolvióle en pañales, y recostóle en un pesebre; porque no hubo lugar para ellos en el meson. Estaban velando en aquellos contornos unos pastores, y haciendo centinela de noche sobre su grey Cuando de improviso un ángel del Señor apareció junto á ellos, y cercólos con su resplandor una luz divina; lo cual los llenó de sumo temor. Díjoles entónces el ángel: No teneis que temer; pues vengo á daros una nueva de grandísimo gozo para todo el pueblo; y es, que hoy os ha nacido en la ciudad de David el Salvador, que es el Christo ó Mesías, el Señor nuestro. Y sírvaos de seña, que hallaréis al niño envuelto en pañales, y reclinado en un pesebre. Al punto mismo se dejó ver con el ángel un ejército numeroso de la milicia celestial, alabando á Dios, y diciendo: Gloria á Dios en lo mas alto de los cielos, y paz en la tierra á los hombres de buena voluntad."
+   ]
+  },
+  "2026-12-26": {
+   "liturgia": "Fiesta de san Esteban, protomártir",
+   "cita": "Mateo 10, 17-22",
+   "texto": [
+    "Recatáos empero de los tales hombres. Pues os delatarán á los tribunales, y os azotarán en sus synagogas: y por mi causa seréis conducidos ante los gobernadores y los reyes, para dar testimonio de mi á ellos, y á las naciones. Si bien cuando os hicieren comparecer, no os dé cuidado el cómo ó lo que habeis de hablar; porque os será dado en aquella misma hora lo que hayais de decir: puesto que no sois vosotros quien habla entónces, sino el Espíritu de vuestro Padre, el cual habla por vosotros. Entónces un hermano entregará á su hermano á la muerte, y el padre al hijo; y los hijos se levantarán contra los padres, y los harán morir; y vosotros vendréis á ser odiados de todos por causa de mi nombre: pero quien perseveráre hasta el fin, este se salvará."
    ]
   }
  }
