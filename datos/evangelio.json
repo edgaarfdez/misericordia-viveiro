@@ -1,13 +1,6 @@
 {
  "texto": "Biblia de Torres Amat (1836), dominio público",
  "dias": {
-  "2026-12-18": {
-   "liturgia": "Viernes de la tercera semana de Adviento",
-   "cita": "Mateo 1, 18-24",
-   "texto": [
-    "Pero el nacimiento de Christo fue de esta manera: Estando desposada su madre María con Joseph, sin que antes hubiesen estado juntos, se halló que habia concebido en su seno por obra del Espíritu santo. Mas Joseph su esposo, siendo, como era, justo, y no queriendo infamarla, deliberó dejarla secretamente. Estando él en este pensamiento, hé aquí que un ángel del Señor le apareció en sueños, diciendo: Joseph hijo de David, no tengas recelo en recibir a María tu esposa en tu casa; porque lo que se ha engendrado en su vientre, es obra del Espíritu santo. Así que parirá un hijo, á quien pondrás por nombre Jesus; pues él es el que ha de salvar á su pueblo ó librarle de sus pecados. Todo lo cual se hizo en cumplimiento de lo que pronunció el Señor por el Profeta que dice: Sabed que una virgen concebirá y parirá un hijo, á quien pondrán por nombre Emmanuel, que traducido significa Dios con nosotros. Con eso Joseph, al despertarse, hizo lo que le mandó el ángel del Señor, y recibió á su esposa."
-   ]
-  },
   "2026-12-19": {
    "liturgia": "Sábado de la tercera semana de Adviento",
    "cita": "Lucas 1, 5-25",
@@ -70,6 +63,13 @@
    "texto": [
     "Cumplido asimismo el tiempo de la purificacion de la madre, segun la ley de Moysés, llevaron al niño á Jerusalem, para presentarle al Señor,",
     "Y María y Joseph con el niño Jesus, cumplidas todas las cosas ordenadas en la Ley del Señor, regresaron a Galilea a su ciudad de Nazareth. Entre tanto el niño iba creciendo, y fortaleciéndose, lleno de sabiduría; y la gracia de Dios estaba en él."
+   ]
+  },
+  "2026-12-28": {
+   "liturgia": "Fiesta de los Santo Inocentes, mártires",
+   "cita": "Mateo 2, 13-18",
+   "texto": [
+    "Despues que ellos partieron, un ángel del Señor apareció en sueños á Joseph diciéndole: Levántate, toma al niño y á su madre, y huye á Egypto, y estáte allí hasta que yo te avise. Porque Heródes ha de buscar al niño para matarle. Levantándose Joseph tomó al niño y á su madre de noche; y se retiró á Egypto, donde se mantuvo hasta la muerte de Heródes; de suerte que se cumplió lo que dijo el Señor por boca del Profeta: Yo llamé de Egypto á mi hijo. Entre tanto Heródes viéndose burlado de los magos, se irritó sobremanera, y mandó matar á todos los niños, que habia en Bethlehem, y en toda su comarca, de dos años abajo, conforme al tiempo de la aparicion de la estrella que habia averiguado de los magos. Vióse cumplido entonces lo que predijo el Profeta Jeremías diciendo: Hasta en Rama se oyeron las voces, muchos lloros y alaridos: Es Rachêl que llora sus hijos, sin querer consolarse, porque ya no existen."
    ]
   }
  }
