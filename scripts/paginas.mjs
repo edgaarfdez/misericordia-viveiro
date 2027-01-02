@@ -105,11 +105,11 @@ const MIGAS = { es: { inicio: "Inicio", "la-cofradia": "La Cofradía", procesion
   gl: { inicio: "Inicio", "la-cofradia": "A Confraría", procesion: "Procesión", noticias: "Novas", galeria: "Galería", hermandad: "Confrades", contacto: "Contacto", legal: "Aviso legal e privacidade", juegos: "Xogos", manager: "Cofradía Manager 3.0" } };
 
 // Tamaño con el que se muestra cada foto (para que el navegador elija la versión justa)
-const PORTADA_SIZES = "(max-width: 600px) max(100vw, min(69vh, 117vw)), 100vw";
+const PORTADA_SIZES = "(max-width: 650px) max(100vw, min(118vw, 75vh, 540px)), 100vw";
 const SIZES = {
-  "logo.png": "(max-width: 760px) 48px, 104px",
-  // Portada: la foto cubre la franja del vídeo (object-fit: cover, 3:2). En móvil la franja mide min(46vh, 78vw) de alto,
-  // así que la foto necesita más ancho que la pantalla. Debe coincidir con la precarga (imagesizes).
+  "logo.png": "42px",
+  // El recorte vertical de portada necesita más píxeles que el ancho del móvil.
+  // El mismo valor se usa en la precarga para compartir la descarga.
   "portada.jpg": PORTADA_SIZES,
   "ecce-homo.jpg": "(max-width: 760px) 92vw, 530px", "clemencia.jpg": "(max-width: 760px) 92vw, 530px",
   // accesos de la portada: fotos oscurecidas de fondo, basta con menos resolución
@@ -166,7 +166,7 @@ const EVENTO = l => ({
   location: { "@type": "Place", name: SITIO_D.sede.nombre[l === "gl" ? 1 : 0], address: ORGANIZACION.location.address }
 });
 
-// Contenido que se ve aunque JavaScript no funcione (luego el script lo vuelve a pintar en el idioma elegido)
+// Las tarjetas y la galería se generan una sola vez, también para navegadores sin JavaScript.
 const fotoN = n => `<div class="ft"><svg aria-hidden="true"><use href="#corona"/></svg>${n.img ? `<img src="img/${esc(n.img)}" alt="" loading="lazy" data-fallo="quitar">` : ""}</div>`;
 const tarjetaN = (n, clase = "tarjeta", l = "es") => `<a class="${clase}" href="noticias/${esc(n.id)}/">${fotoN(n)}<div class="txt"><time class="etq" datetime="${esc(n.fecha)}">${fechaLarga(n.fecha, l)}</time><h3>${esc(n[l].t)}</h3><p>${esc(n[l].r)}</p><span class="leer">${l === "gl" ? "Ler máis ›" : "Leer más ›"}</span></div></a>`;
 function estaticos(l = "es") {
@@ -175,7 +175,10 @@ function estaticos(l = "es") {
   const portada = (d ? tarjetaN(d, "destacada", l) : "") + `<div class="grid">${resto.slice(0, 4).map(n => tarjetaN(n, "tarjeta", l)).join("")}</div>`;
   const anios = [...new Set(NOTICIAS.map(n => n.fecha.slice(0, 4)))].sort().reverse();
   const todas = NOTICIAS.length ? anios.map(a => `<h2 class="anio">${a}</h2><div class="grid">${NOTICIAS.filter(n => n.fecha.startsWith(a)).map(n => tarjetaN(n, "tarjeta", l)).join("")}</div>`).join("") : `<p class="vacio">${l === "gl" ? "Aínda non hai novas publicadas." : "Todavía no hay noticias publicadas."}</p>`;
-  const galeria = `<div class="galeria">${GALERIA.fotos.map(f => `<figure><a href="img/galeria/${esc(f.archivo)}"><img src="img/galeria/${esc(f.archivo)}" alt="${esc(f.alt[k])}" loading="lazy"></a><figcaption aria-hidden="true">${esc(f.titulo[k])}</figcaption></figure>`).join("")}</div>`;
+  const filtros = Object.entries(GALERIA.categorias).map(([id, nombre]) =>
+    `<button type="button" data-cat="${esc(id)}" aria-pressed="${id === "todas"}">${esc(nombre[k])}</button>`).join("");
+  const galeria = `<div class="chips">${filtros}</div><div class="galeria">${GALERIA.fotos.map((f, i) =>
+    `<figure><a href="img/galeria/${esc(f.archivo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(f.alt[k])}"><img src="img/galeria/${esc(f.archivo)}" data-sizes="(max-width:350px) 92vw, (max-width:700px) 45vw, (max-width:1020px) 30vw, 268px" alt="${esc(f.alt[k])}" loading="lazy"></a><figcaption aria-hidden="true">${esc(f.titulo[k])}</figcaption></figure>`).join("")}</div>`;
   const ini = new Date(SITIO_D.procesion.inicio);
   const dia = new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" }).format(ini);
   const diaGL = (() => { const [dd, , mm, , yy] = new Intl.DateTimeFormat("es", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Madrid" }).formatToParts(ini).map(x => x.value); return `${dd} de ${["xaneiro","febreiro","marzo","abril","maio","xuño","xullo","agosto","setembro","outubro","novembro","decembro"][mm - 1]} de ${yy}`; })();
@@ -317,12 +320,13 @@ function pagina(p, l = "es") {
   // Fotos: versión WebP del tamaño justo, medidas reales y carga diferida fuera de la sección visible
   const tramos = [...h.matchAll(/<section class="vista" data-vista="([^"]+)"[^>]*>/g)].map(m => ({ i: m.index, v: m[1], oculta: /\shidden>$/.test(m[0]) }));
   const finMain = h.indexOf("</main>");
+  const accesos = h.indexOf('<nav class="accesos"');
   h = h.replace(/<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g, (todo, attrs, pos) => {
     const src = (attrs.match(/\ssrc="img\/([^"]+)"/) || [])[1];
     if (!src || !IMG[src]) return todo;
     const t = tramos.filter(x => x.i < pos).pop();
-    // La foto del hero (cinePoster) se ve al abrir cualquier página: nunca se difiere ni se activa con JavaScript
-    const oculta = !/id="cinePoster"/.test(attrs) && ((t && pos < finMain && t.oculta) || pos > finMain);
+    // En otra sección la portada también está oculta. La navegación interna la activa al volver.
+    const oculta = (t && pos < finMain && t.oculta) || pos > finMain;
     let a = attrs;
     if (!/\swidth=/.test(a)) a += ` width="${IMG[src][0]}" height="${IMG[src][1]}"`;
     if (oculta && pos < finMain) a = a.replace(/\s(loading|fetchpriority)="[^"]*"/g, "").replace(' src="', ' data-src="') + ' loading="lazy"';
@@ -332,7 +336,14 @@ function pagina(p, l = "es") {
     const propio = (a.match(/\sdata-sizes="([^"]*)"/) || [])[1];   // tamaño propio de esta imagen concreta
     if (propio) a = a.replace(/\sdata-sizes="[^"]*"/, "");
     const sizes = propio || SIZES[src] || (src.startsWith("galeria/") ? "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 280px" : "(max-width: 760px) 100vw, 33vw");
-    return `<picture><source type="image/webp" ${oculta && pos < finMain ? "data-srcset" : "srcset"}="${srcset(src)}" sizes="${sizes}"><img${a}></picture>`;
+    const diferida = t?.v === "inicio" && pos >= accesos && pos < finMain && !oculta;
+    const conjunto = srcset(src);
+    const normal = `<picture><source type="image/webp" srcset="${conjunto}" sizes="${sizes}"><img${a}></picture>`;
+    if (diferida) {
+      const diferir = a.replace(' src="', ' data-src="');
+      return `<picture class="diferida"><source type="image/webp" data-srcset="${conjunto}" sizes="${sizes}"><img${diferir}></picture><noscript>${normal}</noscript>`;
+    }
+    return oculta && pos < finMain ? normal.replace(" srcset=", " data-srcset=") : normal;
   });
   // Foto del día junto al Evangelio ya puesta (misma cuenta que plantilla.html, con el día de Madrid de la
   // generación, que se repite cada noche): así su hueco existe desde el primer pintado y nada se desplaza

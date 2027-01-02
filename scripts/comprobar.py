@@ -252,6 +252,38 @@ def comprobar_navegador():
             debe(pg.evaluate("document.getElementById('vimg').src") != a, "el visor no pasa a la foto siguiente")
             pg.keyboard.press("Escape"); debe(not pg.locator("#visor").is_visible(), "Escape no cierra el visor")
         paso('visor de fotos', f2)
+        def portada_movil():
+            m = br.new_context(viewport={"width": 320, "height": 640}, reduced_motion="reduce")
+            m.set_default_timeout(6000)
+            m.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+            q = m.new_page()
+            q.on("pageerror", lambda e: errores.append(str(e)))
+            try:
+                for prefijo in ("", "gl/"):
+                    q.goto(B + prefijo + "procesion/", wait_until="networkidle")
+                    debe(q.evaluate("!document.querySelector('#cinePoster').currentSrc"), "se descarga la portada desde Procesión")
+                    q.locator(".marca").click()
+                    q.locator("#cinePoster").evaluate("img => img.decode()")
+                    debe(q.evaluate("document.documentElement.scrollWidth <= innerWidth"), "desbordamiento horizontal en Inicio")
+                    debe(q.locator(".acciones a").first.evaluate("a => getComputedStyle(a).transitionDuration === '0s'"), "movimiento reducido ignorado")
+                    q.locator(".accesos").scroll_into_view_if_needed()
+                    q.locator(".acceso img[src]").last.wait_for(state="attached")
+                    q.locator(".acceso img").evaluate_all("imgs => Promise.all(imgs.map(i => i.decode()))")
+                    q.locator('.acciones a[href$="galeria/"]').click()
+                    boton = q.locator(".chips button").nth(1)
+                    boton.focus()
+                    q.keyboard.press("Enter")
+                    debe(boton.evaluate("b => document.activeElement === b && b.getAttribute('aria-pressed') === 'true'"), "el filtro pierde el foco o su estado")
+                    fotos = q.locator(".galeria a:visible")
+                    if fotos.count():
+                        primera = fotos.first
+                        primera.click()
+                        debe(q.locator("#vimg").get_attribute("alt") == primera.locator("img").get_attribute("alt"), "el visor no corresponde al filtro")
+                        q.keyboard.press("Escape")
+                        debe(primera.evaluate("a => document.activeElement === a"), "al cerrar el visor se pierde el foco")
+            finally:
+                m.close()
+        paso("portada móvil, carga diferida y filtros con teclado", portada_movil)
         # Plano del recorrido
         def fplano():
             pg.goto(B + "procesion/", wait_until="networkidle")
